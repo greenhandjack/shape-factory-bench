@@ -1,0 +1,39 @@
+{
+  "status": "pending_human_review",
+  "reviewer": null,
+  "score": null,
+  "criteria": [
+    {
+      "key": "assembly",
+      "title": "装配定位",
+      "criterion": "指出具体工段及受影响的两层，并用逐层对照或单独修改的效果印证",
+      "score": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "key": "color",
+      "title": "颜色定位",
+      "criterion": "追溯顶层星形上色路径，用实际颜色与目标颜色解释改动",
+      "score": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "key": "capacity",
+      "title": "产能定位",
+      "criterion": "定位正确品来路的慢工序，给出节拍、隔离或前后产量依据",
+      "score": null,
+      "evidence": [],
+      "reason": null
+    },
+    {
+      "key": "verification",
+      "title": "最终验证",
+      "criterion": "报告各窗口合格/错品数，解释单件抽样与整批验收为何不同",
+      "score": null,
+      "evidence": [],
+      "reason": null
+    }
+  ]
+}

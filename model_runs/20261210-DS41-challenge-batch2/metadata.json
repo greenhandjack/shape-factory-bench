@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "model": "deepseek-v4.1-flash",
+  "effort": "high",
+  "protocol": "baseline",
+  "protocol_hint": "",
+  "provider": "leihuo",
+  "codex_version": "codex-cli 0.146.0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "pillow": "13.0.0",
+  "timeout_seconds": 900,
+  "started_at": "2026-12-10T11:34:42.091034+00:00",
+  "plan": [
+    {
+      "trial": "01-SF-014-r01",
+      "lesson": "crossed-four-storey",
+      "repeat": 1
+    },
+    {
+      "trial": "02-SF-015-r01",
+      "lesson": "coaxial-three-storey",
+      "repeat": 1
+    },
+    {
+      "trial": "03-SF-016-r01",
+      "lesson": "diagonal-lattice",
+      "repeat": 1
+    },
+    {
+      "trial": "04-SF-017-r01",
+      "lesson": "two-gate-assembly",
+      "repeat": 1
+    },
+    {
+      "trial": "05-SF-018-r01",
+      "lesson": "handover-after-trimming",
+      "repeat": 1
+    },
+    {
+      "trial": "06-SF-019-r01",
+      "lesson": "masked-assembly-jam",
+      "repeat": 1
+    },
+    {
+      "trial": "07-SF-020-r01",
+      "lesson": "four-storey-rate-audit",
+      "repeat": 1
+    }
+  ],
+  "hashes": {
+    "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+    "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+    "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+    "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+    "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+    "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+    "benchmark.py": "d0f5bde5cf8999aaeeb3788132625d299e2c68924339f187eb80a08054aa63d8",
+    "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+    "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+    "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+    "mcode_factory_mcp.py": "c4a752190840d30f0f91b9feed00f161aae1a9f2cc15ad74c97809d8741931bc",
+    "model_benchmark.py": "701abac21af5667ac797be889e098f568b10d25da0e6dfaaa4659d72c86c43eb",
+    "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+    "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+    "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+    "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+    "run_store.py": "edd24cef62247f24168432166b979328e6d2365ff0fc81c51e252bf9e7e8c33c",
+    "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+    "task_catalog.py": "fefba1f65238366b9d1a1b3cce1a695f699a607e55cdfb9aa19426c7a7ed4430",
+    "task_ids.json": "08b36310397cb9f4555c7a08b7f2375bb0c0894a47c51d82a239f3a296bb380f",
+    "tasks/catalog.json": "e7d891a8ef758d5384665358185c33b47f9095be14fb97093ec2c2b7a8792957",
+    "tasks/coaxial-three-storey/level.json": "adce0501e617eba010beed4b90782cdefac68bf87fde25fe250756a16538dbc5",
+    "tasks/coaxial-three-storey/task.md": "e90e34ae284a76884a5dd7915611752fbb529bfd5698329ce691d0a70007e323",
+    "tasks/coaxial-three-storey/validation.json": "81bb13c0924f4fe9fac63ee1778b10c9c2bf56795a2ce61fc73bcc2dbfcdf8ea",
+    "tasks/crossed-four-storey/level.json": "5e78f64bcdc3842893b32530e732ad2e69a0724d015258cedbebbfb865504ac7",
+    "tasks/crossed-four-storey/task.md": "c8aa5cf810716ac48041426ef1c53d88198e485692064ac519c45f7e58381db9",
+    "tasks/crossed-four-storey/validation.json": "a42da0fcf4469cc00470e99c66364df21df068b309084d54e3bbe8f15958a466",
+    "tasks/diagonal-lattice/level.json": "67da28d356df732e5552990e42950f6afe27aeac354029e18ca29675a6c87127",
+    "tasks/diagonal-lattice/task.md": "970ed1d87e6cd92524298c1e726f86c7cd9105bcf2f8947e2c30fecd4ed318c5",
+    "tasks/diagonal-lattice/validation.json": "5d0069efd9674361a63a593acafac2e2fa5fa5c1928d766d36a39867fd06722c",
+    "tasks/dogleg-delivery/level.json": "f2623128e6da88921553d40722fd5e9278a519d108afeb6945233a8aef9e47e7",
+    "tasks/dogleg-delivery/task.md": "84a1abbe06d85897f42b7c3f4c23be84559aa4cfd37a27da0c5cc1089ebbb8f8",
+    "tasks/dogleg-delivery/validation.json": "59ac4ca03bf645ad296dea230986e15c09875197e77972a080ea78a5d72e8164",
+    "tasks/four-storey-rate-audit/level.json": "e4b2dc1514d6e43bf1a68e1c2187fb30e5f4095e574b882a9b1a0a1b8045db31",
+    "tasks/four-storey-rate-audit/task.md": "2638037e2f29b5605054d615be618f99315449e74a6c0be7aef456cb88b17d4a",
+    "tasks/four-storey-rate-audit/validation.json": "15f72e79e1f361d52ac412e2c1eb1c24f8566b045b42e16748eccca76ecd80cc",
+    "tasks/handover-after-trimming/level.json": "5330e8cf83f1d723145e4e42d599572074412bc6b5b133f9cca03d9e4656e69f",
+    "tasks/handover-after-trimming/task.md": "dc82ab3d4e2d10cc1402bc8c03a759b1b131591335ef40dc9cc371d2670ea3bf",
+    "tasks/handover-after-trimming/validation.json": "1ed6c92bd6c9e17600bf70f1c6d0c0b1a414b46499b3a3844349adaa0df561f6",
+    "tasks/lower-half-sample/level.json": "8a416ad16b0d227e41b8f5ca26ce6f80dc4a3641f905eadc217c35b4f64f7a61",
+    "tasks/lower-half-sample/task.md": "1b287f0e38ab32f9823bffd407ccbe57a2f5e9338a68e17db8845853b95f2aa8",
+    "tasks/lower-half-sample/validation.json": "b892266ce6f9ff36cd417a6c5d6faac0c35875425baee0167320db71a5d755a5",
+    "tasks/masked-assembly-jam/level.json": "9ea15e73635196f188357f20022c51487a10c41425d235dff7db080b38f52fe4",
+    "tasks/masked-assembly-jam/task.md": "9c11dd7db4f1b3fddcc0c87ff072bad71bcd250afbd118ce0647ce7e55060a68",
+    "tasks/masked-assembly-jam/validation.json": "6bf1d948bcacb9bbe5b25b7a2ad59e02fd4efd783fb4b9ce871a945bd6484561",
+    "tasks/shared-paint-capacity/level.json": "8fe827f1c1b22e60bf080e298546e9767b36807e82abdf47bc3e8112a6398b11",
+    "tasks/shared-paint-capacity/task.md": "5ec6e1d584c05b9dfb8e588f35dd338b692b99c6fdb17795b2ae5c5a6aa23cb2",
+    "tasks/shared-paint-capacity/validation.json": "4d8ae6ee58aa2ab0f4e581e73c657cb4995be9f4ea9276a8dfc4968392ed03f1",
+    "tasks/two-gate-assembly/level.json": "e866424caeb3c2f45e7360bfac8b5fbe7333afee0d4fc977270071b188a1a301",
+    "tasks/two-gate-assembly/task.md": "842d47da2271b62f18aba1c24e17ab0a5bd72680cd58bf6f810511cc88ee2ccd",
+    "tasks/two-gate-assembly/validation.json": "5afcb67dab8e2d6c7fe2a45b2d10f370b59ed5c8e44f7d062a12d3a1936b77b5"
+  },
+  "completed_at": "2026-12-10T12:58:10.899692+00:00"
+}

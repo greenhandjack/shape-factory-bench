@@ -1,20 +1,15 @@
-"""Private host endpoint used by the Pi extension; stdout contains only PNG and generic notice."""
-import json,sys,base64
+"""Private Pi endpoint; only the generic receipt and PNG go to the model."""
+import json,sys
 from pathlib import Path
-from session import Session
-from engine import ROOT
+from engine import LESSON
+from run_store import RunStore
 
 def main():
-    folder=Path(sys.argv[1]);log=folder/'actions.jsonl'
-    records=[json.loads(s) for s in log.read_text('utf8').splitlines()] if log.exists() else []
-    s=Session.restore(records)
-    req=json.load(sys.stdin);response=s.act(req)
-    if len(s.actions)==len(records):
-        print(json.dumps(response))
-        return
-    name=f'frame-{len(records):03}.png'
-    (folder/name).write_bytes(base64.b64decode(response['image']))
-    with log.open('a',encoding='utf8') as stream:
-        print(json.dumps({**s.actions[-1],'frame':name}),file=stream)
-    print(json.dumps(response))
+    for stream in (sys.stdin,sys.stdout):
+        if hasattr(stream,'reconfigure'):
+            stream.reconfigure(encoding='utf-8',errors='strict')
+    with RunStore(Path(sys.argv[1]), LESSON) as run:
+        try:req=json.load(sys.stdin)
+        except ValueError:req=None
+        print(json.dumps(run.act(req)),flush=True)
 if __name__=='__main__':main()

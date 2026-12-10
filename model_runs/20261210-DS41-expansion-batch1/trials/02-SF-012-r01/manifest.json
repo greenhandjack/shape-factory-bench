@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-10T09:16:40.745643+00:00",
+  "task_id": "SF-012",
+  "lesson": "lower-half-sample",
+  "hashes": {
+    "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+    "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+    "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+    "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+    "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+    "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+    "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+    "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+    "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+    "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+    "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+    "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+    "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+    "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+    "task_catalog.py": "dcd57e0b74b044d1cbca43222a2ad2762070c4a7dca66022db907d15b888c278",
+    "task_ids.json": "f1d73b6c532b060abe6a7d9637c68b2050c6d10df92598b3e844ccb78b3739fe",
+    "tasks/catalog.json": "b342d7d92185a140baba19b68801ea0640c0d64587c7ade947c87eb4244d28d0",
+    "tasks/dogleg-delivery/level.json": "f2623128e6da88921553d40722fd5e9278a519d108afeb6945233a8aef9e47e7",
+    "tasks/dogleg-delivery/task.md": "84a1abbe06d85897f42b7c3f4c23be84559aa4cfd37a27da0c5cc1089ebbb8f8",
+    "tasks/dogleg-delivery/validation.json": "59ac4ca03bf645ad296dea230986e15c09875197e77972a080ea78a5d72e8164",
+    "tasks/lower-half-sample/level.json": "8a416ad16b0d227e41b8f5ca26ce6f80dc4a3641f905eadc217c35b4f64f7a61",
+    "tasks/lower-half-sample/task.md": "1b287f0e38ab32f9823bffd407ccbe57a2f5e9338a68e17db8845853b95f2aa8",
+    "tasks/lower-half-sample/validation.json": "b892266ce6f9ff36cd417a6c5d6faac0c35875425baee0167320db71a5d755a5",
+    "tasks/shared-paint-capacity/level.json": "8fe827f1c1b22e60bf080e298546e9767b36807e82abdf47bc3e8112a6398b11",
+    "tasks/shared-paint-capacity/task.md": "5ec6e1d584c05b9dfb8e588f35dd338b692b99c6fdb17795b2ae5c5a6aa23cb2",
+    "tasks/shared-paint-capacity/validation.json": "4d8ae6ee58aa2ab0f4e581e73c657cb4995be9f4ea9276a8dfc4968392ed03f1"
+  },
+  "runtime": {
+    "python": "3.12.14",
+    "pillow": "13.0.0",
+    "font": [
+      "Aileron",
+      "Regular"
+    ]
+  }
+}

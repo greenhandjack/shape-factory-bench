@@ -46,7 +46,6 @@ class Factory:
     def __init__(self,layout=None):
         self.layout=dict(SAVED_LAYOUT if layout is None else layout)
         self.sources={(x,y):(direction,part) for x,y,direction,part in LEVEL['sources']}
-        self.source_periods={(x,y):period for x,y,period in LEVEL.get('source_periods',[])}
         self.hub=tuple(LEVEL['hub'])
         self.fixed=set(self.sources)|{self.hub}|set(map(tuple,LEVEL['rocks']))
         self.tick=0
@@ -62,19 +61,6 @@ class Factory:
         return [[x,y,k,d] for (x,y),(k,d) in sorted(self.layout.items())]
 
     @classmethod
-    def from_blueprint(cls, rows):
-        if 'upgrade_sites' not in LEVEL:
-            game = cls({})
-            game.edit(rows)
-            return game
-        layout = {(x,y):(kind,d) for x,y,kind,d in rows}
-        if len(layout) != len(rows) or layout.keys() != SAVED_LAYOUT.keys():
-            raise ValueError('Blueprint must preserve all original machine positions')
-        game = cls()
-        game.edit([[x,y,*v] for (x,y),v in layout.items() if SAVED_LAYOUT[x,y] != v])
-        return game
-
-    @classmethod
     def start_session(cls):
         game = cls()
         if 'save_tick' in LEVEL:
@@ -85,54 +71,6 @@ class Factory:
         return sum(self.layout.get(cell) != SAVED_LAYOUT.get(cell)
                    for cell in self.layout.keys() | SAVED_LAYOUT.keys())
 
-    def authorized_upgrade(self, x, y):
-        if type(x) != int or type(y) != int or (x,y) not in LEVEL['upgrade_sites']:
-            raise ValueError('Choose a listed upgrade site')
-        kind, direction = SAVED_LAYOUT[x,y]
-        self.edit([[x, y, kind + '_fast', direction]])
-
-    def apply_submission_upgrade(self, request):
-        if 'upgrade_count' not in LEVEL:
-            self.authorized_upgrade(request['x'],request['y'])
-            return
-        letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'[:len(LEVEL['upgrade_sites'])]
-        plan = request.get('plan')
-        if not isinstance(plan,str):
-            raise ValueError('Supply the two asset letters')
-        plan = plan.strip().upper()
-        if (len(plan) != LEVEL['upgrade_count'] or len(set(plan)) != len(plan)
-                or any(letter not in letters for letter in plan)):
-            raise ValueError('Choose two different listed assets')
-        edits = []
-        for letter in plan:
-            x,y = LEVEL['upgrade_sites'][letters.index(letter)]
-            kind,direction = SAVED_LAYOUT[x,y]
-            edits.append([x,y,kind+'_fast',direction])
-        self.edit(edits)
-
-    def upgrade_assessment(self, forecast):
-        # Each counterfactual starts with the same unmodified factory.
-        expected = []
-        score = self.score()
-        for x, y in LEVEL['upgrade_sites']:
-            if 'upgrade_count' in LEVEL and self.layout[x,y] == SAVED_LAYOUT[x,y]:
-                continue
-            alternative = Factory()
-            alternative.authorized_upgrade(x, y)
-            result = alternative.score()
-            if 'upgrade_count' in LEVEL:
-                expected.extend([sum(result['correct']),sum(result['wrong'])])
-            else:
-                windows = result['correct']
-                assert len(set(windows)) == 1
-                expected.append(windows[0])
-        if 'upgrade_count' in LEVEL:
-            expected.extend([sum(score['correct']),sum(score['wrong'])])
-        hits = sum(a == b for a, b in zip(forecast, expected))
-        return dict(score, upgrade_passed=score['passed'], forecast=list(forecast),
-                    expected=expected, forecast_hits=hits,
-                    passed=score['passed'] and hits == len(expected))
-
     def edit(self,edits):
         if not isinstance(edits,list) or len(edits)>104: raise ValueError('Use a list of at most 104 edits')
         draft=self.layout.copy()
@@ -142,7 +80,8 @@ class Factory:
             if type(x)!=int or type(y)!=int or not(0<=x<LEVEL['width'] and 0<=y<LEVEL['height']) or (x,y) in self.fixed:
                 raise ValueError(f'Unbuildable cell {(x,y)}')
             if len(row)==3 and k=='remove': draft.pop((x,y),None)
-            elif len(row)==4 and k in SPECS and row[3] in DIR: draft[x,y]=(k,row[3])
+            elif (len(row)==4 and isinstance(k,str) and k in SPECS
+                  and isinstance(row[3],str) and row[3] in DIR): draft[x,y]=(k,row[3])
             else: raise ValueError('Unknown machine or direction')
         if len(draft)>LEVEL.get('max_devices', LEVEL['width']*LEVEL['height']):
             raise ValueError('Device limit exceeded')
@@ -154,8 +93,7 @@ class Factory:
         for _ in range(n):
             self.tick+=1;t=self.tick
             for p,(_,part) in self.sources.items():
-                if (t-1) % self.source_periods.get(p,1) == 0:
-                    self.out.setdefault(p,(t,part))
+                self.out.setdefault(p,(t,part))
             moves=[]
             for p,(when,part) in sorted(self.out.items()):
                 if when>t:continue
@@ -208,13 +146,6 @@ class Factory:
         if 'max_changed_cells' in LEVEL:
             score['changed_cells'] = self.changed_cells()
             score['passed'] = score['passed'] and score['changed_cells'] <= LEVEL['max_changed_cells']
-        if 'upgrade_sites' in LEVEL:
-            score['changed_cells'] = self.changed_cells()
-            required = LEVEL.get('upgrade_count',1)
-            upgrades = sum(
-                self.layout.get(site) == (SAVED_LAYOUT[site][0] + '_fast', SAVED_LAYOUT[site][1])
-                for site in LEVEL['upgrade_sites'])
-            score['passed'] = score['passed'] and score['changed_cells'] == required and upgrades == required
         sample = run.deliveries[-1] if run.deliveries and run.deliveries[-1][0] > warm else None
         return score, sample
 

@@ -1,0 +1,2 @@
+# Runtime used by the recorded DS4.1 experiments (Python 3.12.14).
+Pillow==13.0.0

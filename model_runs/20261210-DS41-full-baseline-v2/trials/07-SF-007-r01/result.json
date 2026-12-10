@@ -1,0 +1,51 @@
+{
+  "task_id": "SF-007",
+  "lesson": "split-crown-01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 57,
+    "devices": 18,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.8772,
+    "first_good": 11
+  },
+  "actions": 66,
+  "wall_seconds": 487.0,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 66,
+  "usage": [
+    {
+      "input_tokens": 2515590,
+      "cached_input_tokens": 2429824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 48040,
+      "reasoning_output_tokens": 42655
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "passed",
+  "diagnosis": null,
+  "trial": "07-SF-007-r01",
+  "repeat": 1
+}

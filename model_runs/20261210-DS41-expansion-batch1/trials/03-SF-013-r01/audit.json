@@ -1,0 +1,118 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-013",
+  "lesson": "shared-paint-capacity",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-expansion-batch1\\trials\\03-SF-013-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "protocol": "baseline",
+  "provider": "leihuo",
+  "evaluation_fingerprint": "72ff30540946578e1c27bbcfb12c39dbd5b30037654be79df3b2b3c2aee49927",
+  "thinking": "high",
+  "submitted": true,
+  "automatic_passed": true,
+  "completion": "passed",
+  "diagnosis": null,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 23,
+    "devices": 10,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 2.1739,
+    "first_good": 10
+  },
+  "actions": 24,
+  "verified_frames": 24,
+  "byte_identical_frames": 24,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": true,
+  "tests": [
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 23,
+      "devices": 10,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 2.1739,
+      "first_good": 10
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 22,
+      "devices": 9,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 22,
+      "devices": 9,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 23,
+      "devices": 10,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 2.1739,
+      "first_good": 10
+    }
+  ],
+  "rejected_actions": 0,
+  "warnings": []
+}

@@ -1,0 +1,22 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T07:45:17.728878+00:00"}
+{"request": {"op": "inspect", "x": 7, "y": 2}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T07:45:25.188111+00:00"}
+{"request": {"op": "step", "ticks": 1}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T07:45:27.928397+00:00"}
+{"request": {"op": "edit", "edits": [["6", "2", "stack", "W"]]}, "result": "Action rejected; no change", "frame": "frame-003.png", "at": "2026-12-10T07:45:44.767724+00:00"}
+{"request": {"op": "edit", "edits": [["6", "3", "stack", "S"]]}, "result": "Action rejected; no change", "frame": "frame-004.png", "at": "2026-12-10T07:45:58.503720+00:00"}
+{"request": {"op": "edit", "edits": [["5", "2", "belt", "E"]]}, "result": "Action rejected; no change", "frame": "frame-005.png", "at": "2026-12-10T07:46:01.854890+00:00"}
+{"request": {"op": "edit", "edits": [[6, 3, "stack", "S"]]}, "result": "OK", "frame": "frame-006.png", "at": "2026-12-10T07:46:04.947744+00:00"}
+{"request": {"op": "inspect", "x": 6, "y": 3}, "result": "OK", "frame": "frame-007.png", "at": "2026-12-10T07:46:08.684084+00:00"}
+{"request": {"op": "reset"}, "result": "OK", "frame": "frame-008.png", "at": "2026-12-10T07:46:16.522357+00:00"}
+{"request": {"op": "edit", "edits": [[6, 2, "belt", "W"]]}, "result": "Action rejected; no change", "frame": "frame-009.png", "at": "2026-12-10T07:46:19.006009+00:00"}
+{"request": {"op": "edit", "edits": [[6, 3, "stack", "S"]]}, "result": "OK", "frame": "frame-010.png", "at": "2026-12-10T07:46:27.576861+00:00"}
+{"request": {"op": "step", "ticks": 20}, "result": "OK", "frame": "frame-011.png", "at": "2026-12-10T07:46:29.830119+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-012.png", "at": "2026-12-10T07:46:33.250152+00:00"}
+{"request": {"op": "reset"}, "result": "OK", "frame": "frame-013.png", "at": "2026-12-10T07:46:43.266535+00:00"}
+{"request": {"op": "edit", "edits": [[6, 2, "remove"]]}, "result": "Action rejected; no change", "frame": "frame-014.png", "at": "2026-12-10T07:46:45.641028+00:00"}
+{"request": {"op": "edit", "edits": [[6, 3, "stack", "N"]]}, "result": "OK", "frame": "frame-015.png", "at": "2026-12-10T07:46:51.139729+00:00"}
+{"request": {"op": "step", "ticks": 5}, "result": "OK", "frame": "frame-016.png", "at": "2026-12-10T07:46:54.389710+00:00"}
+{"request": {"op": "inspect", "x": 8, "y": 2}, "result": "OK", "frame": "frame-017.png", "at": "2026-12-10T07:47:07.803895+00:00"}
+{"request": {"op": "reset"}, "result": "OK", "frame": "frame-018.png", "at": "2026-12-10T07:47:11.519850+00:00"}
+{"request": {"op": "edit", "edits": [[7, 2, "stack", "W"]]}, "result": "OK", "frame": "frame-019.png", "at": "2026-12-10T07:47:13.419368+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-020.png", "at": "2026-12-10T07:47:15.998350+00:00"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-021.png", "at": "2026-12-10T07:47:19.358447+00:00"}

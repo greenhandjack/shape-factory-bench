@@ -1,0 +1,10 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T09:15:38.609845+00:00"}
+{"request": {"op": "inspect", "x": 9, "y": 2}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T09:15:48.208721+00:00"}
+{"request": {"op": "inspect", "x": 1, "y": 2}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T09:15:55.596139+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 2}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T09:15:58.742331+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 0}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T09:16:03.113787+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 6}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T09:16:11.888624+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 5}, "result": "OK", "frame": "frame-006.png", "at": "2026-12-10T09:16:20.261458+00:00"}
+{"request": {"op": "edit", "edits": [[2, 2, "belt", "E"], [3, 2, "belt", "E"], [4, 2, "belt", "S"], [4, 3, "belt", "S"], [4, 4, "belt", "S"], [4, 5, "belt", "E"], [5, 5, "belt", "E"], [6, 5, "belt", "N"], [6, 4, "belt", "N"], [6, 3, "belt", "N"], [6, 2, "belt", "E"], [7, 2, "belt", "E"], [8, 2, "belt", "E"], [9, 2, "belt", "E"]]}, "result": "OK", "frame": "frame-007.png", "at": "2026-12-10T09:16:27.446171+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-008.png", "at": "2026-12-10T09:16:29.970424+00:00"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-009.png", "at": "2026-12-10T09:16:34.172311+00:00"}

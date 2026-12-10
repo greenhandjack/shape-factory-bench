@@ -1,0 +1,475 @@
+{
+  "kind": "exploratory_single_trial_historical_comparison",
+  "baseline_unchanged": true,
+  "controls_equal": {
+    "model": true,
+    "effort": true,
+    "provider": true,
+    "codex_version": true,
+    "python": true,
+    "pillow": true,
+    "timeout_seconds": true,
+    "evaluator_hashes": true
+  },
+  "changed_runner_files": [
+    "model_benchmark.py"
+  ],
+  "baseline": {
+    "result": {
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "thinking": "high",
+      "protocol": "baseline",
+      "submitted": false,
+      "score": null,
+      "actions": 74,
+      "wall_seconds": 900.6,
+      "exit": 1,
+      "valid_protocol": true,
+      "error": "Wall-clock limit (900 seconds)",
+      "evidence_status": "observed",
+      "non_factory_tools": [],
+      "event_errors": [],
+      "failed_tool_calls": [],
+      "image_returns": 74,
+      "usage": [],
+      "evidence_verified": true,
+      "completion": "execution_error",
+      "diagnosis": null,
+      "trial": "09-SF-009-r01",
+      "repeat": 1
+    },
+    "verified_frames": 74,
+    "rejected_actions": 0,
+    "operation_counts": {
+      "observe": 1,
+      "inspect": 47,
+      "edit": 6,
+      "step": 16,
+      "reset": 1,
+      "test": 3
+    },
+    "max_seconds_between_actions": 445.7,
+    "source_hashes": {
+      "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+      "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+      "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+      "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+      "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+      "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+      "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+      "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+      "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+      "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+      "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+      "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+      "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+      "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+      "task_catalog.py": "8af06580312f81a766eb0179f4759c4f3f9c535a72111619970011cfc396117f",
+      "task_ids.json": "e4d84d5ccad5b2ef4137d8237986bb49cd0abf09e13254e82f0848ca3009167c"
+    },
+    "replay": "../../model_runs/20261210-DS41-full-baseline-v2/trials/09-SF-009-r01/replay.html",
+    "timeline": [
+      {
+        "action": 25,
+        "frame": "frame-024.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 129,
+          "devices": 68,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 56,
+        "frame": "frame-055.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 128,
+          "devices": 67,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 70,
+        "frame": "frame-069.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 124,
+          "devices": 63,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      }
+    ],
+    "host_offline_final_score": {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 124,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    "final_sample_available": true,
+    "layer_matches": [
+      false,
+      false,
+      true,
+      true
+    ],
+    "note": "Host reconstruction, not additional model observations or a substitute submission."
+  },
+  "layered": {
+    "result": {
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "thinking": "high",
+      "protocol": "layered",
+      "submitted": false,
+      "score": null,
+      "actions": 60,
+      "wall_seconds": 900.4,
+      "exit": 1,
+      "valid_protocol": true,
+      "error": "Wall-clock limit (900 seconds)",
+      "evidence_status": "observed",
+      "non_factory_tools": [],
+      "event_errors": [],
+      "failed_tool_calls": [],
+      "image_returns": 60,
+      "usage": [],
+      "evidence_verified": true,
+      "completion": "budget_exhausted",
+      "diagnosis": null,
+      "trial": "01-SF-009-r01",
+      "repeat": 1
+    },
+    "verified_frames": 60,
+    "rejected_actions": 13,
+    "operation_counts": {
+      "observe": 1,
+      "inspect": 12,
+      "edit": 34,
+      "step": 3,
+      "test": 9,
+      "malformed_request": 1
+    },
+    "max_seconds_between_actions": 308.0,
+    "source_hashes": {
+      "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+      "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+      "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+      "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+      "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+      "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+      "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+      "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+      "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+      "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+      "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+      "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+      "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+      "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+      "task_catalog.py": "8af06580312f81a766eb0179f4759c4f3f9c535a72111619970011cfc396117f",
+      "task_ids.json": "e4d84d5ccad5b2ef4137d8237986bb49cd0abf09e13254e82f0848ca3009167c"
+    },
+    "replay": "../../model_runs/20261210-DS41-SF009-layered/trials/01-SF-009-r01/replay.html",
+    "timeline": [
+      {
+        "action": 39,
+        "frame": "frame-038.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 89,
+          "devices": 50,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 41,
+        "frame": "frame-040.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 91,
+          "devices": 50,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 43,
+        "frame": "frame-042.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 92,
+          "devices": 51,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 47,
+        "frame": "frame-046.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 98,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 50,
+        "frame": "frame-049.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 99,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 52,
+        "frame": "frame-051.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 100,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 54,
+        "frame": "frame-053.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 101,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 57,
+        "frame": "frame-056.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 98,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      {
+        "action": 59,
+        "frame": "frame-058.png",
+        "operation": "test",
+        "score": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 114,
+          "devices": 59,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      }
+    ],
+    "host_offline_final_score": {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 127,
+      "devices": 69,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    "final_sample_available": false,
+    "layer_matches": null,
+    "note": "Host reconstruction, not additional model observations or a substitute submission."
+  },
+  "route": {
+    "profile_id": "default",
+    "profile_name": "deepseek-v4.1-flash",
+    "provider": "leihuo",
+    "requested_model": "deepseek-v4.1-flash",
+    "isolation": "Temporary provider configuration; user/global settings are not changed",
+    "exit": 0,
+    "global_config_unchanged": true
+  },
+  "limitations": [
+    "One trial per condition, historical baseline, no randomization.",
+    "Requested model name does not attest the exact remote implementation.",
+    "Retest does not replace the original full-run result.",
+    "Offline final score does not count as a model submission."
+  ]
+}

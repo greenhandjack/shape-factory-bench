@@ -1,10 +1,37 @@
 import base64,json,unittest
 from engine import ROOT,Factory,process
 from session import Session
-from task_catalog import TASKS, TASK_NAMES, load_level, rules_for, task_id
+from task_catalog import TASKS, TASK_NAMES, CURATED, load_level, rules_for, task_id
 from judge import replay
 
 class FactoryTests(unittest.TestCase):
+    def test_curated_rules_publish_actual_acceptance_and_snapshots_include_resources(self):
+        from run_store import source_files
+        files = set(source_files())
+        for name, folder in CURATED.items():
+            with self.subTest(name=name):
+                level = load_level(name); rules = rules_for(name)
+                self.assertIn(f"每窗至少 {level['minimum']} 件正确品", rules)
+                self.assertIn(f"预热 {level['warmup']} 拍", rules)
+                self.assertIn(f"预算 {level['budget']}", rules)
+                self.assertNotIn(level['target'], rules)
+                for resource in ('level.json','task.md','validation.json'):
+                    self.assertIn((folder/resource).relative_to(ROOT).as_posix(), files)
+
+    def test_lower_half_sample_preserves_original_bottom_shapes(self):
+        level = load_level('SF-012'); part = level['sources'][0][3]
+        original = [part[i:i+2] for i in range(0,8,2)]
+        expected = '----'+''.join(piece[0]+'b' for piece in original[2:])
+        self.assertEqual(level['target'], expected)
+        result = part
+        for kind in ('turn','cut','turn','turn','turn','blue'):
+            result = process(kind,[result])
+        self.assertEqual(result, expected)
+        wrong = part
+        for kind in ('cut','turn','turn','turn','turn','blue'):
+            wrong = process(kind,[wrong])
+        self.assertNotEqual(wrong, expected)
+
     def test_numbered_catalog(self):
         self.assertCountEqual(TASK_NAMES.values(), TASKS)
         for identifier, name in TASK_NAMES.items():

@@ -1,0 +1,218 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-020",
+  "lesson": "four-storey-rate-audit",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\07-SF-020-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "protocol": "baseline",
+  "provider": "leihuo",
+  "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+  "thinking": "high",
+  "submitted": true,
+  "automatic_passed": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "原始存档试车时连续三个60拍窗口均为0正确，且最后样品显示L1/L4朝向偏转、L2混入红色、L4混入黄色；青色与蓝色涂装各需6拍，也是产能瓶颈。维修时将(1,1)青、 (9,1)蓝改为快速涂装，将(7,3)误用红色改为白色，(15,3)误用黄色改为青色；并在(12,11)把末段皮带改为顺时针转向器，使四层成品统一旋转到目标朝向。冷启动试车显示三个窗口均为30件正确、0件错误，SAMPLE四层与ORDER一致，总造价171/179，最终仅5格与存档不同。",
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 171,
+    "devices": 63,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.2924,
+    "first_good": 27,
+    "changed_cells": 5
+  },
+  "actions": 82,
+  "verified_frames": 82,
+  "byte_identical_frames": 82,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": false,
+  "tests": [
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 158,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 0
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 169,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 5
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 170,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 5
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 170,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 6
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 170,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 5
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 170,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 5
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 170,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 6
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 171,
+      "devices": 63,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 5
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 171,
+      "devices": 63,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.2924,
+      "first_good": 27,
+      "changed_cells": 5
+    }
+  ],
+  "rejected_actions": 3,
+  "warnings": []
+}

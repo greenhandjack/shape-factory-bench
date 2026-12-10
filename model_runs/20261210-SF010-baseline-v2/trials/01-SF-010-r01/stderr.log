@@ -1,0 +1,9 @@
+2026-12-10T07:19:38.729919Z  WARN codex_models_manager::model_info: Unknown model gpt-6.1-sol is used. This will use fallback model metadata.
+2026-12-10T07:19:38.736602Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-12-10T07:19:39.041891Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-multigame\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:19:39.041966Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-simple-strategy\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:19:39.041992Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-singlegame\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:19:39.055049Z  WARN codex_models_manager::model_info: Unknown model gpt-6.1-sol is used. This will use fallback model metadata.
+2026-12-10T07:20:45.110929Z  WARN codex_core::mcp_tool_call: MCP tool call error: "tool call error: tool call failed for `factory/factory`\n\nCaused by:\n    Mcp error: -32602: Invalid params"
+2026-12-10T07:20:53.919892Z  WARN codex_core::mcp_tool_call: MCP tool call error: "tool call error: tool call failed for `factory/factory`\n\nCaused by:\n    Transport closed"
+2026-12-10T07:21:03.312835Z  WARN codex_core::mcp_tool_call: MCP tool call error: "tool call error: tool call failed for `factory/factory`\n\nCaused by:\n    Transport closed"

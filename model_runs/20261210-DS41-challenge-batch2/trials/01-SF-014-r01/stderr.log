@@ -1,0 +1,5 @@
+2026-12-10T11:34:42.653448Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-12-10T11:34:43.112768Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-multigame\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T11:34:43.112866Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-simple-strategy\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T11:34:43.112906Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-singlegame\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T11:46:18.425827Z  WARN codex_core::responses_retry: stream disconnected - retrying sampling request (1/5 in 180ms)... turn_id=01a25fbb-f4b8-7d41-be71-512550ee662d retries=1 max_retries=5 sampling_error=stream disconnected before completion: Incomplete response returned, reason: max_output_tokens

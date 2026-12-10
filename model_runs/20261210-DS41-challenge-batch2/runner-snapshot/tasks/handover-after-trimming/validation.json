@@ -1,0 +1,523 @@
+{
+  "references": {
+    "standard": {
+      "blueprint": [
+        [
+          0,
+          1,
+          "cyan_fast",
+          "S"
+        ],
+        [
+          0,
+          2,
+          "belt",
+          "S"
+        ],
+        [
+          0,
+          3,
+          "belt",
+          "E"
+        ],
+        [
+          1,
+          3,
+          "belt",
+          "E"
+        ],
+        [
+          2,
+          1,
+          "white_fast",
+          "S"
+        ],
+        [
+          2,
+          2,
+          "belt",
+          "S"
+        ],
+        [
+          2,
+          3,
+          "stack",
+          "E"
+        ],
+        [
+          3,
+          3,
+          "belt",
+          "E"
+        ],
+        [
+          4,
+          1,
+          "yellow_fast",
+          "S"
+        ],
+        [
+          4,
+          2,
+          "belt",
+          "S"
+        ],
+        [
+          4,
+          3,
+          "stack",
+          "E"
+        ],
+        [
+          5,
+          3,
+          "turn",
+          "S"
+        ],
+        [
+          5,
+          4,
+          "cut",
+          "S"
+        ],
+        [
+          5,
+          5,
+          "turn",
+          "E"
+        ],
+        [
+          6,
+          5,
+          "turn",
+          "E"
+        ],
+        [
+          7,
+          5,
+          "turn",
+          "S"
+        ],
+        [
+          7,
+          6,
+          "belt",
+          "S"
+        ],
+        [
+          7,
+          7,
+          "belt",
+          "S"
+        ],
+        [
+          7,
+          8,
+          "belt",
+          "E"
+        ],
+        [
+          8,
+          8,
+          "belt",
+          "S"
+        ],
+        [
+          8,
+          9,
+          "belt",
+          "E"
+        ],
+        [
+          10,
+          1,
+          "cyan_fast",
+          "S"
+        ],
+        [
+          10,
+          2,
+          "belt",
+          "S"
+        ],
+        [
+          10,
+          3,
+          "belt",
+          "E"
+        ],
+        [
+          10,
+          8,
+          "belt",
+          "S"
+        ],
+        [
+          10,
+          9,
+          "belt",
+          "W"
+        ],
+        [
+          11,
+          3,
+          "belt",
+          "E"
+        ],
+        [
+          11,
+          8,
+          "belt",
+          "W"
+        ],
+        [
+          12,
+          1,
+          "white_fast",
+          "S"
+        ],
+        [
+          12,
+          2,
+          "belt",
+          "S"
+        ],
+        [
+          12,
+          3,
+          "stack",
+          "E"
+        ],
+        [
+          12,
+          8,
+          "belt",
+          "W"
+        ],
+        [
+          13,
+          3,
+          "belt",
+          "E"
+        ],
+        [
+          13,
+          8,
+          "belt",
+          "W"
+        ],
+        [
+          14,
+          1,
+          "yellow_fast",
+          "S"
+        ],
+        [
+          14,
+          2,
+          "belt",
+          "S"
+        ],
+        [
+          14,
+          3,
+          "stack",
+          "E"
+        ],
+        [
+          14,
+          8,
+          "belt",
+          "W"
+        ],
+        [
+          15,
+          3,
+          "turn",
+          "S"
+        ],
+        [
+          15,
+          4,
+          "cut",
+          "S"
+        ],
+        [
+          15,
+          5,
+          "turn",
+          "E"
+        ],
+        [
+          15,
+          8,
+          "belt",
+          "W"
+        ],
+        [
+          16,
+          5,
+          "turn",
+          "E"
+        ],
+        [
+          16,
+          8,
+          "belt",
+          "W"
+        ],
+        [
+          17,
+          5,
+          "turn",
+          "S"
+        ],
+        [
+          17,
+          6,
+          "belt",
+          "S"
+        ],
+        [
+          17,
+          7,
+          "belt",
+          "S"
+        ],
+        [
+          17,
+          8,
+          "belt",
+          "W"
+        ]
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 134
+      }
+    }
+  },
+  "negatives": {
+    "fix_subset_00": {
+      "reference": "standard",
+      "edits": [
+        [
+          0,
+          1,
+          "cyan",
+          "S"
+        ],
+        [
+          13,
+          3,
+          "turn",
+          "E"
+        ],
+        [
+          14,
+          1,
+          "white_fast",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "fix_subset_01": {
+      "reference": "standard",
+      "edits": [
+        [
+          13,
+          3,
+          "turn",
+          "E"
+        ],
+        [
+          14,
+          1,
+          "white_fast",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "fix_subset_02": {
+      "reference": "standard",
+      "edits": [
+        [
+          0,
+          1,
+          "cyan",
+          "S"
+        ],
+        [
+          14,
+          1,
+          "white_fast",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "fix_subset_03": {
+      "reference": "standard",
+      "edits": [
+        [
+          14,
+          1,
+          "white_fast",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "fix_subset_04": {
+      "reference": "standard",
+      "edits": [
+        [
+          0,
+          1,
+          "cyan",
+          "S"
+        ],
+        [
+          13,
+          3,
+          "turn",
+          "E"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "fix_subset_05": {
+      "reference": "standard",
+      "edits": [
+        [
+          13,
+          3,
+          "turn",
+          "E"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "fix_subset_06": {
+      "reference": "standard",
+      "edits": [
+        [
+          0,
+          1,
+          "cyan",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "initial_expected": {
+    "passed": false,
+    "correct": [
+      10,
+      10,
+      10
+    ],
+    "wrong": [
+      30,
+      30,
+      30
+    ]
+  }
+}

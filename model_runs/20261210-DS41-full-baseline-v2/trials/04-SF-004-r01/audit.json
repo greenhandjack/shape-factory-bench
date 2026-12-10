@@ -1,0 +1,76 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-004",
+  "lesson": "B04",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\04-SF-004-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "protocol": "baseline",
+  "provider": "leihuo",
+  "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+  "thinking": "high",
+  "submitted": true,
+  "automatic_passed": true,
+  "completion": "passed",
+  "diagnosis": null,
+  "score": {
+    "passed": true,
+    "correct": [
+      3,
+      3
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "cost": 4,
+    "devices": 1,
+    "good_per_100_ticks": 16.667,
+    "good_per_100_ticks_per_cost": 4.1667,
+    "first_good": 7
+  },
+  "actions": 6,
+  "verified_frames": 6,
+  "byte_identical_frames": 6,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": false,
+  "tests": [
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0
+      ],
+      "wrong": [
+        18,
+        18
+      ],
+      "cost": 1,
+      "devices": 1,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": true,
+      "correct": [
+        3,
+        3
+      ],
+      "wrong": [
+        0,
+        0
+      ],
+      "cost": 4,
+      "devices": 1,
+      "good_per_100_ticks": 16.667,
+      "good_per_100_ticks_per_cost": 4.1667,
+      "first_good": 7
+    }
+  ],
+  "rejected_actions": 0,
+  "warnings": []
+}

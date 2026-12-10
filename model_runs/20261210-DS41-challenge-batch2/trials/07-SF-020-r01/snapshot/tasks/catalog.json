@@ -1,0 +1,90 @@
+{
+  "dogleg-delivery": {
+    "title": "狭道绕行",
+    "category": "spatial-routing",
+    "skills": [
+      "obstacle-aware planning",
+      "transport versus shape rotation"
+    ],
+    "difficulty": "introductory",
+    "provenance": "Project-authored map, order and constraints; inherited factory mechanics."
+  },
+  "lower-half-sample": {
+    "title": "底部取样",
+    "category": "noncommutative-processing",
+    "skills": [
+      "fixed-axis cutting",
+      "operation order",
+      "asymmetric shape tracking"
+    ],
+    "difficulty": "intermediate",
+    "provenance": "Project-authored map, order and constraints; inherited factory mechanics."
+  },
+  "shared-paint-capacity": {
+    "title": "紧预算下的涂装节拍",
+    "category": "capacity-and-budget",
+    "skills": [
+      "shared processing",
+      "throughput bottlenecks",
+      "quality versus quantity"
+    ],
+    "difficulty": "intermediate",
+    "provenance": "Project-authored map, order and constraints; inherited factory mechanics."
+  },
+  "crossed-four-storey": {
+    "title": "四层交错订单",
+    "category": "coupled-assembly",
+    "mode": "construction",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  },
+  "coaxial-three-storey": {
+    "title": "共轴三层订单",
+    "category": "coupled-assembly",
+    "mode": "construction",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  },
+  "diagonal-lattice": {
+    "title": "双色稀疏叠片",
+    "category": "coupled-assembly",
+    "mode": "construction",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  },
+  "two-gate-assembly": {
+    "title": "双闸道装配",
+    "category": "coupled-assembly",
+    "mode": "construction",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  },
+  "handover-after-trimming": {
+    "title": "裁切线交接",
+    "category": "coupled-repair",
+    "mode": "repair",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  },
+  "masked-assembly-jam": {
+    "title": "停线后的第二个故障",
+    "category": "coupled-repair",
+    "mode": "repair",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  },
+  "four-storey-rate-audit": {
+    "title": "四层产线验收",
+    "category": "coupled-repair",
+    "mode": "repair",
+    "difficulty": "challenge-candidate-unmeasured",
+    "provenance": "Project-authored order, circuit and constraints; inherited factory mechanics.",
+    "batch": "challenge-batch2"
+  }
+}

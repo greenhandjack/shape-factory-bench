@@ -10,7 +10,7 @@ def entry(path):
         if not result['submitted']:return name,None
         path=path/'blueprint.json'
     else:name=path.stem
-    game=Factory.from_blueprint(json.loads(path.read_text('utf-8-sig')))
+    game=Factory({});game.edit(json.loads(path.read_text('utf-8-sig')))
     return name,game.score()
 
 def dominates(a,b):

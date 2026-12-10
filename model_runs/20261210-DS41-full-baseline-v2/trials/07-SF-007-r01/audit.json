@@ -1,0 +1,352 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-007",
+  "lesson": "split-crown-01",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\07-SF-007-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "protocol": "baseline",
+  "provider": "leihuo",
+  "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+  "thinking": "high",
+  "submitted": true,
+  "automatic_passed": true,
+  "completion": "passed",
+  "diagnosis": null,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 57,
+    "devices": 18,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.8772,
+    "first_good": 11
+  },
+  "actions": 66,
+  "verified_frames": 66,
+  "byte_identical_frames": 66,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": false,
+  "tests": [
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 10,
+      "devices": 8,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 43,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 42,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 46,
+      "devices": 21,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 43,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 42,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 44,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 45,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 40,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 45,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 43,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 47,
+      "devices": 21,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": true,
+      "correct": [
+        10,
+        10,
+        10
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 48,
+      "devices": 21,
+      "good_per_100_ticks": 16.667,
+      "good_per_100_ticks_per_cost": 0.3472,
+      "first_good": 15
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 60,
+      "devices": 21,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.8333,
+      "first_good": 11
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 58,
+      "devices": 19,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 58,
+      "devices": 19,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.8621,
+      "first_good": 11
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 57,
+      "devices": 18,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.8772,
+      "first_good": 11
+    }
+  ],
+  "rejected_actions": 2,
+  "warnings": []
+}

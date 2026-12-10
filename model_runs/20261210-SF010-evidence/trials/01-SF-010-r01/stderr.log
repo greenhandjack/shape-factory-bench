@@ -1,0 +1,6 @@
+2026-12-10T07:27:27.645091Z  WARN codex_models_manager::model_info: Unknown model gpt-6.1-sol is used. This will use fallback model metadata.
+2026-12-10T07:27:27.655551Z  WARN codex_core::shell_snapshot: Failed to create shell snapshot for powershell: Shell snapshot not supported yet for PowerShell
+2026-12-10T07:27:28.086884Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-multigame\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:27:28.086974Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-simple-strategy\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:27:28.087014Z ERROR codex_core::session::session: failed to load skill C:\Users\zhousicheng\.agents\skills\clawclaw-singlegame\SKILL.md: missing YAML frontmatter delimited by ---
+2026-12-10T07:27:28.102359Z  WARN codex_models_manager::model_info: Unknown model gpt-6.1-sol is used. This will use fallback model metadata.

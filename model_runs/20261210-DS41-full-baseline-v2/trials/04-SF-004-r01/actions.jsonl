@@ -1,0 +1,6 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T07:42:43.719626+00:00"}
+{"request": {"op": "edit", "edits": [[8, 2, "belt", "W"]]}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T07:42:48.884178+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T07:42:50.929224+00:00"}
+{"request": {"op": "edit", "edits": [[8, 2, "remove"], [8, 2, "blue", "W"]]}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T07:42:53.024368+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T07:42:55.644415+00:00"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T07:42:57.486645+00:00"}

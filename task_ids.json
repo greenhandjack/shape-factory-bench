@@ -9,5 +9,14 @@
   "SF-008": "shapez-23",
   "SF-009": "shapez-24",
   "SF-010": "shift-change",
-  "SF-013": "overflow-contract"
+  "SF-011": "dogleg-delivery",
+  "SF-012": "lower-half-sample",
+  "SF-013": "shared-paint-capacity",
+  "SF-014": "crossed-four-storey",
+  "SF-015": "coaxial-three-storey",
+  "SF-016": "diagonal-lattice",
+  "SF-017": "two-gate-assembly",
+  "SF-018": "handover-after-trimming",
+  "SF-019": "masked-assembly-jam",
+  "SF-020": "four-storey-rate-audit"
 }

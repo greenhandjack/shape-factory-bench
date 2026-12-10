@@ -1,0 +1,51 @@
+{
+  "task_id": "SF-012",
+  "lesson": "lower-half-sample",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      10,
+      10,
+      10
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 18,
+    "devices": 9,
+    "good_per_100_ticks": 16.667,
+    "good_per_100_ticks_per_cost": 0.9259,
+    "first_good": 15
+  },
+  "actions": 29,
+  "wall_seconds": 177.1,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 29,
+  "usage": [
+    {
+      "input_tokens": 471666,
+      "cached_input_tokens": 438528,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 16521,
+      "reasoning_output_tokens": 14067
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "passed",
+  "diagnosis": null,
+  "trial": "02-SF-012-r01",
+  "repeat": 1
+}

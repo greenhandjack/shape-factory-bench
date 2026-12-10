@@ -1,0 +1,8 @@
+{
+  "B01": {"sources":[[3,2,"S","--CuCu--"]], "hub":[4,3], "target":"--CuCu--"},
+  "B02": {"sources":[[8,5,"W","RuRuRuRu"]], "hub":[7,4], "target":"Ru----Ru"},
+  "B03": {"sources":[[4,4,"E","Cb------"]], "hub":[5,5], "target":"--Cb----"},
+  "B04": {"sources":[[8,3,"N","RuRuRuRu"]], "hub":[7,2], "target":"RbRbRbRb"},
+  "B05": {"sources":[[4,5,"E","Cu----Cu"],[5,4,"S","--RrRr--"]], "hub":[6,5], "target":"CuRrRrCu"},
+  "B06": {"sources":[[8,2,"W","CbCbCbCb"],[7,3,"N","--Rr----"]], "hub":[6,2], "target":"CbCbCbCb:--Rr----"}
+}

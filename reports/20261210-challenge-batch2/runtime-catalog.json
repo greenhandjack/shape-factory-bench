@@ -1,0 +1,27 @@
+{
+  "source": "Active isolated trial catalog; no authentication files read",
+  "sha256": "8bb37c822f3e70ffceef75d10756c4c22d14e2a78ff1367914abd83dbd80cf0e",
+  "models": [
+    {
+      "slug": "deepseek-v4.1-flash",
+      "context_window": 1000000,
+      "effective_context_window_percent": 95,
+      "max_context_window": 1000000,
+      "input_modalities": [
+        "text",
+        "image"
+      ],
+      "supported_reasoning_levels": [
+        {
+          "description": "Disable Thinking",
+          "effort": "none"
+        },
+        {
+          "description": "Enabled Thinking",
+          "effort": "high"
+        }
+      ]
+    }
+  ],
+  "numeric_server_output_limit": "Not advertised in this catalog; max_output_tokens event observed in SF-014 stderr"
+}

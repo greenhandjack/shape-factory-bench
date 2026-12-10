@@ -1,6 +1,6 @@
 # Shape Factory Bench · 图形工厂 Agent 测评
 
-Agent 观察工厂截图，放置和转向设备，把原料加工为订单要求的零件。地图、订单、设备状态及验收结果通过 PNG 提供。评分器逐拍模拟实际产出，记录正确品、错品、建造成本和生产效率。当前仓库已发布 **11 题**。
+Agent 观察工厂截图，放置和转向设备，把原料加工为订单要求的零件。地图、订单、设备状态及验收结果通过 PNG 提供。评分器逐拍模拟实际产出，记录正确品、错品、建造成本和生产效率。当前题库已登记 **20 题**，另有30个规划位置；规划题不计入已完成题量。[50题建设路线](ROADMAP.md)
 
 ## 题目目录
 
@@ -16,13 +16,24 @@ Agent 观察工厂截图，放置和转向设备，把原料加工为订单要�
 | SF-006 | B06 | 以蓝圆打底，在右上叠一块红色方块 | 后方进底料、左侧进顶料 | [查看](basics/validation/B06/initial.png) |
 | SF-007 | split-crown-01 | 从三路原料制造双层零件，顶层仅保留右上蓝色星形象限 | 多步加工、空间布线、成本与稳定产量 | [查看](initial.png) |
 | SF-008 | shapez-23 | 三层青色圆片与黄色星形交错装配 | 对角象限、交替朝向、双次叠层 | [查看](advanced/validation/shapez-23/initial.png) |
-| SF-009 | shapez-24 | 四层双色星形订单 | 多线进料、异色对角星形、四层顺序 | [查看](advanced/validation/shapez-24/initial.png) |
+| SF-009 | shapez-24 | 四层混形混色订单 | 多线进料、异色对角星形、四层顺序 | [查看](advanced/validation/shapez-24/initial.png) |
 | SF-010 | shift-change | **夜班交接**：接手夜班的运行存档，诊断混合交货并局部修复产线 | 多线故障定位、质量与节拍、诊断证据 | [存档截图](repairs/shift-change/initial.png) |
-| SF-013 | overflow-contract | 双线质检技改，六台设备选两台 | 汇流优先级、错品溯源、零缺陷产量优化 | [查看](upgrades/SF-013.png) |
+| SF-011 | dogleg-delivery | 绕过隔墙，将原料保持原姿态交付 | 障碍路径规划与运输转向 | [初始图](reports/20261210-expansion-batch1/previews/SF-011/initial.png) |
+| SF-012 | lower-half-sample | 提取原始下半部并染蓝 | 固定轴切割、加工顺序与朝向恢复 | [初始图](reports/20261210-expansion-batch1/previews/SF-012/initial.png) |
+| SF-013 | shared-paint-capacity | 在紧预算下持续交付高产量蓝色混形零件 | 工序共享、瓶颈与预算 | [初始图](reports/20261210-expansion-batch1/previews/SF-013/initial.png) |
+| SF-014 | crossed-four-storey | 八路来料制造四层混色订单 | 多子件、分组装配与节拍 | [初始图](reports/20261210-challenge-batch2/previews/SF-014/initial.png) |
+| SF-015 | coaxial-three-storey | 三层非对称局部图形订单 | 加工顺序、整体变换与预算 | [初始图](reports/20261210-challenge-batch2/previews/SF-015/initial.png) |
+| SF-016 | diagonal-lattice | 从完整原料制造两层稀疏混色叠片 | 象限提取、配对与跨层朝向 | [初始图](reports/20261210-challenge-batch2/previews/SF-016/initial.png) |
+| SF-017 | two-gate-assembly | 经两个窄闸道完成双层装配 | 空间汇流与双输入层序 | [初始图](reports/20261210-challenge-batch2/previews/SF-017/initial.png) |
+| SF-018 | handover-after-trimming | 修复混合交货的三层裁切线 | 质量、产能与后加工故障 | [存档图](reports/20261210-challenge-batch2/previews/SF-018/initial.png) |
+| SF-019 | masked-assembly-jam | 修复停线并验证三层成品 | 堵塞掩盖后续故障、最多改4格 | [存档图](reports/20261210-challenge-batch2/previews/SF-019/initial.png) |
+| SF-020 | four-storey-rate-audit | 局部修复四层混色产线 | 颜色、整体朝向与双瓶颈耦合 | [存档图](reports/20261210-challenge-batch2/previews/SF-020/initial.png) |
 
-SF-011、SF-012 已分配给年度技改配对关卡。SF-013 可用 `python play.py --level SF-013` 或 Windows 菜单 Q 启动。
+新增题的公开题面、来源与验收材料见[扩题目录](tasks/README.md)，实际试测状态见[首批报告](reports/20261210-expansion-batch1/RESULTS.md)。SF-008/009复用了原版订单，最终作为“新题”提交前须完成来源与新增设计审核；当前登记数不等于已完成全部课程交付。
 
-[SF-013 公开题面](upgrades/overflow-task.md) · [逐项验收与四次盲测](upgrades/overflow-study.md)。下载仓库后用浏览器打开各次运行的 `replay.html` 可逐帧回看。
+新增题可用 `python play.py --level SF-011` 试玩，将编号换成SF-012至SF-020即可切换。
+
+第二批7道挑战候选题的[题目与机制说明](tasks/CHALLENGE_BATCH2.md)和[真实基线结果](reports/20261210-challenge-batch2/RESULTS.md)独立保存。每题均有通过参考与合法反例；维修诊断的语义评分仍待人工评阅，不能由自动产线通过推断。
 
 **维修题**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 只接收公开题面和游戏截图。该题同时验收产线并收集书面诊断。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
 
@@ -36,9 +47,11 @@ SF-011、SF-012 已分配给年度技改配对关卡。SF-013 可用 `python pla
 
 ## 本地试玩
 
-**Windows 快速启动。** 下载并解压仓库，或使用 Git 克隆。装好 Python 3.10 或更高版本并将其加入 PATH 后，双击 [play.cmd](play.cmd)，按 1–6 选择基础关，按 7 选择综合关，按 8 或 9 选择原版目标复刻关，按 R 选择 SF-010 夜班交接。脚本首次启动时在仓库中建立虚拟环境并安装 Pillow，之后可离线试玩。本地游戏由浏览器连接到本机模拟器，无需模型 API 或 Node.js。关闭启动窗口即可停服。
+**Windows 快速启动。** 下载并解压仓库，或使用 Git 克隆。装好 Python 3.10 或更高版本并将其加入 PATH 后，双击 [play.cmd](play.cmd)，输入1–20选择对应题目；R仍可选择SF-010夜班交接。菜单从已登记题库动态生成。脚本首次启动时在仓库中建立虚拟环境并安装 Pillow，之后可离线试玩。本地游戏由浏览器连接到本机模拟器，无需模型 API 或 Node.js。关闭启动窗口即可停服。
 
 **命令行启动。** Windows、macOS 和 Linux 均可在仓库根目录运行以下命令。原实验使用 Python 3.14 和 Pillow 12.2.0。第一组命令打开基础关 B01，第二组打开综合关。
+
+独立模型运行器需要Python 3.11+；本次DS4.1记录使用Python 3.12.14和Pillow 13.0.0，对应依赖见[requirements-benchmark.txt](requirements-benchmark.txt)。各次实际版本保存在运行快照中。试玩依赖仍由requirements.txt固定。
 
 ```sh
 python -m pip install -r requirements.txt
@@ -77,3 +90,15 @@ python pilot.py
 ```
 
 基础题新轨迹写入 `basics/runs/<关卡>/<运行编号>/`，综合题写入 `runs/<运行编号>/`。
+
+## 全题验证与证据审计
+
+无需模型 API 或 Node.js，可用 `python -B benchmark.py verify` 检查当前全部题目的参考产线、区分性反例和会话行为。加 `--exhaustive` 会重新穷举六道基础题的合法单设备布局。结果写入独立的 `reports/` 目录，不重写题库截图或已有实验记录。
+
+`python -B benchmark.py audit <运行目录> [更多运行目录]` 会重放动作，核对回执、PNG 像素、提交结果和布局，并按模型配置分别报告覆盖缺口。维修题的产线通过与人工诊断评分分开记录。新运行会保存题目绑定、源码快照与运行环境，拒绝串题、并发控制、覆盖截图及不一致的续跑。[命令与判定说明](EVALUATION.md)
+
+新增独立模型运行入口 `python -B model_benchmark.py --levels SF-010 --repeat 3`。已完成原提示与证据方法提示各三次真实盲测，六次产线验收均通过；逐项验证覆盖率和操作成本分别报告，诊断人工评分仍待复核。[实验协议](EXPERIMENTS.md) · [2026-12-10 实际结果](reports/20261210-blind-evaluation/RESULTS.md)
+
+DeepSeek-v4.1-flash 已完成全部10题各一次的独立跑测，自动验收通过9/10；SF-009达到900秒时限后未正式提交，SF-010产线通过、诊断待人工评阅。全部297次动作与截图已核验。[DS4.1逐题结果与回放](reports/20261210-DS41/RESULTS.md)
+
+SF-009已独立复测通用分层提示（`--protocol layered`）：同为high、900秒，60动作后仍超时未提交，九次试车均未通过；本次未观察到验收改善，原基线保留。[分层方法复测与证据](reports/20261210-DS41-SF009-layered/RESULTS.md)

@@ -1,0 +1,8 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T12:16:50.015777+00:00"}
+{"request": {"op": "inspect", "x": 1, "y": 0}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T12:16:54.239688+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 0}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T12:16:56.757147+00:00"}
+{"request": {"op": "inspect", "x": 1, "y": 6}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T12:16:58.623261+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 6}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T12:17:00.732767+00:00"}
+{"request": {"op": "inspect", "x": 16, "y": 11}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T12:17:02.526531+00:00"}
+{"request": {"op": "inspect", "x": 8, "y": 5}, "result": "OK", "frame": "frame-006.png", "at": "2026-12-10T12:18:04.608414+00:00"}
+{"request": {"op": "edit", "edits": [["put", "x"]]}, "result": "Action rejected; no change", "frame": "frame-007.png", "at": "2026-12-10T12:26:23.202973+00:00"}

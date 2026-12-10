@@ -23,7 +23,7 @@ WRONG_TOP = "SwRcSwRc"
 GOOD_TOP = "SyRcSyRc"
 
 
-def main():
+def main(write_artifacts=True):
     cases = {}
     assert LEVEL["target"] == TARGET
     # Reinstall the archived blueprint through normal build validation.
@@ -66,7 +66,7 @@ def main():
         reply = session.act(request)
         assert reply["message"] == "OK" and set(reply) == {"message", "mime", "image"}
         png = base64.b64decode(reply["image"])
-        if image:
+        if image and write_artifacts:
             (HERE/image).write_bytes(png)
         return png
 
@@ -86,9 +86,11 @@ def main():
     replayed = replay(session.actions)
     assert replayed.blueprint() == session.game.blueprint() and replayed.deliveries == session.game.deliveries
     assert before != initial
-    (HERE/"checks.json").write_text(json.dumps(cases, indent=2)+"\n", "utf8")
+    if write_artifacts:
+        (HERE/"checks.json").write_text(json.dumps(cases, indent=2)+"\n", "utf8")
     print(f"{len(cases)} scenarios checked; initial save, reset, submission and replay verified")
+    return cases
 
 
 if __name__ == "__main__":
-    main()
+    main(write_artifacts="--no-write" not in sys.argv[1:])

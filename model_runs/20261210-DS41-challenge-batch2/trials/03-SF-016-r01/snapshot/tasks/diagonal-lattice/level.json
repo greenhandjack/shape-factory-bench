@@ -1,0 +1,66 @@
+{
+  "width": 18,
+  "height": 13,
+  "budget": 142,
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "sources": [
+    [
+      1,
+      0,
+      "S",
+      "CuCuCuCu"
+    ],
+    [
+      5,
+      0,
+      "S",
+      "RuRuRuRu"
+    ],
+    [
+      9,
+      0,
+      "S",
+      "SuSuSuSu"
+    ],
+    [
+      13,
+      0,
+      "S",
+      "CuCuCuCu"
+    ]
+  ],
+  "target": "Cc--Ry--:--Sr--Cw",
+  "hub": [
+    16,
+    11
+  ],
+  "rocks": [
+    [
+      0,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      12,
+      4
+    ],
+    [
+      16,
+      2
+    ],
+    [
+      4,
+      10
+    ]
+  ]
+}

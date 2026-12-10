@@ -1,0 +1,31 @@
+{
+  "task_id": "SF-017",
+  "lesson": "two-gate-assembly",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": false,
+  "score": null,
+  "actions": 8,
+  "wall_seconds": 900.4,
+  "exit": 1,
+  "valid_protocol": true,
+  "error": "Wall-clock limit (900 seconds)",
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [
+    {
+      "type": "error",
+      "message": "Reconnecting... 1/5 (stream disconnected before completion: Incomplete response returned, reason: max_output_tokens)"
+    }
+  ],
+  "failed_tool_calls": [],
+  "image_returns": 8,
+  "usage": [],
+  "evidence_verified": true,
+  "completion": "budget_exhausted",
+  "diagnosis": null,
+  "trial": "04-SF-017-r01",
+  "repeat": 1
+}

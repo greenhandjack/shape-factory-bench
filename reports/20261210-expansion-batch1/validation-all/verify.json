@@ -1,0 +1,1149 @@
+{
+  "schema_version": 1,
+  "kind": "verify",
+  "created_at": "2026-12-10T09:15:11.201963+00:00",
+  "ok": true,
+  "checked": 13,
+  "valid": 13,
+  "rows": [
+    {
+      "ok": true,
+      "task_id": "SF-001",
+      "lesson": "B01",
+      "references": {
+        "reference": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 100.0,
+          "first_good": 2
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-002",
+      "lesson": "B02",
+      "references": {
+        "reference": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 3,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 33.3333,
+          "first_good": 2
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-003",
+      "lesson": "B03",
+      "references": {
+        "reference": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 2,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 50.0,
+          "first_good": 2
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-004",
+      "lesson": "B04",
+      "references": {
+        "reference": {
+          "passed": true,
+          "correct": [
+            3,
+            3
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 4,
+          "devices": 1,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 4.1667,
+          "first_good": 7
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-005",
+      "lesson": "B05",
+      "references": {
+        "reference": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 5,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 20.0,
+          "first_good": 2
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-006",
+      "lesson": "B06",
+      "references": {
+        "reference": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 6,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 16.6667,
+          "first_good": 2
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-007",
+      "lesson": "split-crown-01",
+      "references": {
+        "standard": {
+          "passed": true,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 46,
+          "devices": 19,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.3623,
+          "first_good": 15
+        },
+        "fast": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 58,
+          "devices": 19,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.8621,
+          "first_good": 11
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        },
+        "wrong_geometry": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 57,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "wrong_color_or_stack": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 58,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-008",
+      "lesson": "shapez-23",
+      "references": {
+        "standard": {
+          "passed": true,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 74,
+          "devices": 31,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.2252,
+          "first_good": 21
+        },
+        "fast": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 110,
+          "devices": 31,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.4545,
+          "first_good": 17
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        },
+        "wrong_geometry": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 74,
+          "devices": 31,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "wrong_color_or_stack": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 74,
+          "devices": 31,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "references": {
+        "standard": {
+          "passed": true,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 104,
+          "devices": 47,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.1603,
+          "first_good": 27
+        },
+        "fast": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 134,
+          "devices": 47,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3731,
+          "first_good": 23
+        }
+      },
+      "negatives": {
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        },
+        "wrong_geometry": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 103,
+          "devices": 47,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "wrong_color_or_stack": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 104,
+          "devices": 47,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-010",
+      "lesson": "shift-change",
+      "references": {
+        "alignment+paint+speed": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 230,
+          "devices": 72,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.4348,
+          "first_good": 17,
+          "changed_cells": 3
+        },
+        "alternative_alignment": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 232,
+          "devices": 72,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.431,
+          "first_good": 17,
+          "changed_cells": 3
+        },
+        "four_changed_cells": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 231,
+          "devices": 73,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.4329,
+          "first_good": 17,
+          "changed_cells": 4
+        }
+      },
+      "negatives": {
+        "as_saved": {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 225,
+          "devices": 72,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0741,
+          "first_good": 17,
+          "changed_cells": 0
+        },
+        "alignment": {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 224,
+          "devices": 72,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0744,
+          "first_good": 17,
+          "changed_cells": 1
+        },
+        "paint": {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 225,
+          "devices": 72,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0741,
+          "first_good": 17,
+          "changed_cells": 1
+        },
+        "speed": {
+          "passed": false,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 231,
+          "devices": 72,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.2165,
+          "first_good": 17,
+          "changed_cells": 1
+        },
+        "alignment+paint": {
+          "passed": false,
+          "correct": [
+            40,
+            40,
+            40
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 224,
+          "devices": 72,
+          "good_per_100_ticks": 66.667,
+          "good_per_100_ticks_per_cost": 0.2976,
+          "first_good": 17,
+          "changed_cells": 2
+        },
+        "alignment+speed": {
+          "passed": false,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 230,
+          "devices": 72,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.2174,
+          "first_good": 17,
+          "changed_cells": 2
+        },
+        "paint+speed": {
+          "passed": false,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 231,
+          "devices": 72,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.2165,
+          "first_good": 17,
+          "changed_cells": 2
+        },
+        "west_inlet_disconnected": {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 224,
+          "devices": 71,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0744,
+          "first_good": 17,
+          "changed_cells": 1
+        },
+        "north_inlet_disconnected": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 224,
+          "devices": 71,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null,
+          "changed_cells": 1
+        },
+        "five_changed_cells": {
+          "passed": false,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 232,
+          "devices": 74,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.431,
+          "first_good": 17,
+          "changed_cells": 5
+        },
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null,
+          "changed_cells": 72
+        }
+      },
+      "repair_scenarios": 13,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-011",
+      "lesson": "dogleg-delivery",
+      "references": {
+        "standard": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 14,
+          "devices": 14,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 7.1429,
+          "first_good": 15
+        }
+      },
+      "negatives": {
+        "rotation_is_not_transport": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 15,
+          "devices": 14,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "broken_return_route": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 14,
+          "devices": 14,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-012",
+      "lesson": "lower-half-sample",
+      "references": {
+        "standard": {
+          "passed": true,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 20,
+          "devices": 11,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.8333,
+          "first_good": 17
+        }
+      },
+      "negatives": {
+        "cut_before_rotation": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 20,
+          "devices": 11,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "missing_orientation_restore": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 19,
+          "devices": 11,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    },
+    {
+      "ok": true,
+      "task_id": "SF-013",
+      "lesson": "shared-paint-capacity",
+      "references": {
+        "standard": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 22,
+          "devices": 9,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 2.2727,
+          "first_good": 10
+        }
+      },
+      "negatives": {
+        "correct_but_too_slow": {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 16,
+          "devices": 9,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 1.0417,
+          "first_good": 14
+        },
+        "fast_but_wrong_color": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 22,
+          "devices": 9,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        "empty": {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 0,
+          "devices": 0,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0,
+          "first_good": null
+        }
+      },
+      "repair_scenarios": 0,
+      "legal_blueprints": null,
+      "session_checks": [
+        "test_does_not_mutate",
+        "reset_restores_initial_state"
+      ]
+    }
+  ]
+}

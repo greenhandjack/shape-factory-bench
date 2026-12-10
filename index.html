@@ -6,61 +6,17 @@
 <section><h2>建造</h2><label>设备<select id="kind"></select></label><label>出口方向<select id="facing"><option>E</option><option>S</option><option>W</option><option>N</option></select></label>
 <div class="group"><h2>试车</h2><button data-n="1">走 1 拍</button><button data-n="10">走 10 拍</button><button data-n="60">走 60 拍</button><button id="test">冷启动验收</button></div>
 <div class="group" id="repair" hidden><label>故障诊断<textarea id="diagnosis" rows="5" placeholder="记录定位依据、改动和验证结果"></textarea></label><button id="submit">提交产线和诊断</button></div>
-<div class="group" id="upgrade" hidden><button id="overview">查看全图</button><label>升级位置<select id="site"></select></label><label id="otherAsset" hidden>第二台设备<select id="secondSite"></select></label><label><span id="forecastLabel">每窗产量预测（A、B、C）</span><input id="forecast" placeholder="三个整数，用逗号分隔"></label><label>接线和选择依据<textarea id="basis" rows="4"></textarea></label><button id="approve">签发升级并验收</button></div>
 <div class="group"><button id="new">新开一局</button><p id="msg" aria-live="polite"></p></div></section></div></main>
 <script>
 const settings=/*factory-settings*/{width:13,height:8,extra:{}};
 const $=s=>document.querySelector(s),kind=$('#kind'),board=$('#board');
 for(const [k,label] of Object.entries({inspect:'查看格子',belt:'传送带',cut:'切割机',turn:'顺时针旋转机',red:'红色涂装机',blue:'蓝色涂装机',red_fast:'快速红色涂装机',blue_fast:'快速蓝色涂装机',fuse:'同层拼合机',stack:'叠层机',remove:'拆除',...settings.extra})){kind.add(new Option(label,k))}
 let busy=false;
-let focus=null;
-if(settings.sites){
-  $('#upgrade').hidden=false;
-  kind.parentElement.hidden=true;
-  $('#facing').parentElement.hidden=true;
-  $('section h2').textContent='现场检查';
-  $('figcaption').textContent='点击格子可放大当地设备和端口。可返回全图或先对原厂布局试车。';
-  const multi=settings.upgradeCount===2,letters='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  for(const [i,p] of settings.sites.entries()){
-    const name=letters[i]+' ('+p.join(',')+')';
-    $('#site').add(new Option(name,i));
-    if(multi)$('#secondSite').add(new Option(name,i));
-  }
-  if(multi){
-    $('#otherAsset').hidden=false;
-    $('#secondSite').selectedIndex=1;
-    $('#forecastLabel').textContent='按字母顺序：只升第一台、只升第二台、两台都升。分别填写三窗合格总数和错品总数';
-    $('#forecast').placeholder='六个整数，用逗号分隔';
-  }
-  $('#overview').onclick=()=>act({op:'observe'});
-  $('#approve').onclick=()=>{
-    const values=$('#forecast').value.trim().split(/[\s,，]+/),diagnosis=$('#basis').value.trim();
-    if(values.length!==(multi?6:3)||values.some(v=>!/^\d+$/.test(v))||!diagnosis){$('#msg').textContent='请填写所有非负整数预测和选择依据。';return}
-    if(multi){
-      const picks=[$('#site'),$('#secondSite')].map(s=>letters[s.selectedIndex]).sort();
-      if(picks[0]===picks[1]){$('#msg').textContent='请选择两台不同的设备。';return}
-      act({op:'submit',plan:picks.join(''),forecast:values.map(Number),diagnosis});
-      return;
-    }
-    const [x,y]=settings.sites[Number($('#site').value)];
-    act({op:'submit',x,y,forecast:values.map(Number),diagnosis});
-  };
-}
 if(settings.repair){
   $('#repair').hidden=false;
   $('#submit').onclick=()=>{const diagnosis=$('#diagnosis').value.trim();if(diagnosis)act({op:'submit',diagnosis});else $('#msg').textContent='请先填写故障诊断。'};
 }
-async function act(payload){if(busy)return;busy=true;try{const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error(r.status);const x=await r.json();board.src='data:'+x.mime+';base64,'+x.image;await board.decode();focus=settings.sites&&x.message==='OK'&&payload.op==='inspect'?payload:null;$('#msg').textContent=x.feedback ?? (x.message==='OK'?'':x.message)}catch(e){$('#msg').textContent='连接失败：'+e.message}finally{busy=false}}
-board.onclick=e=>{
-  const rect=board.getBoundingClientRect(),px=(e.clientX-rect.left)*board.naturalWidth/rect.width,py=(e.clientY-rect.top)*board.naturalHeight/rect.height;
-  let x=Math.floor((px-42)/54),y=Math.floor((py-121)/54);
-  if(focus){
-    if(px<48||px>=660||py<32||py>=508)return;
-    x=Math.max(0,Math.min(focus.x-4,settings.width-9))+Math.floor((px-48)/68);
-    y=Math.max(0,Math.min(focus.y-3,settings.height-7))+Math.floor((py-32)/68);
-  }
-  if(x<0||x>=settings.width||y<0||y>=settings.height)return;
-  const k=kind.value;act(k==='inspect'?{op:k,x,y}:{op:'edit',edits:[k==='remove'?[x,y,k]:[x,y,k,$('#facing').value]]});
-};
+async function act(payload){if(busy)return;busy=true;try{const r=await fetch('/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});if(!r.ok)throw Error(r.status);const x=await r.json();board.src='data:'+x.mime+';base64,'+x.image;await board.decode();$('#msg').textContent=x.message==='OK'?'': '操作未生效，请检查位置和预算。'}catch(e){$('#msg').textContent='连接失败：'+e.message}finally{busy=false}}
+board.onclick=e=>{const rect=board.getBoundingClientRect();const x=Math.floor(((e.clientX-rect.left)*board.naturalWidth/rect.width-42)/54),y=Math.floor(((e.clientY-rect.top)*board.naturalHeight/rect.height-121)/54);if(x<0||x>=settings.width||y<0||y>=settings.height)return;const k=kind.value;act(k==='inspect'?{op:k,x,y}:{op:'edit',edits:[k==='remove'?[x,y,k]:[x,y,k,$('#facing').value]]})};
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>act({op:'step',ticks:Number(b.dataset.n)}));$('#test').onclick=()=>act({op:'test'});$('#new').onclick=()=>{if(confirm('重新载入本关的初始状态？')){$('#diagnosis').value='';act({op:'new'})}};act({op:'observe'});
 </script></html>

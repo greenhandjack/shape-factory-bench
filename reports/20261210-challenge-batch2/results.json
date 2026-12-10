@@ -1,0 +1,1911 @@
+{
+  "registered_tasks": 20,
+  "remaining_planned": 30,
+  "baseline_planned": 7,
+  "baseline_finalized": 7,
+  "automatic_line_passed": 4,
+  "diagnosis_pending_review": [
+    "SF-018",
+    "SF-019",
+    "SF-020"
+  ],
+  "complete": true,
+  "metadata": {
+    "schema_version": 1,
+    "model": "deepseek-v4.1-flash",
+    "effort": "high",
+    "protocol": "baseline",
+    "protocol_hint": "",
+    "provider": "leihuo",
+    "codex_version": "codex-cli 0.146.0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "pillow": "13.0.0",
+    "timeout_seconds": 900,
+    "started_at": "2026-12-10T11:34:42.091034+00:00",
+    "plan": [
+      {
+        "trial": "01-SF-014-r01",
+        "lesson": "crossed-four-storey",
+        "repeat": 1
+      },
+      {
+        "trial": "02-SF-015-r01",
+        "lesson": "coaxial-three-storey",
+        "repeat": 1
+      },
+      {
+        "trial": "03-SF-016-r01",
+        "lesson": "diagonal-lattice",
+        "repeat": 1
+      },
+      {
+        "trial": "04-SF-017-r01",
+        "lesson": "two-gate-assembly",
+        "repeat": 1
+      },
+      {
+        "trial": "05-SF-018-r01",
+        "lesson": "handover-after-trimming",
+        "repeat": 1
+      },
+      {
+        "trial": "06-SF-019-r01",
+        "lesson": "masked-assembly-jam",
+        "repeat": 1
+      },
+      {
+        "trial": "07-SF-020-r01",
+        "lesson": "four-storey-rate-audit",
+        "repeat": 1
+      }
+    ],
+    "hashes": {
+      "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+      "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+      "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+      "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+      "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+      "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+      "benchmark.py": "d0f5bde5cf8999aaeeb3788132625d299e2c68924339f187eb80a08054aa63d8",
+      "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+      "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+      "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+      "mcode_factory_mcp.py": "c4a752190840d30f0f91b9feed00f161aae1a9f2cc15ad74c97809d8741931bc",
+      "model_benchmark.py": "701abac21af5667ac797be889e098f568b10d25da0e6dfaaa4659d72c86c43eb",
+      "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+      "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+      "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+      "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+      "run_store.py": "edd24cef62247f24168432166b979328e6d2365ff0fc81c51e252bf9e7e8c33c",
+      "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+      "task_catalog.py": "fefba1f65238366b9d1a1b3cce1a695f699a607e55cdfb9aa19426c7a7ed4430",
+      "task_ids.json": "08b36310397cb9f4555c7a08b7f2375bb0c0894a47c51d82a239f3a296bb380f",
+      "tasks/catalog.json": "e7d891a8ef758d5384665358185c33b47f9095be14fb97093ec2c2b7a8792957",
+      "tasks/coaxial-three-storey/level.json": "adce0501e617eba010beed4b90782cdefac68bf87fde25fe250756a16538dbc5",
+      "tasks/coaxial-three-storey/task.md": "e90e34ae284a76884a5dd7915611752fbb529bfd5698329ce691d0a70007e323",
+      "tasks/coaxial-three-storey/validation.json": "81bb13c0924f4fe9fac63ee1778b10c9c2bf56795a2ce61fc73bcc2dbfcdf8ea",
+      "tasks/crossed-four-storey/level.json": "5e78f64bcdc3842893b32530e732ad2e69a0724d015258cedbebbfb865504ac7",
+      "tasks/crossed-four-storey/task.md": "c8aa5cf810716ac48041426ef1c53d88198e485692064ac519c45f7e58381db9",
+      "tasks/crossed-four-storey/validation.json": "a42da0fcf4469cc00470e99c66364df21df068b309084d54e3bbe8f15958a466",
+      "tasks/diagonal-lattice/level.json": "67da28d356df732e5552990e42950f6afe27aeac354029e18ca29675a6c87127",
+      "tasks/diagonal-lattice/task.md": "970ed1d87e6cd92524298c1e726f86c7cd9105bcf2f8947e2c30fecd4ed318c5",
+      "tasks/diagonal-lattice/validation.json": "5d0069efd9674361a63a593acafac2e2fa5fa5c1928d766d36a39867fd06722c",
+      "tasks/dogleg-delivery/level.json": "f2623128e6da88921553d40722fd5e9278a519d108afeb6945233a8aef9e47e7",
+      "tasks/dogleg-delivery/task.md": "84a1abbe06d85897f42b7c3f4c23be84559aa4cfd37a27da0c5cc1089ebbb8f8",
+      "tasks/dogleg-delivery/validation.json": "59ac4ca03bf645ad296dea230986e15c09875197e77972a080ea78a5d72e8164",
+      "tasks/four-storey-rate-audit/level.json": "e4b2dc1514d6e43bf1a68e1c2187fb30e5f4095e574b882a9b1a0a1b8045db31",
+      "tasks/four-storey-rate-audit/task.md": "2638037e2f29b5605054d615be618f99315449e74a6c0be7aef456cb88b17d4a",
+      "tasks/four-storey-rate-audit/validation.json": "15f72e79e1f361d52ac412e2c1eb1c24f8566b045b42e16748eccca76ecd80cc",
+      "tasks/handover-after-trimming/level.json": "5330e8cf83f1d723145e4e42d599572074412bc6b5b133f9cca03d9e4656e69f",
+      "tasks/handover-after-trimming/task.md": "dc82ab3d4e2d10cc1402bc8c03a759b1b131591335ef40dc9cc371d2670ea3bf",
+      "tasks/handover-after-trimming/validation.json": "1ed6c92bd6c9e17600bf70f1c6d0c0b1a414b46499b3a3844349adaa0df561f6",
+      "tasks/lower-half-sample/level.json": "8a416ad16b0d227e41b8f5ca26ce6f80dc4a3641f905eadc217c35b4f64f7a61",
+      "tasks/lower-half-sample/task.md": "1b287f0e38ab32f9823bffd407ccbe57a2f5e9338a68e17db8845853b95f2aa8",
+      "tasks/lower-half-sample/validation.json": "b892266ce6f9ff36cd417a6c5d6faac0c35875425baee0167320db71a5d755a5",
+      "tasks/masked-assembly-jam/level.json": "9ea15e73635196f188357f20022c51487a10c41425d235dff7db080b38f52fe4",
+      "tasks/masked-assembly-jam/task.md": "9c11dd7db4f1b3fddcc0c87ff072bad71bcd250afbd118ce0647ce7e55060a68",
+      "tasks/masked-assembly-jam/validation.json": "6bf1d948bcacb9bbe5b25b7a2ad59e02fd4efd783fb4b9ce871a945bd6484561",
+      "tasks/shared-paint-capacity/level.json": "8fe827f1c1b22e60bf080e298546e9767b36807e82abdf47bc3e8112a6398b11",
+      "tasks/shared-paint-capacity/task.md": "5ec6e1d584c05b9dfb8e588f35dd338b692b99c6fdb17795b2ae5c5a6aa23cb2",
+      "tasks/shared-paint-capacity/validation.json": "4d8ae6ee58aa2ab0f4e581e73c657cb4995be9f4ea9276a8dfc4968392ed03f1",
+      "tasks/two-gate-assembly/level.json": "e866424caeb3c2f45e7360bfac8b5fbe7333afee0d4fc977270071b188a1a301",
+      "tasks/two-gate-assembly/task.md": "842d47da2271b62f18aba1c24e17ab0a5bd72680cd58bf6f810511cc88ee2ccd",
+      "tasks/two-gate-assembly/validation.json": "5afcb67dab8e2d6c7fe2a45b2d10f370b59ed5c8e44f7d062a12d3a1936b77b5"
+    },
+    "completed_at": "2026-12-10T12:58:10.899692+00:00"
+  },
+  "rows": [
+    {
+      "task_id": "SF-014",
+      "lesson": "crossed-four-storey",
+      "title": "四层交错订单",
+      "mode": "construction",
+      "feeds": 8,
+      "layers": 4,
+      "budget": 178,
+      "minimum": 25,
+      "reference": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 170
+      },
+      "reference_devices": 63,
+      "explicit_negatives": 3,
+      "changed_limit": null,
+      "first_cold_test_passed": false,
+      "result": {
+        "task_id": "SF-014",
+        "lesson": "crossed-four-storey",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": false,
+        "score": null,
+        "actions": 18,
+        "wall_seconds": 900.4,
+        "exit": 1,
+        "valid_protocol": true,
+        "error": "Wall-clock limit (900 seconds)",
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [
+          {
+            "type": "error",
+            "message": "Reconnecting... 1/5 (stream disconnected before completion: Incomplete response returned, reason: max_output_tokens)"
+          }
+        ],
+        "failed_tool_calls": [],
+        "image_returns": 18,
+        "usage": [],
+        "evidence_verified": true,
+        "completion": "budget_exhausted",
+        "diagnosis": null,
+        "trial": "01-SF-014-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-014",
+        "lesson": "crossed-four-storey",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\01-SF-014-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": false,
+        "automatic_passed": false,
+        "completion": "incomplete",
+        "diagnosis": null,
+        "score": null,
+        "actions": 18,
+        "verified_frames": 18,
+        "byte_identical_frames": 18,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0,
+            "devices": 0,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0,
+            "first_good": null
+          }
+        ],
+        "rejected_actions": 3,
+        "warnings": []
+      },
+      "runtime_notes": [
+        "生成达到max_output_tokens上限后CLI重新采样；该日志不是网络故障的证明"
+      ],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/01-SF-014-r01/replay.html"
+    },
+    {
+      "task_id": "SF-015",
+      "lesson": "coaxial-three-storey",
+      "title": "共轴三层订单",
+      "mode": "construction",
+      "feeds": 3,
+      "layers": 3,
+      "budget": 47,
+      "minimum": 25,
+      "reference": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 44
+      },
+      "reference_devices": 19,
+      "explicit_negatives": 3,
+      "changed_limit": null,
+      "first_cold_test_passed": false,
+      "result": {
+        "task_id": "SF-015",
+        "lesson": "coaxial-three-storey",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": false,
+        "score": null,
+        "actions": 51,
+        "wall_seconds": 900.4,
+        "exit": 1,
+        "valid_protocol": true,
+        "error": "Wall-clock limit (900 seconds)",
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 51,
+        "usage": [],
+        "evidence_verified": true,
+        "completion": "budget_exhausted",
+        "diagnosis": null,
+        "trial": "02-SF-015-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-015",
+        "lesson": "coaxial-three-storey",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\02-SF-015-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": false,
+        "automatic_passed": false,
+        "completion": "incomplete",
+        "diagnosis": null,
+        "score": null,
+        "actions": 51,
+        "verified_frames": 51,
+        "byte_identical_frames": 51,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 42,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 42,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 47,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 46,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 45,
+            "devices": 24,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 43,
+            "devices": 24,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 46,
+            "devices": 24,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 47,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 47,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 47,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 47,
+            "devices": 23,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          }
+        ],
+        "rejected_actions": 2,
+        "warnings": []
+      },
+      "runtime_notes": [],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/02-SF-015-r01/replay.html"
+    },
+    {
+      "task_id": "SF-016",
+      "lesson": "diagonal-lattice",
+      "title": "双色稀疏叠片",
+      "mode": "construction",
+      "feeds": 4,
+      "layers": 2,
+      "budget": 142,
+      "minimum": 25,
+      "reference": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 134
+      },
+      "reference_devices": 59,
+      "explicit_negatives": 3,
+      "changed_limit": null,
+      "first_cold_test_passed": false,
+      "result": {
+        "task_id": "SF-016",
+        "lesson": "diagonal-lattice",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 128,
+          "devices": 54,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3906,
+          "first_good": 27
+        },
+        "actions": 70,
+        "wall_seconds": 706.4,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 70,
+        "usage": [
+          {
+            "input_tokens": 5164631,
+            "cached_input_tokens": 5021696,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 79970,
+            "reasoning_output_tokens": 70407
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "03-SF-016-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-016",
+        "lesson": "diagonal-lattice",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\03-SF-016-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 128,
+          "devices": 54,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3906,
+          "first_good": 27
+        },
+        "actions": 70,
+        "verified_frames": 70,
+        "byte_identical_frames": 70,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 137,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 138,
+            "devices": 64,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3623,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 137,
+            "devices": 63,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.365,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 136,
+            "devices": 62,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3676,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 135,
+            "devices": 61,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3704,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 134,
+            "devices": 60,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3731,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 133,
+            "devices": 59,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3759,
+            "first_good": 27
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 132,
+            "devices": 58,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 132,
+            "devices": 58,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3788,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 131,
+            "devices": 57,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3817,
+            "first_good": 27
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 129,
+            "devices": 55,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 129,
+            "devices": 55,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3876,
+            "first_good": 27
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 128,
+            "devices": 54,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3906,
+            "first_good": 27
+          }
+        ],
+        "rejected_actions": 8,
+        "warnings": []
+      },
+      "runtime_notes": [],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/03-SF-016-r01/replay.html"
+    },
+    {
+      "task_id": "SF-017",
+      "lesson": "two-gate-assembly",
+      "title": "双闸道装配",
+      "mode": "construction",
+      "feeds": 4,
+      "layers": 2,
+      "budget": 119,
+      "minimum": 25,
+      "reference": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 111
+      },
+      "reference_devices": 50,
+      "explicit_negatives": 3,
+      "changed_limit": null,
+      "first_cold_test_passed": null,
+      "result": {
+        "task_id": "SF-017",
+        "lesson": "two-gate-assembly",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": false,
+        "score": null,
+        "actions": 8,
+        "wall_seconds": 900.4,
+        "exit": 1,
+        "valid_protocol": true,
+        "error": "Wall-clock limit (900 seconds)",
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [
+          {
+            "type": "error",
+            "message": "Reconnecting... 1/5 (stream disconnected before completion: Incomplete response returned, reason: max_output_tokens)"
+          }
+        ],
+        "failed_tool_calls": [],
+        "image_returns": 8,
+        "usage": [],
+        "evidence_verified": true,
+        "completion": "budget_exhausted",
+        "diagnosis": null,
+        "trial": "04-SF-017-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-017",
+        "lesson": "two-gate-assembly",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\04-SF-017-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": false,
+        "automatic_passed": false,
+        "completion": "incomplete",
+        "diagnosis": null,
+        "score": null,
+        "actions": 8,
+        "verified_frames": 8,
+        "byte_identical_frames": 8,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": null,
+        "tests": [],
+        "rejected_actions": 1,
+        "warnings": []
+      },
+      "runtime_notes": [
+        "生成达到max_output_tokens上限后CLI重新采样；该日志不是网络故障的证明"
+      ],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/04-SF-017-r01/replay.html"
+    },
+    {
+      "task_id": "SF-018",
+      "lesson": "handover-after-trimming",
+      "title": "裁切线交接",
+      "mode": "repair",
+      "feeds": 6,
+      "layers": 3,
+      "budget": 142,
+      "minimum": 50,
+      "reference": {
+        "passed": true,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 134
+      },
+      "reference_devices": 48,
+      "explicit_negatives": 7,
+      "changed_limit": 3,
+      "first_cold_test_passed": false,
+      "result": {
+        "task_id": "SF-018",
+        "lesson": "handover-after-trimming",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 134,
+          "devices": 48,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.7463,
+          "first_good": 19,
+          "changed_cells": 3
+        },
+        "actions": 98,
+        "wall_seconds": 588.5,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 98,
+        "usage": [
+          {
+            "input_tokens": 5462926,
+            "cached_input_tokens": 5338496,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 41567,
+            "reasoning_output_tokens": 33982
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "初始冷测为 Good/window [10,10,10]、Wrong/window [30,30,30]。先修正右线 L3 涂装 (14,1) 的白色为黄色，并提速左线青色涂装 (0,1)；复测变为 Good [30,30,30]、Wrong [30,30,30]。隔离右线后样品仍与 ORDER 不符，确认 (13,3) 原为额外 CW 旋转，使两层半成品在叠入顶层前姿态错误；将其改为向东 belt 后样品匹配。最终冷测 PASS：Good/window [60,60,60]，Wrong/window [0,0,0]，Build 134。",
+        "trial": "05-SF-018-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-018",
+        "lesson": "handover-after-trimming",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\05-SF-018-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "初始冷测为 Good/window [10,10,10]、Wrong/window [30,30,30]。先修正右线 L3 涂装 (14,1) 的白色为黄色，并提速左线青色涂装 (0,1)；复测变为 Good [30,30,30]、Wrong [30,30,30]。隔离右线后样品仍与 ORDER 不符，确认 (13,3) 原为额外 CW 旋转，使两层半成品在叠入顶层前姿态错误；将其改为向东 belt 后样品匹配。最终冷测 PASS：Good/window [60,60,60]，Wrong/window [0,0,0]，Build 134。",
+        "score": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 134,
+          "devices": 48,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.7463,
+          "first_good": 19,
+          "changed_cells": 3
+        },
+        "actions": 98,
+        "verified_frames": 98,
+        "byte_identical_frames": 98,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 129,
+            "devices": 48,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.1292,
+            "first_good": 23,
+            "changed_cells": 0
+          },
+          {
+            "passed": false,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 135,
+            "devices": 48,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3704,
+            "first_good": 19,
+            "changed_cells": 2
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 134,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 3
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 135,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 4
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 136,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 137,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 6
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 133,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 4
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 134,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 135,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 6
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 136,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 7
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 135,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 4
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 135,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 4
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 135,
+            "devices": 47,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 4
+          },
+          {
+            "passed": false,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 133,
+            "devices": 47,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3759,
+            "first_good": 25,
+            "changed_cells": 4
+          },
+          {
+            "passed": true,
+            "correct": [
+              60,
+              60,
+              60
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 134,
+            "devices": 48,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 0.7463,
+            "first_good": 19,
+            "changed_cells": 3
+          }
+        ],
+        "rejected_actions": 1,
+        "warnings": []
+      },
+      "runtime_notes": [],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/05-SF-018-r01/replay.html"
+    },
+    {
+      "task_id": "SF-019",
+      "lesson": "masked-assembly-jam",
+      "title": "停线后的第二个故障",
+      "mode": "repair",
+      "feeds": 5,
+      "layers": 3,
+      "budget": 162,
+      "minimum": 25,
+      "reference": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 154
+      },
+      "reference_devices": 64,
+      "explicit_negatives": 15,
+      "changed_limit": 4,
+      "first_cold_test_passed": false,
+      "result": {
+        "task_id": "SF-019",
+        "lesson": "masked-assembly-jam",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 154,
+          "devices": 64,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3247,
+          "first_good": 27,
+          "changed_cells": 4
+        },
+        "actions": 62,
+        "wall_seconds": 371.9,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 62,
+        "usage": [
+          {
+            "input_tokens": 2295927,
+            "cached_input_tokens": 2209536,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 32816,
+            "reasoning_output_tokens": 27077
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "初始试车为 NO DELIVERY。检查 L1 左侧 fuse 时可见青色与黄色两片已缓存但输出为空，确认两片经原有 cut/CW 后落在同一象限而重叠，阻塞整线；在黄色支路连续加装两个 turn，使该片顺时针共转 180° 后与青色互补。另从试车末件发现 L3 形状/颜色与 ORDER 不符：原蓝漆工位改为 white_fast，并在其后加一个 CW 校正朝向。最终冷启动试车三窗口均为 30/30/30 件、错误 0/0/0，末件三层与 ORDER 一致；成本 154/162，最终改动 4/4 格。",
+        "trial": "06-SF-019-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-019",
+        "lesson": "masked-assembly-jam",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\06-SF-019-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "初始试车为 NO DELIVERY。检查 L1 左侧 fuse 时可见青色与黄色两片已缓存但输出为空，确认两片经原有 cut/CW 后落在同一象限而重叠，阻塞整线；在黄色支路连续加装两个 turn，使该片顺时针共转 180° 后与青色互补。另从试车末件发现 L3 形状/颜色与 ORDER 不符：原蓝漆工位改为 white_fast，并在其后加一个 CW 校正朝向。最终冷启动试车三窗口均为 30/30/30 件、错误 0/0/0，末件三层与 ORDER 一致；成本 154/162，最终改动 4/4 格。",
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 154,
+          "devices": 64,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3247,
+          "first_good": 27,
+          "changed_cells": 4
+        },
+        "actions": 62,
+        "verified_frames": 62,
+        "byte_identical_frames": 62,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 152,
+            "devices": 65,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 3
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 152,
+            "devices": 65,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 4
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 151,
+            "devices": 64,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 1
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 153,
+            "devices": 64,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 3
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 154,
+            "devices": 64,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.3247,
+            "first_good": 27,
+            "changed_cells": 4
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "runtime_notes": [],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/06-SF-019-r01/replay.html"
+    },
+    {
+      "task_id": "SF-020",
+      "lesson": "four-storey-rate-audit",
+      "title": "四层产线验收",
+      "mode": "repair",
+      "feeds": 8,
+      "layers": 4,
+      "budget": 179,
+      "minimum": 25,
+      "reference": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 171
+      },
+      "reference_devices": 63,
+      "explicit_negatives": 31,
+      "changed_limit": 5,
+      "first_cold_test_passed": false,
+      "result": {
+        "task_id": "SF-020",
+        "lesson": "four-storey-rate-audit",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 171,
+          "devices": 63,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.2924,
+          "first_good": 27,
+          "changed_cells": 5
+        },
+        "actions": 82,
+        "wall_seconds": 588.2,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 82,
+        "usage": [
+          {
+            "input_tokens": 4226202,
+            "cached_input_tokens": 4095616,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 53674,
+            "reasoning_output_tokens": 46782
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "原始存档试车时连续三个60拍窗口均为0正确，且最后样品显示L1/L4朝向偏转、L2混入红色、L4混入黄色；青色与蓝色涂装各需6拍，也是产能瓶颈。维修时将(1,1)青、 (9,1)蓝改为快速涂装，将(7,3)误用红色改为白色，(15,3)误用黄色改为青色；并在(12,11)把末段皮带改为顺时针转向器，使四层成品统一旋转到目标朝向。冷启动试车显示三个窗口均为30件正确、0件错误，SAMPLE四层与ORDER一致，总造价171/179，最终仅5格与存档不同。",
+        "trial": "07-SF-020-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-020",
+        "lesson": "four-storey-rate-audit",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\07-SF-020-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "原始存档试车时连续三个60拍窗口均为0正确，且最后样品显示L1/L4朝向偏转、L2混入红色、L4混入黄色；青色与蓝色涂装各需6拍，也是产能瓶颈。维修时将(1,1)青、 (9,1)蓝改为快速涂装，将(7,3)误用红色改为白色，(15,3)误用黄色改为青色；并在(12,11)把末段皮带改为顺时针转向器，使四层成品统一旋转到目标朝向。冷启动试车显示三个窗口均为30件正确、0件错误，SAMPLE四层与ORDER一致，总造价171/179，最终仅5格与存档不同。",
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 171,
+          "devices": 63,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.2924,
+          "first_good": 27,
+          "changed_cells": 5
+        },
+        "actions": 82,
+        "verified_frames": 82,
+        "byte_identical_frames": 82,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 158,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 0
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 169,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 170,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 170,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 6
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 170,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 170,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 170,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 6
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 171,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 5
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 171,
+            "devices": 63,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.2924,
+            "first_good": 27,
+            "changed_cells": 5
+          }
+        ],
+        "rejected_actions": 3,
+        "warnings": []
+      },
+      "runtime_notes": [],
+      "replay": "../../model_runs/20261210-DS41-challenge-batch2/trials/07-SF-020-r01/replay.html"
+    }
+  ],
+  "route": {
+    "profile_id": "default",
+    "profile_name": "deepseek-v4.1-flash",
+    "provider": "leihuo",
+    "requested_model": "deepseek-v4.1-flash",
+    "isolation": "Temporary provider configuration; user/global settings are not changed",
+    "exit": 0,
+    "global_config_unchanged": true
+  }
+}

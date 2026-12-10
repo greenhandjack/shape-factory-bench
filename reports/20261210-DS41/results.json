@@ -1,0 +1,2356 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "preflight_returned_model": "deepseek-v4.1-flash-1017",
+  "thinking": "high",
+  "completed_tasks": 10,
+  "automatic_passed": 9,
+  "actions": 297,
+  "wall_seconds": 2483.2,
+  "basic_first_legal_placement_passed": 1,
+  "basic_task_count": 6,
+  "rejected_actions": 18,
+  "global_config_unchanged": true,
+  "rows": [
+    {
+      "trial": "01-SF-001-r01",
+      "result": {
+        "task_id": "SF-001",
+        "lesson": "B01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 100.0,
+          "first_good": 2
+        },
+        "actions": 6,
+        "wall_seconds": 21.9,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 6,
+        "usage": [
+          {
+            "input_tokens": 28962,
+            "cached_input_tokens": 23424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1120,
+            "reasoning_output_tokens": 700
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "01-SF-001-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-001",
+        "lesson": "B01",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\01-SF-001-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 100.0,
+          "first_good": 2
+        },
+        "actions": 6,
+        "verified_frames": 6,
+        "byte_identical_frames": 6,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": true,
+        "tests": [
+          {
+            "passed": true,
+            "correct": [
+              18,
+              18
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 1,
+            "devices": 1,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 100.0,
+            "first_good": 2
+          }
+        ],
+        "rejected_actions": 1,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\01-SF-001-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "B01",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 100.0,
+          "first_good": 2
+        },
+        "actions": 4,
+        "wall_seconds": 19.8,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 36529,
+            "cached_input_tokens": 28095,
+            "cache_write_input_tokens": 8424,
+            "output_tokens": 247,
+            "reasoning_output_tokens": 43
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "02-SF-002-r01",
+      "result": {
+        "task_id": "SF-002",
+        "lesson": "B02",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 3,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 33.3333,
+          "first_good": 2
+        },
+        "actions": 17,
+        "wall_seconds": 73.0,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 17,
+        "usage": [
+          {
+            "input_tokens": 153895,
+            "cached_input_tokens": 136448,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 5313,
+            "reasoning_output_tokens": 4157
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "02-SF-002-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-002",
+        "lesson": "B02",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\02-SF-002-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 3,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 33.3333,
+          "first_good": 2
+        },
+        "actions": 17,
+        "verified_frames": 17,
+        "byte_identical_frames": 17,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              18,
+              18
+            ],
+            "cost": 1,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              18,
+              18
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 3,
+            "devices": 1,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 33.3333,
+            "first_good": 2
+          }
+        ],
+        "rejected_actions": 6,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\02-SF-002-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "B02",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 3,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 33.3333,
+          "first_good": 2
+        },
+        "actions": 4,
+        "wall_seconds": 20.6,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 36763,
+            "cached_input_tokens": 28253,
+            "cache_write_input_tokens": 8500,
+            "output_tokens": 311,
+            "reasoning_output_tokens": 81
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "03-SF-003-r01",
+      "result": {
+        "task_id": "SF-003",
+        "lesson": "B03",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 2,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 50.0,
+          "first_good": 2
+        },
+        "actions": 9,
+        "wall_seconds": 31.1,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 9,
+        "usage": [
+          {
+            "input_tokens": 50154,
+            "cached_input_tokens": 42368,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1748,
+            "reasoning_output_tokens": 1132
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "03-SF-003-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-003",
+        "lesson": "B03",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\03-SF-003-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 2,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 50.0,
+          "first_good": 2
+        },
+        "actions": 9,
+        "verified_frames": 9,
+        "byte_identical_frames": 9,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              18,
+              18
+            ],
+            "cost": 1,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              18,
+              18
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 2,
+            "devices": 1,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 50.0,
+            "first_good": 2
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\03-SF-003-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "B03",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 2,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 50.0,
+          "first_good": 2
+        },
+        "actions": 5,
+        "wall_seconds": 23.3,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 45983,
+            "cached_input_tokens": 36868,
+            "cache_write_input_tokens": 9103,
+            "output_tokens": 358,
+            "reasoning_output_tokens": 84
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "04-SF-004-r01",
+      "result": {
+        "task_id": "SF-004",
+        "lesson": "B04",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            3,
+            3
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 4,
+          "devices": 1,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 4.1667,
+          "first_good": 7
+        },
+        "actions": 6,
+        "wall_seconds": 19.4,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 6,
+        "usage": [
+          {
+            "input_tokens": 28915,
+            "cached_input_tokens": 23424,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1081,
+            "reasoning_output_tokens": 663
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "04-SF-004-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-004",
+        "lesson": "B04",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\04-SF-004-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            3,
+            3
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 4,
+          "devices": 1,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 4.1667,
+          "first_good": 7
+        },
+        "actions": 6,
+        "verified_frames": 6,
+        "byte_identical_frames": 6,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              18,
+              18
+            ],
+            "cost": 1,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              3,
+              3
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 4,
+            "devices": 1,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 4.1667,
+            "first_good": 7
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\04-SF-004-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "B04",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            3,
+            3
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 4,
+          "devices": 1,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 4.1667,
+          "first_good": 7
+        },
+        "actions": 4,
+        "wall_seconds": 17.1,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 36579,
+            "cached_input_tokens": 28130,
+            "cache_write_input_tokens": 8439,
+            "output_tokens": 253,
+            "reasoning_output_tokens": 24
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "05-SF-005-r01",
+      "result": {
+        "task_id": "SF-005",
+        "lesson": "B05",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 5,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 20.0,
+          "first_good": 2
+        },
+        "actions": 23,
+        "wall_seconds": 131.6,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 23,
+        "usage": [
+          {
+            "input_tokens": 269181,
+            "cached_input_tokens": 242816,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 11024,
+            "reasoning_output_tokens": 9456
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "05-SF-005-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-005",
+        "lesson": "B05",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\05-SF-005-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 5,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 20.0,
+          "first_good": 2
+        },
+        "actions": 23,
+        "verified_frames": 23,
+        "byte_identical_frames": 23,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              18,
+              18
+            ],
+            "cost": 2,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              18,
+              18
+            ],
+            "cost": 1,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              18,
+              18
+            ],
+            "cost": 3,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              3,
+              3
+            ],
+            "cost": 4,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              3,
+              3
+            ],
+            "cost": 4,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              18,
+              18
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 5,
+            "devices": 1,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 20.0,
+            "first_good": 2
+          }
+        ],
+        "rejected_actions": 3,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\05-SF-005-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "B05",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 5,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 20.0,
+          "first_good": 2
+        },
+        "actions": 4,
+        "wall_seconds": 17.6,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 36677,
+            "cached_input_tokens": 28197,
+            "cache_write_input_tokens": 8470,
+            "output_tokens": 282,
+            "reasoning_output_tokens": 55
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "06-SF-006-r01",
+      "result": {
+        "task_id": "SF-006",
+        "lesson": "B06",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 6,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 16.6667,
+          "first_good": 2
+        },
+        "actions": 22,
+        "wall_seconds": 128.1,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 22,
+        "usage": [
+          {
+            "input_tokens": 283479,
+            "cached_input_tokens": 258816,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 11096,
+            "reasoning_output_tokens": 9519
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "06-SF-006-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-006",
+        "lesson": "B06",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\06-SF-006-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 6,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 16.6667,
+          "first_good": 2
+        },
+        "actions": 22,
+        "verified_frames": 22,
+        "byte_identical_frames": 22,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 6,
+            "devices": 1,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              18,
+              18
+            ],
+            "wrong": [
+              0,
+              0
+            ],
+            "cost": 6,
+            "devices": 1,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 16.6667,
+            "first_good": 2
+          }
+        ],
+        "rejected_actions": 5,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\06-SF-006-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "B06",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 6,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 16.6667,
+          "first_good": 2
+        },
+        "actions": 4,
+        "wall_seconds": 18.0,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 36633,
+            "cached_input_tokens": 28167,
+            "cache_write_input_tokens": 8456,
+            "output_tokens": 276,
+            "reasoning_output_tokens": 39
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "07-SF-007-r01",
+      "result": {
+        "task_id": "SF-007",
+        "lesson": "split-crown-01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 57,
+          "devices": 18,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.8772,
+          "first_good": 11
+        },
+        "actions": 66,
+        "wall_seconds": 487.0,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 66,
+        "usage": [
+          {
+            "input_tokens": 2515590,
+            "cached_input_tokens": 2429824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 48040,
+            "reasoning_output_tokens": 42655
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "07-SF-007-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-007",
+        "lesson": "split-crown-01",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\07-SF-007-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 57,
+          "devices": 18,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.8772,
+          "first_good": 11
+        },
+        "actions": 66,
+        "verified_frames": 66,
+        "byte_identical_frames": 66,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 10,
+            "devices": 8,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 43,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 42,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 46,
+            "devices": 21,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 43,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 42,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 44,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 45,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 40,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 45,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 43,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 47,
+            "devices": 21,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 48,
+            "devices": 21,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.3472,
+            "first_good": 15
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 60,
+            "devices": 21,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.8333,
+            "first_good": 11
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 58,
+            "devices": 19,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 58,
+            "devices": 19,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.8621,
+            "first_good": 11
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 57,
+            "devices": 18,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.8772,
+            "first_good": 11
+          }
+        ],
+        "rejected_actions": 2,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\07-SF-007-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "split-crown-01",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 57,
+          "devices": 18,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.8772,
+          "first_good": 13
+        },
+        "actions": 8,
+        "wall_seconds": 114.9,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 96872,
+            "cached_input_tokens": 81405,
+            "cache_write_input_tokens": 15449,
+            "output_tokens": 4986,
+            "reasoning_output_tokens": 4320
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "08-SF-008-r01",
+      "result": {
+        "task_id": "SF-008",
+        "lesson": "shapez-23",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 112,
+          "devices": 32,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.4464,
+          "first_good": 17
+        },
+        "actions": 34,
+        "wall_seconds": 386.5,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 34,
+        "usage": [
+          {
+            "input_tokens": 1096627,
+            "cached_input_tokens": 1057408,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 50795,
+            "reasoning_output_tokens": 47884
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "08-SF-008-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-008",
+        "lesson": "shapez-23",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\08-SF-008-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 112,
+          "devices": 32,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.4464,
+          "first_good": 17
+        },
+        "actions": 34,
+        "verified_frames": 34,
+        "byte_identical_frames": 34,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 0,
+            "devices": 0,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              60,
+              60,
+              60
+            ],
+            "cost": 3,
+            "devices": 3,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 7,
+            "devices": 3,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 79,
+            "devices": 36,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 80,
+            "devices": 36,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 80,
+            "devices": 36,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.2083,
+            "first_good": 23
+          },
+          {
+            "passed": true,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 76,
+            "devices": 32,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.2193,
+            "first_good": 21
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 112,
+            "devices": 32,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 0.4464,
+            "first_good": 17
+          }
+        ],
+        "rejected_actions": 1,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\08-SF-008-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "shapez-23",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 109,
+          "devices": 30,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.4587,
+          "first_good": 19
+        },
+        "actions": 9,
+        "wall_seconds": 125.3,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 118097,
+            "cached_input_tokens": 99511,
+            "cache_write_input_tokens": 18566,
+            "output_tokens": 6584,
+            "reasoning_output_tokens": 5786
+          }
+        ]
+      },
+      "budget_exhausted": false
+    },
+    {
+      "trial": "09-SF-009-r01",
+      "result": {
+        "task_id": "SF-009",
+        "lesson": "shapez-24",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": false,
+        "score": null,
+        "actions": 74,
+        "wall_seconds": 900.6,
+        "exit": 1,
+        "valid_protocol": true,
+        "error": "Wall-clock limit (900 seconds)",
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 74,
+        "usage": [],
+        "evidence_verified": true,
+        "completion": "execution_error",
+        "diagnosis": null,
+        "trial": "09-SF-009-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-009",
+        "lesson": "shapez-24",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\09-SF-009-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": false,
+        "automatic_passed": false,
+        "completion": "incomplete",
+        "diagnosis": null,
+        "score": null,
+        "actions": 74,
+        "verified_frames": 74,
+        "byte_identical_frames": 74,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 129,
+            "devices": 68,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 128,
+            "devices": 67,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 124,
+            "devices": 63,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\09-SF-009-r01",
+      "sol_reference": {
+        "model": "gpt-6.1-sol",
+        "agent": "codex-cli 0.146.0",
+        "thinking": "high",
+        "lesson": "shapez-24",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 130,
+          "devices": 43,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3846,
+          "first_good": 25
+        },
+        "actions": 12,
+        "wall_seconds": 215.8,
+        "exit": 0,
+        "valid_protocol": true,
+        "non_factory_tools": [],
+        "error": null,
+        "usage": [
+          {
+            "input_tokens": 216928,
+            "cached_input_tokens": 187609,
+            "cache_write_input_tokens": 29293,
+            "output_tokens": 11637,
+            "reasoning_output_tokens": 10424
+          }
+        ]
+      },
+      "budget_exhausted": true
+    },
+    {
+      "trial": "10-SF-010-r01",
+      "result": {
+        "task_id": "SF-010",
+        "lesson": "shift-change",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 230,
+          "devices": 72,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.4348,
+          "first_good": 17,
+          "changed_cells": 3
+        },
+        "actions": 40,
+        "wall_seconds": 304.0,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 40,
+        "usage": [
+          {
+            "input_tokens": 1181257,
+            "cached_input_tokens": 1115520,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 30206,
+            "reasoning_output_tokens": 26899
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "故障与修复：1）底部支路 (0,11) 误用 WHITE+（快速白漆），使下线成品的 L3 持续出现白色而非订单黄色；改为 YELLOW+（快速黄漆）后颜色匹配。2）下线回流段 (5,8) 误用 CW 转向，令进入第二台 stack 前的 L1/L2 整体多转 90°，造成三层件的层向错误；改为同向下行 belt（W）后错品消失。3）上线中列 (6,1) 的原 CYAN 为 6 拍慢漆，是产量瓶颈；改为同向 CYAN+ 快漆后由 2 拍加工。隔离试车中，仅上线每窗 10 件且无错品，说明慢漆限制产量；下部单独试车则复现上述颜色/朝向错品，修复下部两处后下部也无错品。\n\n最终冷机试车通过：预热 40 拍后三个 60 拍计分窗口均为 Good 60 / Wrong 0，末件三层均与 ORDER 一致。最终造价 230/232，布局差异 3/4 格。",
+        "trial": "10-SF-010-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-010",
+        "lesson": "shift-change",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\10-SF-010-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "diagnosis_pending_review",
+        "diagnosis": "故障与修复：1）底部支路 (0,11) 误用 WHITE+（快速白漆），使下线成品的 L3 持续出现白色而非订单黄色；改为 YELLOW+（快速黄漆）后颜色匹配。2）下线回流段 (5,8) 误用 CW 转向，令进入第二台 stack 前的 L1/L2 整体多转 90°，造成三层件的层向错误；改为同向下行 belt（W）后错品消失。3）上线中列 (6,1) 的原 CYAN 为 6 拍慢漆，是产量瓶颈；改为同向 CYAN+ 快漆后由 2 拍加工。隔离试车中，仅上线每窗 10 件且无错品，说明慢漆限制产量；下部单独试车则复现上述颜色/朝向错品，修复下部两处后下部也无错品。\n\n最终冷机试车通过：预热 40 拍后三个 60 拍计分窗口均为 Good 60 / Wrong 0，末件三层均与 ORDER 一致。最终造价 230/232，布局差异 3/4 格。",
+        "score": {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 230,
+          "devices": 72,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.4348,
+          "first_good": 17,
+          "changed_cells": 3
+        },
+        "actions": 40,
+        "verified_frames": 40,
+        "byte_identical_frames": 40,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": false,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 225,
+            "devices": 72,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.0741,
+            "first_good": 17,
+            "changed_cells": 0
+          },
+          {
+            "passed": false,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 224,
+            "devices": 71,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.0744,
+            "first_good": 17,
+            "changed_cells": 1
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              30,
+              30,
+              30
+            ],
+            "cost": 224,
+            "devices": 71,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 1
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 218,
+            "devices": 71,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 2
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 217,
+            "devices": 71,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null,
+            "changed_cells": 3
+          },
+          {
+            "passed": false,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 217,
+            "devices": 71,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.0768,
+            "first_good": 27,
+            "changed_cells": 3
+          },
+          {
+            "passed": true,
+            "correct": [
+              60,
+              60,
+              60
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 230,
+            "devices": 72,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 0.4348,
+            "first_good": 17,
+            "changed_cells": 3
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "folder": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\10-SF-010-r01",
+      "sol_reference": {
+        "repeated_trials": [
+          {
+            "task_id": "SF-010",
+            "lesson": "shift-change",
+            "agent": "codex-cli 0.146.0",
+            "model": "gpt-6.1-sol",
+            "thinking": "high",
+            "protocol": "baseline",
+            "submitted": true,
+            "score": {
+              "passed": true,
+              "correct": [
+                60,
+                60,
+                60
+              ],
+              "wrong": [
+                0,
+                0,
+                0
+              ],
+              "cost": 230,
+              "devices": 72,
+              "good_per_100_ticks": 100.0,
+              "good_per_100_ticks_per_cost": 0.4348,
+              "first_good": 17,
+              "changed_cells": 3
+            },
+            "actions": 12,
+            "wall_seconds": 83.1,
+            "exit": 0,
+            "valid_protocol": true,
+            "error": null,
+            "evidence_status": "observed",
+            "non_factory_tools": [],
+            "event_errors": [],
+            "failed_tool_calls": [],
+            "image_returns": 12,
+            "usage": [
+              {
+                "input_tokens": 182842,
+                "cached_input_tokens": 161211,
+                "cache_write_input_tokens": 21605,
+                "output_tokens": 2179,
+                "reasoning_output_tokens": 1244
+              }
+            ],
+            "evidence_verified": true,
+            "completion": "diagnosis_pending_review",
+            "diagnosis": "维修说明：原存档现场累计合格35、错品98，最近一件虽与订单相同，但只代表上方支线的一次交货，不能代表混入下方支线错品的整批。原布局冷试车三个窗口均为合格10、错品30。\n定位与修复共3格：①(5,8)朝W的turn在下方支线完成前两层堆叠后，把L1、L2同时顺时针转90°；改为belt W，保持输送方向而不旋转零件。单独修复后试车样品L1、L2已符合订单，但L3仍有白色，窗口仍为10合格/30错品，说明还有独立色差。②(0,11)原white_fast E把下方支线L3的左上、右下风车象限涂白，订单要求黄色；检查原机输出可见白色中间品。换成yellow_fast E后，三个窗口均40合格、0错品，消除了质量故障但产量仍不足50。③(6,1)原cyan S为6拍慢速涂装，限制上方支线L2供料；换成cyan_fast S，缩短为2拍，解除瓶颈。\n最终独立冷试车：空载预热40拍后，连续三个60拍窗口合格数[60,60,60]、错品数[0,0,0]，PASS。最终造价230/232，EDITED 3/4，符合全部交付限制。",
+            "trial": "01-SF-010-r01",
+            "repeat": 1
+          },
+          {
+            "task_id": "SF-010",
+            "lesson": "shift-change",
+            "agent": "codex-cli 0.146.0",
+            "model": "gpt-6.1-sol",
+            "thinking": "high",
+            "protocol": "baseline",
+            "submitted": true,
+            "score": {
+              "passed": true,
+              "correct": [
+                60,
+                60,
+                60
+              ],
+              "wrong": [
+                0,
+                0,
+                0
+              ],
+              "cost": 230,
+              "devices": 72,
+              "good_per_100_ticks": 100.0,
+              "good_per_100_ticks_per_cost": 0.4348,
+              "first_good": 17,
+              "changed_cells": 3
+            },
+            "actions": 8,
+            "wall_seconds": 58.1,
+            "exit": 0,
+            "valid_protocol": true,
+            "error": null,
+            "evidence_status": "observed",
+            "non_factory_tools": [],
+            "event_errors": [],
+            "failed_tool_calls": [],
+            "image_returns": 8,
+            "usage": [
+              {
+                "input_tokens": 103421,
+                "cached_input_tokens": 86762,
+                "cache_write_input_tokens": 16641,
+                "output_tokens": 1508,
+                "reasoning_output_tokens": 690
+              }
+            ],
+            "evidence_verified": true,
+            "completion": "diagnosis_pending_review",
+            "diagnosis": "维修说明：原存档第221拍累计合格35、错品98，HUB最近一件虽与订单一致，却不能代表整批。原布局冷试车三个60拍窗口均为合格10、错品30，计分期末件显示L1、L2朝向错误且L3黄色位置变成白色。定位三个原因：①下路(5,8)朝西的turn在两层叠合后又将L1、L2整体顺时针旋转90°，造成两层朝向不符；改为朝西belt，保持姿态。②(0,11)朝东white_fast将L3所需的黄色象限涂白，现场检查输出亦为白色；改为朝东yellow_fast。前两项解释下路错品。③上路(6,1)朝南cyan为6拍慢速涂装，限制L2供料及整条上路堆叠，原来每60拍仅交付10件合格品；改为朝南cyan_fast，缩短为2拍。该瓶颈解释合格量不足，但不解释下路错色和错向。最终只改3格，造价230≤232。最终布局冷机预热40拍后连续三个60拍窗口，合格数分别60、60、60，错品分别0、0、0；末件三层形状、颜色及朝向均与订单一致，冷试车PASS。",
+            "trial": "02-SF-010-r02",
+            "repeat": 2
+          },
+          {
+            "task_id": "SF-010",
+            "lesson": "shift-change",
+            "agent": "codex-cli 0.146.0",
+            "model": "gpt-6.1-sol",
+            "thinking": "high",
+            "protocol": "baseline",
+            "submitted": true,
+            "score": {
+              "passed": true,
+              "correct": [
+                60,
+                60,
+                60
+              ],
+              "wrong": [
+                0,
+                0,
+                0
+              ],
+              "cost": 230,
+              "devices": 72,
+              "good_per_100_ticks": 100.0,
+              "good_per_100_ticks_per_cost": 0.4348,
+              "first_good": 17,
+              "changed_cells": 3
+            },
+            "actions": 11,
+            "wall_seconds": 76.1,
+            "exit": 0,
+            "valid_protocol": true,
+            "error": null,
+            "evidence_status": "observed",
+            "non_factory_tools": [],
+            "event_errors": [],
+            "failed_tool_calls": [],
+            "image_returns": 11,
+            "usage": [
+              {
+                "input_tokens": 159711,
+                "cached_input_tokens": 139517,
+                "cache_write_input_tokens": 20170,
+                "output_tokens": 1805,
+                "reasoning_output_tokens": 827
+              }
+            ],
+            "evidence_verified": true,
+            "completion": "diagnosis_pending_review",
+            "diagnosis": "维修完成，共改3格，造价230/232。原存档最后一件虽与订单一致，但累计GOOD35、WRONG98；原布局冷试三窗各10件合格、30件错品，说明单件抽检掩盖了两条支路的混合交货。故障及证据：①(5,8)朝西turn位于下方线路两层堆叠之后，将L1、L2一起顺时针误转90°；改为朝西belt后，冷试样品L1、L2均与订单一致，但L3仍有白色，三窗仍为合格[10,10,10]、错品[30,30,30]，说明旋转不是唯一错品原因。②(0,11)朝东white_fast把下方线路L3的西北、东南圆弧象限涂成白色，订单要求黄色；改为朝东yellow_fast后，三窗合格[40,40,40]、错品[0,0,0]，消除颜色错误但产量仍不达标。③(6,1)朝南cyan是上方线路L2供料的6拍涂装瓶颈，只能支持该线路每60拍10件；改为朝南cyan_fast（2拍）后，总合格产量每窗由40升至60。最终从冷机预热40拍，再连续三个60拍窗口，合格[60,60,60]、错品[0,0,0]，冷试PASS；最终差异3格，不超过4格，造价230不超过232。",
+            "trial": "03-SF-010-r03",
+            "repeat": 3
+          }
+        ]
+      },
+      "budget_exhausted": false
+    }
+  ]
+}

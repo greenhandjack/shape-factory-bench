@@ -1,0 +1,23 @@
+{
+  "dogleg-delivery": {
+    "title": "狭道绕行",
+    "category": "spatial-routing",
+    "skills": ["obstacle-aware planning", "transport versus shape rotation"],
+    "difficulty": "introductory",
+    "provenance": "Project-authored map, order and constraints; inherited factory mechanics."
+  },
+  "lower-half-sample": {
+    "title": "底部取样",
+    "category": "noncommutative-processing",
+    "skills": ["fixed-axis cutting", "operation order", "asymmetric shape tracking"],
+    "difficulty": "intermediate",
+    "provenance": "Project-authored map, order and constraints; inherited factory mechanics."
+  },
+  "shared-paint-capacity": {
+    "title": "紧预算下的涂装节拍",
+    "category": "capacity-and-budget",
+    "skills": ["shared processing", "throughput bottlenecks", "quality versus quantity"],
+    "difficulty": "intermediate",
+    "provenance": "Project-authored map, order and constraints; inherited factory mechanics."
+  }
+}

@@ -1,0 +1,1449 @@
+{
+  "schema_version": 1,
+  "kind": "audit",
+  "created_at": "2026-12-10T07:00:50.357324+00:00",
+  "ok": true,
+  "checked": 16,
+  "valid": 16,
+  "rows": [
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-001",
+      "lesson": "B01",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\basics\\runs\\B01\\20261209T035409469451Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 1,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 100.0,
+        "first_good": 2
+      },
+      "actions": 5,
+      "verified_frames": 5,
+      "byte_identical_frames": 5,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 100.0,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-002",
+      "lesson": "B02",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\basics\\runs\\B02\\20261209T035409469026Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 3,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 33.3333,
+        "first_good": 2
+      },
+      "actions": 13,
+      "verified_frames": 13,
+      "byte_identical_frames": 13,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            18,
+            18
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 3,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 33.3333,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-003",
+      "lesson": "B03",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\basics\\runs\\B03\\20261209T035409468813Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 2,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 50.0,
+        "first_good": 2
+      },
+      "actions": 13,
+      "verified_frames": 13,
+      "byte_identical_frames": 13,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0
+          ],
+          "wrong": [
+            18,
+            18
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 2,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 50.0,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-004",
+      "lesson": "B04",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\basics\\runs\\B04\\20261209T035409468880Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          3,
+          3
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 4,
+        "devices": 1,
+        "good_per_100_ticks": 16.667,
+        "good_per_100_ticks_per_cost": 4.1667,
+        "first_good": 7
+      },
+      "actions": 5,
+      "verified_frames": 5,
+      "byte_identical_frames": 5,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            3,
+            3
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 4,
+          "devices": 1,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 4.1667,
+          "first_good": 7
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-005",
+      "lesson": "B05",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\basics\\runs\\B05\\20261209T035409468830Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 5,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 20.0,
+        "first_good": 2
+      },
+      "actions": 8,
+      "verified_frames": 8,
+      "byte_identical_frames": 8,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 5,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 20.0,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-006",
+      "lesson": "B06",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\basics\\runs\\B06\\20261209T035409465659Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 6,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 16.6667,
+        "first_good": 2
+      },
+      "actions": 7,
+      "verified_frames": 7,
+      "byte_identical_frames": 7,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 6,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 16.6667,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-007",
+      "lesson": "split-crown-01",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\runs\\20261209T032241573500Z",
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": false,
+      "completion": "failed",
+      "diagnosis": null,
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 43,
+        "devices": 19,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      },
+      "actions": 86,
+      "verified_frames": 86,
+      "byte_identical_frames": 86,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 43,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 45,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 42,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 45,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 54,
+          "devices": 30,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 56,
+          "devices": 30,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 43,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 43,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 45,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 54,
+          "devices": 30,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 56,
+          "devices": 30,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 49,
+          "devices": 25,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 45,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 44,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 40,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 47,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 45,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 43,
+          "devices": 19,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-001",
+      "lesson": "B01",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\B01",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 1,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 100.0,
+        "first_good": 2
+      },
+      "actions": 4,
+      "verified_frames": 4,
+      "byte_identical_frames": 4,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 1,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 100.0,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-002",
+      "lesson": "B02",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\B02",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 3,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 33.3333,
+        "first_good": 2
+      },
+      "actions": 4,
+      "verified_frames": 4,
+      "byte_identical_frames": 4,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 3,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 33.3333,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-003",
+      "lesson": "B03",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\B03",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 2,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 50.0,
+        "first_good": 2
+      },
+      "actions": 5,
+      "verified_frames": 5,
+      "byte_identical_frames": 5,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 2,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 50.0,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-004",
+      "lesson": "B04",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\B04",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          3,
+          3
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 4,
+        "devices": 1,
+        "good_per_100_ticks": 16.667,
+        "good_per_100_ticks_per_cost": 4.1667,
+        "first_good": 7
+      },
+      "actions": 4,
+      "verified_frames": 4,
+      "byte_identical_frames": 4,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            3,
+            3
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 4,
+          "devices": 1,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 4.1667,
+          "first_good": 7
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-005",
+      "lesson": "B05",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\B05",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 5,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 20.0,
+        "first_good": 2
+      },
+      "actions": 4,
+      "verified_frames": 4,
+      "byte_identical_frames": 4,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 5,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 20.0,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-006",
+      "lesson": "B06",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\B06",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "cost": 6,
+        "devices": 1,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 16.6667,
+        "first_good": 2
+      },
+      "actions": 4,
+      "verified_frames": 4,
+      "byte_identical_frames": 4,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            18,
+            18
+          ],
+          "wrong": [
+            0,
+            0
+          ],
+          "cost": 6,
+          "devices": 1,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 16.6667,
+          "first_good": 2
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-007",
+      "lesson": "split-crown-01",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\split-crown-01",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 57,
+        "devices": 18,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.8772,
+        "first_good": 13
+      },
+      "actions": 8,
+      "verified_frames": 8,
+      "byte_identical_frames": 8,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 58,
+          "devices": 19,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.8621,
+          "first_good": 11
+        },
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 57,
+          "devices": 18,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.8772,
+          "first_good": 13
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-008",
+      "lesson": "shapez-23",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\shapez-23",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 109,
+        "devices": 30,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.4587,
+        "first_good": 19
+      },
+      "actions": 9,
+      "verified_frames": 9,
+      "byte_identical_frames": 9,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 110,
+          "devices": 31,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.4545,
+          "first_good": 17
+        },
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 109,
+          "devices": 30,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.4587,
+          "first_good": 19
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "path": "C:\\Users\\zhousicheng\\Documents\\我的POPO\\shape-factory-bench-main\\shape-factory-bench-main\\codex_runs\\20261209T083925025749Z\\shapez-24",
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "passed",
+      "diagnosis": null,
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 130,
+        "devices": 43,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3846,
+        "first_good": 25
+      },
+      "actions": 12,
+      "verified_frames": 12,
+      "byte_identical_frames": 12,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": false,
+      "tool_scope_verified": true,
+      "first_edit_passed": true,
+      "tests": [
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 135,
+          "devices": 48,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3704,
+          "first_good": 23
+        },
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 131,
+          "devices": 44,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3817,
+          "first_good": 23
+        },
+        {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 130,
+          "devices": 43,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 0.3846,
+          "first_good": 25
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": [
+        "Legacy run has no bound source snapshot; replay uses the current evaluator"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "agent": "Pi 1.8.0",
+      "model": "deepseek-flash",
+      "thinking": "high",
+      "valid_trials": 7,
+      "invalid_evidence": 0,
+      "covered_task_ids": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-006",
+        "SF-007"
+      ],
+      "missing_task_ids": [
+        "SF-008",
+        "SF-009",
+        "SF-010"
+      ],
+      "automatic_passes": 6,
+      "completion_counts": {
+        "passed": 6,
+        "failed": 1
+      }
+    },
+    {
+      "agent": "codex-cli 0.146.0",
+      "model": "gpt-6.1-sol",
+      "thinking": "high",
+      "valid_trials": 9,
+      "invalid_evidence": 0,
+      "covered_task_ids": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-006",
+        "SF-007",
+        "SF-008",
+        "SF-009"
+      ],
+      "missing_task_ids": [
+        "SF-010"
+      ],
+      "automatic_passes": 9,
+      "completion_counts": {
+        "passed": 9
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T07:47:28.279983+00:00"}
+{"request": {"op": "edit", "edits": [["6", "1", "belt", "S"], ["6", "2", "belt", "S"], ["1", "4", "belt", "E"], ["2", "4", "belt", "E"]]}, "result": "Action rejected; no change", "frame": "frame-001.png", "at": "2026-12-10T07:47:35.214468+00:00"}
+{"request": {"op": "edit", "edits": [[6, 1, "belt", "S"], [6, 2, "belt", "S"], [1, 4, "belt", "E"], [2, 4, "belt", "E"]]}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T07:47:37.241509+00:00"}
+{"request": {"op": "step", "ticks": 10}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T07:47:39.149905+00:00"}
+{"request": {"op": "inspect", "x": 6, "y": 1}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T07:47:44.162897+00:00"}
+{"request": {"op": "inspect", "x": 1, "y": 4}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T07:47:46.490463+00:00"}
+{"request": {"op": "edit", "edits": [[11, 0, "belt", "W"], [10, 0, "belt", "W"]]}, "result": "OK", "frame": "frame-006.png", "at": "2026-12-10T07:47:54.379701+00:00"}
+{"request": {"op": "step", "ticks": 6}, "result": "OK", "frame": "frame-007.png", "at": "2026-12-10T07:47:56.159716+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 0}, "result": "OK", "frame": "frame-008.png", "at": "2026-12-10T07:47:57.926539+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-009.png", "at": "2026-12-10T07:48:23.479628+00:00"}
+{"request": {"op": "edit", "edits": [[9, 0, "cut", "W"], [8, 0, "belt", "W"]]}, "result": "OK", "frame": "frame-010.png", "at": "2026-12-10T07:49:01.215548+00:00"}
+{"request": {"op": "step", "ticks": 8}, "result": "OK", "frame": "frame-011.png", "at": "2026-12-10T07:49:03.379443+00:00"}
+{"request": {"op": "step", "ticks": 6}, "result": "OK", "frame": "frame-012.png", "at": "2026-12-10T07:49:05.450431+00:00"}
+{"request": {"op": "inspect", "x": 9, "y": 0}, "result": "OK", "frame": "frame-013.png", "at": "2026-12-10T07:49:07.525200+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-014.png", "at": "2026-12-10T07:49:37.455779+00:00"}
+{"request": {"op": "reset"}, "result": "OK", "frame": "frame-015.png", "at": "2026-12-10T07:49:39.941149+00:00"}
+{"request": {"op": "edit", "edits": [[11, 0, "cut", "W"], [10, 0, "turn", "W"], [9, 0, "blue", "S"], [9, 1, "belt", "S"], [9, 2, "belt", "S"], [9, 3, "belt", "S"], [7, 3, "belt", "S"], [1, 4, "cut", "E"], [2, 4, "turn", "E"], [3, 4, "turn", "E"], [4, 4, "red", "E"], [5, 4, "belt", "E"], [6, 4, "belt", "E"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "stack", "E"], [6, 1, "cut", "S"], [6, 2, "belt", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"]]}, "result": "OK", "frame": "frame-016.png", "at": "2026-12-10T07:49:43.127797+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-017.png", "at": "2026-12-10T07:49:45.317473+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-018.png", "at": "2026-12-10T07:49:47.813621+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-019.png", "at": "2026-12-10T07:49:50.128981+00:00"}
+{"request": {"op": "inspect", "x": 9, "y": 0}, "result": "OK", "frame": "frame-020.png", "at": "2026-12-10T07:50:00.599165+00:00"}
+{"request": {"op": "edit", "edits": [[10, 0, "belt", "W"]]}, "result": "OK", "frame": "frame-021.png", "at": "2026-12-10T07:50:09.827402+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-022.png", "at": "2026-12-10T07:50:13.400110+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-023.png", "at": "2026-12-10T07:50:15.589860+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-024.png", "at": "2026-12-10T07:50:19.341283+00:00"}
+{"request": {"op": "edit", "edits": [[10, 0, "turn", "W"], [9, 0, "belt", "W"], [9, 1, "remove"], [8, 0, "turn", "S"], [8, 1, "blue", "S"], [8, 2, "belt", "E"]]}, "result": "OK", "frame": "frame-025.png", "at": "2026-12-10T07:50:40.020926+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-026.png", "at": "2026-12-10T07:50:42.531785+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-027.png", "at": "2026-12-10T07:50:51.060983+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-028.png", "at": "2026-12-10T07:50:54.433488+00:00"}
+{"request": {"op": "edit", "edits": [[8, 0, "remove"], [8, 1, "remove"], [8, 2, "remove"], [9, 1, "belt", "S"], [9, 0, "blue", "S"], [10, 0, "turn", "W"], [2, 4, "belt", "E"], [3, 4, "belt", "E"], [4, 4, "belt", "E"], [6, 2, "turn", "S"], [6, 3, "turn", "E"], [7, 3, "red", "S"]]}, "result": "OK", "frame": "frame-029.png", "at": "2026-12-10T07:51:04.141526+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-030.png", "at": "2026-12-10T07:51:07.125617+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-031.png", "at": "2026-12-10T07:51:09.817346+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-032.png", "at": "2026-12-10T07:51:12.064170+00:00"}
+{"request": {"op": "edit", "edits": [[10, 0, "belt", "W"]]}, "result": "OK", "frame": "frame-033.png", "at": "2026-12-10T07:51:17.617314+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-034.png", "at": "2026-12-10T07:51:19.894578+00:00"}
+{"request": {"op": "edit", "edits": [[10, 0, "turn", "W"], [9, 1, "turn", "S"]]}, "result": "OK", "frame": "frame-035.png", "at": "2026-12-10T07:51:24.400710+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-036.png", "at": "2026-12-10T07:51:28.087269+00:00"}
+{"request": {"op": "edit", "edits": [[9, 2, "turn", "S"]]}, "result": "OK", "frame": "frame-037.png", "at": "2026-12-10T07:51:30.861451+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-038.png", "at": "2026-12-10T07:51:33.159656+00:00"}
+{"request": {"op": "edit", "edits": [[11, 0, "blue", "W"], [10, 0, "belt", "W"], [9, 0, "belt", "S"], [9, 1, "belt", "S"], [9, 2, "belt", "S"]]}, "result": "OK", "frame": "frame-039.png", "at": "2026-12-10T07:51:42.745398+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-040.png", "at": "2026-12-10T07:51:45.209406+00:00"}
+{"request": {"op": "edit", "edits": [[11, 0, "cut", "W"], [10, 0, "turn", "W"], [9, 0, "blue", "S"], [9, 1, "turn", "S"], [9, 2, "turn", "S"], [2, 4, "turn", "E"], [3, 4, "turn", "E"], [4, 4, "red", "E"], [6, 2, "belt", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"]]}, "result": "OK", "frame": "frame-041.png", "at": "2026-12-10T07:51:55.419646+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-042.png", "at": "2026-12-10T07:51:58.967187+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-043.png", "at": "2026-12-10T07:52:03.483313+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-044.png", "at": "2026-12-10T07:52:05.856180+00:00"}
+{"request": {"op": "inspect", "x": 3, "y": -1}, "result": "Action rejected; no change", "frame": "frame-045.png", "at": "2026-12-10T07:52:45.352320+00:00"}
+{"request": {"op": "edit", "edits": [[11, 0, "blue", "W"], [10, 0, "belt", "W"], [9, 1, "belt", "S"], [9, 2, "belt", "S"], [9, 3, "belt", "S"]]}, "result": "OK", "frame": "frame-046.png", "at": "2026-12-10T07:52:50.952092+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-047.png", "at": "2026-12-10T07:52:54.613720+00:00"}
+{"request": {"op": "edit", "edits": [[11, 0, "cut", "W"], [10, 0, "turn", "W"], [9, 0, "cut", "W"], [8, 0, "blue", "S"], [8, 1, "belt", "S"], [8, 2, "belt", "E"], [9, 1, "remove"]]}, "result": "OK", "frame": "frame-048.png", "at": "2026-12-10T07:53:10.344445+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-049.png", "at": "2026-12-10T07:53:13.670316+00:00"}
+{"request": {"op": "inspect", "x": 8, "y": 0}, "result": "OK", "frame": "frame-050.png", "at": "2026-12-10T07:53:16.446158+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-051.png", "at": "2026-12-10T07:53:23.858028+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-052.png", "at": "2026-12-10T07:53:27.300129+00:00"}
+{"request": {"op": "edit", "edits": [[8, 0, "turn", "S"], [8, 1, "blue", "S"]]}, "result": "OK", "frame": "frame-053.png", "at": "2026-12-10T07:53:36.302459+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-054.png", "at": "2026-12-10T07:53:40.280891+00:00"}
+{"request": {"op": "edit", "edits": [[4, 4, "red_fast", "E"], [8, 1, "blue_fast", "S"]]}, "result": "OK", "frame": "frame-055.png", "at": "2026-12-10T07:53:46.861121+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-056.png", "at": "2026-12-10T07:53:49.586811+00:00"}
+{"request": {"op": "edit", "edits": [[8, 0, "remove"], [8, 1, "remove"], [8, 2, "remove"], [9, 1, "turn", "S"], [9, 2, "belt", "S"], [9, 3, "blue_fast", "S"]]}, "result": "OK", "frame": "frame-057.png", "at": "2026-12-10T07:54:06.197058+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-058.png", "at": "2026-12-10T07:54:10.611651+00:00"}
+{"request": {"op": "edit", "edits": [[9, 0, "cut", "S"]]}, "result": "OK", "frame": "frame-059.png", "at": "2026-12-10T07:54:15.421926+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-060.png", "at": "2026-12-10T07:54:18.148899+00:00"}
+{"request": {"op": "edit", "edits": [[6, 4, "fuse", "E"], [7, 4, "belt", "E"], [8, 4, "belt", "E"], [6, 3, "belt", "S"], [7, 3, "remove"], [5, 4, "belt", "E"], [6, 2, "belt", "S"]]}, "result": "OK", "frame": "frame-061.png", "at": "2026-12-10T07:54:43.083049+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-062.png", "at": "2026-12-10T07:54:46.813640+00:00"}
+{"request": {"op": "step", "ticks": 100}, "result": "OK", "frame": "frame-063.png", "at": "2026-12-10T07:55:17.596389+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-064.png", "at": "2026-12-10T07:55:22.559056+00:00"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-065.png", "at": "2026-12-10T07:55:26.278637+00:00"}

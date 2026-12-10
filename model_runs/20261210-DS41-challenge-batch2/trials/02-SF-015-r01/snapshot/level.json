@@ -1,0 +1,65 @@
+{
+  "id": "split-crown-01",
+  "width": 13,
+  "height": 8,
+  "target": "RuCrCrRu:--Sb----",
+  "budget": 65,
+  "sources": [
+    [
+      0,
+      4,
+      "E",
+      "CuCuCuCu"
+    ],
+    [
+      6,
+      0,
+      "S",
+      "RuRuRuRu"
+    ],
+    [
+      12,
+      0,
+      "W",
+      "SuSuSuSu"
+    ]
+  ],
+  "hub": [
+    10,
+    4
+  ],
+  "rocks": [
+    [
+      3,
+      3
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      10,
+      2
+    ],
+    [
+      11,
+      5
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      2,
+      1
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 7
+}

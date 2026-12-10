@@ -1,0 +1,136 @@
+[
+  {
+    "task_id": "SF-014",
+    "nonempty_cold_tests": 0,
+    "passing_cold_tests": 0,
+    "first_pass_action": null,
+    "first_pass_seconds_from_observe": null,
+    "submitted": false,
+    "formal_score": null
+  },
+  {
+    "task_id": "SF-015",
+    "nonempty_cold_tests": 11,
+    "passing_cold_tests": 0,
+    "first_pass_action": null,
+    "first_pass_seconds_from_observe": null,
+    "submitted": false,
+    "formal_score": null
+  },
+  {
+    "task_id": "SF-016",
+    "nonempty_cold_tests": 13,
+    "passing_cold_tests": 10,
+    "first_pass_action": 39,
+    "first_pass_seconds_from_observe": 366.2,
+    "submitted": true,
+    "formal_score": {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 128,
+      "devices": 54,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.3906,
+      "first_good": 27
+    }
+  },
+  {
+    "task_id": "SF-017",
+    "nonempty_cold_tests": 0,
+    "passing_cold_tests": 0,
+    "first_pass_action": null,
+    "first_pass_seconds_from_observe": null,
+    "submitted": false,
+    "formal_score": null
+  },
+  {
+    "task_id": "SF-018",
+    "nonempty_cold_tests": 15,
+    "passing_cold_tests": 1,
+    "first_pass_action": 97,
+    "first_pass_seconds_from_observe": 573.3,
+    "submitted": true,
+    "formal_score": {
+      "passed": true,
+      "correct": [
+        60,
+        60,
+        60
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 134,
+      "devices": 48,
+      "good_per_100_ticks": 100.0,
+      "good_per_100_ticks_per_cost": 0.7463,
+      "first_good": 19,
+      "changed_cells": 3
+    }
+  },
+  {
+    "task_id": "SF-019",
+    "nonempty_cold_tests": 5,
+    "passing_cold_tests": 1,
+    "first_pass_action": 61,
+    "first_pass_seconds_from_observe": 348.2,
+    "submitted": true,
+    "formal_score": {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 154,
+      "devices": 64,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.3247,
+      "first_good": 27,
+      "changed_cells": 4
+    }
+  },
+  {
+    "task_id": "SF-020",
+    "nonempty_cold_tests": 9,
+    "passing_cold_tests": 1,
+    "first_pass_action": 81,
+    "first_pass_seconds_from_observe": 571.6,
+    "submitted": true,
+    "formal_score": {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 171,
+      "devices": 63,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.2924,
+      "first_good": 27,
+      "changed_cells": 5
+    }
+  }
+]

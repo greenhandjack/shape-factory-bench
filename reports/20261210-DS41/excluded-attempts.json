@@ -1,0 +1,12 @@
+{
+  "excluded_runs": [
+    {
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline",
+      "reason": "CLI expected expanded model metadata with slug; CC Switch compact UI model entry was not CLI-compatible. No model observation occurred.",
+      "observed_actions": 0,
+      "model_failure": false,
+      "remaining_plan_not_started": 9
+    }
+  ],
+  "valid_run": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2"
+}

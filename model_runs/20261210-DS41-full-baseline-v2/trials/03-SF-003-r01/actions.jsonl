@@ -1,0 +1,9 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T07:42:12.009879+00:00"}
+{"request": {"op": "inspect", "x": 4, "y": 4}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T07:42:15.179849+00:00"}
+{"request": {"op": "edit", "edits": [[5, 4, "belt", "S"]]}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T07:42:20.526555+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T07:42:22.445186+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 5}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T07:42:24.947876+00:00"}
+{"request": {"op": "step", "ticks": 10}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T07:42:28.852315+00:00"}
+{"request": {"op": "edit", "edits": [[5, 4, "remove"], [5, 4, "turn", "S"]]}, "result": "OK", "frame": "frame-006.png", "at": "2026-12-10T07:42:32.149877+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-007.png", "at": "2026-12-10T07:42:34.929580+00:00"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-008.png", "at": "2026-12-10T07:42:36.584273+00:00"}

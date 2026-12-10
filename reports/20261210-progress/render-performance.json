@@ -1,0 +1,29 @@
+{
+  "lesson": "shift-change",
+  "repeats": 5,
+  "frames_per_repeat": 8,
+  "median_seconds_per_frame": {
+    "cached": 0.04248838749481365,
+    "uncached": 0.24937294999836013
+  },
+  "samples": {
+    "cached": [
+      0.041323087498312816,
+      0.041265062493039295,
+      0.04255927502526902,
+      0.0431578999850899,
+      0.04248838749481365
+    ],
+    "uncached": [
+      0.2493779375217855,
+      0.24180512499879114,
+      0.24003627500496805,
+      0.2550248124753125,
+      0.24937294999836013
+    ]
+  },
+  "speedup": 5.86920249747769,
+  "png_sha256": "2d86229684edc9e9ad831afb21405c656af4f769c06a05b8e44a4386aa049026",
+  "identical_png": true,
+  "scope": "Repeated static observations on this machine; excludes model/network time"
+}

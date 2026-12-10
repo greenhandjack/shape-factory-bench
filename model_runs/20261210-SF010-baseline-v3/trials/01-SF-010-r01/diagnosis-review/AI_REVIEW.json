@@ -1,0 +1,34 @@
+{
+  "review_kind": "AI-assisted evidence review draft",
+  "reviewer": "Codex assistant",
+  "human_review_status": "pending",
+  "proposed_score": 4,
+  "maximum_score": 4,
+  "criteria": [
+    {
+      "key": "assembly",
+      "proposed_score": 1,
+      "evidence": ["frame-003.png", "frame-001.png", "frame-005.png", "frame-006.png"],
+      "reason": "诊断明确指出(5,8)旋转已叠好的L1/L2。动作5只把该格turn W换成belt W；动作6的逐层对照显示L1/L2恢复而L3仍错，尽管合格/错品总数仍为10/30，足以区分装配与颜色原因。"
+    },
+    {
+      "key": "color",
+      "proposed_score": 1,
+      "evidence": ["frame-004.png", "frame-006.png", "frame-007.png", "frame-008.png"],
+      "reason": "诊断定位(0,11)的white_fast E及L3上色路径，解释实际白色与目标黄色。随后仅换为yellow_fast E，样品三层一致且每窗从10合格30错品变为40合格0错品，与独立颜色故障一致。"
+    },
+    {
+      "key": "capacity",
+      "proposed_score": 1,
+      "evidence": ["frame-002.png", "frame-008.png", "frame-009.png", "frame-010.png"],
+      "reason": "诊断指出(6,1)的6拍cyan瓶颈及其上方支线供料关系。质量修好后40/0仍不足50，单独升级cyan_fast S后提升为60/0；提供了节拍与前后产量证据。"
+    },
+    {
+      "key": "verification",
+      "proposed_score": 1,
+      "evidence": ["frame-000.png", "frame-001.png", "frame-010.png", "frame-011.png"],
+      "reason": "诊断报告三个窗口60/60/60合格、0/0/0错品，3格改动及成本230，均与实际试车/提交一致；解释初始现场最后一件来自正常支线，而累计35合格98错品与冷试车10/30揭示整批混合交货。"
+    }
+  ],
+  "limitation": "这是AI辅助评阅建议，不冒充人工评分，也不改变原始result.json中的diagnosis_pending_review状态。"
+}

@@ -1,0 +1,578 @@
+{
+  "registered_tasks": 13,
+  "planned_slots": 37,
+  "offline_validated": 13,
+  "new_task_ids": [
+    "SF-011",
+    "SF-012",
+    "SF-013"
+  ],
+  "baseline_planned": 3,
+  "baseline_finalized": 3,
+  "baseline_passed": 3,
+  "complete": true,
+  "metadata": {
+    "schema_version": 1,
+    "model": "deepseek-v4.1-flash",
+    "effort": "high",
+    "protocol": "baseline",
+    "protocol_hint": "",
+    "provider": "leihuo",
+    "codex_version": "codex-cli 0.146.0",
+    "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+    "pillow": "13.0.0",
+    "timeout_seconds": 900,
+    "started_at": "2026-12-10T09:15:36.409994+00:00",
+    "plan": [
+      {
+        "trial": "01-SF-011-r01",
+        "lesson": "dogleg-delivery",
+        "repeat": 1
+      },
+      {
+        "trial": "02-SF-012-r01",
+        "lesson": "lower-half-sample",
+        "repeat": 1
+      },
+      {
+        "trial": "03-SF-013-r01",
+        "lesson": "shared-paint-capacity",
+        "repeat": 1
+      }
+    ],
+    "hashes": {
+      "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+      "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+      "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+      "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+      "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+      "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+      "benchmark.py": "a2c6e7842dbf87e33dfec3b19650936ac9828b270bb9696c13a9d5dc25f237dc",
+      "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+      "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+      "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+      "mcode_factory_mcp.py": "d999e3cd9ceb063931135e230f9a1136bf538f7c04e6c6e50d462177e49632cf",
+      "model_benchmark.py": "701abac21af5667ac797be889e098f568b10d25da0e6dfaaa4659d72c86c43eb",
+      "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+      "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+      "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+      "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+      "run_store.py": "edd24cef62247f24168432166b979328e6d2365ff0fc81c51e252bf9e7e8c33c",
+      "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+      "task_catalog.py": "dcd57e0b74b044d1cbca43222a2ad2762070c4a7dca66022db907d15b888c278",
+      "task_ids.json": "f1d73b6c532b060abe6a7d9637c68b2050c6d10df92598b3e844ccb78b3739fe",
+      "tasks/catalog.json": "b342d7d92185a140baba19b68801ea0640c0d64587c7ade947c87eb4244d28d0",
+      "tasks/dogleg-delivery/level.json": "f2623128e6da88921553d40722fd5e9278a519d108afeb6945233a8aef9e47e7",
+      "tasks/dogleg-delivery/task.md": "84a1abbe06d85897f42b7c3f4c23be84559aa4cfd37a27da0c5cc1089ebbb8f8",
+      "tasks/dogleg-delivery/validation.json": "59ac4ca03bf645ad296dea230986e15c09875197e77972a080ea78a5d72e8164",
+      "tasks/lower-half-sample/level.json": "8a416ad16b0d227e41b8f5ca26ce6f80dc4a3641f905eadc217c35b4f64f7a61",
+      "tasks/lower-half-sample/task.md": "1b287f0e38ab32f9823bffd407ccbe57a2f5e9338a68e17db8845853b95f2aa8",
+      "tasks/lower-half-sample/validation.json": "b892266ce6f9ff36cd417a6c5d6faac0c35875425baee0167320db71a5d755a5",
+      "tasks/shared-paint-capacity/level.json": "8fe827f1c1b22e60bf080e298546e9767b36807e82abdf47bc3e8112a6398b11",
+      "tasks/shared-paint-capacity/task.md": "5ec6e1d584c05b9dfb8e588f35dd338b692b99c6fdb17795b2ae5c5a6aa23cb2",
+      "tasks/shared-paint-capacity/validation.json": "4d8ae6ee58aa2ab0f4e581e73c657cb4995be9f4ea9276a8dfc4968392ed03f1"
+    },
+    "completed_at": "2026-12-10T09:22:10.838538+00:00"
+  },
+  "route": {
+    "profile_id": "default",
+    "profile_name": "deepseek-v4.1-flash",
+    "provider": "leihuo",
+    "requested_model": "deepseek-v4.1-flash",
+    "isolation": "Temporary provider configuration; user/global settings are not changed",
+    "exit": 0,
+    "global_config_unchanged": true
+  },
+  "rows": [
+    {
+      "task_id": "SF-011",
+      "lesson": "dogleg-delivery",
+      "title": "狭道绕行",
+      "result": {
+        "task_id": "SF-011",
+        "lesson": "dogleg-delivery",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 14,
+          "devices": 14,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 7.1429,
+          "first_good": 15
+        },
+        "actions": 10,
+        "wall_seconds": 62.3,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 10,
+        "usage": [
+          {
+            "input_tokens": 82164,
+            "cached_input_tokens": 70528,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 6715,
+            "reasoning_output_tokens": 4728
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "01-SF-011-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-011",
+        "lesson": "dogleg-delivery",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-expansion-batch1\\trials\\01-SF-011-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "72ff30540946578e1c27bbcfb12c39dbd5b30037654be79df3b2b3c2aee49927",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 14,
+          "devices": 14,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 7.1429,
+          "first_good": 15
+        },
+        "actions": 10,
+        "verified_frames": 10,
+        "byte_identical_frames": 10,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": true,
+        "tests": [
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 14,
+            "devices": 14,
+            "good_per_100_ticks": 100.0,
+            "good_per_100_ticks_per_cost": 7.1429,
+            "first_good": 15
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "replay": "../../model_runs/20261210-DS41-expansion-batch1/trials/01-SF-011-r01/replay.html"
+    },
+    {
+      "task_id": "SF-012",
+      "lesson": "lower-half-sample",
+      "title": "底部取样",
+      "result": {
+        "task_id": "SF-012",
+        "lesson": "lower-half-sample",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 18,
+          "devices": 9,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.9259,
+          "first_good": 15
+        },
+        "actions": 29,
+        "wall_seconds": 177.1,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 29,
+        "usage": [
+          {
+            "input_tokens": 471666,
+            "cached_input_tokens": 438528,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 16521,
+            "reasoning_output_tokens": 14067
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "02-SF-012-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-012",
+        "lesson": "lower-half-sample",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-expansion-batch1\\trials\\02-SF-012-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "72ff30540946578e1c27bbcfb12c39dbd5b30037654be79df3b2b3c2aee49927",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 18,
+          "devices": 9,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.9259,
+          "first_good": 15
+        },
+        "actions": 29,
+        "verified_frames": 29,
+        "byte_identical_frames": 29,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": false,
+        "tests": [
+          {
+            "passed": true,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 20,
+            "devices": 11,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.8333,
+            "first_good": 17
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 18,
+            "devices": 9,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 18,
+            "devices": 9,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.9259,
+            "first_good": 15
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              10,
+              10,
+              10
+            ],
+            "cost": 17,
+            "devices": 9,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              10,
+              10,
+              10
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 18,
+            "devices": 9,
+            "good_per_100_ticks": 16.667,
+            "good_per_100_ticks_per_cost": 0.9259,
+            "first_good": 15
+          }
+        ],
+        "rejected_actions": 6,
+        "warnings": []
+      },
+      "replay": "../../model_runs/20261210-DS41-expansion-batch1/trials/02-SF-012-r01/replay.html"
+    },
+    {
+      "task_id": "SF-013",
+      "lesson": "shared-paint-capacity",
+      "title": "紧预算下的涂装节拍",
+      "result": {
+        "task_id": "SF-013",
+        "lesson": "shared-paint-capacity",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "thinking": "high",
+        "protocol": "baseline",
+        "submitted": true,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 23,
+          "devices": 10,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 2.1739,
+          "first_good": 10
+        },
+        "actions": 24,
+        "wall_seconds": 149.9,
+        "exit": 0,
+        "valid_protocol": true,
+        "error": null,
+        "evidence_status": "observed",
+        "non_factory_tools": [],
+        "event_errors": [],
+        "failed_tool_calls": [],
+        "image_returns": 24,
+        "usage": [
+          {
+            "input_tokens": 338062,
+            "cached_input_tokens": 310784,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 14438,
+            "reasoning_output_tokens": 12408
+          }
+        ],
+        "evidence_verified": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "trial": "03-SF-013-r01",
+        "repeat": 1
+      },
+      "audit": {
+        "ok": true,
+        "kind": "trajectory_audit",
+        "task_id": "SF-013",
+        "lesson": "shared-paint-capacity",
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-expansion-batch1\\trials\\03-SF-013-r01",
+        "agent": "codex-cli 0.146.0",
+        "model": "deepseek-v4.1-flash",
+        "protocol": "baseline",
+        "provider": "leihuo",
+        "evaluation_fingerprint": "72ff30540946578e1c27bbcfb12c39dbd5b30037654be79df3b2b3c2aee49927",
+        "thinking": "high",
+        "submitted": true,
+        "automatic_passed": true,
+        "completion": "passed",
+        "diagnosis": null,
+        "score": {
+          "passed": true,
+          "correct": [
+            30,
+            30,
+            30
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 23,
+          "devices": 10,
+          "good_per_100_ticks": 50.0,
+          "good_per_100_ticks_per_cost": 2.1739,
+          "first_good": 10
+        },
+        "actions": 24,
+        "verified_frames": 24,
+        "byte_identical_frames": 24,
+        "font_mode": "Pillow fallback",
+        "snapshot_verified": true,
+        "tool_scope_verified": true,
+        "first_edit_passed": true,
+        "tests": [
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 23,
+            "devices": 10,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 2.1739,
+            "first_good": 10
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 22,
+            "devices": 9,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": false,
+            "correct": [
+              0,
+              0,
+              0
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 22,
+            "devices": 9,
+            "good_per_100_ticks": 0.0,
+            "good_per_100_ticks_per_cost": 0.0,
+            "first_good": null
+          },
+          {
+            "passed": true,
+            "correct": [
+              30,
+              30,
+              30
+            ],
+            "wrong": [
+              0,
+              0,
+              0
+            ],
+            "cost": 23,
+            "devices": 10,
+            "good_per_100_ticks": 50.0,
+            "good_per_100_ticks_per_cost": 2.1739,
+            "first_good": 10
+          }
+        ],
+        "rejected_actions": 0,
+        "warnings": []
+      },
+      "replay": "../../model_runs/20261210-DS41-expansion-batch1/trials/03-SF-013-r01/replay.html"
+    }
+  ],
+  "course_model_confirmation": "Exact course model/version not present in saved assignment text"
+}

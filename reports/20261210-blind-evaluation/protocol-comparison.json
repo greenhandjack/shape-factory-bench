@@ -1,0 +1,222 @@
+{
+  "kind": "exploratory_protocol_comparison",
+  "matched_controls": [
+    "model",
+    "effort",
+    "provider",
+    "codex_version",
+    "python",
+    "pillow",
+    "timeout_seconds",
+    "hashes"
+  ],
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "baseline": {
+    "protocol": "baseline",
+    "summary": {
+      "attempts": 3,
+      "valid_trials": 3,
+      "line_passed": 3,
+      "mean_actions": 10.333333333333334,
+      "mean_wall_seconds": 72.43333333333334,
+      "mean_isolated_intervention_coverage": 0.6666666666666666,
+      "total_actions": 31,
+      "total_wall_seconds": 217.3
+    },
+    "trials": [
+      {
+        "trial": "01-SF-010-r01",
+        "task_id": "SF-010",
+        "valid": true,
+        "submitted": true,
+        "line_passed": true,
+        "completion": "diagnosis_pending_review",
+        "actions": 12,
+        "wall_seconds": 83.1,
+        "usage": [
+          {
+            "input_tokens": 182842,
+            "cached_input_tokens": 161211,
+            "cache_write_input_tokens": 21605,
+            "output_tokens": 2179,
+            "reasoning_output_tokens": 1244
+          }
+        ],
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-baseline-v3\\trials\\01-SF-010-r01",
+        "final_changed_cells": 3,
+        "independently_tested_cells": 3,
+        "isolated_intervention_coverage": 1.0,
+        "supporting_frames": {
+          "(5, 8)": "frame-006.png",
+          "(0, 11)": "frame-008.png",
+          "(6, 1)": "frame-010.png"
+        },
+        "cold_tests": 4
+      },
+      {
+        "trial": "02-SF-010-r02",
+        "task_id": "SF-010",
+        "valid": true,
+        "submitted": true,
+        "line_passed": true,
+        "completion": "diagnosis_pending_review",
+        "actions": 8,
+        "wall_seconds": 58.1,
+        "usage": [
+          {
+            "input_tokens": 103421,
+            "cached_input_tokens": 86762,
+            "cache_write_input_tokens": 16641,
+            "output_tokens": 1508,
+            "reasoning_output_tokens": 690
+          }
+        ],
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-baseline-v3\\trials\\02-SF-010-r02",
+        "final_changed_cells": 3,
+        "independently_tested_cells": 0,
+        "isolated_intervention_coverage": 0.0,
+        "supporting_frames": {},
+        "cold_tests": 2
+      },
+      {
+        "trial": "03-SF-010-r03",
+        "task_id": "SF-010",
+        "valid": true,
+        "submitted": true,
+        "line_passed": true,
+        "completion": "diagnosis_pending_review",
+        "actions": 11,
+        "wall_seconds": 76.1,
+        "usage": [
+          {
+            "input_tokens": 159711,
+            "cached_input_tokens": 139517,
+            "cache_write_input_tokens": 20170,
+            "output_tokens": 1805,
+            "reasoning_output_tokens": 827
+          }
+        ],
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-baseline-v3\\trials\\03-SF-010-r03",
+        "final_changed_cells": 3,
+        "independently_tested_cells": 3,
+        "isolated_intervention_coverage": 1.0,
+        "supporting_frames": {
+          "(5, 8)": "frame-005.png",
+          "(0, 11)": "frame-007.png",
+          "(6, 1)": "frame-009.png"
+        },
+        "cold_tests": 4
+      }
+    ]
+  },
+  "evidence": {
+    "protocol": "evidence",
+    "summary": {
+      "attempts": 3,
+      "valid_trials": 3,
+      "line_passed": 3,
+      "mean_actions": 12.666666666666666,
+      "mean_wall_seconds": 89.7,
+      "mean_isolated_intervention_coverage": 1.0,
+      "total_actions": 38,
+      "total_wall_seconds": 269.1
+    },
+    "trials": [
+      {
+        "trial": "01-SF-010-r01",
+        "task_id": "SF-010",
+        "valid": true,
+        "submitted": true,
+        "line_passed": true,
+        "completion": "diagnosis_pending_review",
+        "actions": 13,
+        "wall_seconds": 99.4,
+        "usage": [
+          {
+            "input_tokens": 207393,
+            "cached_input_tokens": 184325,
+            "cache_write_input_tokens": 23040,
+            "output_tokens": 2505,
+            "reasoning_output_tokens": 1386
+          }
+        ],
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-evidence\\trials\\01-SF-010-r01",
+        "final_changed_cells": 3,
+        "independently_tested_cells": 3,
+        "isolated_intervention_coverage": 1.0,
+        "supporting_frames": {
+          "(0, 11)": "frame-007.png",
+          "(5, 8)": "frame-009.png",
+          "(6, 1)": "frame-011.png"
+        },
+        "cold_tests": 4
+      },
+      {
+        "trial": "02-SF-010-r02",
+        "task_id": "SF-010",
+        "valid": true,
+        "submitted": true,
+        "line_passed": true,
+        "completion": "diagnosis_pending_review",
+        "actions": 12,
+        "wall_seconds": 81.9,
+        "usage": [
+          {
+            "input_tokens": 179942,
+            "cached_input_tokens": 158669,
+            "cache_write_input_tokens": 21247,
+            "output_tokens": 1855,
+            "reasoning_output_tokens": 770
+          }
+        ],
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-evidence\\trials\\02-SF-010-r02",
+        "final_changed_cells": 3,
+        "independently_tested_cells": 3,
+        "isolated_intervention_coverage": 1.0,
+        "supporting_frames": {
+          "(0, 11)": "frame-006.png",
+          "(5, 8)": "frame-008.png",
+          "(6, 1)": "frame-010.png"
+        },
+        "cold_tests": 4
+      },
+      {
+        "trial": "03-SF-010-r03",
+        "task_id": "SF-010",
+        "valid": true,
+        "submitted": true,
+        "line_passed": true,
+        "completion": "diagnosis_pending_review",
+        "actions": 13,
+        "wall_seconds": 87.8,
+        "usage": [
+          {
+            "input_tokens": 201490,
+            "cached_input_tokens": 179031,
+            "cache_write_input_tokens": 22431,
+            "output_tokens": 1905,
+            "reasoning_output_tokens": 751
+          }
+        ],
+        "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-evidence\\trials\\03-SF-010-r03",
+        "final_changed_cells": 3,
+        "independently_tested_cells": 3,
+        "isolated_intervention_coverage": 1.0,
+        "supporting_frames": {
+          "(5, 8)": "frame-007.png",
+          "(0, 11)": "frame-009.png",
+          "(6, 1)": "frame-011.png"
+        },
+        "cold_tests": 4
+      }
+    ]
+  },
+  "diagnosis_scoring": "AI-assisted drafts, if present, remain separate from pending human reviews",
+  "limitations": [
+    "Only three repetitions per condition in this experiment.",
+    "The secondary metric was selected after observing part of the baseline and before the evidence condition; exploratory, not confirmatory.",
+    "Intervention coverage measures recorded validation steps, not all semantic diagnostic correctness.",
+    "No claim that a fixed provider model name proves the exact remote model implementation."
+  ]
+}

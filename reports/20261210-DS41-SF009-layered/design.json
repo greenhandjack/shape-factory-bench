@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-10T08:43:36.235917+00:00",
+  "baseline_result_sha256": "3639471b0d3e479f9bfb9c9f0cab43604fe588b2554c74c4e75c912a27d1b36c",
+  "baseline_actions_sha256": "99c95356ced71d9e22541236d32facb9695078f7b7f1100588dc536cbb60a9a5",
+  "regression_tests": {
+    "passed": 31,
+    "total": 31,
+    "wall_seconds": 13.483
+  },
+  "design_sha256": "b714c82f89b3a10381ace9ec2be0da840d8ed6496820e49b0f986bdae3b4d1f3"
+}

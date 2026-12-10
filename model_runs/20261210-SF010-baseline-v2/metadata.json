@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "model": "gpt-6.1-sol",
+  "effort": "high",
+  "protocol": "baseline",
+  "provider": "custom",
+  "codex_version": "codex-cli 0.146.0",
+  "python": "3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+  "pillow": "13.0.0",
+  "timeout_seconds": 900,
+  "started_at": "2026-12-10T07:19:38.434276+00:00",
+  "plan": [
+    {
+      "trial": "01-SF-010-r01",
+      "lesson": "shift-change",
+      "repeat": 1
+    },
+    {
+      "trial": "02-SF-010-r02",
+      "lesson": "shift-change",
+      "repeat": 2
+    },
+    {
+      "trial": "03-SF-010-r03",
+      "lesson": "shift-change",
+      "repeat": 3
+    }
+  ],
+  "hashes": {
+    "advanced/feedback.md": "fdf39488dd48e798e2b16abf5de760aad56d82433a6d1dd4904f5de8447e2e8e",
+    "advanced/levels.json": "790c888e29e48ec3a1866acd100a75e2bc9b95899bbf0837499f14c5d8afa91d",
+    "advanced/rules.md": "6f7032747567331b03ba01c2e7c790559aa17c9cb47db1eeaede82bbfce67034",
+    "agent_rules.md": "66b32c1f79d5f33651c72f19a5e70de25d7cf6b5a72337c4ae37941aa5de88e3",
+    "basic_levels.json": "8e066c217e522c389f5ce1220b85e9e40ab4a3217ed5eac9403f0c9dd1438542",
+    "basics/rules.md": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+    "benchmark.py": "40d2f0d61d04022a0414ac2b552207d669f819e4c554ad0804b229af02a976fb",
+    "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+    "judge.py": "e7bdd5c76911e729b895b3123d923bbacf648bf818da6a0c3c1e4f6ecabe4ef6",
+    "level.json": "568ed64ed87f32551cfac53eab94b268b7df0dadad6adf1412b9ac27026b746c",
+    "mcode_factory_mcp.py": "8799a666ad44e1e42f294255d6e850d4b25c51ef972ebb1111914c9a1c294068",
+    "model_benchmark.py": "2159caa494f596c64623101ffecda7066b4552704dbea0172016d29547d090a2",
+    "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+    "repairs/shift-change/level.json": "c1f2fe165d0dccc378f2f1cb50641183d60f7d05db97d781929e2c57010a7715",
+    "repairs/shift-change/save.json": "aa68046a064f69e4f6d9a3a7ab1cf8447e958437cd1cb3bdbeff8274b9dbc293",
+    "repairs/shift-change/task.md": "d144e7745d145e0c834d8fada1ac3850f0dc84fc598b8ee9e47a11d6db3dd484",
+    "run_store.py": "9f04d36430d2ad0fbda389e44111b9c077e3000fd357e1b38bfd880edc40e92d",
+    "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+    "task_catalog.py": "8af06580312f81a766eb0179f4759c4f3f9c535a72111619970011cfc396117f",
+    "task_ids.json": "e4d84d5ccad5b2ef4137d8237986bb49cd0abf09e13254e82f0848ca3009167c"
+  }
+}

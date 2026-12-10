@@ -1,0 +1,7 @@
+{
+  "width": 11, "height": 8, "budget": 21, "max_devices": 12,
+  "warmup": 40, "window": 60, "windows": 3, "minimum": 7,
+  "sources": [[1,2,"E","RuCuSuRu"]],
+  "hub": [9,4], "target": "----SbRb",
+  "rocks": [[4,3],[5,4],[7,4],[7,2],[9,2],[6,6]]
+}

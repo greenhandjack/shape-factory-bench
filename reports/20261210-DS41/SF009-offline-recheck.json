@@ -1,0 +1,97 @@
+{
+  "formally_submitted": false,
+  "host_offline_score_after_timeout": {
+    "passed": false,
+    "correct": [
+      0,
+      0,
+      0
+    ],
+    "wrong": [
+      10,
+      10,
+      10
+    ],
+    "cost": 124,
+    "devices": 63,
+    "good_per_100_ticks": 0.0,
+    "good_per_100_ticks_per_cost": 0.0,
+    "first_good": null
+  },
+  "sample": [
+    215,
+    "CcCc--Cc:Rw--RwRw:--Sr--Sw:CyCyCyCy"
+  ],
+  "layer_matches": [
+    false,
+    false,
+    true,
+    true
+  ],
+  "recorded_tests": [
+    {
+      "frame": "frame-024.png",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 129,
+        "devices": 68,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      }
+    },
+    {
+      "frame": "frame-055.png",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 128,
+        "devices": 67,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      }
+    },
+    {
+      "frame": "frame-069.png",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 124,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      }
+    }
+  ],
+  "note": "Offline host recheck only; not a model test or formal submission."
+}

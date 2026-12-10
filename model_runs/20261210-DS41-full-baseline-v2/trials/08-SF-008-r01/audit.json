@@ -1,0 +1,190 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-008",
+  "lesson": "shapez-23",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\08-SF-008-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "protocol": "baseline",
+  "provider": "leihuo",
+  "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+  "thinking": "high",
+  "submitted": true,
+  "automatic_passed": true,
+  "completion": "passed",
+  "diagnosis": null,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 112,
+    "devices": 32,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.4464,
+    "first_good": 17
+  },
+  "actions": 34,
+  "verified_frames": 34,
+  "byte_identical_frames": 34,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": false,
+  "tests": [
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 0,
+      "devices": 0,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        60,
+        60,
+        60
+      ],
+      "cost": 3,
+      "devices": 3,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 7,
+      "devices": 3,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 79,
+      "devices": 36,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        10,
+        10,
+        10
+      ],
+      "cost": 80,
+      "devices": 36,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null
+    },
+    {
+      "passed": true,
+      "correct": [
+        10,
+        10,
+        10
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 80,
+      "devices": 36,
+      "good_per_100_ticks": 16.667,
+      "good_per_100_ticks_per_cost": 0.2083,
+      "first_good": 23
+    },
+    {
+      "passed": true,
+      "correct": [
+        10,
+        10,
+        10
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 76,
+      "devices": 32,
+      "good_per_100_ticks": 16.667,
+      "good_per_100_ticks_per_cost": 0.2193,
+      "first_good": 21
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 112,
+      "devices": 32,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.4464,
+      "first_good": 17
+    }
+  ],
+  "rejected_actions": 1,
+  "warnings": []
+}

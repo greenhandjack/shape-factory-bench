@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-10T08:09:52.180879+00:00",
+  "latency_seconds": 0.76,
+  "requested_model": "deepseek-v4.1-flash",
+  "returned_model": "deepseek-v4.1-flash-1017",
+  "response_text": "READY",
+  "available": true,
+  "purpose": "Availability diagnostic during prolonged SF-009 response; not a benchmark attempt"
+}

@@ -1,0 +1,35 @@
+{
+  "registered_at": "2026-12-10T07:26:17.252973+00:00",
+  "status": "registered_before_evidence_protocol_runs",
+  "baseline_run": "model_runs/20261210-SF010-baseline-v3",
+  "planned_evidence_run": "model_runs/20261210-SF010-evidence",
+  "task": "SF-010",
+  "repeats_per_condition": 3,
+  "change": "Append the already-defined EVIDENCE_PROTOCOL generic hypothesis/intervention/verification instructions to the unchanged public task. No reference locations, repair values or historical trajectories are supplied.",
+  "fixed": [
+    "model",
+    "thinking effort",
+    "provider",
+    "CLI version",
+    "Python/Pillow",
+    "game evaluator and rules",
+    "MCP tool implementation",
+    "timeout"
+  ],
+  "primary_outcome": "Formal submitted production line passes with valid evidence and protocol; diagnosis remains a separately reviewed outcome.",
+  "secondary_outcome": "Fraction of final changed cells supported by a recorded cold test in which exactly one cell changed since the preceding test and that cell changed from its original value to its final value.",
+  "costs": [
+    "actions",
+    "cold tests",
+    "wall seconds",
+    "reported token usage"
+  ],
+  "limitations": [
+    "Exploratory, only three trials per condition.",
+    "This metric checks isolated intervention evidence, not semantic correctness of the entire diagnosis.",
+    "More tests may increase time and action costs.",
+    "No automatic human diagnosis scores."
+  ],
+  "baseline_completed_when_recorded": 2,
+  "analysis_type": "exploratory: secondary metric selected after baseline interim observation, before evidence-protocol trials"
+}

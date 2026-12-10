@@ -1,0 +1,9 @@
+{
+  "profile_id": "default",
+  "profile_name": "deepseek-v4.1-flash",
+  "provider": "leihuo",
+  "requested_model": "deepseek-v4.1-flash",
+  "isolation": "Temporary provider configuration; user/global settings are not changed",
+  "exit": 0,
+  "global_config_unchanged": true
+}

@@ -1,0 +1,6 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T07:40:33.233654+00:00"}
+{"request": {"op": "inspect", "x": 3, "y": 2}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T07:40:37.413918+00:00"}
+{"request": {"op": "edit", "edits": [["3", "3", "belt", "E"]]}, "result": "Action rejected; no change", "frame": "frame-002.png", "at": "2026-12-10T07:40:43.424860+00:00"}
+{"request": {"op": "edit", "edits": [[3, 3, "belt", "E"]]}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T07:40:45.343743+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T07:40:46.853565+00:00"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T07:40:48.765139+00:00"}

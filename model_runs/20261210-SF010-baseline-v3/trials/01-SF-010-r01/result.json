@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "agent": "codex-cli 0.146.0",
+  "model": "gpt-6.1-sol",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 230,
+    "devices": 72,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.4348,
+    "first_good": 17,
+    "changed_cells": 3
+  },
+  "actions": 12,
+  "wall_seconds": 83.1,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 12,
+  "usage": [
+    {
+      "input_tokens": 182842,
+      "cached_input_tokens": 161211,
+      "cache_write_input_tokens": 21605,
+      "output_tokens": 2179,
+      "reasoning_output_tokens": 1244
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "维修说明：原存档现场累计合格35、错品98，最近一件虽与订单相同，但只代表上方支线的一次交货，不能代表混入下方支线错品的整批。原布局冷试车三个窗口均为合格10、错品30。\n定位与修复共3格：①(5,8)朝W的turn在下方支线完成前两层堆叠后，把L1、L2同时顺时针转90°；改为belt W，保持输送方向而不旋转零件。单独修复后试车样品L1、L2已符合订单，但L3仍有白色，窗口仍为10合格/30错品，说明还有独立色差。②(0,11)原white_fast E把下方支线L3的左上、右下风车象限涂白，订单要求黄色；检查原机输出可见白色中间品。换成yellow_fast E后，三个窗口均40合格、0错品，消除了质量故障但产量仍不足50。③(6,1)原cyan S为6拍慢速涂装，限制上方支线L2供料；换成cyan_fast S，缩短为2拍，解除瓶颈。\n最终独立冷试车：空载预热40拍后，连续三个60拍窗口合格数[60,60,60]、错品数[0,0,0]，PASS。最终造价230/232，EDITED 3/4，符合全部交付限制。",
+  "trial": "01-SF-010-r01",
+  "repeat": 1
+}

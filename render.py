@@ -1,5 +1,6 @@
 """Pixel observation shared by agent and web dashboard."""
 import io,math
+from functools import lru_cache
 from PIL import Image,ImageDraw,ImageFont
 from engine import LEVEL,DIR,LESSON
 from task_catalog import LAYER_TASKS
@@ -14,6 +15,7 @@ LABELS={'belt':'BELT','cut':'CUT','turn':'CW','red':'RED','blue':'BLUE',
 for paint in ('cyan','yellow','white'):
     LABELS[paint]=paint.upper()
     LABELS[paint+'_fast']=paint.upper()+'+'
+@lru_cache(maxsize=32)
 def font(size):
     try:return ImageFont.truetype('DejaVuSans.ttf',size)
     except OSError:return ImageFont.load_default(size=size)
@@ -143,8 +145,7 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
             if p in f.sources:
                 direction,shape=f.sources[p];icon(d,cx,cy-3,shape,13)
                 if advanced:
-                    period=f.source_periods.get(p)
-                    label(d,(cx-9,cy+17),f'IN/{period}' if period else 'IN',10,INK,'mm');arrow(d,cx+10,cy+17,direction)
+                    label(d,(cx-9,cy+17),'IN',10,INK,'mm');arrow(d,cx+10,cy+17,direction)
                 else:
                     label(d,(cx,cy+17),'IN',10,INK,'mm');arrow(d,cx+17*DIR[direction][0],cy+17*DIR[direction][1],direction)
             elif p==f.hub:label(d,(cx,cy),'HUB',14,INK,'mm')
@@ -155,7 +156,7 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
                 item=f.out.get(p)
                 if item:icon(d,cx-11,cy+8,item[1],8)
     label(d,(OX,OY+CELL*LEVEL['height']+9),'IN = fixed raw feed     HUB = delivery     stripes = blocked     triangle = output direction',12,MUTED)
-    if expanded and focus == f.hub and 'upgrade_sites' not in LEVEL:
+    if expanded and focus == f.hub:
         l=OX+CELL*focus[0];t=OY+CELL*focus[1]
         d.rectangle((l,t,l+CELL-1,t+CELL-1),outline='#ffd166',width=3)
         img=layer_panel(img,target,f.deliveries[-1] if f.deliveries else None,'HUB / LIVE')
@@ -168,35 +169,19 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
             label(d,(18,py+8),f'INSPECT   ({pos[0]}, {pos[1]})',17)
             samples=[('REAR / IN',f.inbox.get((pos,0))),('SIDE',f.inbox.get((pos,1))),
                      ('OUT',f.out.get(pos,(None,None))[1])]
-            if pos in f.sources:
-                period=f.source_periods.get(pos)
-                samples=[(f'FEED / {period} ticks' if period else 'FEED',f.sources[pos][1])]
+            if pos in f.sources:samples=[('FEED',f.sources[pos][1])]
             if pos==f.hub:samples=[('LAST',f.deliveries[-1][1] if f.deliveries else None)]
-            if advanced and pos==f.hub and 'upgrade_sites' not in LEVEL:
+            if advanced and pos==f.hub:
                 samples += [(f'GOAL L{i}',layer) for i,layer in enumerate(target.split(':'),1)]
             for i,(name,item) in enumerate(samples):
                 xx=200+i*105 if advanced and pos==f.hub else 220+i*135
                 label(d,(xx,py+13),name,12,MUTED,'mm')
                 if item:icon(d,xx,py+66,item,31)
                 else:label(d,(xx,py+65),'empty',13,MUTED,'mm')
-            if 'upgrade_sites' in LEVEL:
-                # Give a native-resolution neighbourhood with fresh coordinate axes.
-                x0=max(0,min(pos[0]-4,LEVEL['width']-9))
-                y0=max(0,min(pos[1]-3,LEVEL['height']-7))
-                crop=img.crop((OX+x0*CELL,OY+y0*CELL,OX+(x0+9)*CELL,OY+(y0+7)*CELL))
-                zoom=Image.new('RGB',(700,630),BG)
-                zoom.paste(crop.resize((9*68,7*68),Image.Resampling.NEAREST),(48,32))
-                zd=ImageDraw.Draw(zoom)
-                for i in range(9):label(zd,(48+(i+.5)*68,17),str(x0+i),15,INK,'mm')
-                for i in range(7):label(zd,(24,32+(i+.5)*68),str(y0+i),15,INK,'mm')
-                zoom.paste(img.crop((0,py,700,py+112)),(0,516))
-                img=zoom
         else:
             label(d,(18,py+6),'COLD TEST    '+('PASS' if report['passed'] else 'FAIL'),17)
             label(d,(18,py+38),f"Good / window   {report['correct']}       Wrong / window   {report['wrong']}",16)
             label(d,(18,py+69),f"Good / 100 ticks   {report['good_per_100_ticks']}       Build cost   {report['cost']}",16)
-            if 'forecast_hits' in report:
-                label(d,(580,py+38),f"Upgrade: {'PASS' if report['upgrade_passed'] else 'FAIL'}    Forecasts: {report['forecast_hits']} / {len(report['forecast'])}",16)
             if expanded:
                 img=layer_panel(img,target,sample,'COLD TEST / SCORED WINDOWS')
     elif expanded and f.deliveries:

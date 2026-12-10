@@ -1,0 +1,8 @@
+Submitted successfully.
+
+- Cold test: **PASS**
+- Correct/window: **[10, 10, 10]**
+- Incorrect/window: **[0, 0, 0]**
+- Good per 100 ticks: **16.667**
+- Build cost: **18 / 21**
+- Delivered L1 matches the ORDER.

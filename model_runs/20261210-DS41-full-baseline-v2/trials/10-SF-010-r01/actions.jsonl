@@ -1,0 +1,40 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png", "at": "2026-12-10T08:18:19.373713+00:00"}
+{"request": {"op": "inspect", "x": 12, "y": 7}, "result": "OK", "frame": "frame-001.png", "at": "2026-12-10T08:18:25.868832+00:00"}
+{"request": {"op": "inspect", "x": 2, "y": 1}, "result": "OK", "frame": "frame-002.png", "at": "2026-12-10T08:18:37.266092+00:00"}
+{"request": {"op": "inspect", "x": 2, "y": 3}, "result": "OK", "frame": "frame-003.png", "at": "2026-12-10T08:18:42.286844+00:00"}
+{"request": {"op": "inspect", "x": 5, "y": 6}, "result": "OK", "frame": "frame-004.png", "at": "2026-12-10T08:18:50.496083+00:00"}
+{"request": {"op": "inspect", "x": 6, "y": 6}, "result": "OK", "frame": "frame-005.png", "at": "2026-12-10T08:18:53.218884+00:00"}
+{"request": {"op": "inspect", "x": 9, "y": 5}, "result": "OK", "frame": "frame-006.png", "at": "2026-12-10T08:18:58.487270+00:00"}
+{"request": {"op": "inspect", "x": 9, "y": 4}, "result": "OK", "frame": "frame-007.png", "at": "2026-12-10T08:19:01.052300+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-008.png", "at": "2026-12-10T08:19:16.997624+00:00"}
+{"request": {"op": "inspect", "x": 8, "y": 3}, "result": "OK", "frame": "frame-009.png", "at": "2026-12-10T08:19:40.215467+00:00"}
+{"request": {"op": "inspect", "x": 7, "y": 3}, "result": "OK", "frame": "frame-010.png", "at": "2026-12-10T08:19:43.638270+00:00"}
+{"request": {"op": "step", "ticks": 10}, "result": "OK", "frame": "frame-011.png", "at": "2026-12-10T08:20:20.670145+00:00"}
+{"request": {"op": "step", "ticks": 1}, "result": "OK", "frame": "frame-012.png", "at": "2026-12-10T08:20:24.038328+00:00"}
+{"request": {"op": "step", "ticks": 1}, "result": "OK", "frame": "frame-013.png", "at": "2026-12-10T08:20:26.154165+00:00"}
+{"request": {"op": "step", "ticks": 1}, "result": "OK", "frame": "frame-014.png", "at": "2026-12-10T08:20:29.057361+00:00"}
+{"request": {"op": "step", "ticks": 1}, "result": "OK", "frame": "frame-015.png", "at": "2026-12-10T08:20:31.478558+00:00"}
+{"request": {"op": "step", "ticks": 1}, "result": "OK", "frame": "frame-016.png", "at": "2026-12-10T08:20:33.861916+00:00"}
+{"request": {"op": "step", "ticks": 2}, "result": "OK", "frame": "frame-017.png", "at": "2026-12-10T08:20:36.678568+00:00"}
+{"request": {"op": "step", "ticks": 6}, "result": "OK", "frame": "frame-018.png", "at": "2026-12-10T08:20:39.334290+00:00"}
+{"request": {"op": "inspect", "x": 6, "y": 3}, "result": "OK", "frame": "frame-019.png", "at": "2026-12-10T08:20:45.501890+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 3}, "result": "OK", "frame": "frame-020.png", "at": "2026-12-10T08:20:49.492809+00:00"}
+{"request": {"op": "inspect", "x": 2, "y": 11}, "result": "OK", "frame": "frame-021.png", "at": "2026-12-10T08:20:52.404197+00:00"}
+{"request": {"op": "inspect", "x": 6, "y": 11}, "result": "OK", "frame": "frame-022.png", "at": "2026-12-10T08:20:54.672275+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 11}, "result": "OK", "frame": "frame-023.png", "at": "2026-12-10T08:20:57.211516+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 6}, "result": "OK", "frame": "frame-024.png", "at": "2026-12-10T08:21:04.316070+00:00"}
+{"request": {"op": "inspect", "x": 2, "y": 8}, "result": "OK", "frame": "frame-025.png", "at": "2026-12-10T08:21:06.732421+00:00"}
+{"request": {"op": "edit", "edits": [[1, 8, "remove"]]}, "result": "OK", "frame": "frame-026.png", "at": "2026-12-10T08:21:12.502875+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-027.png", "at": "2026-12-10T08:21:15.436458+00:00"}
+{"request": {"op": "edit", "edits": [[1, 8, "belt", "N"], [11, 6, "remove"]]}, "result": "OK", "frame": "frame-028.png", "at": "2026-12-10T08:21:24.922561+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-029.png", "at": "2026-12-10T08:21:27.751987+00:00"}
+{"request": {"op": "edit", "edits": [[0, 11, "yellow", "E"]]}, "result": "OK", "frame": "frame-030.png", "at": "2026-12-10T08:21:57.730892+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-031.png", "at": "2026-12-10T08:22:02.352660+00:00"}
+{"request": {"op": "inspect", "x": 10, "y": 13}, "result": "OK", "frame": "frame-032.png", "at": "2026-12-10T08:22:09.157529+00:00"}
+{"request": {"op": "edit", "edits": [[10, 13, "belt", "N"]]}, "result": "OK", "frame": "frame-033.png", "at": "2026-12-10T08:22:13.132050+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-034.png", "at": "2026-12-10T08:22:15.940562+00:00"}
+{"request": {"op": "edit", "edits": [[10, 13, "turn", "N"], [5, 8, "belt", "W"]]}, "result": "OK", "frame": "frame-035.png", "at": "2026-12-10T08:22:50.933927+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-036.png", "at": "2026-12-10T08:22:53.828776+00:00"}
+{"request": {"op": "edit", "edits": [[11, 6, "belt", "S"], [0, 11, "yellow_fast", "E"], [6, 1, "cyan_fast", "S"]]}, "result": "OK", "frame": "frame-037.png", "at": "2026-12-10T08:23:01.640235+00:00"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-038.png", "at": "2026-12-10T08:23:05.167647+00:00"}
+{"request": {"op": "submit", "diagnosis": "\u6545\u969c\u4e0e\u4fee\u590d\uff1a1\uff09\u5e95\u90e8\u652f\u8def (0,11) \u8bef\u7528 WHITE+\uff08\u5feb\u901f\u767d\u6f06\uff09\uff0c\u4f7f\u4e0b\u7ebf\u6210\u54c1\u7684 L3 \u6301\u7eed\u51fa\u73b0\u767d\u8272\u800c\u975e\u8ba2\u5355\u9ec4\u8272\uff1b\u6539\u4e3a YELLOW+\uff08\u5feb\u901f\u9ec4\u6f06\uff09\u540e\u989c\u8272\u5339\u914d\u30022\uff09\u4e0b\u7ebf\u56de\u6d41\u6bb5 (5,8) \u8bef\u7528 CW \u8f6c\u5411\uff0c\u4ee4\u8fdb\u5165\u7b2c\u4e8c\u53f0 stack \u524d\u7684 L1/L2 \u6574\u4f53\u591a\u8f6c 90\u00b0\uff0c\u9020\u6210\u4e09\u5c42\u4ef6\u7684\u5c42\u5411\u9519\u8bef\uff1b\u6539\u4e3a\u540c\u5411\u4e0b\u884c belt\uff08W\uff09\u540e\u9519\u54c1\u6d88\u5931\u30023\uff09\u4e0a\u7ebf\u4e2d\u5217 (6,1) \u7684\u539f CYAN \u4e3a 6 \u62cd\u6162\u6f06\uff0c\u662f\u4ea7\u91cf\u74f6\u9888\uff1b\u6539\u4e3a\u540c\u5411 CYAN+ \u5feb\u6f06\u540e\u7531 2 \u62cd\u52a0\u5de5\u3002\u9694\u79bb\u8bd5\u8f66\u4e2d\uff0c\u4ec5\u4e0a\u7ebf\u6bcf\u7a97 10 \u4ef6\u4e14\u65e0\u9519\u54c1\uff0c\u8bf4\u660e\u6162\u6f06\u9650\u5236\u4ea7\u91cf\uff1b\u4e0b\u90e8\u5355\u72ec\u8bd5\u8f66\u5219\u590d\u73b0\u4e0a\u8ff0\u989c\u8272/\u671d\u5411\u9519\u54c1\uff0c\u4fee\u590d\u4e0b\u90e8\u4e24\u5904\u540e\u4e0b\u90e8\u4e5f\u65e0\u9519\u54c1\u3002\n\n\u6700\u7ec8\u51b7\u673a\u8bd5\u8f66\u901a\u8fc7\uff1a\u9884\u70ed 40 \u62cd\u540e\u4e09\u4e2a 60 \u62cd\u8ba1\u5206\u7a97\u53e3\u5747\u4e3a Good 60 / Wrong 0\uff0c\u672b\u4ef6\u4e09\u5c42\u5747\u4e0e ORDER \u4e00\u81f4\u3002\u6700\u7ec8\u9020\u4ef7 230/232\uff0c\u5e03\u5c40\u5dee\u5f02 3/4 \u683c\u3002"}, "result": "OK", "frame": "frame-039.png", "at": "2026-12-10T08:23:16.561995+00:00"}

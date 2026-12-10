@@ -1,0 +1,12 @@
+{
+  "references": {
+    "standard": {
+      "blueprint": [[2,3,"belt","E"],[3,2,"belt","S"],[3,3,"fuse","E"],[4,3,"blue_fast","E"],[5,3,"belt","E"],[6,3,"belt","E"],[7,3,"belt","E"],[8,3,"belt","E"],[9,3,"belt","E"]],
+      "expected": {"passed": true, "correct": [30,30,30], "wrong": [0,0,0], "cost": 22}
+    }
+  },
+  "negatives": {
+    "correct_but_too_slow": {"reference": "standard", "edits": [[4,3,"blue","E"]], "expected": {"passed": false, "correct": [10,10,10], "wrong": [0,0,0], "cost": 16}},
+    "fast_but_wrong_color": {"reference": "standard", "edits": [[4,3,"red_fast","E"]], "expected": {"passed": false, "correct": [0,0,0], "wrong": [30,30,30], "cost": 22}}
+  }
+}

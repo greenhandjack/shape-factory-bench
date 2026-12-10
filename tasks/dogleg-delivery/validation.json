@@ -1,0 +1,12 @@
+{
+  "references": {
+    "standard": {
+      "blueprint": [[2,2,"belt","S"],[2,3,"belt","S"],[2,4,"belt","S"],[2,5,"belt","E"],[3,5,"belt","E"],[4,5,"belt","E"],[5,5,"belt","E"],[6,5,"belt","E"],[7,5,"belt","E"],[8,5,"belt","E"],[9,5,"belt","N"],[9,4,"belt","N"],[9,3,"belt","N"],[9,2,"belt","E"]],
+      "expected": {"passed": true, "correct": [30,30,30], "wrong": [0,0,0], "cost": 14}
+    }
+  },
+  "negatives": {
+    "rotation_is_not_transport": {"reference": "standard", "edits": [[2,5,"turn","E"]], "expected": {"passed": false, "correct": [0,0,0], "wrong": [30,30,30]}},
+    "broken_return_route": {"reference": "standard", "edits": [[2,5,"belt","N"]], "expected": {"passed": false, "correct": [0,0,0], "wrong": [0,0,0]}}
+  }
+}

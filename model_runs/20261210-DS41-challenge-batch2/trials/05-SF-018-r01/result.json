@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-018",
+  "lesson": "handover-after-trimming",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 134,
+    "devices": 48,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.7463,
+    "first_good": 19,
+    "changed_cells": 3
+  },
+  "actions": 98,
+  "wall_seconds": 588.5,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 98,
+  "usage": [
+    {
+      "input_tokens": 5462926,
+      "cached_input_tokens": 5338496,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 41567,
+      "reasoning_output_tokens": 33982
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "初始冷测为 Good/window [10,10,10]、Wrong/window [30,30,30]。先修正右线 L3 涂装 (14,1) 的白色为黄色，并提速左线青色涂装 (0,1)；复测变为 Good [30,30,30]、Wrong [30,30,30]。隔离右线后样品仍与 ORDER 不符，确认 (13,3) 原为额外 CW 旋转，使两层半成品在叠入顶层前姿态错误；将其改为向东 belt 后样品匹配。最终冷测 PASS：Good/window [60,60,60]，Wrong/window [0,0,0]，Build 134。",
+  "trial": "05-SF-018-r01",
+  "repeat": 1
+}

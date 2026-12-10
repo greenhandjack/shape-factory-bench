@@ -1,0 +1,1 @@
+Error: failed to parse model_catalog_json path `C:\Users\zhousicheng\AppData\Local\Temp\shape-blind-trial-9spunbig\codex-home\model-catalog.json` as JSON: missing field `slug` at line 1 column 108

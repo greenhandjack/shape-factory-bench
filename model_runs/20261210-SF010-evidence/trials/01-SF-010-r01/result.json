@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "agent": "codex-cli 0.146.0",
+  "model": "gpt-6.1-sol",
+  "thinking": "high",
+  "protocol": "evidence",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 230,
+    "devices": 72,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.4348,
+    "first_good": 17,
+    "changed_cells": 3
+  },
+  "actions": 13,
+  "wall_seconds": 99.4,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 13,
+  "usage": [
+    {
+      "input_tokens": 207393,
+      "cached_input_tokens": 184325,
+      "cache_write_input_tokens": 23040,
+      "output_tokens": 2505,
+      "reasoning_output_tokens": 1386
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "维修结论：共有两个质量故障和一个产能瓶颈。交接时 tick221 最近一件虽与订单相符，但现场累计 GOOD35、WRONG98；原布局冷试车三窗合格[10,10,10]、错品[30,30,30]，说明末件合格不能代表整批。\n1. (0,11)朝东 white_fast 错色：在(2,10)观察到待叠为L3的中间品，左上、右下应黄却为白。仅将其换为 yellow_fast、出口仍E，试车末件L3恢复正确，L1/L2仍错，三窗仍各10合格、30错品，证明错色不是唯一原因。\n2. (5,8)朝西 turn 多余：它位于(6,8)两层堆叠之后、(2,8)添加顶层之前，把下路L1、L2都顺时针转90°，不影响稍后叠上的L3。保留上述颜色修复，再将其换为 belt W，三窗变为合格[40,40,40]、错品[0,0,0]，消除了方向故障，但产量仍不足。\n3. (6,1)朝南普通 cyan 是上路L2供料瓶颈，6拍加工限制该路每60拍约10件；它解释产能不足，不解释错色或错向。仅再升级为 cyan_fast S（2拍），三窗合格提高至[60,60,60]，错品仍[0,0,0]。\n最终完整冷试车：空载预热40拍，随后连续三个60拍窗口分别合格60/60/60、错品0/0/0，PASS；计分末件三层均与订单一致。最终EDITED=3/4，总造价230/232，满足全部交付约束。",
+  "trial": "01-SF-010-r01",
+  "repeat": 1
+}

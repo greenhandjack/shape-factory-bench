@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "kind": "audit",
+  "created_at": "2026-12-10T09:17:23.476092+00:00",
+  "ok": true,
+  "checked": 2,
+  "valid": 2,
+  "rows": [
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\09-SF-009-r01",
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "protocol": "baseline",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+      "thinking": "high",
+      "submitted": false,
+      "automatic_passed": false,
+      "completion": "incomplete",
+      "diagnosis": null,
+      "score": null,
+      "actions": 74,
+      "verified_frames": 74,
+      "byte_identical_frames": 74,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": true,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 129,
+          "devices": 68,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 128,
+          "devices": 67,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 124,
+          "devices": 63,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": []
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-010",
+      "lesson": "shift-change",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\10-SF-010-r01",
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "protocol": "baseline",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+      "thinking": "high",
+      "submitted": true,
+      "automatic_passed": true,
+      "completion": "diagnosis_pending_review",
+      "diagnosis": "故障与修复：1）底部支路 (0,11) 误用 WHITE+（快速白漆），使下线成品的 L3 持续出现白色而非订单黄色；改为 YELLOW+（快速黄漆）后颜色匹配。2）下线回流段 (5,8) 误用 CW 转向，令进入第二台 stack 前的 L1/L2 整体多转 90°，造成三层件的层向错误；改为同向下行 belt（W）后错品消失。3）上线中列 (6,1) 的原 CYAN 为 6 拍慢漆，是产量瓶颈；改为同向 CYAN+ 快漆后由 2 拍加工。隔离试车中，仅上线每窗 10 件且无错品，说明慢漆限制产量；下部单独试车则复现上述颜色/朝向错品，修复下部两处后下部也无错品。\n\n最终冷机试车通过：预热 40 拍后三个 60 拍计分窗口均为 Good 60 / Wrong 0，末件三层均与 ORDER 一致。最终造价 230/232，布局差异 3/4 格。",
+      "score": {
+        "passed": true,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 230,
+        "devices": 72,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 0.4348,
+        "first_good": 17,
+        "changed_cells": 3
+      },
+      "actions": 40,
+      "verified_frames": 40,
+      "byte_identical_frames": 40,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": true,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 225,
+          "devices": 72,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0741,
+          "first_good": 17,
+          "changed_cells": 0
+        },
+        {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 224,
+          "devices": 71,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0744,
+          "first_good": 17,
+          "changed_cells": 1
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            30,
+            30,
+            30
+          ],
+          "cost": 224,
+          "devices": 71,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null,
+          "changed_cells": 1
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 218,
+          "devices": 71,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null,
+          "changed_cells": 2
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 217,
+          "devices": 71,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null,
+          "changed_cells": 3
+        },
+        {
+          "passed": false,
+          "correct": [
+            10,
+            10,
+            10
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 217,
+          "devices": 71,
+          "good_per_100_ticks": 16.667,
+          "good_per_100_ticks_per_cost": 0.0768,
+          "first_good": 27,
+          "changed_cells": 3
+        },
+        {
+          "passed": true,
+          "correct": [
+            60,
+            60,
+            60
+          ],
+          "wrong": [
+            0,
+            0,
+            0
+          ],
+          "cost": 230,
+          "devices": 72,
+          "good_per_100_ticks": 100.0,
+          "good_per_100_ticks_per_cost": 0.4348,
+          "first_good": 17,
+          "changed_cells": 3
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": []
+    }
+  ],
+  "groups": [
+    {
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "thinking": "high",
+      "protocol": "baseline",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+      "valid_trials": 2,
+      "invalid_evidence": 0,
+      "covered_task_ids": [
+        "SF-009",
+        "SF-010"
+      ],
+      "missing_task_ids": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-006",
+        "SF-007",
+        "SF-008",
+        "SF-011",
+        "SF-012",
+        "SF-013"
+      ],
+      "automatic_passes": 1,
+      "completion_counts": {
+        "incomplete": 1,
+        "diagnosis_pending_review": 1
+      }
+    }
+  ]
+}

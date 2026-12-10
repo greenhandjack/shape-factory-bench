@@ -1,0 +1,91 @@
+{
+  "changes": [
+    {
+      "path": "benchmark.py",
+      "kind": "added"
+    },
+    {
+      "path": "bridge.py",
+      "kind": "modified"
+    },
+    {
+      "path": "compare_protocols.py",
+      "kind": "added"
+    },
+    {
+      "path": "engine.py",
+      "kind": "modified"
+    },
+    {
+      "path": "EVALUATION.md",
+      "kind": "added"
+    },
+    {
+      "path": "EXPERIMENTS.md",
+      "kind": "added"
+    },
+    {
+      "path": "mcode_factory_mcp.py",
+      "kind": "modified"
+    },
+    {
+      "path": "model_benchmark.py",
+      "kind": "added"
+    },
+    {
+      "path": "README.md",
+      "kind": "modified"
+    },
+    {
+      "path": "render.py",
+      "kind": "modified"
+    },
+    {
+      "path": "render_benchmark.py",
+      "kind": "added"
+    },
+    {
+      "path": "repairs/shift-change/verify.py",
+      "kind": "modified"
+    },
+    {
+      "path": "review_packet.py",
+      "kind": "added"
+    },
+    {
+      "path": "run_store.py",
+      "kind": "added"
+    },
+    {
+      "path": "session.py",
+      "kind": "modified"
+    },
+    {
+      "path": "test_model_benchmark.py",
+      "kind": "added"
+    },
+    {
+      "path": "test_reliability.py",
+      "kind": "added"
+    }
+  ],
+  "sha256": {
+    "benchmark.py": "5f4dcff580ebfec32a081fad180e6f1ea7fca2117f8e7e5c46fc86d4bc66b288",
+    "bridge.py": "7d167be9fe5e289961913005fa1bb1475fb4718c4f5ca496446aebc1e55cf706",
+    "compare_protocols.py": "e0dc7f425c0fc1727d34122bb1500fcb05cba41ee5b589322e5f78e2abffd545",
+    "engine.py": "b5865c437630e3d6a46a47b350811cc12b3001afe8e9446ff1419064c220ea4c",
+    "EVALUATION.md": "8d6640ae9575f209be05865be5f4112037e29f561ae8de51b70d87f9cfa8d831",
+    "EXPERIMENTS.md": "cfb8361b0b4b6a57385643ee1f8415baff597df47479b172c786077c141a6cbd",
+    "mcode_factory_mcp.py": "d999e3cd9ceb063931135e230f9a1136bf538f7c04e6c6e50d462177e49632cf",
+    "model_benchmark.py": "5aaec6dc14d955a448b62b764370fbe4b594448c91f7ea0bcceebef373549ce9",
+    "README.md": "fd190c9609fa806eefdee0566ae594c65b5e5a2e204ef5926773cb3c50aa7237",
+    "render.py": "0fa41c97028cfd6a9371477c1f79c505949160fb642669443fafd86d04e9ea70",
+    "render_benchmark.py": "f9f85fee96b0c8e9f1fa7cddef511bbf7729ed23a4c06db7f45f104616b197d8",
+    "repairs/shift-change/verify.py": "553567ddb704ccfcf96d38eae18d2ad55af012a0933653393feb1d72f67a89ec",
+    "review_packet.py": "0cc04f1eaf49cd5f6ad8d459dccd3ef713c455a920744118618e90c8d7627185",
+    "run_store.py": "64dc5406ab6b0e4469adb300539ec9e2a0d8135b52f20e24b53a6bdd9a13e2d5",
+    "session.py": "a3e63b67a58a54689ceb9d93e44dd137c221368b1fcfb24a4652b2fbebeff59f",
+    "test_model_benchmark.py": "b8eb4e9b5a8905da21cd6b73ac855faa3b97f82401fd9e97e3ea7dac3a1a2492",
+    "test_reliability.py": "f725f961b9ef70834459c7d9874dc418d871ad860cd3b4f3db29a443dc72e7b5"
+  }
+}

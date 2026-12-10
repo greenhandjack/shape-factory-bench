@@ -1,0 +1,102 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-baseline-v2\\trials\\01-SF-010-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "gpt-6.1-sol",
+  "thinking": "high",
+  "submitted": false,
+  "automatic_passed": false,
+  "completion": "incomplete",
+  "diagnosis": null,
+  "score": null,
+  "actions": 11,
+  "verified_frames": 11,
+  "byte_identical_frames": 11,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": false,
+  "tests": [
+    {
+      "passed": false,
+      "correct": [
+        10,
+        10,
+        10
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 225,
+      "devices": 72,
+      "good_per_100_ticks": 16.667,
+      "good_per_100_ticks_per_cost": 0.0741,
+      "first_good": 17,
+      "changed_cells": 0
+    },
+    {
+      "passed": false,
+      "correct": [
+        10,
+        10,
+        10
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 225,
+      "devices": 72,
+      "good_per_100_ticks": 16.667,
+      "good_per_100_ticks_per_cost": 0.0741,
+      "first_good": 17,
+      "changed_cells": 1
+    },
+    {
+      "passed": false,
+      "correct": [
+        40,
+        40,
+        40
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 224,
+      "devices": 72,
+      "good_per_100_ticks": 66.667,
+      "good_per_100_ticks_per_cost": 0.2976,
+      "first_good": 17,
+      "changed_cells": 2
+    },
+    {
+      "passed": true,
+      "correct": [
+        60,
+        60,
+        60
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 230,
+      "devices": 72,
+      "good_per_100_ticks": 100.0,
+      "good_per_100_ticks_per_cost": 0.4348,
+      "first_good": 17,
+      "changed_cells": 3
+    }
+  ],
+  "rejected_actions": 0,
+  "warnings": []
+}

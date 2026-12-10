@@ -1,0 +1,12 @@
+{
+  "active": {
+    "trial": "02-SF-010-r02",
+    "lesson": "shift-change",
+    "repeat": 2
+  },
+  "completed": [
+    "01-SF-010-r01"
+  ],
+  "status": "interrupted_environment_repair",
+  "interruption_reason": "Windows CP936 input corrupts UTF-8 Chinese diagnosis; serialization failed after PNG creation. Process tree stopped to repair the interface. Existing evidence preserved; no submission synthesized."
+}

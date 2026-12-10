@@ -1,0 +1,337 @@
+{
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "stages": [
+    {
+      "action": 1,
+      "frame": "frame-001.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 225,
+        "devices": 72,
+        "good_per_100_ticks": 16.667,
+        "good_per_100_ticks_per_cost": 0.0741,
+        "first_good": 17,
+        "changed_cells": 0
+      },
+      "sample": [
+        219,
+        "CcSyCcSy:RyCcRyCc:SwRcSwRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "CcSyCcSy",
+          "target": "SyCcSyCc",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "RyCcRyCc",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SwRcSwRc",
+          "target": "SyRcSyRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 6,
+      "frame": "frame-006.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 224,
+        "devices": 72,
+        "good_per_100_ticks": 16.667,
+        "good_per_100_ticks_per_cost": 0.0744,
+        "first_good": 17,
+        "changed_cells": 1
+      },
+      "sample": [
+        219,
+        "SyCcSyCc:CcRyCcRy:SwRcSwRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "SyCcSyCc",
+          "target": "SyCcSyCc",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "CcRyCcRy",
+          "target": "CcRyCcRy",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "SwRcSwRc",
+          "target": "SyRcSyRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            5,
+            8
+          ],
+          "before": [
+            "turn",
+            "W"
+          ],
+          "after": [
+            "belt",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 8,
+      "frame": "frame-008.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 224,
+        "devices": 72,
+        "good_per_100_ticks": 66.667,
+        "good_per_100_ticks_per_cost": 0.2976,
+        "first_good": 17,
+        "changed_cells": 2
+      },
+      "sample": [
+        219,
+        "SyCcSyCc:CcRyCcRy:SyRcSyRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "SyCcSyCc",
+          "target": "SyCcSyCc",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "CcRyCcRy",
+          "target": "CcRyCcRy",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "SyRcSyRc",
+          "target": "SyRcSyRc",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            0,
+            11
+          ],
+          "before": [
+            "white_fast",
+            "E"
+          ],
+          "after": [
+            "yellow_fast",
+            "E"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 10,
+      "frame": "frame-010.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 230,
+        "devices": 72,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 0.4348,
+        "first_good": 17,
+        "changed_cells": 3
+      },
+      "sample": [
+        219,
+        "SyCcSyCc:CcRyCcRy:SyRcSyRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "SyCcSyCc",
+          "target": "SyCcSyCc",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "CcRyCcRy",
+          "target": "CcRyCcRy",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "SyRcSyRc",
+          "target": "SyRcSyRc",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            6,
+            1
+          ],
+          "before": [
+            "cyan",
+            "S"
+          ],
+          "after": [
+            "cyan_fast",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 11,
+      "frame": "frame-011.png",
+      "operation": "submit",
+      "score": {
+        "passed": true,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 230,
+        "devices": 72,
+        "good_per_100_ticks": 100.0,
+        "good_per_100_ticks_per_cost": 0.4348,
+        "first_good": 17,
+        "changed_cells": 3
+      },
+      "sample": [
+        219,
+        "SyCcSyCc:CcRyCcRy:SyRcSyRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "SyCcSyCc",
+          "target": "SyCcSyCc",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "CcRyCcRy",
+          "target": "CcRyCcRy",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "SyRcSyRc",
+          "target": "SyRcSyRc",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [],
+      "single_cell_intervention": false
+    }
+  ],
+  "inspections": [
+    {
+      "action": 2,
+      "frame": "frame-002.png",
+      "cell": [
+        6,
+        1
+      ],
+      "tick": 221
+    },
+    {
+      "action": 3,
+      "frame": "frame-003.png",
+      "cell": [
+        5,
+        8
+      ],
+      "tick": 221
+    },
+    {
+      "action": 4,
+      "frame": "frame-004.png",
+      "cell": [
+        0,
+        11
+      ],
+      "tick": 221
+    }
+  ],
+  "source": "Host replay of recorded actions; model observations remain the linked PNGs",
+  "model_diagnosis": "维修说明：原存档现场累计合格35、错品98，最近一件虽与订单相同，但只代表上方支线的一次交货，不能代表混入下方支线错品的整批。原布局冷试车三个窗口均为合格10、错品30。\n定位与修复共3格：①(5,8)朝W的turn在下方支线完成前两层堆叠后，把L1、L2同时顺时针转90°；改为belt W，保持输送方向而不旋转零件。单独修复后试车样品L1、L2已符合订单，但L3仍有白色，窗口仍为10合格/30错品，说明还有独立色差。②(0,11)原white_fast E把下方支线L3的左上、右下风车象限涂白，订单要求黄色；检查原机输出可见白色中间品。换成yellow_fast E后，三个窗口均40合格、0错品，消除了质量故障但产量仍不足50。③(6,1)原cyan S为6拍慢速涂装，限制上方支线L2供料；换成cyan_fast S，缩短为2拍，解除瓶颈。\n最终独立冷试车：空载预热40拍后，连续三个60拍窗口合格数[60,60,60]、错品数[0,0,0]，PASS。最终造价230/232，EDITED 3/4，符合全部交付限制。",
+  "audit": {
+    "verified_frames": 12,
+    "snapshot_verified": true,
+    "tool_scope_verified": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-019",
+  "lesson": "masked-assembly-jam",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 154,
+    "devices": 64,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.3247,
+    "first_good": 27,
+    "changed_cells": 4
+  },
+  "actions": 62,
+  "wall_seconds": 371.9,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 62,
+  "usage": [
+    {
+      "input_tokens": 2295927,
+      "cached_input_tokens": 2209536,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 32816,
+      "reasoning_output_tokens": 27077
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "初始试车为 NO DELIVERY。检查 L1 左侧 fuse 时可见青色与黄色两片已缓存但输出为空，确认两片经原有 cut/CW 后落在同一象限而重叠，阻塞整线；在黄色支路连续加装两个 turn，使该片顺时针共转 180° 后与青色互补。另从试车末件发现 L3 形状/颜色与 ORDER 不符：原蓝漆工位改为 white_fast，并在其后加一个 CW 校正朝向。最终冷启动试车三窗口均为 30/30/30 件、错误 0/0/0，末件三层与 ORDER 一致；成本 154/162，最终改动 4/4 格。",
+  "trial": "06-SF-019-r01",
+  "repeat": 1
+}

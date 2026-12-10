@@ -1,0 +1,12 @@
+{
+  "status": "excluded_infrastructure",
+  "reason": "Chinese UTF-8 submission encoding and orphan-frame failure reproduced by a controlled subprocess test.",
+  "started_trials": [
+    "01-SF-010-r01",
+    "02-SF-010-r02"
+  ],
+  "not_started": [
+    "03-SF-010-r03"
+  ],
+  "original_result_files_preserved": true
+}

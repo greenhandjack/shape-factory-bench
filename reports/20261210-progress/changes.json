@@ -1,0 +1,19 @@
+{
+  "modified": [
+    "bridge.py",
+    "engine.py",
+    "mcode_factory_mcp.py",
+    "README.md",
+    "render.py",
+    "repairs/shift-change/verify.py",
+    "session.py"
+  ],
+  "added": [
+    "benchmark.py",
+    "EVALUATION.md",
+    "render_benchmark.py",
+    "run_store.py",
+    "test_reliability.py"
+  ],
+  "baseline": "Downloaded original ZIP; original evidence remains unchanged"
+}

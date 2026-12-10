@@ -1,0 +1,3078 @@
+{
+  "task_id": "SF-016",
+  "lesson": "diagonal-lattice",
+  "stages": [
+    {
+      "action": 24,
+      "frame": "frame-024.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 137,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      },
+      "sample": null,
+      "layer_comparison": [],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            3
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            4
+          ],
+          "before": null,
+          "after": [
+            "cyan_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            5
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            2,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            4,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            1
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            1
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            2
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            2
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            3
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            5
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            5
+          ],
+          "before": null,
+          "after": [
+            "yellow_fast",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            1
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            5
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            10,
+            1
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            10,
+            2
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            10,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            10,
+            9
+          ],
+          "before": null,
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            11,
+            2
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            11,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            12,
+            2
+          ],
+          "before": null,
+          "after": [
+            "red_fast",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            12,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            1
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            2
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            1
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            2
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            10
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            11
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            1
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            2
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            4
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            5
+          ],
+          "before": null,
+          "after": [
+            "fuse",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            9
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            10
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            11
+          ],
+          "before": null,
+          "after": [
+            "stack",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            1
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            3
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            4
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "W"
+          ]
+        },
+        {
+          "cell": [
+            17,
+            1
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            17,
+            2
+          ],
+          "before": null,
+          "after": [
+            "white_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            17,
+            3
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 38,
+      "frame": "frame-038.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 138,
+        "devices": 64,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3623,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            16,
+            4
+          ],
+          "before": [
+            "belt",
+            "W"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            5
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 40,
+      "frame": "frame-040.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 137,
+        "devices": 63,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.365,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            15,
+            4
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "fuse",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            5
+          ],
+          "before": [
+            "fuse",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            4
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "W"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            5
+          ],
+          "before": [
+            "belt",
+            "W"
+          ],
+          "after": null
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 42,
+      "frame": "frame-042.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 136,
+        "devices": 62,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3676,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            10,
+            8
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            10,
+            9
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 44,
+      "frame": "frame-044.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 135,
+        "devices": 61,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3704,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            5,
+            1
+          ],
+          "before": [
+            "cut",
+            "E"
+          ],
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            2
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            3
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            4
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            5
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "before": null,
+          "after": [
+            "yellow_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            1
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            6,
+            2
+          ],
+          "before": [
+            "cut",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            6,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            2
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            3
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            4
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            5
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            5
+          ],
+          "before": [
+            "yellow_fast",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            8,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            5
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            6
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            7
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            9
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 46,
+      "frame": "frame-046.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 134,
+        "devices": 60,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3731,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            8
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            2,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            2,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            3,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            3,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            4,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            4,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            7
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            8,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            8
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            9
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 48,
+      "frame": "frame-048.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 133,
+        "devices": 59,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3759,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            7
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            8,
+            8
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 51,
+      "frame": "frame-051.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 132,
+        "devices": 58,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      },
+      "sample": null,
+      "layer_comparison": [],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            7
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            2,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            2,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            3,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            3,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            4,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            4,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "before": [
+            "yellow_fast",
+            "S"
+          ],
+          "after": [
+            "yellow_fast",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            8
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            8,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            8,
+            8
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 53,
+      "frame": "frame-053.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 132,
+        "devices": 58,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3788,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            7,
+            6
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 55,
+      "frame": "frame-055.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 131,
+        "devices": 57,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3817,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            13,
+            2
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            3
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            0
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            1
+          ],
+          "before": [
+            "turn",
+            "E"
+          ],
+          "after": [
+            "turn",
+            "N"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            2
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            14,
+            3
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            4
+          ],
+          "before": null,
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            0
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            1
+          ],
+          "before": [
+            "turn",
+            "E"
+          ],
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            2
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "white_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "W"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            4
+          ],
+          "before": [
+            "fuse",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            16,
+            1
+          ],
+          "before": [
+            "turn",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            16,
+            3
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            16,
+            4
+          ],
+          "before": [
+            "belt",
+            "W"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            17,
+            1
+          ],
+          "before": [
+            "cut",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            17,
+            2
+          ],
+          "before": [
+            "white_fast",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            17,
+            3
+          ],
+          "before": [
+            "belt",
+            "W"
+          ],
+          "after": null
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 57,
+      "frame": "frame-057.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 129,
+        "devices": 55,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null
+      },
+      "sample": null,
+      "layer_comparison": [],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            6
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            2,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            2,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            3,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            3,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            4,
+            6
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            4,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            1
+          ],
+          "before": [
+            "cut",
+            "S"
+          ],
+          "after": [
+            "cut",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            2
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            3
+          ],
+          "before": [
+            "cut",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            4
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            5
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            5,
+            6
+          ],
+          "before": [
+            "yellow_fast",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            5,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            6,
+            1
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            2
+          ],
+          "before": null,
+          "after": [
+            "cut",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            3
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            4
+          ],
+          "before": null,
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            5
+          ],
+          "before": null,
+          "after": [
+            "yellow_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            6
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            6,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            7,
+            7
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            7
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            8
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            9,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            10,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            10,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            11,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            11,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            12,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            12,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            13,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            9
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            14,
+            7
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            8
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 66,
+      "frame": "frame-066.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 129,
+        "devices": 55,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3876,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            14,
+            7
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 68,
+      "frame": "frame-068.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 128,
+        "devices": 54,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3906,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            13,
+            3
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            4
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            14,
+            2
+          ],
+          "before": null,
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            3
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "fuse",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            14,
+            4
+          ],
+          "before": [
+            "fuse",
+            "E"
+          ],
+          "after": null
+        },
+        {
+          "cell": [
+            15,
+            2
+          ],
+          "before": [
+            "white_fast",
+            "S"
+          ],
+          "after": [
+            "white_fast",
+            "W"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "belt",
+            "W"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 69,
+      "frame": "frame-069.png",
+      "operation": "submit",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 128,
+        "devices": 54,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.3906,
+        "first_good": 27
+      },
+      "sample": [
+        219,
+        "Cc--Ry--:--Sr--Cw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "Cc--Ry--",
+          "target": "Cc--Ry--",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "--Sr--Cw",
+          "target": "--Sr--Cw",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [],
+      "single_cell_intervention": false
+    }
+  ],
+  "inspections": [
+    {
+      "action": 1,
+      "frame": "frame-001.png",
+      "cell": [
+        16,
+        11
+      ],
+      "tick": 0
+    },
+    {
+      "action": 2,
+      "frame": "frame-002.png",
+      "cell": [
+        1,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 3,
+      "frame": "frame-003.png",
+      "cell": [
+        9,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 4,
+      "frame": "frame-004.png",
+      "cell": [
+        13,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 18,
+      "frame": "frame-018.png",
+      "cell": [
+        8,
+        6
+      ],
+      "tick": 0
+    },
+    {
+      "action": 19,
+      "frame": "frame-019.png",
+      "cell": [
+        3,
+        5
+      ],
+      "tick": 0
+    },
+    {
+      "action": 26,
+      "frame": "frame-026.png",
+      "cell": [
+        10,
+        9
+      ],
+      "tick": 20
+    },
+    {
+      "action": 28,
+      "frame": "frame-028.png",
+      "cell": [
+        15,
+        11
+      ],
+      "tick": 40
+    },
+    {
+      "action": 29,
+      "frame": "frame-029.png",
+      "cell": [
+        15,
+        5
+      ],
+      "tick": 40
+    },
+    {
+      "action": 30,
+      "frame": "frame-030.png",
+      "cell": [
+        17,
+        2
+      ],
+      "tick": 40
+    },
+    {
+      "action": 32,
+      "frame": "frame-032.png",
+      "cell": [
+        15,
+        5
+      ],
+      "tick": 50
+    },
+    {
+      "action": 33,
+      "frame": "frame-033.png",
+      "cell": [
+        17,
+        2
+      ],
+      "tick": 50
+    },
+    {
+      "action": 34,
+      "frame": "frame-034.png",
+      "cell": [
+        17,
+        3
+      ],
+      "tick": 50
+    },
+    {
+      "action": 35,
+      "frame": "frame-035.png",
+      "cell": [
+        16,
+        3
+      ],
+      "tick": 50
+    },
+    {
+      "action": 36,
+      "frame": "frame-036.png",
+      "cell": [
+        16,
+        4
+      ],
+      "tick": 50
+    },
+    {
+      "action": 59,
+      "frame": "frame-059.png",
+      "cell": [
+        6,
+        6
+      ],
+      "tick": 20
+    },
+    {
+      "action": 60,
+      "frame": "frame-060.png",
+      "cell": [
+        7,
+        7
+      ],
+      "tick": 20
+    },
+    {
+      "action": 62,
+      "frame": "frame-062.png",
+      "cell": [
+        15,
+        11
+      ],
+      "tick": 100
+    },
+    {
+      "action": 63,
+      "frame": "frame-063.png",
+      "cell": [
+        14,
+        11
+      ],
+      "tick": 100
+    },
+    {
+      "action": 64,
+      "frame": "frame-064.png",
+      "cell": [
+        14,
+        10
+      ],
+      "tick": 100
+    }
+  ],
+  "source": "Host replay of recorded actions; model observations remain the linked PNGs"
+}

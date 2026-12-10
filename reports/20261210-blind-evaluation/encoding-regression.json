@@ -1,0 +1,31 @@
+{
+  "before": {
+    "source": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-SF010-baseline-v2\\runner-snapshot",
+    "exit": 0,
+    "errors": [
+      {
+        "code": -32602,
+        "message": "Invalid params"
+      }
+    ],
+    "receipts": [
+      "OK",
+      null
+    ],
+    "recorded_actions": 1,
+    "png_files": 2,
+    "exact_chinese": false
+  },
+  "after": {
+    "source": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main",
+    "exit": 0,
+    "errors": [],
+    "receipts": [
+      "OK",
+      "OK"
+    ],
+    "recorded_actions": 2,
+    "png_files": 2,
+    "exact_chinese": true
+  }
+}

@@ -1,0 +1,342 @@
+{
+  "schema_version": 1,
+  "kind": "audit",
+  "created_at": "2026-12-10T08:58:20.615896+00:00",
+  "ok": true,
+  "checked": 2,
+  "valid": 2,
+  "rows": [
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-full-baseline-v2\\trials\\09-SF-009-r01",
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "protocol": "baseline",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+      "thinking": "high",
+      "submitted": false,
+      "automatic_passed": false,
+      "completion": "incomplete",
+      "diagnosis": null,
+      "score": null,
+      "actions": 74,
+      "verified_frames": 74,
+      "byte_identical_frames": 74,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": true,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 129,
+          "devices": 68,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 128,
+          "devices": 67,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 124,
+          "devices": 63,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      ],
+      "rejected_actions": 0,
+      "warnings": []
+    },
+    {
+      "ok": true,
+      "kind": "trajectory_audit",
+      "task_id": "SF-009",
+      "lesson": "shapez-24",
+      "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-SF009-layered\\trials\\01-SF-009-r01",
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "protocol": "layered",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "c8a9a9fb1831a23e803236620cfad7b2f77a08b92f1492e5271faf9d56645918",
+      "thinking": "high",
+      "submitted": false,
+      "automatic_passed": false,
+      "completion": "incomplete",
+      "diagnosis": null,
+      "score": null,
+      "actions": 60,
+      "verified_frames": 60,
+      "byte_identical_frames": 60,
+      "font_mode": "Pillow fallback",
+      "snapshot_verified": true,
+      "tool_scope_verified": true,
+      "first_edit_passed": false,
+      "tests": [
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 89,
+          "devices": 50,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 91,
+          "devices": 50,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 92,
+          "devices": 51,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 98,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 99,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 100,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 101,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 98,
+          "devices": 55,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        },
+        {
+          "passed": false,
+          "correct": [
+            0,
+            0,
+            0
+          ],
+          "wrong": [
+            10,
+            10,
+            10
+          ],
+          "cost": 114,
+          "devices": 59,
+          "good_per_100_ticks": 0.0,
+          "good_per_100_ticks_per_cost": 0.0,
+          "first_good": null
+        }
+      ],
+      "rejected_actions": 13,
+      "warnings": []
+    }
+  ],
+  "groups": [
+    {
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "thinking": "high",
+      "protocol": "baseline",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "4479f6d6d47a3959d08f6ec09d957163727fd59739f73b9110c8b1fce5a34318",
+      "valid_trials": 1,
+      "invalid_evidence": 0,
+      "covered_task_ids": [
+        "SF-009"
+      ],
+      "missing_task_ids": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-006",
+        "SF-007",
+        "SF-008",
+        "SF-010"
+      ],
+      "automatic_passes": 0,
+      "completion_counts": {
+        "incomplete": 1
+      }
+    },
+    {
+      "agent": "codex-cli 0.146.0",
+      "model": "deepseek-v4.1-flash",
+      "thinking": "high",
+      "protocol": "layered",
+      "provider": "leihuo",
+      "evaluation_fingerprint": "c8a9a9fb1831a23e803236620cfad7b2f77a08b92f1492e5271faf9d56645918",
+      "valid_trials": 1,
+      "invalid_evidence": 0,
+      "covered_task_ids": [
+        "SF-009"
+      ],
+      "missing_task_ids": [
+        "SF-001",
+        "SF-002",
+        "SF-003",
+        "SF-004",
+        "SF-005",
+        "SF-006",
+        "SF-007",
+        "SF-008",
+        "SF-010"
+      ],
+      "automatic_passes": 0,
+      "completion_counts": {
+        "incomplete": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "task_id": "SF-014",
+  "lesson": "crossed-four-storey",
+  "stages": [
+    {
+      "action": 12,
+      "frame": "frame-012.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 0,
+        "devices": 0,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0,
+        "first_good": null
+      },
+      "sample": null,
+      "layer_comparison": [],
+      "changes_since_previous_test": [],
+      "single_cell_intervention": false
+    }
+  ],
+  "inspections": [
+    {
+      "action": 1,
+      "frame": "frame-001.png",
+      "cell": [
+        15,
+        11
+      ],
+      "tick": 0
+    },
+    {
+      "action": 2,
+      "frame": "frame-002.png",
+      "cell": [
+        1,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 3,
+      "frame": "frame-003.png",
+      "cell": [
+        4,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 4,
+      "frame": "frame-004.png",
+      "cell": [
+        5,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 5,
+      "frame": "frame-005.png",
+      "cell": [
+        9,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 6,
+      "frame": "frame-006.png",
+      "cell": [
+        13,
+        0
+      ],
+      "tick": 0
+    },
+    {
+      "action": 7,
+      "frame": "frame-007.png",
+      "cell": [
+        2,
+        2
+      ],
+      "tick": 0
+    },
+    {
+      "action": 8,
+      "frame": "frame-008.png",
+      "cell": [
+        3,
+        2
+      ],
+      "tick": 0
+    },
+    {
+      "action": 9,
+      "frame": "frame-009.png",
+      "cell": [
+        7,
+        2
+      ],
+      "tick": 0
+    },
+    {
+      "action": 10,
+      "frame": "frame-010.png",
+      "cell": [
+        11,
+        2
+      ],
+      "tick": 0
+    },
+    {
+      "action": 11,
+      "frame": "frame-011.png",
+      "cell": [
+        15,
+        2
+      ],
+      "tick": 0
+    }
+  ],
+  "source": "Host replay of recorded actions; model observations remain the linked PNGs"
+}

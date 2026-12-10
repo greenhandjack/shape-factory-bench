@@ -1,0 +1,142 @@
+{
+  "ok": true,
+  "kind": "trajectory_audit",
+  "task_id": "SF-019",
+  "lesson": "masked-assembly-jam",
+  "path": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main\\shape-factory-bench-main\\model_runs\\20261210-DS41-challenge-batch2\\trials\\06-SF-019-r01",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "protocol": "baseline",
+  "provider": "leihuo",
+  "evaluation_fingerprint": "2874deb4659d8ac35fb6c0a34614b64472ae3f0f58afeb6194942013d068cf90",
+  "thinking": "high",
+  "submitted": true,
+  "automatic_passed": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "初始试车为 NO DELIVERY。检查 L1 左侧 fuse 时可见青色与黄色两片已缓存但输出为空，确认两片经原有 cut/CW 后落在同一象限而重叠，阻塞整线；在黄色支路连续加装两个 turn，使该片顺时针共转 180° 后与青色互补。另从试车末件发现 L3 形状/颜色与 ORDER 不符：原蓝漆工位改为 white_fast，并在其后加一个 CW 校正朝向。最终冷启动试车三窗口均为 30/30/30 件、错误 0/0/0，末件三层与 ORDER 一致；成本 154/162，最终改动 4/4 格。",
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 154,
+    "devices": 64,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.3247,
+    "first_good": 27,
+    "changed_cells": 4
+  },
+  "actions": 62,
+  "verified_frames": 62,
+  "byte_identical_frames": 62,
+  "font_mode": "Pillow fallback",
+  "snapshot_verified": true,
+  "tool_scope_verified": true,
+  "first_edit_passed": false,
+  "tests": [
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 152,
+      "devices": 65,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 3
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 152,
+      "devices": 65,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 4
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 151,
+      "devices": 64,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 1
+    },
+    {
+      "passed": false,
+      "correct": [
+        0,
+        0,
+        0
+      ],
+      "wrong": [
+        30,
+        30,
+        30
+      ],
+      "cost": 153,
+      "devices": 64,
+      "good_per_100_ticks": 0.0,
+      "good_per_100_ticks_per_cost": 0.0,
+      "first_good": null,
+      "changed_cells": 3
+    },
+    {
+      "passed": true,
+      "correct": [
+        30,
+        30,
+        30
+      ],
+      "wrong": [
+        0,
+        0,
+        0
+      ],
+      "cost": 154,
+      "devices": 64,
+      "good_per_100_ticks": 50.0,
+      "good_per_100_ticks_per_cost": 0.3247,
+      "first_good": 27,
+      "changed_cells": 4
+    }
+  ],
+  "rejected_actions": 0,
+  "warnings": []
+}

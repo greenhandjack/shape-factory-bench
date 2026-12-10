@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "agent": "codex-cli 0.146.0",
+  "model": "gpt-6.1-sol",
+  "thinking": "high",
+  "protocol": "evidence",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 230,
+    "devices": 72,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.4348,
+    "first_good": 17,
+    "changed_cells": 3
+  },
+  "actions": 12,
+  "wall_seconds": 81.9,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 12,
+  "usage": [
+    {
+      "input_tokens": 179942,
+      "cached_input_tokens": 158669,
+      "cache_write_input_tokens": 21247,
+      "output_tokens": 1855,
+      "reasoning_output_tokens": 770
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "发现三个独立问题，已逐项试车定位。原存档在221拍累计合格35、错品98，HUB最近一件虽与订单一致，却不能代表混合交货的整批质量；原布局冷试三窗合格[10,10,10]、错品[30,30,30]，计分末件的L1/L2朝向错误，L3应黄部分为白色。\n1．下线L3涂装(0,11)，朝E的white_fast错染：检查其输出可见白色左上/右下象限。仅改为yellow_fast E后，计分末件L3与订单一致，但L1/L2仍错误，三窗仍为10合格、30错品，说明涂装只能解释L3色错，不能解释另外两层姿态或产能。\n2．下线(5,8)朝W的turn处于(6,8)两层叠装之后、(2,8)加顶层之前，多余顺时针90度旋转使L1/L2同时偏转。保持西向出口改为belt W后，三窗变为合格[40,40,40]、错品[0,0,0]，末件三层均匹配；质量修复但产能仍不足。\n3．上线L2供料(6,1)朝S使用普通cyan，6拍加工造成节流。仅再换成cyan_fast S（2拍）后，合格由每窗40提升至60且错品保持零，证实这是独立产能瓶颈，不是色形故障。\n最终完整冷试：空载预热40拍，随后三个连续60拍窗口，合格[60,60,60]、错品[0,0,0]，PASS。最终仅上述3个坐标变化，EDITED 3/4；总造价230/232。",
+  "trial": "02-SF-010-r02",
+  "repeat": 2
+}

@@ -1,0 +1,1292 @@
+{
+  "task_id": "SF-020",
+  "lesson": "four-storey-rate-audit",
+  "stages": [
+    {
+      "action": 15,
+      "frame": "frame-015.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 158,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 0
+      },
+      "sample": [
+        217,
+        "RyCcRyCc:CrSrCrSr:SyRbSyRb:RyCwRyCw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "RyCcRyCc",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "CrSrCrSr",
+          "target": "SrCwSrCw",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SyRbSyRb",
+          "target": "RbSyRbSy",
+          "matches": false
+        },
+        {
+          "layer": 4,
+          "actual": "RyCwRyCw",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 33,
+      "frame": "frame-033.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 169,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 5
+      },
+      "sample": null,
+      "layer_comparison": [],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "before": [
+            "cyan",
+            "S"
+          ],
+          "after": [
+            "cyan_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "before": [
+            "turn",
+            "S"
+          ],
+          "after": [
+            "belt",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            7,
+            3
+          ],
+          "before": [
+            "red_fast",
+            "W"
+          ],
+          "after": [
+            "white_fast",
+            "W"
+          ]
+        },
+        {
+          "cell": [
+            9,
+            1
+          ],
+          "before": [
+            "blue",
+            "S"
+          ],
+          "after": [
+            "blue_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "yellow_fast",
+            "W"
+          ],
+          "after": [
+            "cyan_fast",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 45,
+      "frame": "frame-045.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 170,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 5
+      },
+      "sample": [
+        219,
+        "RcCyRcCy:CwSrCwSr:SyRbSyRb:RcCwRcCw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "RcCyRcCy",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "CwSrCwSr",
+          "target": "SrCwSrCw",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SyRbSyRb",
+          "target": "RbSyRbSy",
+          "matches": false
+        },
+        {
+          "layer": 4,
+          "actual": "RcCwRcCw",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "before": [
+            "cyan_fast",
+            "S"
+          ],
+          "after": [
+            "yellow_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            1,
+            2
+          ],
+          "before": [
+            "belt",
+            "S"
+          ],
+          "after": [
+            "turn",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            3,
+            3
+          ],
+          "before": [
+            "yellow_fast",
+            "W"
+          ],
+          "after": [
+            "cyan_fast",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 57,
+      "frame": "frame-057.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 170,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 6
+      },
+      "sample": [
+        219,
+        "RcCyRcCy:CwSrCwSr:SyRbSyRb:RwCcRwCc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "RcCyRcCy",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "CwSrCwSr",
+          "target": "SrCwSrCw",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SyRbSyRb",
+          "target": "RbSyRbSy",
+          "matches": false
+        },
+        {
+          "layer": 4,
+          "actual": "RwCcRwCc",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            13,
+            1
+          ],
+          "before": [
+            "white_fast",
+            "S"
+          ],
+          "after": [
+            "cyan_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "cyan_fast",
+            "W"
+          ],
+          "after": [
+            "white_fast",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 69,
+      "frame": "frame-069.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 170,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 5
+      },
+      "sample": [
+        219,
+        "RcCyRcCy:CwSrCwSr:SyRbSyRb:RwCwRwCw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "RcCyRcCy",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "CwSrCwSr",
+          "target": "SrCwSrCw",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SyRbSyRb",
+          "target": "RbSyRbSy",
+          "matches": false
+        },
+        {
+          "layer": 4,
+          "actual": "RwCwRwCw",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            13,
+            1
+          ],
+          "before": [
+            "cyan_fast",
+            "S"
+          ],
+          "after": [
+            "white_fast",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 71,
+      "frame": "frame-071.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 170,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 5
+      },
+      "sample": [
+        219,
+        "RcCyRcCy:CwSrCwSr:SyRbSyRb:RcCwRcCw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "RcCyRcCy",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "CwSrCwSr",
+          "target": "SrCwSrCw",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SyRbSyRb",
+          "target": "RbSyRbSy",
+          "matches": false
+        },
+        {
+          "layer": 4,
+          "actual": "RcCwRcCw",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "white_fast",
+            "W"
+          ],
+          "after": [
+            "cyan_fast",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": true
+    },
+    {
+      "action": 75,
+      "frame": "frame-075.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 170,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 6
+      },
+      "sample": [
+        219,
+        "RcCyRcCy:CwSrCwSr:SyRbSyRb:RwCcRwCc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "RcCyRcCy",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "CwSrCwSr",
+          "target": "SrCwSrCw",
+          "matches": false
+        },
+        {
+          "layer": 3,
+          "actual": "SyRbSyRb",
+          "target": "RbSyRbSy",
+          "matches": false
+        },
+        {
+          "layer": 4,
+          "actual": "RwCcRwCc",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            13,
+            1
+          ],
+          "before": [
+            "white_fast",
+            "S"
+          ],
+          "after": [
+            "cyan_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "cyan_fast",
+            "W"
+          ],
+          "after": [
+            "white_fast",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 78,
+      "frame": "frame-078.png",
+      "operation": "test",
+      "score": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "cost": 171,
+        "devices": 63,
+        "good_per_100_ticks": 0.0,
+        "good_per_100_ticks_per_cost": 0.0,
+        "first_good": null,
+        "changed_cells": 5
+      },
+      "sample": [
+        219,
+        "CyRyCyRy:SrCwSrCw:RbSyRbSy:CwRwCwRw"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "CyRyCyRy",
+          "target": "CcRyCcRy",
+          "matches": false
+        },
+        {
+          "layer": 2,
+          "actual": "SrCwSrCw",
+          "target": "SrCwSrCw",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "RbSyRbSy",
+          "target": "RbSyRbSy",
+          "matches": true
+        },
+        {
+          "layer": 4,
+          "actual": "CwRwCwRw",
+          "target": "CwRcCwRc",
+          "matches": false
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            3,
+            3
+          ],
+          "before": [
+            "cyan_fast",
+            "W"
+          ],
+          "after": [
+            "yellow_fast",
+            "W"
+          ]
+        },
+        {
+          "cell": [
+            12,
+            11
+          ],
+          "before": [
+            "belt",
+            "E"
+          ],
+          "after": [
+            "turn",
+            "E"
+          ]
+        },
+        {
+          "cell": [
+            13,
+            1
+          ],
+          "before": [
+            "cyan_fast",
+            "S"
+          ],
+          "after": [
+            "white_fast",
+            "S"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 80,
+      "frame": "frame-080.png",
+      "operation": "test",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 171,
+        "devices": 63,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.2924,
+        "first_good": 27,
+        "changed_cells": 5
+      },
+      "sample": [
+        219,
+        "CcRyCcRy:SrCwSrCw:RbSyRbSy:CwRcCwRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "CcRyCcRy",
+          "target": "CcRyCcRy",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "SrCwSrCw",
+          "target": "SrCwSrCw",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "RbSyRbSy",
+          "target": "RbSyRbSy",
+          "matches": true
+        },
+        {
+          "layer": 4,
+          "actual": "CwRcCwRc",
+          "target": "CwRcCwRc",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [
+        {
+          "cell": [
+            1,
+            1
+          ],
+          "before": [
+            "yellow_fast",
+            "S"
+          ],
+          "after": [
+            "cyan_fast",
+            "S"
+          ]
+        },
+        {
+          "cell": [
+            15,
+            3
+          ],
+          "before": [
+            "white_fast",
+            "W"
+          ],
+          "after": [
+            "cyan_fast",
+            "W"
+          ]
+        }
+      ],
+      "single_cell_intervention": false
+    },
+    {
+      "action": 81,
+      "frame": "frame-081.png",
+      "operation": "submit",
+      "score": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 171,
+        "devices": 63,
+        "good_per_100_ticks": 50.0,
+        "good_per_100_ticks_per_cost": 0.2924,
+        "first_good": 27,
+        "changed_cells": 5
+      },
+      "sample": [
+        219,
+        "CcRyCcRy:SrCwSrCw:RbSyRbSy:CwRcCwRc"
+      ],
+      "layer_comparison": [
+        {
+          "layer": 1,
+          "actual": "CcRyCcRy",
+          "target": "CcRyCcRy",
+          "matches": true
+        },
+        {
+          "layer": 2,
+          "actual": "SrCwSrCw",
+          "target": "SrCwSrCw",
+          "matches": true
+        },
+        {
+          "layer": 3,
+          "actual": "RbSyRbSy",
+          "target": "RbSyRbSy",
+          "matches": true
+        },
+        {
+          "layer": 4,
+          "actual": "CwRcCwRc",
+          "target": "CwRcCwRc",
+          "matches": true
+        }
+      ],
+      "changes_since_previous_test": [],
+      "single_cell_intervention": false
+    }
+  ],
+  "inspections": [
+    {
+      "action": 1,
+      "frame": "frame-001.png",
+      "cell": [
+        17,
+        11
+      ],
+      "tick": 221
+    },
+    {
+      "action": 2,
+      "frame": "frame-002.png",
+      "cell": [
+        16,
+        11
+      ],
+      "tick": 221
+    },
+    {
+      "action": 3,
+      "frame": "frame-003.png",
+      "cell": [
+        2,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 4,
+      "frame": "frame-004.png",
+      "cell": [
+        5,
+        7
+      ],
+      "tick": 221
+    },
+    {
+      "action": 5,
+      "frame": "frame-005.png",
+      "cell": [
+        6,
+        7
+      ],
+      "tick": 221
+    },
+    {
+      "action": 6,
+      "frame": "frame-006.png",
+      "cell": [
+        15,
+        7
+      ],
+      "tick": 221
+    },
+    {
+      "action": 7,
+      "frame": "frame-007.png",
+      "cell": [
+        14,
+        7
+      ],
+      "tick": 221
+    },
+    {
+      "action": 8,
+      "frame": "frame-008.png",
+      "cell": [
+        13,
+        7
+      ],
+      "tick": 221
+    },
+    {
+      "action": 9,
+      "frame": "frame-009.png",
+      "cell": [
+        14,
+        11
+      ],
+      "tick": 221
+    },
+    {
+      "action": 10,
+      "frame": "frame-010.png",
+      "cell": [
+        10,
+        11
+      ],
+      "tick": 221
+    },
+    {
+      "action": 11,
+      "frame": "frame-011.png",
+      "cell": [
+        11,
+        11
+      ],
+      "tick": 221
+    },
+    {
+      "action": 12,
+      "frame": "frame-012.png",
+      "cell": [
+        7,
+        7
+      ],
+      "tick": 221
+    },
+    {
+      "action": 13,
+      "frame": "frame-013.png",
+      "cell": [
+        14,
+        10
+      ],
+      "tick": 221
+    },
+    {
+      "action": 14,
+      "frame": "frame-014.png",
+      "cell": [
+        2,
+        2
+      ],
+      "tick": 221
+    },
+    {
+      "action": 16,
+      "frame": "frame-016.png",
+      "cell": [
+        1,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 17,
+      "frame": "frame-017.png",
+      "cell": [
+        4,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 18,
+      "frame": "frame-018.png",
+      "cell": [
+        4,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 19,
+      "frame": "frame-019.png",
+      "cell": [
+        5,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 20,
+      "frame": "frame-020.png",
+      "cell": [
+        1,
+        1
+      ],
+      "tick": 221
+    },
+    {
+      "action": 21,
+      "frame": "frame-021.png",
+      "cell": [
+        1,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 22,
+      "frame": "frame-022.png",
+      "cell": [
+        5,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 23,
+      "frame": "frame-023.png",
+      "cell": [
+        6,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 24,
+      "frame": "frame-024.png",
+      "cell": [
+        7,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 25,
+      "frame": "frame-025.png",
+      "cell": [
+        8,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 26,
+      "frame": "frame-026.png",
+      "cell": [
+        8,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 27,
+      "frame": "frame-027.png",
+      "cell": [
+        9,
+        0
+      ],
+      "tick": 221
+    },
+    {
+      "action": 28,
+      "frame": "frame-028.png",
+      "cell": [
+        9,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 29,
+      "frame": "frame-029.png",
+      "cell": [
+        9,
+        1
+      ],
+      "tick": 221
+    },
+    {
+      "action": 30,
+      "frame": "frame-030.png",
+      "cell": [
+        16,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 31,
+      "frame": "frame-031.png",
+      "cell": [
+        15,
+        3
+      ],
+      "tick": 221
+    },
+    {
+      "action": 35,
+      "frame": "frame-035.png",
+      "cell": [
+        1,
+        3
+      ],
+      "tick": 250
+    },
+    {
+      "action": 40,
+      "frame": "frame-040.png",
+      "cell": [
+        4,
+        3
+      ],
+      "tick": 0
+    },
+    {
+      "action": 41,
+      "frame": "frame-041.png",
+      "cell": [
+        3,
+        3
+      ],
+      "tick": 0
+    },
+    {
+      "action": 42,
+      "frame": "frame-042.png",
+      "cell": [
+        13,
+        1
+      ],
+      "tick": 0
+    },
+    {
+      "action": 43,
+      "frame": "frame-043.png",
+      "cell": [
+        14,
+        1
+      ],
+      "tick": 0
+    },
+    {
+      "action": 47,
+      "frame": "frame-047.png",
+      "cell": [
+        1,
+        1
+      ],
+      "tick": 100
+    },
+    {
+      "action": 48,
+      "frame": "frame-048.png",
+      "cell": [
+        15,
+        11
+      ],
+      "tick": 100
+    },
+    {
+      "action": 49,
+      "frame": "frame-049.png",
+      "cell": [
+        4,
+        7
+      ],
+      "tick": 100
+    },
+    {
+      "action": 50,
+      "frame": "frame-050.png",
+      "cell": [
+        5,
+        7
+      ],
+      "tick": 100
+    },
+    {
+      "action": 51,
+      "frame": "frame-051.png",
+      "cell": [
+        16,
+        11
+      ],
+      "tick": 100
+    },
+    {
+      "action": 52,
+      "frame": "frame-052.png",
+      "cell": [
+        1,
+        3
+      ],
+      "tick": 100
+    },
+    {
+      "action": 53,
+      "frame": "frame-053.png",
+      "cell": [
+        5,
+        3
+      ],
+      "tick": 100
+    },
+    {
+      "action": 54,
+      "frame": "frame-054.png",
+      "cell": [
+        9,
+        3
+      ],
+      "tick": 100
+    },
+    {
+      "action": 55,
+      "frame": "frame-055.png",
+      "cell": [
+        13,
+        3
+      ],
+      "tick": 100
+    },
+    {
+      "action": 59,
+      "frame": "frame-059.png",
+      "cell": [
+        11,
+        11
+      ],
+      "tick": 100
+    },
+    {
+      "action": 60,
+      "frame": "frame-060.png",
+      "cell": [
+        13,
+        3
+      ],
+      "tick": 100
+    },
+    {
+      "action": 61,
+      "frame": "frame-061.png",
+      "cell": [
+        13,
+        2
+      ],
+      "tick": 100
+    },
+    {
+      "action": 62,
+      "frame": "frame-062.png",
+      "cell": [
+        5,
+        0
+      ],
+      "tick": 100
+    },
+    {
+      "action": 64,
+      "frame": "frame-064.png",
+      "cell": [
+        9,
+        1
+      ],
+      "tick": 100
+    },
+    {
+      "action": 65,
+      "frame": "frame-065.png",
+      "cell": [
+        13,
+        0
+      ],
+      "tick": 100
+    },
+    {
+      "action": 67,
+      "frame": "frame-067.png",
+      "cell": [
+        3,
+        2
+      ],
+      "tick": 110
+    },
+    {
+      "action": 72,
+      "frame": "frame-072.png",
+      "cell": [
+        11,
+        2
+      ],
+      "tick": 0
+    },
+    {
+      "action": 76,
+      "frame": "frame-076.png",
+      "cell": [
+        15,
+        2
+      ],
+      "tick": 0
+    }
+  ],
+  "source": "Host replay of recorded actions; model observations remain the linked PNGs"
+}

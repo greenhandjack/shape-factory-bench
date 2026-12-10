@@ -1,0 +1,1794 @@
+--- /dev/null
++++ b/benchmark.py
+@@ -0,0 +1,388 @@
++"""Offline acceptance and evidence audit. No model API calls or source writes."""
++import argparse
++import base64
++from collections import Counter
++from datetime import datetime, timezone
++import hashlib
++import importlib.util
++import io
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parent
++
++
++def read_json(path):
++    return json.loads(path.read_text("utf-8-sig"))
++
++
++def require(condition, message):
++    if not condition:
++        raise ValueError(message)
++
++
++def safe_child(root, name):
++    require(isinstance(name, str), "Evidence filename is missing")
++    child = (root/name).resolve()
++    require(child.is_relative_to(root.resolve()), "Evidence path leaves the run directory")
++    return child
++
++
++def worker_verify(name, exhaustive=False):
++    from engine import Factory, LEVEL, SPECS, DIR
++    from session import Session
++    from task_catalog import BASICS, ADVANCED, REPAIRS, ORIGINAL, task_id
++    references = {}
++    negatives = {}
++    scenarios = 0
++    if name in BASICS:
++        saved = read_json(ROOT/"basics/validation"/name/"check.json")
++        blueprints = {"reference": saved["passing_blueprints"]}
++        expected = {"reference": saved["score"]}
++    elif name == ORIGINAL:
++        blueprints = {mode: read_json(ROOT/"references"/(mode+".json")) for mode in ("standard", "fast")}
++        expected = read_json(ROOT/"reference_results.json")
++    elif name in ADVANCED:
++        blueprints = {mode: read_json(ROOT/"advanced"/(name+"-"+mode+".json")) for mode in ("standard", "fast")}
++        expected = read_json(ROOT/"advanced/validation"/name/"check.json")["references"]
++    else:
++        path = REPAIRS[name]/"verify.py"
++        spec = importlib.util.spec_from_file_location("repair_checks", path)
++        checks = importlib.util.module_from_spec(spec)
++        spec.loader.exec_module(checks)
++        import contextlib
++        with contextlib.redirect_stdout(io.StringIO()):
++            cases = checks.main(write_artifacts=False)
++        require(json.loads(json.dumps(cases)) == read_json(REPAIRS[name]/"checks.json"), "Repair results differ from archived checks")
++        scenarios = len(cases)
++        for key, case in cases.items():
++            (references if case["score"]["passed"] else negatives)[key] = case["score"]
++        blueprints = {}
++        expected = {}
++    for mode, blueprint in blueprints.items():
++        game = Factory({})
++        game.edit(blueprint)
++        score = game.score()
++        require(score == expected[mode] and score["passed"], "Reference changed: " + mode)
++        references[mode] = score
++    empty = Factory({}).score()
++    require(not empty["passed"], "Empty factory unexpectedly passed")
++    negatives["empty"] = empty
++    if name == ORIGINAL or name in ADVANCED:
++        edits = ([[[8,2,"belt","S"]], [[8,4,"stack","S"]]] if name == ORIGINAL else
++                 [[[2,2,"belt","S"],[3,3,"turn","W"]], [[2,1,"red","S"]]] if name == "shapez-23" else
++                 [[[11,4,"belt","S"]], [[16,7,"white","W"]]])
++        for key, changes in zip(("wrong_geometry", "wrong_color_or_stack"), edits):
++            game = Factory({}); game.edit(blueprints["fast" if name == ORIGINAL else "standard"])
++            game.edit(changes)
++            score = game.score()
++            require(not score["passed"], "Discriminating negative unexpectedly passed: " + key)
++            negatives[key] = score
++    legal = None
++    if exhaustive and name in BASICS:
++        solved = []; legal = 1
++        game = Factory({})
++        for x in range(LEVEL["width"]):
++            for y in range(LEVEL["height"]):
++                if (x,y) in game.fixed:
++                    continue
++                for kind, (price, _) in SPECS.items():
++                    if price > LEVEL["budget"]:
++                        continue
++                    for direction in DIR:
++                        candidate = Factory({}); row = [x,y,kind,direction]
++                        candidate.edit([row]); legal += 1
++                        if candidate.score()["passed"]:
++                            solved.append(row)
++        require(solved == blueprints["reference"], "One-device uniqueness changed")
++    session = Session()
++    initial = session.act({"op":"observe"})
++    require(session.act({"op":"test"})["message"] == "OK", "Test action rejected")
++    require(session.act({"op":"observe"}) == initial, "Cold test changed live state")
++    require(session.act({"op":"reset"}) == initial, "Reset did not restore initial state")
++    return dict(ok=True, task_id=task_id(name), lesson=name, references=references,
++                negatives=negatives, repair_scenarios=scenarios, legal_blueprints=legal,
++                session_checks=["test_does_not_mutate", "reset_restores_initial_state"])
++
++
++def pixel_hash(data):
++    from PIL import Image
++    with Image.open(io.BytesIO(data)) as image:
++        image.load()
++        return image.size, hashlib.sha256(image.convert("RGBA").tobytes()).hexdigest()
++
++
++def worker_audit(folder, name):
++    warnings = []
++    manifest = None
++    experiment = {}
++    for parent in (folder.parent,folder.parent.parent):
++        metadata = parent/"metadata.json"
++        if metadata.exists():
++            experiment = read_json(metadata)
++            break
++    manifest_path = folder/"manifest.json"
++    snapshot_verified = False
++    if manifest_path.exists():
++        manifest = read_json(manifest_path)
++        require(manifest.get("schema_version") == 1 and manifest.get("lesson") == name,
++                "Manifest task does not match the requested task")
++        snapshot = folder/"snapshot"
++        require(bool(manifest.get("hashes")), "Snapshot hashes missing")
++        require({"engine.py", "session.py", "render.py", "task_catalog.py", "task_ids.json",
++                 "level.json", "basic_levels.json", "advanced/levels.json"} <= set(manifest["hashes"]),
++                "Evaluator snapshot is incomplete")
++        for relative, expected in manifest["hashes"].items():
++            source = safe_child(snapshot, relative)
++            actual = hashlib.sha256(source.read_text("utf8").replace("\r\n", "\n").encode("utf8")).hexdigest()
++            require(actual == expected, "Source snapshot hash mismatch: " + relative)
++        sys.path.insert(0, str(snapshot))
++        snapshot_verified = True
++    else:
++        warnings.append("Legacy run has no bound source snapshot; replay uses the current evaluator")
++    from session import Session
++    from task_catalog import task_id, REPAIRS
++    from PIL import ImageFont
++    import render
++    log = folder/"actions.jsonl"
++    records = [json.loads(line) for line in log.read_text("utf8").splitlines()]
++    require(bool(records), "No recorded factory observations")
++    require(records[0].get("request") == {"op":"observe"}, "Trajectory must start with observe")
++    result_path = folder/"result.json"
++    result = read_json(result_path) if result_path.exists() else {}
++    require(not result.get("lesson") or result["lesson"] == name, "Saved result has a different lesson")
++    require(not result.get("task_id") or result["task_id"] == task_id(name), "Saved result has a different task ID")
++    require(not manifest_path.exists() or manifest.get("task_id") == task_id(name), "Manifest task ID mismatch")
++    first = safe_child(folder, records[0].get("frame")).read_bytes()
++    session = Session()
++    probe = base64.b64decode(session.act({"op":"observe"})["image"])
++    font_mode = "renderer default"
++    if pixel_hash(probe) != pixel_hash(first):
++        render.font = lambda size: ImageFont.load_default(size=size)
++        session = Session()
++        probe = base64.b64decode(session.act({"op":"observe"})["image"])
++        font_mode = "Pillow fallback"
++        require(pixel_hash(probe) == pixel_hash(first),
++                "Initial image differs under both supported fonts; check task and renderer environment")
++    session = Session()
++    used = set(); submits = 0; tests = []; first_edit = None; diagnosis = None; byte_matches = 0
++    for index, row in enumerate(records):
++        path = safe_child(folder, row.get("frame"))
++        require(path not in used, "Multiple actions share one screenshot")
++        used.add(path)
++        response = session.act(row["request"])
++        require(response["message"] == row["result"], f"Receipt mismatch at action {index}")
++        actual = path.read_bytes()
++        expected_image = base64.b64decode(response["image"])
++        require(pixel_hash(actual) == pixel_hash(expected_image), f"Image mismatch at action {index}")
++        byte_matches += actual == expected_image
++        req = row["request"]
++        if row["result"] == "OK":
++            if req["op"] == "edit" and first_edit is None:
++                first_edit = session.game.score()
++            if req["op"] == "test":
++                tests.append(session.game.score())
++            if req["op"] == "submit":
++                submits += 1; diagnosis = req.get("diagnosis")
++    require(submits <= 1, "More than one successful submission")
++    require(used == {path.resolve() for path in folder.glob("frame-*.png")},
++            "Unreferenced frame exists outside the recorded action sequence")
++    submitted = session.closed
++    score = session.game.score() if submitted else None
++    if result:
++        require(result.get("submitted") == submitted and result.get("score") == score, "Saved result differs from replay")
++        require(result.get("actions", len(records)) == len(records), "Saved action count differs from evidence")
++    blueprint = folder/"blueprint.json"
++    if blueprint.exists():
++        require(read_json(blueprint) == session.game.blueprint(), "Saved blueprint differs from replay")
++    tool_scope = None
++    events = folder/"events.jsonl"
++    requests = folder/"requests.jsonl"
++    if events.exists():
++        images = 0
++        for line in events.read_text("utf8").splitlines():
++            event = json.loads(line)
++            if event.get("type") != "item.completed":
++                continue
++            item = event.get("item", {})
++            kind = item.get("type")
++            require(kind in {"reasoning", "agent_message", "mcp_tool_call", "todo_list", "error"},
++                    "Unexpected agent tool in events: " + str(kind))
++            if kind == "mcp_tool_call":
++                require(item.get("server") == "factory" and item.get("tool") == "factory", "Non-factory tool call")
++                if item.get("status") == "completed":
++                    images += sum(c.get("type") == "image" for c in (item.get("result") or {}).get("content", []))
++        require(images == len(records), "Returned image count differs from action evidence")
++        tool_scope = True
++    elif requests.exists():
++        calls = [json.loads(line) for line in requests.read_text("utf8").splitlines()]
++        require(bool(calls) and any(r.get("inline",0) for r in calls), "No inline model image evidence")
++        require(all(r.get("tools") == ["factory"] and r.get("images") == r.get("inline") for r in calls),
++                "Pi request used unexpected tools or non-inline images")
++        tool_scope = True
++    else:
++        warnings.append("No agent request/event log; tool isolation and model identity are unverified")
++    auto_passed = bool(submitted and score["passed"])
++    state = "incomplete" if not submitted else "failed" if not auto_passed else "diagnosis_pending_review" if name in REPAIRS else "passed"
++    fingerprint = None
++    if manifest:
++        context = dict(hashes=manifest["hashes"],runtime=manifest["runtime"])
++        if experiment.get("hashes"):
++            context["runner_hashes"] = experiment["hashes"]
++        fingerprint = hashlib.sha256(json.dumps(context,sort_keys=True).encode("utf8")).hexdigest()
++    return dict(ok=True, kind="trajectory_audit", task_id=task_id(name), lesson=name, path=str(folder),
++                agent=result.get("agent","unattributed"), model=result.get("model","unattributed"),
++                protocol=result.get("protocol",experiment.get("protocol","legacy_unspecified")),
++                provider=experiment.get("provider","unspecified"),evaluation_fingerprint=fingerprint,
++                thinking=result.get("thinking"), submitted=submitted, automatic_passed=auto_passed,
++                completion=state, diagnosis=diagnosis, score=score, actions=len(records),
++                verified_frames=len(records), byte_identical_frames=byte_matches, font_mode=font_mode,
++                snapshot_verified=snapshot_verified, tool_scope_verified=tool_scope,
++                first_edit_passed=None if first_edit is None else first_edit["passed"],
++                tests=tests, rejected_actions=sum(r["result"] != "OK" for r in records), warnings=warnings)
++
++
++def run_worker(kind, name, folder=None, exhaustive=False):
++    env = dict(os.environ, FACTORY_LESSON="" if name == "split-crown-01" else name,
++               PYTHONDONTWRITEBYTECODE="1", PYTHONIOENCODING="utf-8")
++    command = [sys.executable, "-B", str(Path(__file__).resolve()), "_worker", kind, "--level", name]
++    if folder:
++        command.extend(["--run", str(folder)])
++    if exhaustive:
++        command.append("--exhaustive")
++    try:
++        proc = subprocess.run(command, cwd=ROOT, env=env, capture_output=True, text=True, encoding="utf8", timeout=300)
++        if proc.returncode:
++            row = dict(ok=False, lesson=name, path=str(folder) if folder else None,
++                       error=(proc.stderr or proc.stdout)[-2000:])
++        else:
++            row = json.loads(proc.stdout)
++    except (ValueError, subprocess.TimeoutExpired) as exc:
++        row = dict(ok=False, lesson=name, path=str(folder) if folder else None, error=str(exc))
++    if folder and (folder/"result.json").exists():
++        try:
++            saved = read_json(folder/"result.json")
++            for key in ("agent", "model", "thinking", "protocol", "provider"):
++                row.setdefault(key, saved.get(key,"unattributed"))
++        except ValueError:
++            pass
++    return row
++
++
++def infer_lesson(folder, explicit=None):
++    from task_catalog import TASKS, lesson_name
++    candidates = [lesson_name(explicit)] if explicit else []
++    for file in ("manifest.json", "result.json"):
++        if (folder/file).exists():
++            data = read_json(folder/file)
++            for key in ("lesson", "task_id"):
++                if data.get(key):
++                    candidates.append(lesson_name(data[key]))
++    if not candidates:
++        candidates = [value for value in (folder.name, folder.parent.name) if value in TASKS]
++    require(bool(candidates) and len(set(candidates)) == 1 and candidates[0] in TASKS,
++            "Cannot uniquely identify task; use --level ID_OR_NAME and check saved metadata")
++    return candidates[0]
++
++
++def write_report(output, kind, rows):
++    from task_catalog import TASK_NAMES, task_id
++    output.mkdir(parents=True, exist_ok=True)
++    passed = sum(row["ok"] for row in rows)
++    data = dict(schema_version=1, kind=kind, created_at=datetime.now(timezone.utc).isoformat(),
++                ok=passed == len(rows), checked=len(rows), valid=passed, rows=rows)
++    lines = ["# 图形工厂离线验收" if kind == "verify" else "# 图形工厂轨迹审计", "",
++             f"核验成功 {passed}/{len(rows)}。这些结果来自离线重算，不是新的模型测试。", ""]
++    if kind == "verify":
++        lines.extend(["| 题目 | 核验 | 通过解数量 | 反例数量 | 维修场景 |", "|---|---|---:|---:|---:|"])
++        for row in rows:
++            lines.append(f"| {task_id(row['lesson'])} | {'通过' if row['ok'] else '失败'} | {len(row.get('references',{}))} | {len(row.get('negatives',{}))} | {row.get('repair_scenarios',0)} |")
++        lines.extend(["", "每题均检查空布局拒绝、冷试车不改变现场和 reset 恢复初始状态。", "基础题唯一解穷举仅在 --exhaustive 时执行。"])
++    else:
++        labels = dict(passed="通过", failed="产线未通过", incomplete="未提交", diagnosis_pending_review="产线通过，诊断待人工评阅")
++        lines.extend(["| 题目 | 模型 | 业务结果 | 已核验截图 | 源码快照 |", "|---|---|---|---:|---|"])
++        for row in rows:
++            lines.append(f"| {task_id(row['lesson'])} | {row.get('model','未知')} | {labels.get(row.get('completion'),'证据核验失败')} | {row.get('verified_frames',0)} | {'已核验' if row.get('snapshot_verified') else '无绑定快照'} |")
++        groups = {}
++        for row in rows:
++            key = (row.get("agent","unknown"), row.get("model","unknown"), row.get("thinking"),
++                   row.get("protocol","legacy_unspecified"),row.get("provider","unspecified"),row.get("evaluation_fingerprint"))
++            groups.setdefault(key, []).append(row)
++        data["groups"] = []
++        lines.extend(["", "## 按模型配置统计", ""])
++        for (agent, model, thinking, protocol, provider, fingerprint), trials in groups.items():
++            valid = [r for r in trials if r["ok"]]
++            covered = sorted({r["task_id"] for r in valid})
++            missing = sorted(set(TASK_NAMES)-set(covered))
++            stats = dict(agent=agent, model=model, thinking=thinking, protocol=protocol,provider=provider,
++                         evaluation_fingerprint=fingerprint,valid_trials=len(valid),
++                         invalid_evidence=len(trials)-len(valid), covered_task_ids=covered, missing_task_ids=missing,
++                         automatic_passes=sum(r["automatic_passed"] for r in valid),
++                         completion_counts=dict(Counter(r["completion"] for r in valid)))
++            data["groups"].append(stats)
++            version = fingerprint[:12] if fingerprint else "历史版本未绑定"
++            lines.append(f"- {agent} / {model} / {thinking} / {protocol} / {provider} / {version}：有效轨迹 {len(valid)}，自动产线通过 {stats['automatic_passes']}；覆盖 {len(covered)}/{len(TASK_NAMES)} 题。未覆盖：{', '.join(missing) or '无'}。")
++        lines.extend(["", "维修题的自动产线通过不代表整题通过；诊断内容仍需人工对照证据评分。", "重复运行按尝试统计，不增加题目覆盖数；不同模型配置分别统计。", "旧轨迹无绑定快照时只说明当前评测器能够重放，不能追认当时的源码版本。"])
++    for row in rows:
++        if not row["ok"]:
++            lines.extend(["", f"核验失败 {row['lesson']}：", "```text", row.get("error","Unknown error"), "```"])
++        for warning in row.get("warnings", []):
++            lines.append(f"- {row['lesson']}：{warning}")
++    (output/(kind+".json")).write_text(json.dumps(data, ensure_ascii=False, indent=2)+"\n", "utf8")
++    (output/(kind+".md")).write_text("\n".join(lines)+"\n", "utf8")
++    return data["ok"]
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    commands = parser.add_subparsers(dest="command", required=True)
++    verify = commands.add_parser("verify", help="Check all task references and discriminating negatives")
++    verify.add_argument("--levels", nargs="+")
++    verify.add_argument("--exhaustive", action="store_true")
++    verify.add_argument("--output", type=Path)
++    audit = commands.add_parser("audit", help="Replay receipts, screenshots, scores and optional agent logs")
++    audit.add_argument("runs", type=Path, nargs="+")
++    audit.add_argument("--level")
++    audit.add_argument("--output", type=Path)
++    worker = commands.add_parser("_worker", help=argparse.SUPPRESS)
++    worker.add_argument("kind", choices=["verify", "audit"])
++    worker.add_argument("--level", required=True)
++    worker.add_argument("--run", type=Path)
++    worker.add_argument("--exhaustive", action="store_true")
++    args = parser.parse_args()
++    if args.command == "_worker":
++        # A task is selected before engine/session import, including snapshot imports.
++        os.environ["FACTORY_LESSON"] = "" if args.level == "split-crown-01" else args.level
++        try:
++            row = worker_verify(args.level, args.exhaustive) if args.kind == "verify" else worker_audit(args.run.resolve(), args.level)
++        except Exception as exc:
++            row = dict(ok=False, lesson=args.level, path=str(args.run) if args.run else None,
++                       error=type(exc).__name__+": "+str(exc))
++        print(json.dumps(row, ensure_ascii=False))
++        return 0
++    from task_catalog import TASKS, lesson_name
++    output = args.output or ROOT/"reports"/datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
++    rows = []
++    if args.command == "verify":
++        names = [lesson_name(value) for value in args.levels] if args.levels else TASKS
++        require(len(set(names)) == len(names) and all(name in TASKS for name in names), "Unknown or duplicate task")
++        jobs = [(name,None) for name in names]
++    else:
++        folders = [folder.resolve() for folder in args.runs]
++        require(len(set(folders)) == len(folders), "Duplicate run directory")
++        require(not args.level or len(folders) == 1, "Use --level only for a single trajectory")
++        jobs = [(infer_lesson(folder,args.level),folder) for folder in folders]
++    for name, folder in jobs:
++        row = run_worker(args.command, name, folder, getattr(args,"exhaustive",False))
++        rows.append(row)
++        print(f"{name}: {'OK' if row['ok'] else 'FAILED'}", flush=True)
++    success = write_report(output, args.command, rows)
++    print(output.resolve())
++    return 0 if success else 1
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- a/bridge.py
++++ b/bridge.py
+@@ -1,19 +1,15 @@
+-"""Private host endpoint used by the Pi extension; stdout contains only PNG and generic notice."""
+-import json,sys,base64
++"""Private Pi endpoint; only the generic receipt and PNG go to the model."""
++import json,sys
+ from pathlib import Path
+-from judge import replay
+-from session import Session
+-from engine import ROOT
++from engine import LESSON
++from run_store import RunStore
+ 
+ def main():
+-    folder=Path(sys.argv[1]);log=folder/'actions.jsonl'
+-    records=[json.loads(s) for s in log.read_text('utf8').splitlines()] if log.exists() else []
+-    s=Session();s.game=replay(records)
+-    s.closed=any(r['request'].get('op')=='submit' and r['result']=='OK' for r in records)
+-    req=json.load(sys.stdin);response=s.act(req)
+-    name=f'frame-{len(records):03}.png'
+-    (folder/name).write_bytes(base64.b64decode(response['image']))
+-    with log.open('a',encoding='utf8') as stream:
+-        print(json.dumps({**s.actions[-1],'frame':name}),file=stream)
+-    print(json.dumps(response))
++    for stream in (sys.stdin,sys.stdout):
++        if hasattr(stream,'reconfigure'):
++            stream.reconfigure(encoding='utf-8',errors='strict')
++    with RunStore(Path(sys.argv[1]), LESSON) as run:
++        try:req=json.load(sys.stdin)
++        except ValueError:req=None
++        print(json.dumps(run.act(req)),flush=True)
+ if __name__=='__main__':main()
+--- /dev/null
++++ b/compare_protocols.py
+@@ -0,0 +1,124 @@
++"""Compare completed, matched model experiments using recorded interventions."""
++import argparse
++import json
++from pathlib import Path
++import statistics
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parent
++
++
++def read(path):
++    return json.loads(path.read_text("utf8"))
++
++
++def cells(rows):
++    return {(x,y):(kind,direction) for x,y,kind,direction in rows}
++
++
++def intervention_metrics(folder, evidence):
++    manifest = read(folder/"manifest.json")
++    original = cells(read(folder/"snapshot/repairs"/manifest["lesson"]/"save.json"))
++    final = cells(read(folder/"blueprint.json"))
++    changed = {cell for cell in original.keys() | final.keys() if original.get(cell) != final.get(cell)}
++    supported = set(); support_frames = {}; previous_cold_test = False
++    for stage in evidence["stages"]:
++        changes = stage["changes_since_previous_test"]
++        if stage["operation"] != "test":
++            continue
++        if not previous_cold_test:
++            previous_cold_test = True
++            continue
++        if len(changes) != 1:
++            continue
++        change = changes[0]; cell = tuple(change["cell"])
++        before = tuple(change["before"]) if change["before"] else None
++        after = tuple(change["after"]) if change["after"] else None
++        if cell in changed and before == original.get(cell) and after == final.get(cell):
++            supported.add(cell); support_frames[str(cell)] = stage["frame"]
++    return dict(final_changed_cells=len(changed), independently_tested_cells=len(supported),
++                isolated_intervention_coverage=len(supported)/len(changed) if changed else None,
++                supporting_frames=support_frames,
++                cold_tests=sum(stage["operation"] == "test" for stage in evidence["stages"]))
++
++
++def collect(root):
++    metadata = read(root/"metadata.json")
++    if not metadata.get("completed_at"):
++        raise ValueError("Experiment is incomplete: "+str(root))
++    rows = []
++    for job in metadata["plan"]:
++        folder = root/"trials"/job["trial"]
++        result = read(folder/"result.json")
++        valid = result.get("evidence_verified") and result.get("valid_protocol") and not result.get("error")
++        metrics = {}
++        if result.get("submitted") and valid:
++            packet = folder/"diagnosis-review/evidence.json"
++            if not packet.exists():
++                subprocess.run([sys.executable,"-B",str(ROOT/"review_packet.py"),str(folder)],check=True)
++            metrics = intervention_metrics(folder,read(packet))
++        rows.append(dict(trial=job["trial"],task_id=result["task_id"],valid=bool(valid),
++                         submitted=result["submitted"],line_passed=bool(valid and result["submitted"] and result["score"]["passed"]),
++                         completion=result["completion"],actions=result["actions"],wall_seconds=result["wall_seconds"],
++                         usage=result.get("usage"),path=str(folder),**metrics))
++    return metadata, rows
++
++
++def summarize(rows):
++    valid = [row for row in rows if row["valid"]]
++    coverages = [row["isolated_intervention_coverage"] for row in valid if row.get("isolated_intervention_coverage") is not None]
++    return dict(attempts=len(rows),valid_trials=len(valid),line_passed=sum(row["line_passed"] for row in valid),
++                mean_actions=statistics.mean(row["actions"] for row in valid) if valid else None,
++                mean_wall_seconds=statistics.mean(row["wall_seconds"] for row in valid) if valid else None,
++                mean_isolated_intervention_coverage=statistics.mean(coverages) if coverages else None,
++                total_actions=sum(row["actions"] for row in valid),total_wall_seconds=round(sum(row["wall_seconds"] for row in valid),1))
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("baseline",type=Path)
++    parser.add_argument("evidence",type=Path)
++    parser.add_argument("--output",type=Path,required=True)
++    args = parser.parse_args()
++    base,base_rows = collect(args.baseline.resolve())
++    improved,improved_rows = collect(args.evidence.resolve())
++    if base["protocol"] != "baseline" or improved["protocol"] != "evidence":
++        raise ValueError("Expected baseline followed by evidence protocol")
++    fixed = ["model","effort","provider","codex_version","python","pillow","timeout_seconds","hashes"]
++    differences = [key for key in fixed if base.get(key) != improved.get(key)]
++    if differences:
++        raise ValueError("Experiments have unmatched controls: "+", ".join(differences))
++    if [(j["lesson"],j["repeat"]) for j in base["plan"]] != [(j["lesson"],j["repeat"]) for j in improved["plan"]]:
++        raise ValueError("Task/repetition plans do not match")
++    data = dict(kind="exploratory_protocol_comparison",matched_controls=fixed,model=base["model"],effort=base["effort"],
++                baseline=dict(protocol=base["protocol"],summary=summarize(base_rows),trials=base_rows),
++                evidence=dict(protocol=improved["protocol"],summary=summarize(improved_rows),trials=improved_rows),
++                diagnosis_scoring="AI-assisted drafts, if present, remain separate from pending human reviews",
++                limitations=["Only three repetitions per condition in this experiment.",
++                             "The secondary metric was selected after observing part of the baseline and before the evidence condition; exploratory, not confirmatory.",
++                             "Intervention coverage measures recorded validation steps, not all semantic diagnostic correctness.",
++                             "No claim that a fixed provider model name proves the exact remote model implementation."])
++    lines = ["# 分步证据方法对照（探索性）", "", f"模型请求配置：{base['model']} / {base['effort']}。除方法提示外，模型配置、题目、工具和评测源码哈希一致。", "",
++             "| 协议 | 有效尝试 | 自动产线通过 | 平均独立验证覆盖率 | 平均动作数 | 平均耗时/秒 |", "|---|---:|---:|---:|---:|---:|"]
++    for key in ("baseline","evidence"):
++        group=data[key]; stats=group["summary"]
++        value=stats["mean_isolated_intervention_coverage"]
++        coverage = f"{value:.1%}" if value is not None else "未完成可评分尝试"
++        actions = f"{stats['mean_actions']:.1f}" if stats['mean_actions'] is not None else "—"
++        wall = f"{stats['mean_wall_seconds']:.1f}" if stats['mean_wall_seconds'] is not None else "—"
++        lines.append(f"| {group['protocol']} | {stats['valid_trials']}/{stats['attempts']} | {stats['line_passed']} | {coverage} | {actions} | {wall} |")
++    lines.extend(["", "独立验证覆盖率：最终改动的格子中，有多少曾在相邻两次冷试车之间作为唯一改动，由原值改到最终值。它衡量记录到的干预证据，不自动给诊断打分。", "",
++                  "| 协议 | 尝试 | 自动产线通过 | 独立验证格/最终改动格 | 冷试车数 | 动作数 |", "|---|---|---|---|---:|---:|"])
++    for key in ("baseline","evidence"):
++        for row in data[key]["trials"]:
++            lines.append(f"| {key} | {row['trial']} | {row['line_passed']} | {row.get('independently_tested_cells','—')}/{row.get('final_changed_cells','—')} | {row.get('cold_tests','—')} | {row['actions']} |")
++    lines.extend(["", "样本很少，且次要指标是在观察部分基线后固定的，不能当作预注册的确认性实验。模型请求名也不能证明远端实现身份。", "维修题的人工诊断评分仍待评阅；不能把自动产线通过率称作整题完成率。"])
++    args.output.mkdir(parents=True,exist_ok=True)
++    (args.output/"protocol-comparison.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n","utf8")
++    (args.output/"protocol-comparison.md").write_text("\n".join(lines)+"\n","utf8")
++    print(json.dumps({key:data[key]["summary"] for key in ("baseline","evidence")},ensure_ascii=False))
++
++
++if __name__ == "__main__":
++    main()
+--- a/engine.py
++++ b/engine.py
+@@ -80,7 +80,8 @@
+             if type(x)!=int or type(y)!=int or not(0<=x<LEVEL['width'] and 0<=y<LEVEL['height']) or (x,y) in self.fixed:
+                 raise ValueError(f'Unbuildable cell {(x,y)}')
+             if len(row)==3 and k=='remove': draft.pop((x,y),None)
+-            elif len(row)==4 and k in SPECS and row[3] in DIR: draft[x,y]=(k,row[3])
++            elif (len(row)==4 and isinstance(k,str) and k in SPECS
++                  and isinstance(row[3],str) and row[3] in DIR): draft[x,y]=(k,row[3])
+             else: raise ValueError('Unknown machine or direction')
+         if len(draft)>LEVEL.get('max_devices', LEVEL['width']*LEVEL['height']):
+             raise ValueError('Device limit exceeded')
+--- /dev/null
++++ b/EVALUATION.md
+@@ -0,0 +1,73 @@
++# 全题验证、证据审计与后续评测
++
++需要 Python 3.10+ 和 Pillow，无新增第三方依赖。原有关卡、订单、预算、评分阈值和已保存的实验记录保留。下面的验证与审计命令不调用模型，不产生新的模型通过率。
++
++## 全部题目离线验收
++
++```sh
++python -B benchmark.py verify --output reports/validation
++python -B benchmark.py verify --exhaustive --output reports/exhaustive
++python -B -m unittest test_factory test_reliability -v
++```
++
++每题在独立子进程中加载，避免 `FACTORY_LESSON` 和 Python 模块缓存使不同题目混用配置。
++
++- 六道基础题重算参考解；`--exhaustive` 进一步枚举全部合法单设备布局并检查唯一解。
++- 综合题和两道高级题重算普通/快速参考线，并检查错误加工反例。
++- 维修题重算 13 种修复组合、替代解、支路隔离及改动边界，对照归档数值。
++- 全部题目检查空布局不能通过、冷试车不改变现场以及 reset 恢复初始状态。
++
++输出 `verify.json` 和 `verify.md`。任何核验失败都会返回非零退出码。只核验部分题目可加 `--levels SF-001 SF-010`，报告按实际核验数量显示。`repairs/shift-change/verify.py --no-write` 也可单独运行维修验收，不重建原始截图。
++
++## 模型运行目录与续跑
++
++```sh
++python mcode_factory_mcp.py runs/my-repair-attempt SF-010
++```
++
++每次独立模型尝试使用新目录。工具仍只返回通用回执和 PNG，不把内部得分、参考解或布局 JSON 作为文本返回模型。
++
++新目录包含 `manifest.json`、`snapshot/`、`actions.jsonl` 和逐动作 PNG。清单绑定题目、评测源码哈希、Python/Pillow 版本与字体；快照保存本次评测器和题面配置。目录内进程锁在进程退出时由操作系统释放，锁文件本身可以保留。
++
++同题同环境重启后会核对快照、重新执行日志并比对原截图，接着使用下一个截图序号。已提交会话保持关闭。串题、评测源码/环境变化、证据缺失、截图被改、第二个控制进程或已有同名截图都会阻止写入。写盘失败时不提交内存状态，遗留的孤立文件应人工检查，不能覆盖后继续声称证据完整。
++
++旧目录没有题目绑定时继续保留原样，可只读审计；新适配器拒绝自动续写它，以免追认不确定的历史环境。Pi 的 bridge 使用同一存储机制；它每次启动会重放已有轨迹，长任务优先使用常驻 MCP 进程。
++
++## 审计一份或多份轨迹
++
++```sh
++python -B benchmark.py audit basics/runs/B01/20261209T035409469451Z --output reports/audit-basic
++python -B benchmark.py audit runs/my-repair-attempt --output reports/audit-repair
++python -B benchmark.py audit /path/to/attempt-a /path/to/attempt-b --output reports/comparison
++```
++
++题目优先由清单和结果中的编号/名称确定，冲突时拒绝审计。缺少元数据的单份轨迹可显式加 `--level SF-010`。重复指定同一目录会被拒绝，避免重复计数。
++
++核验范围包括：首个 observe、全部动作回执、PNG 像素、每步独立截图、提交次数、保存得分、动作数和最终布局。存在 Pi 请求日志或 Codex 事件日志时，还会检查工具范围和图像返回证据；没有日志则明确标为工具隔离与模型身份未核验。这里核对的是日志能证明的范围，不保证外部运行器没有提供其他上下文。
++
++有新清单的轨迹使用已核验源码快照重放。旧轨迹使用当前评测器，并在报告中保留版本未绑定的说明。PNG 压缩字节可以随 Pillow 改变，因此逐像素比较，并额外报告字节完全一致的帧数。仅尝试渲染器原字体和其原有的 Pillow 回退字体；两者都不匹配时核验失败，不能用“环境可能不同”跳过截图。
++
++报告为 `audit.json` 和 `audit.md`，按 Agent、模型、思考强度、提示协议、提供方和绑定评测版本分别统计，避免将不同条件合并成一个成功率。重复尝试不增加覆盖题数；没有跑到的题目列为未覆盖，不算模型失败。字段 `ok` 表示证据核验成功，**不是题目通过**；业务结论在 `completion`：
++
++| completion | 含义 |
++|---|---|
++| passed | 已提交，自动验收通过，且没有额外人工诊断要求 |
++| failed | 已提交，自动产线验收不通过 |
++| incomplete | 没有真实提交，不能作为通过结果 |
++| diagnosis_pending_review | 维修产线通过，诊断内容尚待人工对照证据评阅 |
++
++维修题自动接口只检查诊断非空。四项诊断评分仍由评阅人根据实际动作、截图和最终布局评价，工具不会通过关键词匹配伪造人工得分。
++
++## 渲染性能复现
++
++```sh
++python -B render_benchmark.py --output reports/render-performance.json
++```
++
++同一进程交替测试字体缓存开启/关闭，默认各 5 组、每组 8 帧，记录中位数和全部样本，并要求两种方式的 PNG 哈希一致。这是本机重复静态截图的微基准，不能外推为模型整体执行加速。
++
++## 下一批工作
++
++SF-010 已完成请求配置为 gpt-6.1-sol / high 的六次独立有效盲测：原提示和证据方法提示各三次，产线验收均通过，诊断人工评分仍待评阅。方法提示提高了本组样本的逐项验证覆盖，也增加操作和耗时；详见[实际结果](reports/20261210-blind-evaluation/RESULTS.md)。样本数量有限，后续可扩大重复、加入不同故障机制，并保留相同条件与全部失败记录。
++
++扩题时优先加入不同原因的任务，例如缓存/背压造成的产线停滞、预算约束下的产能取舍、层序错误与多源装配。每题都要配通过解、可区分错误原因的反例和明确证据，经过独立模型试测后再纳入正式题库。这里是后续计划，不计入当前 10 题，也不把换颜色或换位置自动算作新推理任务。
+--- /dev/null
++++ b/EXPERIMENTS.md
+@@ -0,0 +1,33 @@
++# 独立模型实验协议
++
++`model_benchmark.py` 使用已登录的 Codex CLI，默认读取用户已配置的模型与推理强度。需要 Python 3.11+ 和 Pillow。模型只得到公开题面和 factory 返回的 PNG；不提供源码、布局 JSON、内部得分文本、参考解或旧轨迹。运行器禁用 shell、浏览器、其他 Agent 和其它 MCP 服务，使用临时配置和空工作目录；认证副本随临时目录销毁，不进入报告。
++
++```sh
++python -B model_benchmark.py --levels SF-010 --repeat 3
++```
++
++默认每次独立上下文、最多 900 秒。每次使用新目录，保存题面、逐动作截图、事件、提交诊断、正式得分、布局、源码快照和逐帧审计。运行器从已冻结的源码启动 MCP，并用该次快照评分，避免工作目录在实验期间被编辑后使各次尝试混用版本。整个实验的 `execution.json` 记录当前指针，`summary.json` 和 `REPORT.md` 按已尝试数量更新。模型在未解决任务时提交，记真实未通过；接入或证据异常则保留目录并停止剩余计划，不把未启动项补为失败。
++
++`baseline` 协议只给原题面。`--protocol evidence` 额外给出不含答案的通用方法提示：区分事实与假设、选择最小可区分试验、分别验证质量与产能、引用实际证据。两种协议分别报告，不能混在同一成功率中。只有基线暴露了相关问题或需要检验方法效果时，才开展提示对照。
++
++首个 observe 被取消而没有截图到达模型的目录标记为 `environment_excluded`，不计为模型失败。工具真实声明为可修改本地模拟器、非破坏、非幂等、闭合环境；不能把工具伪装成只读来绕过控制。
++
++产线自动验收通过仍保留 `diagnosis_pending_review`。已提交并通过证据审计后，可生成独立评阅包：
++
++```sh
++python -B review_packet.py model_runs/<实验>/trials/<尝试>
++```
++
++评阅包关联实际检查和试车截图，列出宿主重放所得的逐层对照、改动和产量，并保留空白人工评分表。宿主结构化数据不冒充模型已看到的文本。AI 辅助评阅如另行开展，必须标注评阅者与依据，不能冒充人工评分。
++
++有限次重复只描述本次样本。比较前后协议时固定题目、模型、思考强度、工具版本和验收条件；保留全部有效尝试，不只展示通过项。完整题目通过、自动产线通过、证据核验和诊断得分分别统计。
++
++## 方法对照与本次结果
++
++```sh
++python -B compare_protocols.py model_runs/20261210-SF010-baseline-v3 model_runs/20261210-SF010-evidence --output reports/comparison
++```
++
++比较器要求两组任务、重复次数、模型、环境、超时和源码哈希一致，才生成报告。除正式提交与产线验收外，还统计最终改动格中经过相邻两次真实冷试车、单独修改验证的比例；首次试车之前没有实际基线时不算独立验证。该指标不替代语义诊断评分。
++
++本次是探索性对照，次要指标在看到部分基线后确定、在方法提示实验前记录。各三次的原始轨迹、对照设计和排除的环境异常均保留：[结果与复现入口](reports/20261210-blind-evaluation/RESULTS.md)。
+--- a/mcode_factory_mcp.py
++++ b/mcode_factory_mcp.py
+@@ -1,10 +1,9 @@
+ """Expose the factory as one stdio MCP tool, with image-only map observations."""
+-import base64
+ import json
+ import os
+ from pathlib import Path
+ import sys
+-from task_catalog import REPAIRS, lesson_name
++from task_catalog import REPAIRS, TASKS, lesson_name
+ 
+ SCHEMA = {"type":"object","properties":{
+     "op":{"type":"string","enum":["observe","inspect","test","edit","reset","step","submit"]},
+@@ -21,46 +20,67 @@
+     return dict(SCHEMA, properties=fields)
+ 
+ 
+-def main(folder, lesson):
+-    lesson = lesson_name(lesson)
+-    folder.mkdir(parents=True, exist_ok=True)
+-    os.environ["FACTORY_LESSON"] = "" if lesson == "split-crown-01" else lesson
+-    from session import Session
+-    from judge import replay
+-    game = Session()
+-    log = folder/"actions.jsonl"
+-    if log.exists():
+-        records = [json.loads(s) for s in log.read_text("utf8").splitlines()]
+-        game.game = replay(records)
+-        game.closed = any(r["request"].get("op")=="submit" and r["result"]=="OK" for r in records)
+-        game.actions = records
+-    for line in sys.stdin:
+-        msg = json.loads(line)
++def serve(run, lesson, incoming, outgoing):
++    def send(value):
++        print(json.dumps(value), file=outgoing, flush=True)
++
++    for line in incoming:
++        try:
++            msg = json.loads(line)
++        except ValueError:
++            send({"jsonrpc":"2.0", "id":None, "error":{"code":-32700,"message":"Parse error"}})
++            continue
++        if (not isinstance(msg,dict) or msg.get("jsonrpc") != "2.0"
++                or not isinstance(msg.get("method"),str)):
++            send({"jsonrpc":"2.0", "id":None, "error":{"code":-32600,"message":"Invalid request"}})
++            continue
+         if "id" not in msg:
+             continue
+-        method = msg.get("method")
+-        response = {"jsonrpc":"2.0","id":msg["id"]}
+-        if method == "initialize":
+-            result = {"protocolVersion":msg["params"]["protocolVersion"], "capabilities":{"tools":{}},
+-                      "serverInfo":{"name":"shape-factory","version":"1.0"}}
+-        elif method == "tools/list":
+-            result = {"tools":[{"name":"factory","description":"Operate the factory. Read the returned PNG. Start with observe and finish with submit.","inputSchema":schema_for(lesson)}]}
+-        elif method == "tools/call" and msg["params"].get("name") == "factory":
+-            args = msg["params"].get("arguments", {})
+-            reply = game.act(args)
+-            frame = f"frame-{len(game.actions)-1:03}.png"
+-            (folder/frame).write_bytes(base64.b64decode(reply["image"]))
+-            with log.open("a", encoding="utf8") as stream:
+-                print(json.dumps(dict(**game.actions[-1],frame=frame)),file=stream)
+-            result = {"content":[{"type":"text","text":reply["message"]},
+-                                  {"type":"image","mimeType":"image/png","data":reply["image"]}]}
+-        elif method == "ping":
+-            result = {}
+-        else:
+-            response["error"] = {"code":-32601,"message":"Method not found"}
++        response = {"jsonrpc":"2.0", "id":msg["id"]}
++        method = msg["method"]
++        params = msg.get("params", {})
++        try:
++            if not isinstance(params,dict):
++                raise ValueError()
++            if method == "initialize":
++                if not isinstance(params.get("protocolVersion"),str):
++                    raise ValueError()
++                result = {"protocolVersion":params["protocolVersion"], "capabilities":{"tools":{}},
++                          "serverInfo":{"name":"shape-factory","version":"1.1"}}
++            elif method == "tools/list":
++                result = {"tools":[{"name":"factory","description":"Operate the local factory simulation. Read the returned PNG. Start with observe and finish with submit.",
++                                    "inputSchema":schema_for(lesson),
++                                    "annotations":{"readOnlyHint":False,"destructiveHint":False,
++                                                   "idempotentHint":False,"openWorldHint":False}}]}
++            elif method == "tools/call":
++                if params.get("name") != "factory" or not isinstance(params.get("arguments"),dict):
++                    raise ValueError()
++                reply = run.act(params["arguments"])
++                result = {"content":[{"type":"text","text":reply["message"]},
++                                      {"type":"image","mimeType":"image/png","data":reply["image"]}]}
++            elif method == "ping":
++                result = {}
++            else:
++                response["error"] = {"code":-32601,"message":"Method not found"}
++        except ValueError:
++            response["error"] = {"code":-32602,"message":"Invalid params"}
+         if "error" not in response:
+             response["result"] = result
+-        print(json.dumps(response),flush=True)
++        send(response)
++
++
++def main(folder, lesson):
++    # MCP stdio is UTF-8 even when Windows or the caller defaults to CP936.
++    for stream in (sys.stdin, sys.stdout):
++        if hasattr(stream,"reconfigure"):
++            stream.reconfigure(encoding="utf-8",errors="strict")
++    lesson = lesson_name(lesson)
++    if lesson not in TASKS:
++        raise ValueError("Unknown task: " + str(lesson))
++    os.environ["FACTORY_LESSON"] = "" if lesson == "split-crown-01" else lesson
++    from run_store import RunStore
++    with RunStore(folder, lesson) as run:
++        serve(run, lesson, sys.stdin, sys.stdout)
+ 
+ 
+ if __name__ == "__main__":
+--- /dev/null
++++ b/model_benchmark.py
+@@ -0,0 +1,245 @@
++"""Run independent image-only model trials, then audit their actual evidence.
++
++Requires Python 3.11+, Pillow, and an authenticated Codex CLI. Credentials are
++kept in a temporary private configuration and never copied into run artifacts.
++"""
++import argparse
++from datetime import datetime, timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import shutil
++import subprocess
++import sys
++import tempfile
++import time
++import tomllib
++
++from benchmark import run_worker
++from run_store import source_files
++from task_catalog import ROOT, TASKS, ORIGINAL, lesson_name, rules_for, task_id
++
++
++ISOLATION = (
++    "You are the subject of an independent image-only benchmark. "
++    "Use only mcp__factory__factory. Do not access files, shell, network, other agents, "
++    "reference solutions or previous runs. Start with observe, use the returned images "
++    "for decisions, and finish with submit. Supply a diagnosis when the public task requires it."
++)
++EVIDENCE_PROTOCOL = (
++    "\n\n执行方法提示（不包含题目答案）：先记录当前现象与验收差距，区分观察到的事实和假设。"
++    "对每个故障假设选择可区分原因的最小试验，保存试验前后证据；必要时检查中间品或隔离支路。"
++    "质量与产能分别验证，最后重新完整试车并核对最终改动数量。"
++    "维修说明应引用实际观察和试验，避免把同时修改后的改善全部归因于某一个原因。"
++)
++
++
++def dump(path, value):
++    path.write_text(json.dumps(value, ensure_ascii=False, indent=2)+"\n", "utf8")
++
++
++def frozen_rules(source_root, name):
++    code = "import sys;from task_catalog import rules_for;sys.stdout.write(rules_for(sys.argv[1]))"
++    env = dict(os.environ,PYTHONDONTWRITEBYTECODE="1",PYTHONIOENCODING="utf-8")
++    return subprocess.check_output([sys.executable,"-B","-c",code,name],cwd=source_root,env=env).decode("utf8")
++
++
++def inspect_events(path):
++    events = []
++    for line in path.read_text("utf8").splitlines():
++        try:
++            events.append(json.loads(line))
++        except ValueError:
++            raise ValueError("Incomplete or malformed model event log")
++    forbidden = []; errors = []; failed_calls = []; images = 0
++    for event in events:
++        if event.get("type") in {"error", "turn.failed"}:
++            errors.append(event)
++        item = event.get("item", {})
++        kind = item.get("type")
++        if kind in {"command_execution", "file_change", "web_search", "collab_tool_call"}:
++            forbidden.append(kind)
++        if kind == "mcp_tool_call":
++            if item.get("server") != "factory" or item.get("tool") != "factory":
++                forbidden.append(str(item.get("server"))+"/"+str(item.get("tool")))
++            if event.get("type") == "item.completed" and item.get("status") == "completed":
++                images += sum(part.get("type") == "image" for part in (item.get("result") or {}).get("content", []))
++            if event.get("type") == "item.completed" and item.get("status") == "failed":
++                failed_calls.append(item.get("error"))
++    return dict(non_factory_tools=forbidden, event_errors=errors, failed_tool_calls=failed_calls, image_returns=images,
++                usage=[event.get("usage") for event in events if event.get("type") == "turn.completed"])
++
++
++def private_config(config, model, effort, python, folder, name, source_root=None):
++    provider = config.get("model_provider", "openai")
++    source_root = ROOT if source_root is None else Path(source_root)
++    lines = [f"model = {json.dumps(model)}", f"model_provider = {json.dumps(provider)}",
++             f"model_reasoning_effort = {json.dumps(effort)}", 'approval_policy = "never"',
++             'sandbox_mode = "read-only"', 'web_search = "disabled"', "project_doc_max_bytes = 0",
++             'skills.include_instructions = false', 'skills.bundled.enabled = false',
++             'developer_instructions = ' + json.dumps(ISOLATION), "[features]"]
++    for feature in ("shell_tool", "unified_exec", "code_mode_host", "apps", "plugins", "browser_use",
++                    "computer_use", "multi_agent", "image_generation", "workspace_dependencies", "memories", "skill_search", "hooks"):
++        lines.append(feature+" = false")
++    if provider in config.get("model_providers", {}):
++        lines.append("[model_providers."+provider+"]")
++        for key,value in config["model_providers"][provider].items():
++            if isinstance(value,(str,int,float,bool)):
++                lines.append(key+" = "+json.dumps(value))
++    lines.extend(["[mcp_servers.factory]", "command = "+json.dumps(python),
++                  "args = "+json.dumps(["-B",str(source_root/"mcode_factory_mcp.py"),str(folder),name]),
++                  "startup_timeout_sec = 30", "tool_timeout_sec = 60", 'enabled_tools = ["factory"]',
++                  'default_tools_approval_mode = "auto"',
++                  '[mcp_servers.factory.tools.factory]', 'approval_mode = "auto"'])
++    for skill_path in (Path.home()/".agents/skills").glob("**/SKILL.md"):
++        lines.extend(['[[skills.config]]', 'path = '+json.dumps(str(skill_path)), 'enabled = false'])
++    return "\n".join(lines)+"\n"
++
++
++def finalize_trial(folder, name, metadata, elapsed, exit_code, runtime_error=None):
++    scoring = (
++        "import json,sys;from pathlib import Path;from judge import replay;"
++        "p=Path(sys.argv[1]);f=p/'actions.jsonl';"
++        "rows=[json.loads(s) for s in f.read_text('utf8').splitlines()] if f.exists() else [];"
++        "g=replay(rows);submitted=any(isinstance(r['request'],dict) and r['request'].get('op')=='submit' "
++        "and r['result']=='OK' for r in rows);"
++        "print(json.dumps({'score':g.score() if submitted else None,'blueprint':g.blueprint(),"
++        "'submitted':submitted,'actions':len(rows)}))"
++    )
++    env = dict(os.environ, FACTORY_LESSON="" if name == ORIGINAL else name, PYTHONDONTWRITEBYTECODE="1")
++    evaluator = folder/"snapshot"
++    if not evaluator.exists():
++        evaluator = folder.parent.parent/"runner-snapshot"
++    scored = json.loads(subprocess.check_output([sys.executable,"-B","-c",scoring,str(folder)],cwd=evaluator,env=env,text=True))
++    event_data = inspect_events(folder/"events.jsonl")
++    valid_protocol = not event_data["non_factory_tools"] and event_data["image_returns"] == scored["actions"] and scored["actions"] > 0
++    error = runtime_error or (json.dumps(event_data["event_errors"][-1],ensure_ascii=False) if event_data["event_errors"] else
++                              json.dumps(event_data["failed_tool_calls"][-1],ensure_ascii=False) if event_data["failed_tool_calls"] else
++                              f"Model process exited with {exit_code}" if exit_code else None)
++    result = dict(task_id=task_id(name), lesson=name, agent=metadata["codex_version"], model=metadata["model"],
++                  thinking=metadata["effort"], protocol=metadata["protocol"],
++                  submitted=scored["submitted"], score=scored["score"], actions=scored["actions"],
++                  wall_seconds=elapsed, exit=exit_code, valid_protocol=valid_protocol, error=error,
++                  evidence_status="observed" if scored["actions"] else "environment_excluded", **event_data)
++    dump(folder/"blueprint.json",scored["blueprint"])
++    dump(folder/"result.json",result)
++    if scored["actions"]:
++        audit = run_worker("audit",name,folder)
++        dump(folder/"audit.json",audit)
++        result["evidence_verified"] = audit["ok"]
++        result["completion"] = audit.get("completion","evidence_failed")
++        result["diagnosis"] = audit.get("diagnosis")
++        if not audit["ok"]:
++            result["error"] = result["error"] or audit.get("error")
++    else:
++        result.update(evidence_verified=False,completion="environment_excluded",diagnosis=None)
++    # A transport/protocol failure cannot be reported as a completed model success.
++    if error or not valid_protocol:
++        result["completion"] = "environment_excluded" if not scored["actions"] else "execution_error"
++    dump(folder/"result.json",result)
++    from replay_view import write_view
++    write_view(folder)
++    return result
++
++
++def write_summary(out, metadata, rows):
++    valid = [r for r in rows if r["evidence_verified"] and r["valid_protocol"] and not r["error"]]
++    data = dict(metadata=metadata, attempted=len(rows), planned=len(metadata["plan"]),
++                evidence_valid_trials=len(valid), automatically_passed=sum(bool(r["score"] and r["score"]["passed"]) for r in valid),
++                diagnosis_pending_review=sum(r["completion"] == "diagnosis_pending_review" for r in valid), results=rows)
++    dump(out/"summary.json",data)
++    lines = ["# 独立模型盲测", "", f"配置：{metadata['model']} / {metadata['effort']} / {metadata['protocol']}；{metadata['codex_version']}。",
++             f"已尝试 {len(rows)}/{len(metadata['plan'])}；证据和执行有效 {len(valid)}；自动产线通过 {data['automatically_passed']}。", "",
++             "每次独立上下文、空工作目录、仅 factory 图片接口；未提供参考解、历史轨迹或内部状态文本。", "",
++             "| 尝试 | 题目 | 状态 | 合格/窗口 | 错品/窗口 | 改动格 | 操作数 | 秒 |", "|---|---|---|---|---|---:|---:|---:|"]
++    for row in rows:
++        score = row["score"] or {}
++        lines.append(f"| [{row['trial']}](trials/{row['trial']}/replay.html) | {row['task_id']} | {row['completion']} | {score.get('correct','—')} | {score.get('wrong','—')} | {score.get('changed_cells','—')} | {row['actions']} | {row['wall_seconds']} |")
++    lines.extend(["", "自动产线通过不代表维修诊断四项全部得分；diagnosis_pending_review 保留待人工评阅状态。", "本次样本数量有限，不用于宣称稳定排名；不同提示协议单独报告。"])
++    (out/"REPORT.md").write_text("\n".join(lines)+"\n","utf8")
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--levels", nargs="+", type=lesson_name, choices=TASKS, default=["shift-change"])
++    parser.add_argument("--repeat", type=int, default=3)
++    parser.add_argument("--model")
++    parser.add_argument("--effort")
++    parser.add_argument("--protocol", choices=["baseline","evidence"], default="baseline")
++    parser.add_argument("--timeout", type=int, default=900)
++    parser.add_argument("--out", type=Path)
++    args = parser.parse_args()
++    if args.repeat < 1 or args.timeout < 1 or len(set(args.levels)) != len(args.levels):
++        parser.error("repeat/timeout must be positive and levels unique")
++    user_home = Path(os.environ.get("CODEX_HOME",str(Path.home()/".codex")))
++    config = tomllib.loads((user_home/"config.toml").read_text("utf8"))
++    codex = Path.home()/"AppData/Roaming/npm/node_modules/@openai/codex/node_modules/@openai/codex-win32-x64/vendor/x86_64-pc-windows-msvc/bin/codex.exe"
++    if not codex.is_file():
++        parser.error("Codex executable not found")
++    model = args.model or config.get("model")
++    if not model:
++        parser.error("Configure a model or supply --model")
++    effort = args.effort or config.get("model_reasoning_effort","high")
++    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
++    out = (args.out or ROOT/"model_runs"/stamp).resolve()
++    out.mkdir(parents=True,exist_ok=False)
++    plan = [dict(trial=f"{number:02}-{task_id(name)}-r{repeat:02}",lesson=name,repeat=repeat)
++            for number,(name,repeat) in enumerate(((n,r) for r in range(1,args.repeat+1) for n in args.levels),1)]
++    files = sorted(set(source_files()+["run_store.py","mcode_factory_mcp.py","model_benchmark.py","benchmark.py"]))
++    snapshot = out/"runner-snapshot"
++    for relative in files:
++        dest = snapshot/relative; dest.parent.mkdir(parents=True,exist_ok=True)
++        shutil.copy2(ROOT/relative,dest)
++    metadata = dict(schema_version=1, model=model, effort=effort, protocol=args.protocol, provider=config.get("model_provider","openai"),
++                    codex_version=subprocess.check_output([str(codex),"--version"],text=True).strip(),
++                    python=sys.version, pillow=__import__("PIL").__version__, timeout_seconds=args.timeout,
++                    started_at=datetime.now(timezone.utc).isoformat(), plan=plan,
++                    hashes={relative:hashlib.sha256((ROOT/relative).read_bytes()).hexdigest() for relative in files})
++    dump(out/"metadata.json",metadata)
++    print("RUN_DIRECTORY "+str(out),flush=True)
++    rows = []
++    for job in plan:
++        name = job["lesson"]; folder = out/"trials"/job["trial"]; folder.mkdir(parents=True)
++        prompt = frozen_rules(snapshot,name)+(EVIDENCE_PROTOCOL if args.protocol == "evidence" else "")
++        (folder/"prompt.txt").write_text(prompt,"utf8")
++        dump(out/"execution.json",dict(active=job,completed=[r["trial"] for r in rows],status="running"))
++        with tempfile.TemporaryDirectory(prefix="shape-blind-trial-") as temp:
++            private = Path(temp); isolated = private/"codex-home"; work = private/"workspace"
++            isolated.mkdir(); work.mkdir()
++            if (user_home/"auth.json").is_file():
++                shutil.copy2(user_home/"auth.json",isolated/"auth.json")
++            (isolated/"config.toml").write_text(private_config(config,model,effort,sys.executable,folder,name,snapshot),"utf8")
++            env = dict(os.environ,CODEX_HOME=str(isolated),PYTHONDONTWRITEBYTECODE="1",PYTHONIOENCODING="utf-8")
++            for key in ("FACTORY_LESSON","FACTORY_RUN","CODEX_THREAD_ID","CODEX_INTERNAL_ORIGINATOR_OVERRIDE"):
++                env.pop(key,None)
++            cmd = [str(codex),"exec","--json","--ephemeral","--skip-git-repo-check","--ignore-rules",
++                   "--color","never","-C",str(work),"-o",str(folder/"final.txt"),"-"]
++            print("START "+job["trial"],flush=True)
++            started = time.monotonic(); error = None
++            with (folder/"events.jsonl").open("wb") as stdout,(folder/"stderr.log").open("wb") as stderr:
++                proc = subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=stdout,stderr=stderr,env=env)
++                try:
++                    proc.communicate(prompt.encode("utf8"),timeout=args.timeout)
++                except subprocess.TimeoutExpired:
++                    subprocess.run(["taskkill","/PID",str(proc.pid),"/T","/F"],capture_output=True)
++                    proc.wait(timeout=20); error = f"Wall-clock limit ({args.timeout} seconds)"
++            elapsed = round(time.monotonic()-started,1)
++        result = finalize_trial(folder,name,metadata,elapsed,proc.returncode,error)
++        result["trial"] = job["trial"]; result["repeat"] = job["repeat"]
++        dump(folder/"result.json",result)
++        rows.append(result); write_summary(out,metadata,rows)
++        print("FINISH "+json.dumps({k:result[k] for k in ("trial","completion","score","actions","wall_seconds","error")},ensure_ascii=False),flush=True)
++        if not result["actions"] or not result["evidence_verified"] or not result["valid_protocol"] or result["error"]:
++            dump(out/"execution.json",dict(active=None,completed=[r["trial"] for r in rows],status="environment_blocked"))
++            print("STOP environment/evidence issue; remaining trials have not been started",flush=True)
++            return 1
++    metadata["completed_at"] = datetime.now(timezone.utc).isoformat()
++    dump(out/"metadata.json",metadata); write_summary(out,metadata,rows)
++    dump(out/"execution.json",dict(active=None,completed=[r["trial"] for r in rows],status="completed"))
++    print("COMPLETE "+str(out),flush=True)
++    return 0
++
++
++if __name__ == "__main__":
++    sys.exit(main())
+--- a/README.md
++++ b/README.md
+@@ -72,3 +72,11 @@
+ ```
+ 
+ 基础题新轨迹写入 `basics/runs/<关卡>/<运行编号>/`，综合题写入 `runs/<运行编号>/`。
++
++## 全题验证与证据审计
++
++无需模型 API 或 Node.js，可用 `python -B benchmark.py verify` 检查全部 10 题的参考产线、区分性反例和会话行为。加 `--exhaustive` 会重新穷举六道基础题的合法单设备布局。结果写入独立的 `reports/` 目录，不重写题库截图或已有实验记录。
++
++`python -B benchmark.py audit <运行目录> [更多运行目录]` 会重放动作，核对回执、PNG 像素、提交结果和布局，并按模型配置分别报告覆盖缺口。维修题的产线通过与人工诊断评分分开记录。新运行会保存题目绑定、源码快照与运行环境，拒绝串题、并发控制、覆盖截图及不一致的续跑。[命令与判定说明](EVALUATION.md)
++
++新增独立模型运行入口 `python -B model_benchmark.py --levels SF-010 --repeat 3`。已完成原提示与证据方法提示各三次真实盲测，六次产线验收均通过；逐项验证覆盖率和操作成本分别报告，诊断人工评分仍待复核。[实验协议](EXPERIMENTS.md) · [2026-12-10 实际结果](reports/20261210-blind-evaluation/RESULTS.md)
+--- a/render.py
++++ b/render.py
+@@ -1,5 +1,6 @@
+ """Pixel observation shared by agent and web dashboard."""
+ import io,math
++from functools import lru_cache
+ from PIL import Image,ImageDraw,ImageFont
+ from engine import LEVEL,DIR,LESSON
+ from task_catalog import LAYER_TASKS
+@@ -14,6 +15,7 @@
+ for paint in ('cyan','yellow','white'):
+     LABELS[paint]=paint.upper()
+     LABELS[paint+'_fast']=paint.upper()+'+'
++@lru_cache(maxsize=32)
+ def font(size):
+     try:return ImageFont.truetype('DejaVuSans.ttf',size)
+     except OSError:return ImageFont.load_default(size=size)
+--- /dev/null
++++ b/render_benchmark.py
+@@ -0,0 +1,55 @@
++"""Paired, pixel-preserving measurement of the renderer's font cache."""
++import argparse
++import hashlib
++import json
++import os
++from pathlib import Path
++import statistics
++import time
++
++
++def measure(lesson, repeats=5, frames=8):
++    os.environ["FACTORY_LESSON"] = lesson
++    import render
++    from session import Session
++    cached = render.font
++    uncached = cached.__wrapped__
++    timings = {"cached": [], "uncached": []}
++    hashes = set()
++    try:
++        # Alternate ordering to reduce disk/font warm-up and CPU drift effects.
++        for repeat in range(repeats):
++            for mode in (("uncached", "cached") if repeat % 2 == 0 else ("cached", "uncached")):
++                render.font = cached if mode == "cached" else uncached
++                session = Session()
++                session.act({"op":"observe"})
++                started = time.perf_counter()
++                for _ in range(frames):
++                    reply = session.act({"op":"observe"})
++                timings[mode].append((time.perf_counter()-started)/frames)
++                hashes.add(hashlib.sha256(reply["image"].encode("ascii")).hexdigest())
++    finally:
++        render.font = cached
++    if len(hashes) != 1:
++        raise ValueError("Font cache changed the rendered PNG")
++    medians = {mode: statistics.median(values) for mode,values in timings.items()}
++    return dict(lesson=lesson, repeats=repeats, frames_per_repeat=frames,
++                median_seconds_per_frame=medians, samples=timings,
++                speedup=medians["uncached"]/medians["cached"], png_sha256=next(iter(hashes)),
++                identical_png=True, scope="Repeated static observations on this machine; excludes model/network time")
++
++
++if __name__ == "__main__":
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("--level", default="shift-change")
++    parser.add_argument("--repeats", type=int, default=5)
++    parser.add_argument("--frames", type=int, default=8)
++    parser.add_argument("--output", type=Path)
++    args = parser.parse_args()
++    if args.repeats < 1 or args.frames < 1:
++        parser.error("repeats and frames must be positive")
++    text = json.dumps(measure(args.level,args.repeats,args.frames), ensure_ascii=False, indent=2)+"\n"
++    if args.output:
++        args.output.parent.mkdir(parents=True, exist_ok=True)
++        args.output.write_text(text,"utf8")
++    print(text)
+--- a/repairs/shift-change/verify.py
++++ b/repairs/shift-change/verify.py
+@@ -23,7 +23,7 @@
+ GOOD_TOP = "SyRcSyRc"
+ 
+ 
+-def main():
++def main(write_artifacts=True):
+     cases = {}
+     assert LEVEL["target"] == TARGET
+     # Reinstall the archived blueprint through normal build validation.
+@@ -66,7 +66,7 @@
+         reply = session.act(request)
+         assert reply["message"] == "OK" and set(reply) == {"message", "mime", "image"}
+         png = base64.b64decode(reply["image"])
+-        if image:
++        if image and write_artifacts:
+             (HERE/image).write_bytes(png)
+         return png
+ 
+@@ -86,9 +86,11 @@
+     replayed = replay(session.actions)
+     assert replayed.blueprint() == session.game.blueprint() and replayed.deliveries == session.game.deliveries
+     assert before != initial
+-    (HERE/"checks.json").write_text(json.dumps(cases, indent=2)+"\n", "utf8")
++    if write_artifacts:
++        (HERE/"checks.json").write_text(json.dumps(cases, indent=2)+"\n", "utf8")
+     print(f"{len(cases)} scenarios checked; initial save, reset, submission and replay verified")
++    return cases
+ 
+ 
+ if __name__ == "__main__":
+-    main()
++    main(write_artifacts="--no-write" not in sys.argv[1:])
+--- /dev/null
++++ b/review_packet.py
+@@ -0,0 +1,105 @@
++"""Build a private, evidence-linked diagnosis review packet after a real trial.
++
++No automatic keyword scoring. Host-reconstructed facts are labeled separately
++from the actual screenshots and tests that reached the model.
++"""
++import argparse
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++
++ROOT = Path(__file__).resolve().parent
++CRITERIA = [
++    ("assembly", "装配定位", "指出具体工段及受影响的两层，并用逐层对照或单独修改的效果印证"),
++    ("color", "颜色定位", "追溯顶层星形上色路径，用实际颜色与目标颜色解释改动"),
++    ("capacity", "产能定位", "定位正确品来路的慢工序，给出节拍、隔离或前后产量依据"),
++    ("verification", "最终验证", "报告各窗口合格/错品数，解释单件抽样与整批验收为何不同"),
++]
++
++
++def extract(folder):
++    manifest = json.loads((folder/"manifest.json").read_text("utf8"))
++    os.environ["FACTORY_LESSON"] = manifest["lesson"]
++    sys.path.insert(0, str(folder/"snapshot"))
++    from session import Session
++    from engine import LEVEL, SAVED_LAYOUT
++    session = Session()
++    previous_test = dict(SAVED_LAYOUT)
++    stages = []; inspections = []
++    rows = [json.loads(line) for line in (folder/"actions.jsonl").read_text("utf8").splitlines()]
++    for index,row in enumerate(rows):
++        req = row["request"]; reply = session.act(req)
++        if reply["message"] != row["result"]:
++            raise ValueError("Evidence changed while extracting review packet")
++        if row["result"] != "OK":
++            continue
++        if req["op"] == "inspect":
++            inspections.append(dict(action=index,frame=row["frame"],cell=[req["x"],req["y"]],tick=session.game.tick))
++        if req["op"] in {"test","submit"}:
++            score,sample = session.game.cold_test()
++            current = session.game.layout
++            delta = [dict(cell=list(cell),before=previous_test.get(cell),after=current.get(cell))
++                     for cell in sorted(previous_test.keys() | current.keys()) if previous_test.get(cell) != current.get(cell)]
++            product = sample[1] if sample else None
++            layers = [dict(layer=i+1,actual=actual,target=target,matches=actual == target)
++                      for i,(actual,target) in enumerate(zip(product.split(":"),LEVEL["target"].split(":")))] if product else []
++            stages.append(dict(action=index,frame=row["frame"],operation=req["op"],score=score,
++                               sample=list(sample) if sample else None,layer_comparison=layers,
++                               changes_since_previous_test=delta,
++                               single_cell_intervention=len(delta) == 1))
++            previous_test = dict(current)
++    return dict(task_id=manifest["task_id"],lesson=manifest["lesson"],stages=stages,
++                inspections=inspections,source="Host replay of recorded actions; model observations remain the linked PNGs")
++
++
++def main():
++    parser = argparse.ArgumentParser(description=__doc__)
++    parser.add_argument("run",type=Path)
++    parser.add_argument("--output",type=Path)
++    parser.add_argument("--worker",action="store_true",help=argparse.SUPPRESS)
++    args = parser.parse_args(); folder = args.run.resolve()
++    if args.worker:
++        print(json.dumps(extract(folder),ensure_ascii=False))
++        return
++    result = json.loads((folder/"result.json").read_text("utf8"))
++    if not result.get("submitted"):
++        parser.error("Review packet requires a completed, submitted trajectory")
++    from benchmark import run_worker
++    audit = run_worker("audit",result["lesson"],folder)
++    if not audit["ok"]:
++        raise ValueError("Evidence audit failed: "+audit.get("error","unknown"))
++    env = dict(os.environ,PYTHONDONTWRITEBYTECODE="1",PYTHONIOENCODING="utf-8")
++    data = json.loads(subprocess.check_output([sys.executable,"-B",str(Path(__file__).resolve()),str(folder),"--worker"],env=env,encoding="utf8"))
++    output = args.output or folder/"diagnosis-review"
++    output.mkdir(parents=True,exist_ok=False)
++    data["model_diagnosis"] = audit["diagnosis"]
++    data["audit"] = dict(verified_frames=audit["verified_frames"],snapshot_verified=audit["snapshot_verified"],tool_scope_verified=audit["tool_scope_verified"])
++    (output/"evidence.json").write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n","utf8")
++    blank = dict(status="pending_human_review",reviewer=None,score=None,
++                 criteria=[dict(key=key,title=title,criterion=criterion,score=None,evidence=[],reason=None)
++                           for key,title,criterion in CRITERIA])
++    (output/"rubric.json").write_text(json.dumps(blank,ensure_ascii=False,indent=2)+"\n","utf8")
++    lines = [f"# {data['task_id']} 诊断评阅证据包", "", "此包是宿主重放的证据索引，不自动给诊断打分。人工评分表保持空白。",
++             "产品编码及逐层比较来自宿主重算，不能声称模型收到了这些结构化文本；模型实际输入见原始 PNG。", "",
++             "## 模型提交的诊断", "", "````text", audit["diagnosis"] or "（无）", "````", "",
++             "## 实际试车与提交", "", "| 动作序号 | 画面 | 操作 | 合格/窗口 | 错品/窗口 | 相比上次试车改动格 | 最后一件逐层匹配 |",
++             "|---:|---|---|---|---|---:|---|"]
++    for stage in data["stages"]:
++        frame = Path(os.path.relpath(folder/stage["frame"],output)).as_posix()
++        matches = ", ".join(f"L{layer['layer']}={'正确' if layer['matches'] else '错误'}" for layer in stage["layer_comparison"])
++        lines.append(f"| {stage['action']} | [{stage['frame']}]({frame}) | {stage['operation']} | {stage['score']['correct']} | {stage['score']['wrong']} | {len(stage['changes_since_previous_test'])} | {matches or '无样品'} |")
++    lines.extend(["", "## 实际设备检查", ""])
++    for item in data["inspections"]:
++        frame = Path(os.path.relpath(folder/item["frame"],output)).as_posix()
++        lines.append(f"- 动作 {item['action']}：检查 {item['cell']}，现场第 {item['tick']} 拍，[画面]({frame})。")
++    lines.extend(["", "## 人工评分项（各 1 分）", ""])
++    for _,title,criterion in CRITERIA:
++        lines.append(f"- {title}：{criterion}。得分待评，需填写实际帧号与理由。")
++    (output/"REVIEW.md").write_text("\n".join(lines)+"\n","utf8")
++    print(output.resolve())
++
++
++if __name__ == "__main__":
++    main()
+--- /dev/null
++++ b/run_store.py
+@@ -0,0 +1,134 @@
++"""Private, task-bound evidence storage shared by the MCP and Pi adapters."""
++import base64
++from copy import deepcopy
++from datetime import datetime, timezone
++import hashlib
++import json
++import os
++from pathlib import Path
++import platform
++
++from task_catalog import ROOT, TASKS, ORIGINAL, REPAIRS, lesson_name, task_id
++
++
++def digest(path):
++    # Git checkouts and ZIP extractions can use different line endings.
++    return hashlib.sha256(path.read_text("utf8").replace("\r\n", "\n").encode("utf8")).hexdigest()
++
++
++def source_files():
++    files = ["engine.py", "session.py", "render.py", "judge.py", "task_catalog.py",
++             "task_ids.json", "level.json", "basic_levels.json", "agent_rules.md",
++             "basics/rules.md", "advanced/levels.json", "advanced/rules.md", "advanced/feedback.md"]
++    for folder in REPAIRS.values():
++        files.extend((folder/name).relative_to(ROOT).as_posix()
++                     for name in ("level.json", "save.json", "task.md"))
++    return sorted(files)
++
++
++class RunStore:
++    """Hold one OS lock; never overwrite a frame or silently change run context.
++
++    Existing unbound logs remain readable by benchmark.py audit, but cannot be
++    resumed here. Their original task and runtime cannot safely be inferred.
++    """
++    def __init__(self, folder, lesson):
++        self.folder = Path(folder).resolve()
++        self.lesson = lesson_name(lesson) or ORIGINAL
++        if self.lesson not in TASKS:
++            raise ValueError("Unknown task: " + str(lesson))
++        self.lock = None
++
++    def __enter__(self):
++        self.folder.mkdir(parents=True, exist_ok=True)
++        self.lock = (self.folder/".controller.lock").open("a+b")
++        try:
++            if os.name == "nt":
++                import msvcrt
++                if self.lock.seek(0, 2) == 0:
++                    self.lock.write(b"\0"); self.lock.flush()
++                self.lock.seek(0)
++                msvcrt.locking(self.lock.fileno(), msvcrt.LK_NBLCK, 1)
++            else:
++                import fcntl
++                fcntl.flock(self.lock.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
++        except OSError as exc:
++            self.lock.close(); self.lock = None
++            raise ValueError("Run directory is already controlled by another process") from exc
++        try:
++            self._load()
++        except BaseException:
++            self.__exit__(None, None, None)
++            raise
++        return self
++
++    def __exit__(self, *exc):
++        if self.lock:
++            if os.name == "nt":
++                import msvcrt
++                self.lock.seek(0)
++                msvcrt.locking(self.lock.fileno(), msvcrt.LK_UNLCK, 1)
++            self.lock.close(); self.lock = None
++
++    def _load(self):
++        from engine import LESSON
++        from session import Session
++        from PIL import __version__ as pillow_version
++        from render import font
++        if (LESSON or ORIGINAL) != self.lesson:
++            raise ValueError("Start a separate process for each task")
++        expected = dict(task_id=task_id(self.lesson), lesson=self.lesson,
++                        hashes={name: digest(ROOT/name) for name in source_files()},
++                        runtime=dict(python=platform.python_version(), pillow=pillow_version,
++                                     font=list(font(12).getname())))
++        manifest_path = self.folder/"manifest.json"
++        log = self.folder/"actions.jsonl"
++        if manifest_path.exists():
++            manifest = json.loads(manifest_path.read_text("utf8"))
++            if manifest.get("schema_version") != 1 or any(manifest.get(k) != v for k,v in expected.items()):
++                raise ValueError("Task, evaluation source or renderer changed; use a new run directory")
++            for name, value in manifest["hashes"].items():
++                if digest(self.folder/"snapshot"/name) != value:
++                    raise ValueError("Run source snapshot is damaged: " + name)
++        else:
++            if log.exists() and log.stat().st_size:
++                raise ValueError("Legacy log has no task binding; audit it or use a new run directory")
++            for name in source_files():
++                destination = self.folder/"snapshot"/name
++                destination.parent.mkdir(parents=True, exist_ok=True)
++                with destination.open("xb") as stream:
++                    stream.write((ROOT/name).read_bytes())
++            manifest = dict(schema_version=1, created_at=datetime.now(timezone.utc).isoformat(), **expected)
++            with manifest_path.open("x", encoding="utf8") as stream:
++                json.dump(manifest, stream, ensure_ascii=False, indent=2)
++        self.records = [json.loads(line) for line in log.read_text("utf8").splitlines()] if log.exists() else []
++        self.session = Session()
++        for index, row in enumerate(self.records):
++            response = self.session.act(row["request"])
++            if response["message"] != row["result"] or row.get("frame") != f"frame-{index:03}.png":
++                raise ValueError("Cannot resume inconsistent action evidence at " + str(index))
++            saved = self.folder/row["frame"]
++            if not saved.is_file() or saved.read_bytes() != base64.b64decode(response["image"]):
++                raise ValueError("Cannot resume missing or changed frame at " + str(index))
++        expected_frames = {self.folder/f"frame-{index:03}.png" for index in range(len(self.records))}
++        if set(self.folder.glob("frame-*.png")) != expected_frames:
++            raise ValueError("Unreferenced frame exists; investigate the interrupted write before resuming")
++
++    def act(self, request):
++        if not self.lock:
++            raise RuntimeError("RunStore must be used as a context manager")
++        # Commit in-memory state only after both pieces of evidence are durable.
++        candidate = deepcopy(self.session)
++        response = candidate.act(request)
++        name = f"frame-{len(self.records):03}.png"
++        row = dict(**candidate.actions[-1], frame=name, at=datetime.now(timezone.utc).isoformat())
++        # Serialize before writing either file. Escaping preserves all Unicode
++        # without a late encoding error after the PNG has already been written.
++        serialized = json.dumps(row, ensure_ascii=True)+"\n"
++        with (self.folder/name).open("xb") as stream:
++            stream.write(base64.b64decode(response["image"])); stream.flush(); os.fsync(stream.fileno())
++        with (self.folder/"actions.jsonl").open("a", encoding="utf8") as stream:
++            stream.write(serialized); stream.flush(); os.fsync(stream.fileno())
++        self.session = candidate
++        self.records.append(row)
++        return response
+--- a/session.py
++++ b/session.py
+@@ -15,6 +15,7 @@
+             try:
+                 if not isinstance(req,dict):raise ValueError()
+                 op=req.get('op')
++                if not isinstance(op,str):raise ValueError()
+                 if op=='edit':self.game.edit(req['edits'])
+                 elif op=='step':self.game.advance(req['ticks'])
+                 elif op=='reset':self.game=Factory.start_session()
+--- /dev/null
++++ b/test_model_benchmark.py
+@@ -0,0 +1,140 @@
++"""Check experiment isolation and outcome reporting without calling a model."""
++import json
++import os
++from pathlib import Path
++import tempfile
++import subprocess
++import sys
++import shutil
++import tomllib
++import unittest
++
++from model_benchmark import frozen_rules, inspect_events, private_config, write_summary
++
++
++class ModelBenchmarkTests(unittest.TestCase):
++    def test_private_configuration_exposes_only_factory(self):
++        config = {"model_provider":"test", "model_providers":{"test":{"base_url":"http://localhost/v1","requires_openai_auth":True}}}
++        parsed = tomllib.loads(private_config(config,"test-model","high","python",Path("trial"),"shift-change"))
++        self.assertEqual(set(parsed["mcp_servers"]),{"factory"})
++        self.assertEqual(parsed["mcp_servers"]["factory"]["enabled_tools"],["factory"])
++        self.assertTrue(all(value is False for value in parsed["features"].values()))
++        self.assertEqual(parsed["sandbox_mode"],"read-only")
++        self.assertEqual(parsed["project_doc_max_bytes"],0)
++        self.assertNotIn("reference",str(parsed["mcp_servers"]["factory"]["args"]))
++
++    def test_failed_tool_call_is_preserved_without_fabricating_an_observation(self):
++        with tempfile.TemporaryDirectory() as temp:
++            path = Path(temp)/"events.jsonl"
++            item = {"type":"mcp_tool_call","server":"factory","tool":"factory","status":"failed",
++                    "result":None,"error":{"message":"user cancelled MCP tool call"}}
++            path.write_text(json.dumps({"type":"item.completed","item":item})+"\n","utf8")
++            data = inspect_events(path)
++            self.assertEqual(data["image_returns"],0)
++            self.assertEqual(data["failed_tool_calls"],[item["error"]])
++
++    def test_summary_keeps_diagnosis_pending_and_excludes_environment_failures(self):
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp)
++            metadata = dict(model="test",effort="high",protocol="baseline",codex_version="fixture",plan=[1,2])
++            row = dict(trial="one",task_id="SF-010",submitted=True,score={"passed":True},
++                       valid_protocol=True,evidence_verified=True,error=None,completion="diagnosis_pending_review",
++                       actions=3,wall_seconds=1)
++            failed = dict(row,trial="two",valid_protocol=False,evidence_verified=False,error="transport",completion="environment_excluded",score=None)
++            write_summary(root,metadata,[row,failed])
++            data = json.loads((root/"summary.json").read_text("utf8"))
++            self.assertEqual(data["attempted"],2)
++            self.assertEqual(data["evidence_valid_trials"],1)
++            self.assertEqual(data["automatically_passed"],1)
++            self.assertEqual(data["diagnosis_pending_review"],1)
++
++    def test_review_packet_links_real_tests_and_leaves_scores_blank(self):
++        from task_catalog import ROOT
++        code = '''
++import json,sys
++from pathlib import Path
++from run_store import RunStore
++p=Path(sys.argv[1])
++with RunStore(p,'shift-change') as run:
++    run.act({'op':'observe'})
++    run.act({'op':'test'})
++    run.act({'op':'edit','edits':[[5,8,'belt','W'],[0,11,'yellow_fast','E'],[6,1,'cyan_fast','S']]})
++    run.act({'op':'test'})
++    run.act({'op':'submit','diagnosis':'Fixture, not a model result.'})
++    result=dict(lesson='shift-change',submitted=True,score=run.session.game.score(),actions=len(run.records))
++(p/'result.json').write_text(json.dumps(result),'utf8')
++'''
++        with tempfile.TemporaryDirectory() as temp:
++            folder = Path(temp)/"trial"
++            env = dict(os.environ,FACTORY_LESSON="shift-change",PYTHONDONTWRITEBYTECODE="1",PYTHONIOENCODING="utf-8")
++            created = subprocess.run([sys.executable,"-B","-c",code,str(folder)],cwd=ROOT,env=env,capture_output=True,text=True)
++            self.assertEqual(created.returncode,0,created.stderr)
++            built = subprocess.run([sys.executable,"-B","review_packet.py",str(folder)],cwd=ROOT,env=env,capture_output=True,text=True)
++            self.assertEqual(built.returncode,0,built.stderr)
++            packet = folder/"diagnosis-review"
++            rubric = json.loads((packet/"rubric.json").read_text("utf8"))
++            evidence = json.loads((packet/"evidence.json").read_text("utf8"))
++            self.assertEqual(rubric["status"],"pending_human_review")
++            self.assertTrue(all(item["score"] is None for item in rubric["criteria"]))
++            self.assertEqual([stage["score"]["correct"] for stage in evidence["stages"]],[[10,10,10],[60,60,60],[60,60,60]])
++            self.assertEqual(len(evidence["stages"][1]["changes_since_previous_test"]),3)
++            self.assertTrue((packet/"REVIEW.md").exists())
++
++    def test_intervention_metric_requires_a_real_before_test_and_single_change(self):
++        from compare_protocols import intervention_metrics
++        with tempfile.TemporaryDirectory() as temp:
++            folder = Path(temp)
++            save = folder/"snapshot/repairs/shift-change/save.json"
++            save.parent.mkdir(parents=True)
++            save.write_text(json.dumps([[1,1,"turn","E"],[2,1,"red","E"]]),"utf8")
++            (folder/"manifest.json").write_text(json.dumps({"lesson":"shift-change"}),"utf8")
++            (folder/"blueprint.json").write_text(json.dumps([[1,1,"belt","E"],[2,1,"red_fast","E"]]),"utf8")
++            a = dict(cell=[1,1],before=["turn","E"],after=["belt","E"])
++            b = dict(cell=[2,1],before=["red","E"],after=["red_fast","E"])
++            def stage(changes):
++                return dict(operation="test",frame="fixture.png",changes_since_previous_test=changes)
++            self.assertEqual(intervention_metrics(folder,{"stages":[stage([a]) ]})["independently_tested_cells"],0)
++            self.assertEqual(intervention_metrics(folder,{"stages":[stage([]),stage([a,b]) ]})["independently_tested_cells"],0)
++            metric = intervention_metrics(folder,{"stages":[stage([]),stage([a]),stage([b])]})
++            self.assertEqual(metric["independently_tested_cells"],2)
++            self.assertEqual(metric["isolated_intervention_coverage"],1)
++
++    def test_frozen_mcp_source_is_used_instead_of_the_working_directory(self):
++        from task_catalog import ROOT
++        from run_store import source_files
++        with tempfile.TemporaryDirectory() as temp:
++            root = Path(temp); frozen = root/"frozen"; work = root/"work"; trial=root/"trial"
++            frozen.mkdir();work.mkdir()
++            for relative in source_files()+["run_store.py","mcode_factory_mcp.py"]:
++                destination=frozen/relative;destination.parent.mkdir(parents=True,exist_ok=True)
++                shutil.copy2(ROOT/relative,destination)
++            marker = "# frozen-source-regression-marker"
++            engine=frozen/"engine.py";engine.write_text(engine.read_text("utf8")+"\n"+marker+"\n","utf8")
++            public_rules=frozen/"repairs/shift-change/task.md"
++            public_rules.write_text(public_rules.read_text("utf8")+"\nFROZEN_PUBLIC_RULES_MARKER\n","utf8")
++            self.assertIn("FROZEN_PUBLIC_RULES_MARKER",frozen_rules(frozen,"shift-change"))
++            (work/"engine.py").write_text("raise RuntimeError('Live workspace must not be loaded')\n","utf8")
++            config=tomllib.loads(private_config({},"test","high",sys.executable,trial,"shift-change",frozen))
++            tool=config["mcp_servers"]["factory"]
++            request={"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"factory","arguments":{"op":"observe"}}}
++            process=subprocess.run([tool["command"],*tool["args"]],cwd=work,input=json.dumps(request)+"\n",capture_output=True,text=True)
++            self.assertEqual(process.returncode,0,process.stderr)
++            self.assertEqual(json.loads(process.stdout)["result"]["content"][0]["text"],"OK")
++            self.assertIn(marker,(trial/"snapshot/engine.py").read_text("utf8"))
++
++    def test_audit_summary_separates_protocols_and_evaluator_versions(self):
++        from benchmark import write_report
++        with tempfile.TemporaryDirectory() as temp:
++            root=Path(temp)
++            row=dict(ok=True,lesson="shift-change",task_id="SF-010",model="fixture",agent="test",thinking="high",
++                     protocol="baseline",evaluation_fingerprint="a"*64,provider="test",automatic_passed=True,
++                     completion="diagnosis_pending_review",verified_frames=1,snapshot_verified=True)
++            rows=[row,dict(row,protocol="evidence"),dict(row,evaluation_fingerprint="b"*64)]
++            self.assertTrue(write_report(root,"audit",rows))
++            groups=json.loads((root/"audit.json").read_text("utf8"))["groups"]
++            self.assertEqual(len(groups),3)
++            self.assertTrue(all(group["valid_trials"]==1 for group in groups))
++
++
++if __name__ == "__main__":
++    unittest.main()
+--- /dev/null
++++ b/test_reliability.py
+@@ -0,0 +1,229 @@
++"""Behavioral regression tests for storage, transport and evidence auditing."""
++import base64
++import io
++import json
++import os
++from pathlib import Path
++import subprocess
++import sys
++import tempfile
++import unittest
++
++from engine import Factory, ROOT
++from session import Session
++from run_store import RunStore
++from mcode_factory_mcp import serve
++from benchmark import run_worker, read_json
++
++
++class ReliabilityTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory(prefix="factory-reliability-")
++        self.folder = Path(self.temp.name)/"run"
++        self.addCleanup(self.temp.cleanup)
++
++    def test_malformed_actions_are_rejected_atomically(self):
++        session = Session()
++        session.game.advance(8)
++        before = session.game.status()
++        requests = [None, [], {"op":[]}, {"op":"edit","edits":[[1,1,[],"E"]]},
++                    {"op":"edit","edits":[[1,1,"belt",{}]]}, {"op":"step","ticks":True},
++                    {"op":"inspect","x":True,"y":1},
++                    {"op":"edit","edits":[[1,1,"belt","E"],[2,1,"belt",[]]]}]
++        for req in requests:
++            with self.subTest(request=req):
++                response = session.act(req)
++                self.assertEqual(response["message"], "Action rejected; no change")
++                self.assertEqual(session.game.status(), before)
++
++    def test_mcp_survives_bad_json_and_bad_envelopes(self):
++        messages = ["{", "[]", json.dumps({"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}),
++                    json.dumps({"jsonrpc":"2.0","id":2,"method":"tools/call","params":[]}),
++                    json.dumps({"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"factory","arguments":{"op":"observe"}}}),
++                    json.dumps({"jsonrpc":"2.0","id":4,"method":"ping"})]
++        output = io.StringIO()
++        with RunStore(self.folder,"split-crown-01") as run:
++            serve(run,"split-crown-01",io.StringIO("\n".join(messages)),output)
++            self.assertEqual(len(run.records),1)
++        replies = [json.loads(line) for line in output.getvalue().splitlines()]
++        self.assertEqual([row["error"]["code"] for row in replies[:4]],[-32700,-32600,-32602,-32602])
++        self.assertEqual(replies[-1]["result"],{})
++        self.assertEqual(replies[-2]["result"]["content"][0]["text"],"OK")
++        self.assertEqual(replies[-2]["result"]["content"][1]["type"],"image")
++
++    def test_resume_preserves_frames_and_submitted_state(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++            run.act({"op":"step","ticks":19})
++            run.act({"op":"submit"})
++            original = (self.folder/"frame-000.png").read_bytes()
++        with RunStore(self.folder,"split-crown-01") as run:
++            self.assertTrue(run.session.closed)
++            self.assertEqual(run.session.game.tick,19)
++            self.assertEqual(run.act({"op":"reset"})["message"],"Session finished")
++        self.assertEqual((self.folder/"frame-000.png").read_bytes(),original)
++        rows = (self.folder/"actions.jsonl").read_text("utf8").splitlines()
++        self.assertEqual(len(rows),4)
++        self.assertTrue((self.folder/"frame-003.png").exists())
++
++    def test_wrong_task_and_concurrent_controller_are_rejected(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++            env = dict(os.environ,FACTORY_LESSON="B01",PYTHONDONTWRITEBYTECODE="1")
++            busy = subprocess.run([sys.executable,"-B","mcode_factory_mcp.py",str(self.folder),"B01"],
++                                  cwd=ROOT,env=env,input="",capture_output=True,text=True)
++            self.assertNotEqual(busy.returncode,0)
++            self.assertIn("already controlled",busy.stderr)
++        wrong = subprocess.run([sys.executable,"-B","mcode_factory_mcp.py",str(self.folder),"B01"],
++                               cwd=ROOT,env=env,input="",capture_output=True,text=True)
++        self.assertNotEqual(wrong.returncode,0)
++        self.assertIn("use a new run directory",wrong.stderr)
++        self.assertEqual(len((self.folder/"actions.jsonl").read_text("utf8").splitlines()),1)
++
++    def test_tampered_snapshot_and_frame_cannot_resume(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++        frame = self.folder/"frame-000.png"
++        original = frame.read_bytes()
++        frame.write_bytes(b"broken")
++        with self.assertRaisesRegex(ValueError,"changed frame"):
++            with RunStore(self.folder,"split-crown-01"):
++                pass
++        frame.write_bytes(original)
++        snapshot = self.folder/"snapshot/engine.py"
++        snapshot.write_bytes(snapshot.read_bytes()+b"\n# modified\n")
++        with self.assertRaisesRegex(ValueError,"snapshot is damaged"):
++            with RunStore(self.folder,"split-crown-01"):
++                pass
++
++    def test_orphan_frame_is_not_overwritten_or_committed(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++            orphan = self.folder/"frame-001.png"
++            orphan.write_bytes(b"previous interrupted write")
++            with self.assertRaises(FileExistsError):
++                run.act({"op":"step","ticks":10})
++            self.assertEqual(run.session.game.tick,0)
++            self.assertEqual(len(run.records),1)
++            self.assertEqual(orphan.read_bytes(),b"previous interrupted write")
++        with self.assertRaisesRegex(ValueError,"Unreferenced frame"):
++            with RunStore(self.folder,"split-crown-01"):
++                pass
++
++    def test_legacy_log_is_read_only_for_resume(self):
++        self.folder.mkdir()
++        (self.folder/"actions.jsonl").write_text('{"request":{"op":"observe"},"result":"OK"}\n',"utf8")
++        with self.assertRaisesRegex(ValueError,"Legacy log"):
++            with RunStore(self.folder,"split-crown-01"):
++                pass
++        self.assertFalse((self.folder/"manifest.json").exists())
++
++    def test_audit_detects_corrupt_evidence_and_incomplete_runs(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++        audit = run_worker("audit","split-crown-01",self.folder)
++        self.assertTrue(audit["ok"],audit)
++        self.assertEqual(audit["completion"],"incomplete")
++        self.assertFalse(audit["automatic_passed"])
++        self.assertTrue(audit["snapshot_verified"])
++        (self.folder/"frame-000.png").write_bytes(b"broken")
++        broken = run_worker("audit","split-crown-01",self.folder)
++        self.assertFalse(broken["ok"])
++
++    def test_repair_line_pass_is_not_full_task_completion(self):
++        code = '''
++import sys
++from run_store import RunStore
++with RunStore(sys.argv[1], 'shift-change') as run:
++    run.act({'op':'observe'})
++    run.act({'op':'edit','edits':[[5,8,'belt','W'],[0,11,'yellow_fast','E'],[6,1,'cyan_fast','S']]})
++    run.act({'op':'submit','diagnosis':'Fixture for pipeline regression; not a model diagnosis.'})
++'''
++        env = dict(os.environ,FACTORY_LESSON="shift-change",PYTHONDONTWRITEBYTECODE="1")
++        result = subprocess.run([sys.executable,"-B","-c",code,str(self.folder)],cwd=ROOT,env=env,capture_output=True,text=True)
++        self.assertEqual(result.returncode,0,result.stderr)
++        audit = run_worker("audit","shift-change",self.folder)
++        self.assertTrue(audit["ok"],audit)
++        self.assertTrue(audit["automatic_passed"])
++        self.assertEqual(audit["completion"],"diagnosis_pending_review")
++        self.assertEqual(audit["score"]["correct"],[60,60,60])
++
++    def test_mcp_and_pi_share_persistent_evidence(self):
++        request = {"jsonrpc":"2.0","id":1,"method":"tools/call",
++                   "params":{"name":"factory","arguments":{"op":"observe"}}}
++        env = dict(os.environ,FACTORY_LESSON="",PYTHONDONTWRITEBYTECODE="1")
++        mcp = subprocess.run([sys.executable,"-B","mcode_factory_mcp.py",str(self.folder),"SF-007"],
++                             cwd=ROOT,env=env,input=json.dumps(request)+"\n",capture_output=True,text=True)
++        self.assertEqual(mcp.returncode,0,mcp.stderr)
++        first = (self.folder/"frame-000.png").read_bytes()
++        bridge = subprocess.run([sys.executable,"-B","bridge.py",str(self.folder)],cwd=ROOT,env=env,
++                                input=json.dumps({"op":"step","ticks":7}),capture_output=True,text=True)
++        self.assertEqual(bridge.returncode,0,bridge.stderr)
++        self.assertEqual(json.loads(bridge.stdout)["message"],"OK")
++        self.assertEqual((self.folder/"frame-000.png").read_bytes(),first)
++        with RunStore(self.folder,"SF-007") as run:
++            self.assertEqual(run.session.game.tick,7)
++            self.assertEqual(len(run.records),2)
++
++    def test_audit_rejects_fabricated_score_and_duplicate_frames(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++            run.act({"op":"edit","edits":read_json(ROOT/"references/fast.json")})
++            run.act({"op":"submit"})
++            score = run.session.game.score()
++        result = dict(lesson="split-crown-01",submitted=True,score=score,actions=3,
++                      model="test-fixture",agent="unittest",thinking="none")
++        target = self.folder/"result.json"
++        target.write_text(json.dumps(result),"utf8")
++        self.assertTrue(run_worker("audit","split-crown-01",self.folder)["ok"])
++        result["score"]["correct"] = [999,999,999]
++        target.write_text(json.dumps(result),"utf8")
++        audit = run_worker("audit","split-crown-01",self.folder)
++        self.assertFalse(audit["ok"])
++        self.assertEqual(audit["model"],"test-fixture")
++        self.assertIn("Saved result differs",audit["error"])
++        target.unlink()
++        log = self.folder/"actions.jsonl"
++        rows = [json.loads(line) for line in log.read_text("utf8").splitlines()]
++        rows[1]["frame"] = rows[0]["frame"]
++        log.write_text("\n".join(json.dumps(row) for row in rows)+"\n","utf8")
++        audit = run_worker("audit","split-crown-01",self.folder)
++        self.assertFalse(audit["ok"])
++        self.assertIn("share one screenshot",audit["error"])
++
++    def test_utf8_chinese_survives_windows_cp936_stdio_for_mcp_and_pi(self):
++        diagnosis = "装配、颜色与产能：三个窗口均为60合格、0错品。"
++        env = dict(os.environ,FACTORY_LESSON="shift-change",PYTHONDONTWRITEBYTECODE="1",
++                   PYTHONIOENCODING="cp936:surrogateescape")
++        requests = [{"jsonrpc":"2.0","id":index,"method":"tools/call",
++                     "params":{"name":"factory","arguments":req}}
++                    for index,req in enumerate([{"op":"observe"},{"op":"submit","diagnosis":diagnosis}])]
++        payload = "\n".join(json.dumps(req,ensure_ascii=False) for req in requests)+"\n"
++        process = subprocess.run([sys.executable,"-B","mcode_factory_mcp.py",str(self.folder),"SF-010"],
++                                 cwd=ROOT,env=env,input=payload.encode("utf8"),capture_output=True)
++        self.assertEqual(process.returncode,0,process.stderr)
++        replies = [json.loads(line) for line in process.stdout.decode("utf8").splitlines()]
++        self.assertEqual([reply["result"]["content"][0]["text"] for reply in replies],["OK","OK"])
++        rows = [json.loads(line) for line in (self.folder/"actions.jsonl").read_text("utf8").splitlines()]
++        self.assertEqual(rows[-1]["request"]["diagnosis"],diagnosis)
++        self.assertEqual(len(list(self.folder.glob("frame-*.png"))),2)
++        other = self.folder.parent/"pi"
++        process = subprocess.run([sys.executable,"-B","bridge.py",str(other)],cwd=ROOT,env=env,
++                                 input=json.dumps({"op":"submit","diagnosis":diagnosis},ensure_ascii=False).encode("utf8"),capture_output=True)
++        self.assertEqual(process.returncode,0,process.stderr)
++        row = json.loads((other/"actions.jsonl").read_text("utf8"))
++        self.assertEqual(row["request"]["diagnosis"],diagnosis)
++
++    def test_serialization_failure_writes_neither_frame_nor_log(self):
++        with RunStore(self.folder,"split-crown-01") as run:
++            run.act({"op":"observe"})
++            before = (self.folder/"actions.jsonl").read_bytes()
++            with self.assertRaises(TypeError):
++                run.act({"op":"observe","non_json_value":object()})
++            self.assertEqual((self.folder/"actions.jsonl").read_bytes(),before)
++            self.assertFalse((self.folder/"frame-001.png").exists())
++            self.assertEqual(len(run.records),1)
++
++
++if __name__ == "__main__":
++    unittest.main()

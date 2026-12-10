@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-020",
+  "lesson": "four-storey-rate-audit",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 171,
+    "devices": 63,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.2924,
+    "first_good": 27,
+    "changed_cells": 5
+  },
+  "actions": 82,
+  "wall_seconds": 588.2,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 82,
+  "usage": [
+    {
+      "input_tokens": 4226202,
+      "cached_input_tokens": 4095616,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 53674,
+      "reasoning_output_tokens": 46782
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "原始存档试车时连续三个60拍窗口均为0正确，且最后样品显示L1/L4朝向偏转、L2混入红色、L4混入黄色；青色与蓝色涂装各需6拍，也是产能瓶颈。维修时将(1,1)青、 (9,1)蓝改为快速涂装，将(7,3)误用红色改为白色，(15,3)误用黄色改为青色；并在(12,11)把末段皮带改为顺时针转向器，使四层成品统一旋转到目标朝向。冷启动试车显示三个窗口均为30件正确、0件错误，SAMPLE四层与ORDER一致，总造价171/179，最终仅5格与存档不同。",
+  "trial": "07-SF-020-r01",
+  "repeat": 1
+}

@@ -1,0 +1,44 @@
+{
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "agent": "codex-cli 0.146.0",
+  "model": "gpt-6.1-sol",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": false,
+  "score": null,
+  "actions": 11,
+  "wall_seconds": 92.9,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [
+    {
+      "message": "tool call error: tool call failed for `factory/factory`\n\nCaused by:\n    Mcp error: -32602: Invalid params"
+    },
+    {
+      "message": "tool call error: tool call failed for `factory/factory`\n\nCaused by:\n    Transport closed"
+    },
+    {
+      "message": "tool call error: tool call failed for `factory/factory`\n\nCaused by:\n    Transport closed"
+    }
+  ],
+  "image_returns": 11,
+  "usage": [
+    {
+      "input_tokens": 219433,
+      "cached_input_tokens": 198514,
+      "cache_write_input_tokens": 20889,
+      "output_tokens": 2612,
+      "reasoning_output_tokens": 1042
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "incomplete",
+  "diagnosis": null,
+  "trial": "01-SF-010-r01",
+  "repeat": 1
+}

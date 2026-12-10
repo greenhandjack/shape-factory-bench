@@ -1,0 +1,40 @@
+{
+  "passed": true,
+  "registered": 20,
+  "roadmap_slots": 50,
+  "distinct_new_orders": 7,
+  "checked_links": 104,
+  "console": [
+    {
+      "task_id": "SF-014",
+      "repair_enabled": false,
+      "passed": true
+    },
+    {
+      "task_id": "SF-019",
+      "repair_enabled": true,
+      "passed": true
+    }
+  ],
+  "launcher_entries": 20,
+  "repair_change_boundaries": [
+    {
+      "task": "handover-after-trimming",
+      "passed": true,
+      "limit": 3,
+      "tested_changes": 4
+    },
+    {
+      "task": "masked-assembly-jam",
+      "passed": true,
+      "limit": 4,
+      "tested_changes": 5
+    },
+    {
+      "task": "four-storey-rate-audit",
+      "passed": true,
+      "limit": 5,
+      "tested_changes": 6
+    }
+  ]
+}

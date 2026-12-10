@@ -1,0 +1,52 @@
+{
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "agent": "codex-cli 0.146.0",
+  "model": "deepseek-v4.1-flash",
+  "thinking": "high",
+  "protocol": "baseline",
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 230,
+    "devices": 72,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.4348,
+    "first_good": 17,
+    "changed_cells": 3
+  },
+  "actions": 40,
+  "wall_seconds": 304.0,
+  "exit": 0,
+  "valid_protocol": true,
+  "error": null,
+  "evidence_status": "observed",
+  "non_factory_tools": [],
+  "event_errors": [],
+  "failed_tool_calls": [],
+  "image_returns": 40,
+  "usage": [
+    {
+      "input_tokens": 1181257,
+      "cached_input_tokens": 1115520,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 30206,
+      "reasoning_output_tokens": 26899
+    }
+  ],
+  "evidence_verified": true,
+  "completion": "diagnosis_pending_review",
+  "diagnosis": "故障与修复：1）底部支路 (0,11) 误用 WHITE+（快速白漆），使下线成品的 L3 持续出现白色而非订单黄色；改为 YELLOW+（快速黄漆）后颜色匹配。2）下线回流段 (5,8) 误用 CW 转向，令进入第二台 stack 前的 L1/L2 整体多转 90°，造成三层件的层向错误；改为同向下行 belt（W）后错品消失。3）上线中列 (6,1) 的原 CYAN 为 6 拍慢漆，是产量瓶颈；改为同向 CYAN+ 快漆后由 2 拍加工。隔离试车中，仅上线每窗 10 件且无错品，说明慢漆限制产量；下部单独试车则复现上述颜色/朝向错品，修复下部两处后下部也无错品。\n\n最终冷机试车通过：预热 40 拍后三个 60 拍计分窗口均为 Good 60 / Wrong 0，末件三层均与 ORDER 一致。最终造价 230/232，布局差异 3/4 格。",
+  "trial": "10-SF-010-r01",
+  "repeat": 1
+}
