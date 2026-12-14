@@ -7,7 +7,7 @@ def write_view(folder):
     if not path.exists():return
     records=[json.loads(line) for line in path.read_text('utf8').splitlines() if line]
     if not records:return
-    payload=json.dumps(records,ensure_ascii=False).replace('<','\\u003c')
+    payload=json.dumps(records,ensure_ascii=True).replace('<','\\u003c')
     html="""<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>生产线盲测回放</title>
 <style>body{max-width:860px;margin:20px auto;padding:0 12px;background:#101923;color:#eff5fa;font:16px system-ui,sans-serif}h1{font-size:24px}img{max-width:100%;display:block}nav{display:flex;gap:12px;align-items:center;margin:12px 0}button{background:#284455;color:white;border:0;border-radius:5px;padding:9px;cursor:pointer}input{flex:1}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#b7d6dd;background:#1d2c39;padding:12px}</style>
 <h1>生产线盲测回放</h1><nav><button id=prev>上一帧</button><input id=bar aria-label="操作序号" type=range min=0 value=0><button id=next>下一帧</button><output id=count></output></nav><img id=im alt="Agent 实际收到的画面"><pre id=cmd></pre>

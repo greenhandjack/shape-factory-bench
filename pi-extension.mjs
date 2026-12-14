@@ -5,8 +5,9 @@ import {fileURLToPath} from 'node:url';
 const bridge=fileURLToPath(new URL('./bridge.py',import.meta.url));
 export default function(pi){
   const lesson=process.env.FACTORY_LESSON;
-  const repairFields=['SF-010','shift-change'].includes(lesson)?{diagnosis:{type:'string',description:'Fault diagnosis and verification evidence for submit.'}}:
-    ['SF-013','overflow-contract'].includes(lesson)?{diagnosis:{type:'string'},plan:{type:'string'},forecast:{type:'array',items:{type:'integer',minimum:0},minItems:6,maxItems:6}}:{};
+  const repairFields=['SF-010','shift-change','SF-018','SF-019','SF-020','handover-after-trimming','masked-assembly-jam','four-storey-rate-audit'].includes(lesson)?{diagnosis:{type:'string',description:'Fault diagnosis and verification evidence for submit.'}}:
+    ['SF-013','overflow-contract'].includes(lesson)?{diagnosis:{type:'string'},plan:{type:'string'},forecast:{type:'array',items:{type:'integer',minimum:0},minItems:6,maxItems:6}}:
+    ['SF-011','SF-012','junction-iris','junction-onyx'].includes(lesson)?{diagnosis:{type:'string'},forecast:{type:'array',items:{type:'integer',minimum:0},minItems:3,maxItems:3}}:{};
   pi.registerTool({
     name:'factory',label:'Factory',description:'Operate the factory. The only map observation is the returned PNG. Start with observe; finish with submit.',
     parameters:{type:'object',properties:{op:{type:'string',enum:['observe','inspect','test','edit','reset','step','submit']},edits:{type:'array',items:{type:'array',items:{}}},ticks:{type:'integer'},x:{type:'integer'},y:{type:'integer'},...repairFields},required:['op'],additionalProperties:false},

@@ -1,6 +1,6 @@
 # Shape Factory Bench · 图形工厂 Agent 测评
 
-Agent 观察工厂截图，放置和转向设备，把原料加工为订单要求的零件。地图、订单、设备状态及验收结果通过 PNG 提供。评分器逐拍模拟实际产出，记录正确品、错品、建造成本和生产效率。当前仓库已发布 **11 题**。
+Agent 观察工厂截图，放置和转向设备，把原料加工为订单要求的零件。当前已编号的 23 题中，常规测评使用 **3 道基础校准题和 7 道主测题**，另有 3 道专项诊断和 10 道[候选题及验收记录](evaluation/pr1-review.md)。候选题可用 `python play.py --level SF-014` 等编号启动。难度与能力指标见[测评方案](evaluation/guide.md)，常规运行清单可用 `python evaluation/scorecard.py list` 导出。
 
 ## 题目目录
 
@@ -9,22 +9,25 @@ Agent 观察工厂截图，放置和转向设备，把原料加工为订单要�
 | 编号 | 原关卡名 | 任务 | 验收重点 | 初始地图 |
 | --- | --- | --- | --- | --- |
 | SF-001 | B01 | 将原色右半圆转弯送往交付口 | 侧面接料，物流转向后保持零件姿态 | [查看](basics/validation/B01/initial.png) |
-| SF-002 | B02 | 把原色方块切成左半方块 | 固定切割轴与设备出口方向 | [查看](basics/validation/B02/initial.png) |
 | SF-003 | B03 | 把左上四分之一蓝圆旋转到右上 | 区分传送方向与零件自身旋转 | [查看](basics/validation/B03/initial.png) |
-| SF-004 | B04 | 将原色整方块染蓝并交付 | 颜色选择与涂装节拍 | [查看](basics/validation/B04/initial.png) |
-| SF-005 | B05 | 拼出左半原色圆、右半红色方块的单层产品 | 双路进料与互补象限拼合 | [查看](basics/validation/B05/initial.png) |
 | SF-006 | B06 | 以蓝圆打底，在右上叠一块红色方块 | 后方进底料、左侧进顶料 | [查看](basics/validation/B06/initial.png) |
 | SF-007 | split-crown-01 | 从三路原料制造双层零件，顶层仅保留右上蓝色星形象限 | 多步加工、空间布线、成本与稳定产量 | [查看](initial.png) |
 | SF-008 | shapez-23 | 三层青色圆片与黄色星形交错装配 | 对角象限、交替朝向、双次叠层 | [查看](advanced/validation/shapez-23/initial.png) |
 | SF-009 | shapez-24 | 四层双色星形订单 | 多线进料、异色对角星形、四层顺序 | [查看](advanced/validation/shapez-24/initial.png) |
 | SF-010 | shift-change | **夜班交接**：接手夜班的运行存档，诊断混合交货并局部修复产线 | 多线故障定位、质量与节拍、诊断证据 | [存档截图](repairs/shift-change/initial.png) |
+| SF-011 | junction-iris | 年度技改·鸢尾厂 | 单机升级选择、三种产量预测 | [查看](upgrades/SF-011.png) |
+| SF-012 | junction-onyx | 年度技改·墨玉厂 | 单机升级选择、三种产量预测 | [查看](upgrades/SF-012.png) |
 | SF-013 | overflow-contract | 双线质检技改，六台设备选两台 | 汇流优先级、错品溯源、零缺陷产量优化 | [查看](upgrades/SF-013.png) |
 
-SF-011、SF-012 已分配给年度技改配对关卡。SF-013 可用 `python play.py --level SF-013` 或 Windows 菜单 Q 启动。
+**换班调度**使用独立的班次操作接口。[运行方法与三版工单](dispatch/README.md)。第三版是 L4 候选，前两版保留作开发对照。
 
-[SF-013 公开题面](upgrades/overflow-task.md) · [逐项验收与四次盲测](upgrades/overflow-study.md)。下载仓库后用浏览器打开各次运行的 `replay.html` 可逐帧回看。
+专项诊断沿用 SF-002（切割）、SF-004（染色）、SF-005（同层拼合）的原编号、启动方式和历史结果。[六题详细记录](basics/README.md) · [机器可读的分级和用途](evaluation/catalog.json)
 
-**维修题**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 只接收公开题面和游戏截图。该题同时验收产线并收集书面诊断。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
+SF-013 可用 `python play.py --level SF-013` 或 Windows 菜单 Q 启动。[公开题面](upgrades/overflow-task.md) · [全部升级组合的模拟结果](upgrades/overflow-validation.json) · [Qoder 盲测与错因分析](upgrades/overflow-study.md)
+
+**年度技改**可在 Windows 菜单按 I 或 O，或运行 `python play.py --level SF-011`、`python play.py --level SF-012`。两道题共用[公开题面](upgrades/task.md)。出题方可运行 `python upgrades/verify.py` 重算[配对验收记录](upgrades/validation.json)。
+
+**维修题**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 通过游戏截图观察现场，须在 100 次游戏操作内提交产线和书面诊断。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
 
 在仓库根目录运行 `python repairs/shift-change/verify.py` 可离线验证这道维修题。要复判一份完整布局，可运行 `python judge.py --level SF-010 repairs/shift-change/save.json`。输出包含 `task_id`、是否通过、各窗口合格件数和错品数，此处的原始交接存档应判为未通过。
 

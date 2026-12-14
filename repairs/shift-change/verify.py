@@ -64,7 +64,7 @@ def main():
     session = Session()
     def act(request, image=None):
         reply = session.act(request)
-        assert reply["message"] == "OK" and set(reply) == {"message", "mime", "image"}
+        assert reply["message"] == "OK" and {"message", "mime", "image"} <= reply.keys()
         png = base64.b64decode(reply["image"])
         if image:
             (HERE/image).write_bytes(png)
@@ -86,6 +86,27 @@ def main():
     replayed = replay(session.actions)
     assert replayed.blueprint() == session.game.blueprint() and replayed.deliveries == session.game.deliveries
     assert before != initial
+
+    # Test the real action boundary and a reconnect with one call left.
+    limited = Session()
+    assert limited.action_limit == 100 and '100' in (HERE/"task.md").read_text("utf8")
+    limited.act({"op":"inspect","x":-1,"y":0})
+    limited.act({"op":"reset"})
+    for _ in range(limited.action_limit - 4):
+        limited.act({"op":"observe"})
+    limited.act({"op":"edit","edits":[ALIGN, PAINT, SPEED]})
+    assert len(limited.actions) == 99 and limited.game.score()["passed"]
+    restored = Session.restore(limited.actions)
+    restored.act({"op":"submit","diagnosis":"离线边界验证"})
+    assert restored.closed and restored.exhausted and len(restored.actions) == 100
+    limited.act({"op":"test"})
+    assert limited.exhausted and not limited.closed
+    snapshot = limited.game.blueprint()
+    for late in ({"op":"reset"},{"op":"edit","edits":[[0,0,"belt","E"]]},
+                 {"op":"submit","diagnosis":"超限提交"}):
+        assert limited.act(late)["message"] != "OK"
+    assert not limited.closed and limited.game.blueprint() == snapshot and len(limited.actions) == 100
+    assert Session.restore(limited.actions).exhausted
     (HERE/"checks.json").write_text(json.dumps(cases, indent=2)+"\n", "utf8")
     print(f"{len(cases)} scenarios checked; initial save, reset, submission and replay verified")
 

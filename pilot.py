@@ -2,7 +2,7 @@ import os,sys,shutil,tempfile,json,subprocess,time
 from datetime import datetime,timezone
 from pathlib import Path
 from engine import ROOT,LESSON
-from task_catalog import ADVANCED, REPAIRS, rules_for, task_id
+from task_catalog import ADVANCED, CURATED, REPAIRS, rules_for, task_id
 from judge import replay
 from replay_view import write_view
 
@@ -15,6 +15,8 @@ def main():
     if not node or not (pi/'dist/bundle/cli.js').is_file():
         sys.exit('Install Node.js >=22.19.0 and run npm ci in the repository root.')
     run_root=ROOT/('advanced' if LESSON in ADVANCED else 'basics')/'runs'/LESSON if LESSON else ROOT/'runs'
+    if LESSON in CURATED:
+        run_root=ROOT/'runs'/LESSON
     if LESSON in REPAIRS:
         run_root=REPAIRS[LESSON]/'runs'
     out=run_root/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True)

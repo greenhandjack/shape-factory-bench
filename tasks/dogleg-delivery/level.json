@@ -1,0 +1,7 @@
+{
+  "width": 12, "height": 8, "budget": 16, "max_devices": 16,
+  "warmup": 24, "window": 30, "windows": 3, "minimum": 24,
+  "sources": [[1,2,"E","RuCu----"]],
+  "hub": [10,2], "target": "RuCu----",
+  "rocks": [[5,0],[5,1],[5,2],[5,3],[5,4],[5,6],[5,7]]
+}

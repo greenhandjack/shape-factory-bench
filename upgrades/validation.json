@@ -1,0 +1,32 @@
+{
+  "SF-011": {
+    "control": 20,
+    "predicted_by_simulation": [
+      20,
+      20,
+      40
+    ],
+    "optimal": [
+      19,
+      1
+    ],
+    "windows": 3,
+    "wrong_per_window": 0,
+    "cost_after": 192
+  },
+  "SF-012": {
+    "control": 20,
+    "predicted_by_simulation": [
+      40,
+      20,
+      20
+    ],
+    "optimal": [
+      7,
+      15
+    ],
+    "windows": 3,
+    "wrong_per_window": 0,
+    "cost_after": 192
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "width": 16,
+  "height": 10,
+  "budget": 47,
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "sources": [
+    [
+      1,
+      2,
+      "E",
+      "RuCuSuRu"
+    ],
+    [
+      5,
+      0,
+      "S",
+      "CuSuRuCu"
+    ],
+    [
+      9,
+      0,
+      "S",
+      "SuRuCuSu"
+    ]
+  ],
+  "target": "----SbRb:----RbCb:----CbSb",
+  "hub": [
+    14,
+    7
+  ],
+  "rocks": [
+    [
+      0,
+      5
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      8,
+      6
+    ],
+    [
+      12,
+      4
+    ]
+  ]
+}

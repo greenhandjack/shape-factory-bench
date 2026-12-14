@@ -4,7 +4,7 @@ import json
 import os
 from pathlib import Path
 import sys
-from task_catalog import OVERFLOW, REPAIRS, lesson_name
+from task_catalog import OVERFLOW, REPAIR_TASKS, UPGRADES, lesson_name
 
 SCHEMA = {"type":"object","properties":{
     "op":{"type":"string","enum":["observe","inspect","test","edit","reset","step","submit"]},
@@ -15,13 +15,16 @@ SCHEMA = {"type":"object","properties":{
 
 
 def schema_for(lesson):
-    if lesson_name(lesson) == OVERFLOW:
+    if lesson_name(lesson) in UPGRADES:
         fields = dict(SCHEMA["properties"], diagnosis={"type":"string","description":"Routing evidence for the chosen upgrade."},
-                      plan={"type":"string","description":"Two distinct asset letters A to F."},
-                      forecast={"type":"array","items":{"type":"integer","minimum":0},"minItems":6,"maxItems":6,
-                                "description":"Totals over 180 scored ticks: good and wrong for first letter alone, second alone, then both. Sort letters alphabetically."})
+                      forecast={"type":"array","items":{"type":"integer","minimum":0},"minItems":3,"maxItems":3,
+                                "description":"Predicted good deliveries per window for A, B, C independently."})
+        if lesson_name(lesson) == OVERFLOW:
+            fields['plan'] = {"type":"string","description":"Two distinct asset letters A to F."}
+            fields['forecast'] = {"type":"array","items":{"type":"integer","minimum":0},"minItems":6,"maxItems":6,
+                                  "description":"Totals over 180 scored ticks: good and wrong for first letter alone, second alone, then both. Sort letters alphabetically."}
         return dict(SCHEMA, properties=fields)
-    if lesson_name(lesson) not in REPAIRS:
+    if lesson_name(lesson) not in REPAIR_TASKS:
         return SCHEMA
     fields = dict(SCHEMA["properties"], diagnosis={"type":"string","description":"Written fault diagnosis and verification evidence for submit."})
     return dict(SCHEMA, properties=fields)

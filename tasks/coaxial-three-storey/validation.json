@@ -1,0 +1,210 @@
+{
+  "references": {
+    "standard": {
+      "blueprint": [
+        [
+          2,
+          2,
+          "belt",
+          "E"
+        ],
+        [
+          3,
+          2,
+          "belt",
+          "E"
+        ],
+        [
+          4,
+          2,
+          "belt",
+          "E"
+        ],
+        [
+          5,
+          1,
+          "belt",
+          "S"
+        ],
+        [
+          5,
+          2,
+          "stack",
+          "E"
+        ],
+        [
+          6,
+          2,
+          "belt",
+          "E"
+        ],
+        [
+          7,
+          2,
+          "belt",
+          "E"
+        ],
+        [
+          8,
+          2,
+          "belt",
+          "E"
+        ],
+        [
+          9,
+          1,
+          "belt",
+          "S"
+        ],
+        [
+          9,
+          2,
+          "stack",
+          "E"
+        ],
+        [
+          10,
+          2,
+          "turn",
+          "S"
+        ],
+        [
+          10,
+          3,
+          "cut",
+          "S"
+        ],
+        [
+          10,
+          4,
+          "turn",
+          "S"
+        ],
+        [
+          10,
+          5,
+          "turn",
+          "E"
+        ],
+        [
+          11,
+          5,
+          "turn",
+          "E"
+        ],
+        [
+          12,
+          5,
+          "blue_fast",
+          "S"
+        ],
+        [
+          12,
+          6,
+          "belt",
+          "S"
+        ],
+        [
+          12,
+          7,
+          "belt",
+          "E"
+        ],
+        [
+          13,
+          7,
+          "belt",
+          "E"
+        ]
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 44
+      }
+    }
+  },
+  "negatives": {
+    "quality_correct_rate_too_low": {
+      "reference": "standard",
+      "edits": [
+        [
+          12,
+          5,
+          "blue",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "geometry_or_color_mismatch": {
+      "reference": "standard",
+      "edits": [
+        [
+          10,
+          2,
+          "belt",
+          "S"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    "assembly_or_port_blockage": {
+      "reference": "standard",
+      "edits": [
+        [
+          5,
+          2,
+          "stack",
+          "N"
+        ]
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  }
+}
