@@ -7,7 +7,7 @@ from engine import ROOT
 def main():
     folder=Path(sys.argv[1]);log=folder/'actions.jsonl'
     records=[json.loads(s) for s in log.read_text('utf8').splitlines()] if log.exists() else []
-    s=Session.restore(records)
+    s=Session.audit(records)
     req=json.load(sys.stdin);response=s.act(req)
     if len(s.actions)==len(records):
         print(json.dumps(response))

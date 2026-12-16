@@ -1,0 +1,156 @@
+{
+  "width": 16,
+  "height": 9,
+  "hub": [
+    12,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      4,
+      "E",
+      "CuCuCuCu"
+    ],
+    [
+      8,
+      0,
+      "S",
+      "SuSuSuSu"
+    ],
+    [
+      12,
+      8,
+      "N",
+      "CuCuCuCu:SuSuSuSu"
+    ]
+  ],
+  "target": "CrCrCrCr:SrSrSrSr",
+  "budget": 37,
+  "rocks": [],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 30,
+  "max_actions": 40,
+  "saved_layout": [
+    [
+      2,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      3,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      4,
+      4,
+      "red",
+      "E"
+    ],
+    [
+      5,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      6,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      7,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      8,
+      1,
+      "belt",
+      "S"
+    ],
+    [
+      8,
+      2,
+      "red",
+      "S"
+    ],
+    [
+      8,
+      3,
+      "belt",
+      "S"
+    ],
+    [
+      8,
+      4,
+      "stack",
+      "E"
+    ],
+    [
+      9,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      10,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      11,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      12,
+      7,
+      "belt",
+      "N"
+    ],
+    [
+      12,
+      6,
+      "red",
+      "N"
+    ],
+    [
+      12,
+      5,
+      "belt",
+      "N"
+    ]
+  ],
+  "save_tick": 80,
+  "upgrade_sites": [
+    [
+      4,
+      4
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      12,
+      6
+    ]
+  ],
+  "source_periods": [
+    [
+      12,
+      8,
+      3
+    ]
+  ]
+}

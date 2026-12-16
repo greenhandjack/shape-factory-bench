@@ -1,0 +1,187 @@
+{
+  "cases": [
+    {
+      "name": "two-fixes",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              8,
+              2,
+              "turn",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              9,
+              4,
+              "blue_fast",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "检查两路输入的象限重叠及下游涂装，冷启动复核三窗。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 2
+      }
+    },
+    {
+      "name": "as-saved",
+      "requests": [
+        {
+          "op": "submit",
+          "diagnosis": "检查两路输入的象限重叠及下游涂装，冷启动复核三窗。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 0
+      }
+    },
+    {
+      "name": "paint-only",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              9,
+              4,
+              "blue_fast",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "检查两路输入的象限重叠及下游涂装，冷启动复核三窗。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "unblocked",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              8,
+              2,
+              "turn",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "检查两路输入的象限重叠及下游涂装，冷启动复核三窗。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ]
+      }
+    },
+    {
+      "name": "over-limit",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              8,
+              2,
+              "turn",
+              "S"
+            ],
+            [
+              9,
+              4,
+              "blue_fast",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "检查两路输入的象限重叠及下游涂装，冷启动复核三窗。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 3
+      }
+    }
+  ]
+}

@@ -79,9 +79,11 @@ def score_game(folder, lesson):
 
     log = folder / "actions.jsonl"
     actions = [json.loads(line) for line in log.read_text("utf8").splitlines()] if log.exists() else []
-    session = Session.for_replay(actions)
+    session = Session()
     tests = []
     for index, record in enumerate(actions, 1):
+        if session.closed or session.exhausted:
+            raise ValueError(f"Action {index} after session lock")
         reply = session.act(record["request"])
         frame = (folder / record["frame"]).read_bytes()
         if reply["message"] != record["result"] or base64.b64decode(reply["image"]) != frame:
@@ -95,7 +97,7 @@ def score_game(folder, lesson):
         tests=tests,
         verified_frames=len(actions),
         submitted=session.closed,
-        score=(session.submission_score or session.game.score()) if session.closed else None,
+        score=session.final_score(),
     )
 
 
@@ -158,7 +160,7 @@ def run(args, scenario=None):
         server_args = (
             [str(Path(__file__).resolve()), "--probe-server", str(folder)]
             if probe
-            else scenario.server_args(folder) if scenario else [str(ROOT / "mcode_factory_mcp.py"), str(folder), lesson]
+            else scenario.server_args(folder) if scenario else [str(ROOT / "mcode_factory_mcp.py"), str(folder), lesson, "--model", args.model]
         )
         config_file = root / "mcp.json"
         save(config_file, {"mcpServers": {"game": {"command": sys.executable, "args": server_args}}})

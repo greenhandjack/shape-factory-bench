@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from upgrades.maps import ORDERS, make_level
 from upgrades.overflow import ORDER as OVERFLOW, load_overflow
-UPGRADES = (*ORDERS, OVERFLOW)
+from evaluation.suite import CATALOG, NAMES as TASK_NAMES
 
 ROOT = Path(__file__).resolve().parent
 ORIGINAL = "split-crown-01"
@@ -12,10 +12,13 @@ ADVANCED = json.loads((ROOT/"advanced/levels.json").read_text())
 REPAIRS = {"shift-change": ROOT/"repairs/shift-change"}
 CURATED_METADATA = json.loads((ROOT/"tasks/catalog.json").read_text("utf8"))
 CURATED = {name: ROOT/"tasks"/name for name in CURATED_METADATA}
-REPAIR_TASKS = set(REPAIRS) | {name for name, item in CURATED_METADATA.items() if item.get('mode') == 'repair'}
-LAYER_TASKS = (*ADVANCED, *REPAIRS, *UPGRADES, *CURATED)
+EXTENSION = {TASK_NAMES[r['id']]: ROOT/'tasks'/TASK_NAMES[r['id']]
+             for r in CATALOG if r.get('batch') == 'extension'}
+UPGRADES = (*ORDERS, OVERFLOW, *(TASK_NAMES[r['id']] for r in CATALOG
+            if r.get('batch') == 'extension' and r['family'] == 'retrofit'))
+REPAIR_TASKS = {TASK_NAMES[r['id']] for r in CATALOG if r['family'] == 'repair'}
+LAYER_TASKS = tuple(dict.fromkeys((*ADVANCED, *REPAIRS, *UPGRADES, *CURATED, *EXTENSION)))
 TASKS = [*BASICS, ORIGINAL, *LAYER_TASKS]
-TASK_NAMES = json.loads((ROOT/"task_ids.json").read_text("utf8"))
 TASK_IDS = {name: identifier for identifier, name in TASK_NAMES.items()}
 
 
@@ -30,6 +33,11 @@ def task_id(value):
 
 def load_level(name):
     name = lesson_name(name)
+    if name in EXTENSION:
+        level = json.loads((EXTENSION[name]/'level.json').read_text('utf8'))
+        if 'upgrade_sites' in level:
+            level['upgrade_sites'] = tuple(map(tuple, level['upgrade_sites']))
+        return level
     if name == OVERFLOW:
         return load_overflow()
     if name in UPGRADES:
@@ -54,6 +62,8 @@ def load_level(name):
 
 def rules_for(name, layer_view=True):
     name = lesson_name(name)
+    if name in EXTENSION:
+        return (EXTENSION[name]/'task.md').read_text('utf8')
     if name == OVERFLOW:
         return (ROOT/"upgrades/overflow-task.md").read_text("utf8")
     if name in UPGRADES:

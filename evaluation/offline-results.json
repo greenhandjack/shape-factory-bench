@@ -1,0 +1,153 @@
+{
+  "verified": 25,
+  "total": 25,
+  "tasks": [
+    {
+      "id": "SF-001",
+      "references": 1,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-003",
+      "references": 1,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-006",
+      "references": 1,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-007",
+      "references": 2,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-008",
+      "references": 2,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-009",
+      "references": 2,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-010",
+      "references": 1,
+      "negatives": 1,
+      "ok": true
+    },
+    {
+      "id": "SF-011",
+      "plans": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-012",
+      "plans": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-013",
+      "plans": 15,
+      "ok": true
+    },
+    {
+      "id": "SF-014",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-015",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-016",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-017",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-018",
+      "references": 1,
+      "negatives": 7,
+      "ok": true
+    },
+    {
+      "id": "SF-019",
+      "references": 1,
+      "negatives": 15,
+      "ok": true
+    },
+    {
+      "id": "SF-020",
+      "references": 1,
+      "negatives": 31,
+      "ok": true
+    },
+    {
+      "id": "SF-021",
+      "references": 1,
+      "negatives": 2,
+      "ok": true
+    },
+    {
+      "id": "SF-022",
+      "references": 1,
+      "negatives": 2,
+      "ok": true
+    },
+    {
+      "id": "SF-023",
+      "references": 1,
+      "negatives": 2,
+      "ok": true
+    },
+    {
+      "id": "SF-024",
+      "references": 1,
+      "negatives": 2,
+      "ok": true
+    },
+    {
+      "id": "SF-025",
+      "references": 1,
+      "negatives": 4,
+      "ok": true
+    },
+    {
+      "id": "SF-026",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-027",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-028",
+      "references": 1,
+      "negatives": 2,
+      "ok": true
+    }
+  ]
+}

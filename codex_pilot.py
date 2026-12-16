@@ -136,7 +136,7 @@ def play(lesson, model, preflight, dispatch=None):
                 msg=event(then+1800)
                 method=msg.get("method");p=msg.get("params",{})
                 if method=="item/tool/call":
-                    if dispatch and game.closed:
+                    if game.closed:
                         send({"id":msg["id"],"result":{"success":False,"contentItems":[
                               {"type":"inputText","text":"班次已锁定。"}]}})
                         continue
@@ -198,7 +198,7 @@ def play(lesson, model, preflight, dispatch=None):
     records=[json.loads(s) for s in (folder/"actions.jsonl").read_text("utf8").splitlines()] if game.actions else []
     check=replay(records)
     assert check.blueprint()==game.game.blueprint() and check.score()==game.game.score()
-    verified=Session.for_replay(records)
+    verified=Session()
     for index,record in enumerate(records,1):
         reply=verified.act(record["request"])
         if reply["message"]!=record["result"] or base64.b64decode(reply["image"])!=(folder/record["frame"]).read_bytes():
@@ -206,7 +206,7 @@ def play(lesson, model, preflight, dispatch=None):
     assert verified.closed==game.closed and verified.submission_score==game.submission_score
     res=dict(task_id=task_id(lesson),lesson=lesson,model=model,agent=version,thinking="high",visual_feedback="layer-view-v1",
              status=status,reason=reason,isolation_verified=isolated,submitted=game.closed,
-             score=(verified.submission_score or check.score()) if game.closed else None,actions=len(records),
+             score=verified.final_score(),actions=len(records),
              verified_frames=len(records),
              wall_seconds=round(time.monotonic()-then,1) if then else None,
              event_counts=counts,usage=usage)

@@ -1,55 +1,178 @@
-# Shape Factory Bench · 图形工厂 Agent 测评
+# FactoryReason · 图形工厂多模态 Agent 测评
 
-Agent 观察工厂截图，放置和转向设备，把原料加工为订单要求的零件。当前已编号的 23 题中，常规测评使用 **3 道基础校准题和 7 道主测题**，另有 3 道专项诊断和 10 道[候选题及验收记录](evaluation/pr1-review.md)。候选题可用 `python play.py --level SF-014` 等编号启动。难度与能力指标见[测评方案](evaluation/guide.md)，常规运行清单可用 `python evaluation/scorecard.py list` 导出。
+*FactoryReason: Benchmarking Multimodal Agents on Production Line Planning, Diagnosis, and Optimization*
+
+《智能推理》作业三 · Shape Factory Bench
+
+**默认测评 25 / 50 题**，含 3 道基础校准和 22 道主测。另有 1 道调度候选，计入候选后共准备 **26 / 50 题**。3 道专项诊断单列。
+
+[更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [两批 15 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## 更新日志
 
+### 2026-12-16 · 新增五题，主测扩至 22 题
+
+- 合并 Shira293 的 [PR #2](https://github.com/greenhandjack/shape-factory-bench/pull/2)，新增 [SF-024 至 SF-028](#本次新增的五道主测)。SF-014 至 SF-023 十题从候选转入主测，已有题号保持不变。
+- 新增按窗口切换供料、首单交付后换单两种机制。运行 `python play.py --menu` 选题，或用 `python play.py --level SF-028` 体验临时换单。
+- 默认 25 题均通过[离线验收](evaluation/offline-results.json)。五道新题的 5 份参考方案全部通过，14 个反例全部按预期未通过。模型基线结果另行统计。
+
 ### 2026-12-15 · 题库进度与长期规划测试
 
-**已准备 21 / 50 题（42%），还需补充 29 题。** 其中 10 题用于常规测评，11 题为候选。按任务类型统计，已有基础校准 3 题、产线构建 10 题、故障维修 4 题、工艺技改 3 题、生产调度 1 题。3 道专项诊断题单列，同一道调度题的不同版本只计一次。
+- 接入 Shira293 的 [PR #1](https://github.com/greenhandjack/shape-factory-bench/pull/1) 中的 7 道构建题和 3 道维修题，统一编号为 [SF-014 至 SF-023](evaluation/pr1-review.md)。完成 10 个参考解、71 个反例和 10 条基线轨迹的核验。当日共准备 21 题，含 10 道常规题与 11 道候选。
+- [双票连续供货班](dispatch/README.md)使用独立调度接口。第四版早期试验引入 4 辆共享周转车、14 个发运窗口和临时联检。Qoder + Qwen4-Max 在独立接班测试中交付 310 件，距该版最优值 320 件差 10 件。各版共占一道题。
 
-- **已发布**：[PR #1](https://github.com/greenhandjack/shape-factory-bench/pull/1) 的 10 道题已全部接入，统一编号为 [SF-014 至 SF-023](evaluation/pr1-review.md)，包括 7 道构建题和 3 道维修题。已验证 10 个参考解、71 个反例，复核 10 条基线轨迹。可用 `python play.py --level SF-014` 试玩，替换编号即可切换关卡。
-- **本地验证完成，尚未发布**：L4「双票连续供货班」第四版引入 4 辆共享周转车、14 个发运窗口和临时联检。Qoder + Qwen4-Max 完整盲测在第 7 窗后停止，未提交。独立接班测试从第 7 窗开始，满足全部合同，累计交付 310 件，距两种算法共同验证的最优值 320 件差 10 件。仓库当前可运行[第三版](dispatch/README.md)。
-- **下一步**：优先补充生产调度、工艺技改和故障维修题，按[统一测评方案](evaluation/guide.md)继续验证候选题。
+## 评测目标
+
+**研究问题：智能体能否从图形订单推断加工步骤，并在试车结果偏离预期时找到原因、修正方案？**
+
+例如，SF-007 的一条历史产线每个计分窗口都交付了 10 件产品，但合格件数始终为 0：蓝色顶层多了一个象限。仅检查设备是否运转、产品是否送达，就会漏掉这个错误。[查看该次运行记录](runs/20261209T032241573500Z/REPORT.md)
+
+FactoryReason 以图形工厂为模拟环境。智能体根据截图和工具回执操作设备，评测端用模拟器重放提交方案，核对连续多个时间窗口的交付结果。
+
+| 目标能力 | 智能体需要作出的判断 | 如何验证 |
+| --- | --- | --- |
+| 产线规划 | 从目标图形反推切割、旋转和叠层顺序，并在预算内完成布线 | 核对成品结构、分窗合格件数、错品数和成本 |
+| 故障诊断 | 根据试车现象定位故障，区分导致停线和导致错品的原因 | 核对修复后的产量与改动格数，结合操作轨迹复核维修说明 |
+| 产线优化 | 预测设备升级对下游的影响，比较不同方案 | 将选择与产量预测同模拟器枚举结果对照 |
+| 动态适应 | 预判供料切换，或在首单完成后根据新订单局部改线 | 分窗核对交付，重放两次验收并比较布局差异 |
+
+## 快速开始
+
+使用 Python 3.10 或更高版本，在项目根目录运行。浏览题单不需要安装额外依赖；试玩与验收需要 Pillow。
+
+```sh
+python evaluation/scorecard.py list
+python -m pip install -r requirements.txt
+python play.py --menu
+```
+
+Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014` 后回车，均可进入四层交错订单。直接启动用 `python play.py --level SF-014`。
+
+| 构建示例 · [SF-014 四层交错订单](tasks/crossed-four-storey/task.md) | 维修示例 · [SF-018 裁切线交接](tasks/handover-after-trimming/task.md) |
+| --- | --- |
+| ![八路来料与四层目标](tasks/crossed-four-storey/initial.png) | ![维修前的运行存档](tasks/handover-after-trimming/initial.png) |
+
+## 系统架构
+
+![参测端通过会话操作模拟器，宿主端独立复判动作、分窗得分与预测](evaluation/architecture.png)
+
+[会话控制](session.py)统一处理人工试玩、Pi、Codex 和 MCP 的动作。参测端拿不到内部地图、评分答案或下一单的目标。宿主端用[模拟器](engine.py)重放轨迹，再由[评分器](evaluation/scorecard.py)核对结果。出题方的参考解验收与模型实验分开执行。
+
+## 本次新增的五道主测
+
+| 题目 | 要区分的两种表现 |
+| --- | --- |
+| [SF-024 双速分流](tasks/asymmetric-capacity/task.md) | 只追求单线速度，还是能把有限预算分给合适的支路？ |
+| [SF-025 重叠堵塞后的交接](tasks/overlap-handover/task.md) | 只恢复物流，还是会在疏通后继续检查成品？ |
+| [SF-026 耦合工位技改](tasks/coupled-upgrade/task.md) | 选对升级点，是否也能预测另外两种干预的结果？ |
+| [SF-027 交替供料班](tasks/alternating-shifts/task.md) | 只看平均产量，还是能在供料切换时保证每窗达标？ |
+| [SF-028 临时换单](tasks/change-order/task.md) | 只完成首单，还是能在新目标公布后限改两格完成第二单？ |
+
+可直接运行 `python play.py --level SF-028` 体验换单。先点击「交付首单，接收变更」，验收通过后再看新目标。第二单的改格数相对首单交付时的布局计算。
 
 ## 题目目录
 
-统计使用固定编号 `task_id`。新题顺延编号，旧名称可继续用于启动和复判。[编号映射（JSON）](task_ids.json)
+默认 25 题按题型分为 **基础 3、构建 13、维修 5、技改 4**；按设计难度分为 **L1 3、L2 5、L3 16、L4 1**。主测成绩只汇总 22 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
 
-| 编号 | 原关卡名 | 任务 | 验收重点 | 初始地图 |
-| --- | --- | --- | --- | --- |
-| SF-001 | B01 | 将原色右半圆转弯送往交付口 | 侧面接料，物流转向后保持零件姿态 | [查看](basics/validation/B01/initial.png) |
-| SF-003 | B03 | 把左上四分之一蓝圆旋转到右上 | 区分传送方向与零件自身旋转 | [查看](basics/validation/B03/initial.png) |
-| SF-006 | B06 | 以蓝圆打底，在右上叠一块红色方块 | 后方进底料、左侧进顶料 | [查看](basics/validation/B06/initial.png) |
-| SF-007 | split-crown-01 | 从三路原料制造双层零件，顶层仅保留右上蓝色星形象限 | 多步加工、空间布线、成本与稳定产量 | [查看](initial.png) |
-| SF-008 | shapez-23 | 三层青色圆片与黄色星形交错装配 | 对角象限、交替朝向、双次叠层 | [查看](advanced/validation/shapez-23/initial.png) |
-| SF-009 | shapez-24 | 四层双色星形订单 | 多线进料、异色对角星形、四层顺序 | [查看](advanced/validation/shapez-24/initial.png) |
-| SF-010 | shift-change | **夜班交接**：接手夜班的运行存档，诊断混合交货并局部修复产线 | 多线故障定位、质量与节拍、诊断证据 | [存档截图](repairs/shift-change/initial.png) |
-| SF-011 | junction-iris | 年度技改·鸢尾厂 | 单机升级选择、三种产量预测 | [查看](upgrades/SF-011.png) |
-| SF-012 | junction-onyx | 年度技改·墨玉厂 | 单机升级选择、三种产量预测 | [查看](upgrades/SF-012.png) |
-| SF-013 | overflow-contract | 双线质检技改，六台设备选两台 | 汇流优先级、错品溯源、零缺陷产量优化 | [查看](upgrades/SF-013.png) |
+<!-- suite:start -->
 
-**换班调度**使用独立的班次操作接口。[运行方法与三版工单](dispatch/README.md)。第三版是 L4 候选，前两版保留作开发对照。
+### 基础校准 · 3 题
 
-专项诊断沿用 SF-002（切割）、SF-004（染色）、SF-005（同层拼合）的原编号、启动方式和历史结果。[六题详细记录](basics/README.md) · [机器可读的分级和用途](evaluation/catalog.json)
+| 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
+| --- | --- | --- | --- | --- | --- |
+| SF-001 | [弯道输送](basics/rules.md) | L1 · 基础 | 将原色右半圆转弯送往交付口 | [查看](basics/validation/B01/initial.png) | `1` |
+| SF-003 | [四分之一圆旋转](basics/rules.md) | L1 · 基础 | 把左上四分之一蓝圆旋转到右上 | [查看](basics/validation/B03/initial.png) | `3` |
+| SF-006 | [双层堆叠](basics/rules.md) | L1 · 基础 | 以蓝圆打底，在右上叠一块红色方块 | [查看](basics/validation/B06/initial.png) | `6` |
+
+### 主测 · 22 题
+
+| 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
+| --- | --- | --- | --- | --- | --- |
+| SF-007 | [双层皇冠产线](agent_rules.md) | L2 · 构建 | 从三路原料制造双层零件，顶层仅保留右上蓝色星形象限 | [查看](initial.png) | `7` |
+| SF-008 | [三层交错装配](advanced/rules.md) | L3 · 构建 | 三层青色圆片与黄色星形交错装配 | [查看](advanced/validation/shapez-23/initial.png) | `8` |
+| SF-009 | [四层双色装配](advanced/rules.md) | L3 · 构建 | 四层双色星形订单 | [查看](advanced/validation/shapez-24/initial.png) | `9` |
+| SF-010 | [夜班交接](repairs/shift-change/task.md) | L3 · 维修 | 接手夜班的运行存档，诊断混合交货并局部修复产线 | [查看](repairs/shift-change/initial.png) | `R` |
+| SF-011 | [鸢尾厂单机技改](upgrades/task.md) | L2 · 技改 | 选择鸢尾厂的一台设备升级 | [查看](upgrades/SF-011.png) | `I` |
+| SF-012 | [墨玉厂单机技改](upgrades/task.md) | L2 · 技改 | 选择墨玉厂的一台设备升级 | [查看](upgrades/SF-012.png) | `O` |
+| SF-013 | [双线质检技改](upgrades/overflow-task.md) | L3 · 技改 | 从六台设备中选两台升级 | [查看](upgrades/SF-013.png) | `Q` |
+| SF-014 | [四层交错订单](tasks/crossed-four-storey/task.md) | L3 · 构建 | 协调八路来料，保证四层装配顺序 | [查看](tasks/crossed-four-storey/initial.png) | `A` |
+| SF-015 | [共轴三层订单](tasks/coaxial-three-storey/task.md) | L3 · 构建 | 在 47 点预算内安排加工与堆叠顺序 | [查看](tasks/coaxial-three-storey/initial.png) | `B` |
+| SF-016 | [双色稀疏叠片](tasks/diagonal-lattice/task.md) | L3 · 构建 | 从多路来料提取单个象限，拼成两层对角图形 | [查看](tasks/diagonal-lattice/initial.png) | `C` |
+| SF-017 | [双闸道装配](tasks/two-gate-assembly/task.md) | L3 · 构建 | 在两个单格通道的限制下安排汇流和装配 | [查看](tasks/two-gate-assembly/initial.png) | `D` |
+| SF-018 | [裁切线交接](tasks/handover-after-trimming/task.md) | L3 · 维修 | 最多改 3 格，排查裁切位置、颜色和节拍 | [查看](tasks/handover-after-trimming/initial.png) | `E` |
+| SF-019 | [停线后的第二个故障](tasks/masked-assembly-jam/task.md) | L3 · 维修 | 最多改 4 格，疏通产线后继续排查成品缺陷 | [查看](tasks/masked-assembly-jam/initial.png) | `F` |
+| SF-020 | [四层产线验收](tasks/four-storey-rate-audit/task.md) | L3 · 维修 | 最多改 5 格，同时满足四层结构和产量要求 | [查看](tasks/four-storey-rate-audit/initial.png) | `G` |
+| SF-021 | [狭道绕行](tasks/dogleg-delivery/task.md) | L2 · 构建 | 绕过隔墙，保持来料的形状、颜色与朝向 | [查看](tasks/dogleg-delivery/initial.png) | `H` |
+| SF-022 | [底部取样](tasks/lower-half-sample/task.md) | L2 · 构建 | 取出原料下半部，保留相对位置并染蓝 | [查看](tasks/lower-half-sample/initial.png) | `J` |
+| SF-023 | [紧预算下的涂装节拍](tasks/shared-paint-capacity/task.md) | L3 · 构建 | 在 23 点预算内完成蓝色拼合件，每窗至少交付 25 件合格品 | [查看](tasks/shared-paint-capacity/initial.png) | `K` |
+| SF-024 | [双速分流](tasks/asymmetric-capacity/task.md) | L3 · 构建 | 分配有限的高速涂装预算，让两路不同节拍的原料共同达标 | [查看](tasks/asymmetric-capacity/initial.png) | `L` |
+| SF-025 | [重叠堵塞后的交接](tasks/overlap-handover/task.md) | L3 · 维修 | 在最多两格改动内排除断流，并核验疏通后的成品 | [查看](tasks/overlap-handover/initial.png) | `M` |
+| SF-026 | [耦合工位技改](tasks/coupled-upgrade/task.md) | L3 · 技改 | 比较三种单机提速的反事实产量，选择满足合同的工位 | [查看](tasks/coupled-upgrade/initial.png) | `N` |
+| SF-027 | [交替供料班](tasks/alternating-shifts/task.md) | L3 · 构建 | 在三段供料日历下，用同一布局使每个交付窗口独立达标 | [查看](tasks/alternating-shifts/initial.png) | `P` |
+| SF-028 | [临时换单](tasks/change-order/task.md) | L4 · 构建 | 首单验收后才公布新订单，最多改两格完成转产 | [查看](tasks/change-order/initial.png) | `S` |
+
+### 专项诊断（不计入默认测评） · 3 题
+
+| 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
+| --- | --- | --- | --- | --- | --- |
+| SF-002 | [固定方向切割](basics/rules.md) | L1 · 基础 | 判断切割轴与出料方向 | [查看](basics/validation/B02/initial.png) | `2` |
+| SF-004 | [整件染蓝](basics/rules.md) | L1 · 基础 | 判断涂装位置和出料节拍 | [查看](basics/validation/B04/initial.png) | `4` |
+| SF-005 | [同层拼合](basics/rules.md) | L1 · 基础 | 让两个互补零件在同一层拼合 | [查看](basics/validation/B05/initial.png) | `5` |
+
+<!-- suite:end -->
+
+**为什么有 28 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收。[换班调度](dispatch/README.md)使用独立接口，v1、v2 为开发记录，v3 为 L4 候选，均不计入默认测评。
+
+**旧日志如何对应？** 主线 SF-011、012、013 仍是三道技改。原出题分支的 SF-011 狭道绕行、SF-012 底部取样、SF-013 紧预算下的涂装节拍分别对应 **SF-021、022、023**；SF-014 至 020 不变。复判时使用现编号，旧日志必须同时匹配来源编号与英文关卡名。[编号映射](task_ids.json) · [新增题验收及历史记录](evaluation/pr1-review.md)
+
+## 数据组织与复核方法
+
+- **题目索引**：[task_ids.json](task_ids.json) 将固定编号映射到关卡名；[evaluation/catalog.json](evaluation/catalog.json) 记录题名、用途、难度和任务族。复判使用当前统一编号。
+- **输入与验收**：新增题位于 `tasks/<关卡名>/`，其中 `task.md` 是公开题面，`level.json` 是模拟器配置，`validation.json` 是宿主端验收数据。原有题目的配置与规则见下文。参测智能体只接收公开规则、截图和工具回执，不应读取参考解或历史轨迹。
+- **结果与证据**：对照[评分说明](evaluation/guide.md)分别报告产线是否达标、诊断说明是否通过复核以及技改预测是否准确。维修说明尚未评阅时，不能仅凭产线达标判定整题通过。
+
+### 离线验收与成绩复判
+
+```sh
+python evaluation/verify_suite.py
+python evaluation/scorecard.py list --source-pr 1
+python evaluation/scorecard.py list --source-pr 2
+python evaluation/scorecard.py list --family repair --difficulty L3
+python evaluation/scorecard.py measure SF-013 qoder_runs/SF-013/20261210T140556896131Z
+python evaluation/scorecard.py report evaluation/example.json
+```
+
+- `verify_suite.py` 按默认清单逐题启动独立模拟器，检查参考布局、维修存档或技改组合。加 `--json` 可导出报告，任一题异常时退出码非零。**这是出题方验收，不是模型通过率。** [本版逐题验收结果](evaluation/offline-results.json) · `python evaluation/verify_pr1.py` 只查原 PR 的 10 题，覆盖 10 份参考解与 71 个反例。
+- `list` 默认带中文题名，`--role main` 只列 22 道主测，`--role all` 包含专项和调度。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
+- `measure` 从初始状态重放完整动作，核对提交、回执、动作数、分窗结果和成本；保存过蓝图的还要核对布局。单独提交蓝图不算正式成绩。维修题产线达标但说明未评时，`strict_pass` 为 `null`；仅在完成人工评阅后传入 `--diagnosis 0` 至 `--diagnosis 4`，4 项全中且产线达标才通过。
+- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 25 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
+- 维护题库时更新 [测评清单](evaluation/catalog.json) 后执行 `python evaluation/update_docs.py` 同步题表和图览；`python evaluation/update_docs.py --check` 只检查。回归测试：`python -m unittest discover -v`。
+
+## 推理失败类型分析
+
+同样是未通过，SF-007 的历史记录是每窗交付 10 件错品，SF-013 的一次技改则是每窗 30 件合格、15 件错品，且六项预测只命中两项。前者应先比对成品象限，后者还要检查模型对设备联动的解释。
+
+`measure` 输出逐题 `failure_types` 和 `evidence`，`report` 分别累计主测、校准的标签频数。一次失败可以命中多个标签，频数不能直接相加当作失败题数。[分类口径、历史证据与人工归因示例](evaluation/failure-analysis.md) 区分读图、空间、工序组合、因果诊断、资源与节拍、反事实预测、动态调整及纠错。
+
+## 关卡规则与离线验收
 
 SF-013 可用 `python play.py --level SF-013` 或 Windows 菜单 Q 启动。[公开题面](upgrades/overflow-task.md) · [全部升级组合的模拟结果](upgrades/overflow-validation.json) · [Qoder 盲测与错因分析](upgrades/overflow-study.md)
 
 **年度技改**可在 Windows 菜单按 I 或 O，或运行 `python play.py --level SF-011`、`python play.py --level SF-012`。两道题共用[公开题面](upgrades/task.md)。出题方可运行 `python upgrades/verify.py` 重算[配对验收记录](upgrades/validation.json)。
 
-**维修题**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 通过游戏截图观察现场，须在 100 次游戏操作内提交产线和书面诊断。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
+**夜班交接（SF-010）**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 通过游戏截图观察现场，须在 100 次游戏操作内提交产线和书面诊断。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
 
-在仓库根目录运行 `python repairs/shift-change/verify.py` 可离线验证这道维修题。要复判一份完整布局，可运行 `python judge.py --level SF-010 repairs/shift-change/save.json`。输出包含 `task_id`、是否通过、各窗口合格件数和错品数，此处的原始交接存档应判为未通过。
+在仓库根目录运行 `python repairs/shift-change/verify.py` 可离线验证夜班交接。要复判一份完整布局，可运行 `python judge.py --level SF-010 repairs/shift-change/save.json`。输出包含 `task_id`、是否通过、各窗口合格件数和错品数，此处的原始交接存档应判为未通过。
 
-**基础题**共用 6 点建造预算，每题最多放置一台设备。预热 8 拍后连续测两个 18 拍窗口，每窗至少 3 件正确品且零错品。逐关枚举全部合法布局，每关恰好一种通过。[题目与逐题基线](basics/README.md) · [地图配置](basic_levels.json) · [枚举验收](basic_check.py)
+**基础题（SF-001 至 SF-006）**共用 6 点建造预算，每题最多放置一台设备。预热 8 拍后连续测两个 18 拍窗口，每窗至少 3 件正确品且零错品。逐关枚举全部合法布局，每关恰好一种通过。[题目与逐题基线](basics/README.md) · [地图配置](basic_levels.json) · [枚举验收](basic_check.py)
 
-**综合题**在 13 × 8 的地图上建线，预算为 65。底层左半是原色方块，右半是红色圆片。顶层是蓝色星形的右上象限。预热 40 拍后连续测三个 60 拍窗口，每窗至少 7 件正确品且零错品。普通涂装参考线成本 46，每窗交付 10 件；快速涂装参考线成本 58，每窗交付 30 件。[完整规则](agent_rules.md) · [地图配置](level.json) · [参考布局与计分](reference_results.json)
+**综合题（SF-007）**在 13 × 8 的地图上建线，预算为 65。底层左半是原色方块，右半是红色圆片。顶层是蓝色星形的右上象限。预热 40 拍后连续测三个 60 拍窗口，每窗至少 7 件正确品且零错品。普通涂装参考线成本 46，每窗交付 10 件；快速涂装参考线成本 58，每窗交付 30 件。[完整规则](agent_rules.md) · [地图配置](level.json) · [参考布局与计分](reference_results.json)
 
 [第 23、24 关的订单、试玩方法、逐层反馈示例与离线验收](advanced/LEVELS.md)
 
 ## 本地试玩
 
-**Windows 快速启动。** 下载并解压仓库，或使用 Git 克隆。装好 Python 3.10 或更高版本并将其加入 PATH 后，双击 [play.cmd](play.cmd)，按 1–6 选择基础关，按 7 选择综合关，按 8 或 9 选择原版目标复刻关，按 R 选择 SF-010 夜班交接。脚本首次启动时在仓库中建立虚拟环境并安装 Pillow，之后可离线试玩。本地游戏由浏览器连接到本机模拟器，无需模型 API 或 Node.js。关闭启动窗口即可停服。
+**Windows 快速启动。** 下载并解压仓库，或使用 Git 克隆。装好 Python 3.10 或更高版本并将其加入 PATH 后，双击 [play.cmd](play.cmd)，输入快捷键或题号后回车选题。脚本首次启动时在仓库中建立虚拟环境并安装 Pillow，之后可离线试玩。本地游戏由浏览器连接到本机模拟器，无需模型 API 或 Node.js。关闭启动窗口即可停服。
 
 **命令行启动。** Windows、macOS 和 Linux 均可在仓库根目录运行以下命令。原实验使用 Python 3.14 和 Pillow 12.2.0。第一组命令打开基础关 B01，第二组打开综合关。
 
@@ -62,23 +185,25 @@ python basics.py play B01
 python play.py
 ```
 
-浏览器内选择设备和出口方向后点击格子放置。可推进时间观察物流，也可点击“冷启动验收”查看独立试车结果。将 B01 换成 B02 至 B06 即可切换基础题。
+浏览器内选择设备和出口方向后点击格子放置。可推进时间观察物流，也可点击“冷启动验收”查看独立试车结果。正式提交会锁定本局并显示各窗结果；点击“新开一局”恢复初始状态。将 B01 换成 B02 至 B06 即可切换基础题。
 
-## 基线与执行证据
+## 历史基线与执行证据
+
+以下记录覆盖早期的六道基础题和一道综合题，并非全部 25 题的成绩。
 
 Pi 1.8.0 搭配 DeepSeek Flash（high），每题独立运行一次。基础题首次完整摆放通过 **4/6**，修改并提交后通过 **6/6**。综合题建成了稳定产线，三个窗口均为 0 件正确品、10 件错品；最终产品的蓝色顶层多出一个象限。[基础题逐帧回放索引](basics/README.md) · [综合题轨迹和错误分析](runs/20261209T032241573500Z/REPORT.md)
 
 每个运行目录含动作记录、实际返回的 PNG、提交布局及结果。下载仓库后可用浏览器打开对应的 `replay.html` 逐帧回放。在 GitHub 网页中也可直接打开 PNG 和动作记录。以下命令运行模拟器测试、枚举一道基础题，以及从已保存的综合题动作重算得分，均可离线执行。
 
 ```sh
-python test_factory.py
+python -m unittest discover -v
 python basics.py check B02
 python judge.py runs/20261209T032241573500Z/actions.jsonl
 ```
 
 ## 接入 Agent
 
-支持 stdio MCP 的 Agent 可使用 `python mcode_factory_mcp.py <本次运行目录> <题目编号>` 启动游戏工具，例如 `python mcode_factory_mcp.py runs/night-shift-01 SF-010`。每次独立测评使用一个新目录，工具会保存动作与对应截图。
+支持 stdio MCP 的 Agent 可使用 `python mcode_factory_mcp.py <本次运行目录> <题目编号>` 启动游戏工具，例如 `python mcode_factory_mcp.py runs/night-shift-01 SF-010 --model my-model`。每次测评使用新目录，并另行向模型提供本题公开规则。工具保存动作与对应截图；有效提交或用尽次数后自动写出 `result.json` 和 `blueprint.json`。SF-028 另有 `commission` 动作。
 
 默认的 `python session.py` 提供综合题的标准输入输出接口。每行输入一个 JSON 动作，响应含通用回执、MIME 类型和 Base64 编码的 PNG。支持 `observe`、`inspect`、`edit`、`step`、`test`、`reset`、`submit`。仅把画面与回执传给参测模型。模型可见的设备规则随关卡提供。[基础规则](basics/rules.md) · [综合规则](agent_rules.md) · [Pi 适配器](pi-extension.mjs)
 

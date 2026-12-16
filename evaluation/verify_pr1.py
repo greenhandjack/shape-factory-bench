@@ -1,4 +1,4 @@
-"""Check candidate levels in fresh engine processes. Optional argument: PR checkout."""
+"""Check PR #1 main-suite levels in fresh engine processes. Optional argument: PR checkout."""
 import argparse
 import json
 import os
@@ -79,7 +79,7 @@ def verify(row, archive):
         out.update(actions=len(session.actions), submitted=session.closed, tests=tests,
                    seconds=metrics["seconds"], final_cost=session.game.cost,
                    final_good=session.game.score()["correct"], final_wrong=session.game.score()["wrong"])
-    print(json.dumps(out))
+    return out
 
 
 if __name__ == "__main__":
@@ -88,9 +88,10 @@ if __name__ == "__main__":
     parser.add_argument("--task")
     args = parser.parse_args()
     rows = [row for row in CATALOG if row.get("source_pr") == 1]
-    check(len(rows) == 10 and {NAMES[r["id"]] for r in rows} == set(CURATED), "catalog mismatch")
+    check(len(rows) == 10 and all(r["role"] == "main" for r in rows)
+          and {NAMES[r["id"]] for r in rows} == set(CURATED), "catalog mismatch")
     if args.task:
-        verify(next(row for row in rows if row["id"] == args.task), args.archive)
+        print(json.dumps(verify(next(row for row in rows if row["id"] == args.task), args.archive)))
     else:
         for row in rows:
             subprocess.run([sys.executable, "-B", __file__, *sys.argv[1:], "--task", row["id"]], check=True)

@@ -1,22 +1,17 @@
-"""List the evaluation suite or measure one recorded run without calling a model."""
+"""List the suite, re-score an attempt or report coverage without calling a model."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-
-
-def read(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
-
-
-CATALOG = read(HERE / "catalog.json")
-NAMES = read(ROOT / "task_ids.json")
+from evaluation.suite import BY_ID, CATALOG, FAMILIES, NAMES, read, select
 
 
 def occupied(part):
@@ -24,24 +19,26 @@ def occupied(part):
             for j in range(4) if layer[2*j:2*j+2] != "--"}
 
 
-def build_metrics(folder, task, score):
-    os.environ["FACTORY_LESSON"] = task
-    from engine import Factory, LEVEL
-    game = Factory.from_blueprint(read(folder / "blueprint.json"))
-    warm, span, n = (LEVEL[k] for k in ("warmup", "window", "windows"))
-    game.advance(warm + span*n)
-    target = LEVEL["target"]
-    products = Counter(p for t,p in game.deliveries if t > warm)
+def checked_score(task, recorded, actual):
+    for field, value in actual.items():
+        if field not in recorded or json.dumps(recorded[field], sort_keys=True) != json.dumps(value, sort_keys=True):
+            raise ValueError(f"{task}: {field} differs from replay: {recorded.get(field)!r} != {value!r}")
+    return actual
+
+
+def build_metrics(game, level, score):
+    warm, n = level["warmup"], level["windows"]
+    target = game.target
+    products = Counter(p for t, p in game.deliveries if t > warm)
     total = sum(products.values())
-    assert products[target] == sum(score["correct"]) and total-products[target] == sum(score["wrong"])
     expected = occupied(target)
     fidelity = 0.0
     for product, count in products.items():
         actual = occupied(product)
         hits = sum(actual.get(place) == value for place,value in expected.items())
         fidelity += count * hits / len(actual.keys() | expected.keys())
-    valid_windows=sum(g >= LEVEL["minimum"] and w == 0 for g,w in zip(score["correct"],score["wrong"]))
-    return dict(good=products[target], wrong=total-products[target], budget=LEVEL["budget"], cost=game.cost,
+    valid_windows=sum(g >= level["minimum"] and w == 0 for g,w in zip(score["correct"],score["wrong"]))
+    return dict(good=products[target], wrong=total-products[target], budget=level["budget"], cost=game.cost,
                 quality=products[target]/total if total else None,
                 structure=fidelity/total if total else 0.0, no_product=not total,
                 good_by_window=score["correct"], worst_window_good=min(score["correct"]),
@@ -49,13 +46,8 @@ def build_metrics(folder, task, score):
                 window_success=valid_windows/n, windows_meeting_contract=valid_windows, windows=n)
 
 
-def basic_metrics(folder, name):
-    audit = read(folder / "audit.json")
-    if "first_placement" in audit:
-        first = audit["first_placement"]
-    else:
-        layout = audit["first_layout"] or []
-        first = layout[0] if layout else None
+def basic_metrics(layout, name):
+    first = layout[0] if layout else None
     ref, = read(ROOT / "basics" / "validation" / name / "check.json")["passing_blueprints"]
     return dict(first_cell=bool(first and first[:2]==ref[:2]), first_device=bool(first and first[2]==ref[2]),
                 first_direction=bool(first and first[3]==ref[3]), first_complete=first==ref)
@@ -108,32 +100,146 @@ def dynamic_metrics(folder, score):
                     if all(v for k,v in score["checks"].items() if k != "yield_90_percent") else 0))
 
 
+# Compare experimental controls, not per-task budgets, timestamps or thread IDs.
+CONTROLS = ("model", "agent", "cli_version", "agent_version", "model_version", "version",
+            "suite_version", "protocol_version", "visual_feedback", "reasoning", "thinking",
+            "effort", "requested_effort", "reasoning_effort", "timeout_seconds", "timeout",
+            "permissions", "allowed_game_tool", "registered_dynamic_tools", "fresh_workspace",
+            "session_resumed", "ephemeral", "empty_workdir", "settings", "temperature", "tools",
+            "max_tokens", "sandbox", "environments", "isolation_verified")
+
+
+def configuration(task, folder, result):
+    from task_catalog import load_level, rules_for
+    path = folder / "config.json"
+    if not path.exists():
+        path = folder / "config-public.json"
+    config = read(path) if path.exists() else {}
+    if config.get("task_id", task) not in {task, result.get("task_id", task)}:
+        raise ValueError(f"{task}: config belongs to another task")
+    if task in NAMES:
+        limit = load_level(task).get("max_actions")
+        digest = hashlib.sha256(rules_for(task).encode()).hexdigest()
+        for data in (result, config):
+            if data.get("action_limit", limit) != limit or data.get("rules_sha256", digest) != digest:
+                raise ValueError(f"{task}: action limit or public rules differ")
+    controls = {}
+    for key in CONTROLS:
+        if key in config and key in result and config[key] != result[key]:
+            raise ValueError(f"{task}: conflicting configuration field {key}")
+        if key in config or key in result:
+            controls[key] = config.get(key, result.get(key))
+    controls['rules_verified'] = 'rules_sha256' in config or 'rules_sha256' in result
+    raw = json.dumps(controls, sort_keys=True, separators=(',', ':')).encode()
+    return dict(model=controls.get('model'), agent=controls.get('agent') or controls.get('cli_version'),
+                config_sha256=hashlib.sha256(raw).hexdigest(), rules_verified=controls['rules_verified'])
+
+
+def failure_analysis(score, level, diagnosis):
+    """Observable contract violations only. Never infer an agent's mental state."""
+    failures = []
+    good, wrong = score['correct'], score['wrong']
+    evidence = dict(good=good, wrong=wrong, minimum=level['minimum'])
+    if not any(good) and not any(wrong):
+        failures.append('no_delivery')
+    if any(wrong):
+        failures.append('wrong_product')
+    short = [i for i, count in enumerate(good, 1) if count < level['minimum']]
+    if short:
+        evidence['short_windows'] = short
+        if any(good):
+            failures.append('below_quota')
+    limit = level.get('max_changed_cells', level.get('retool_limit'))
+    if limit is not None:
+        evidence.update(changed_cells=score['changed_cells'], limit=limit)
+        if score['changed_cells'] > limit:
+            failures.append('change_limit')
+    if 'upgrade_passed' in score:
+        if not score['upgrade_passed']:
+            failures.append('upgrade_choice')
+        misses = [i for i,(a,b) in enumerate(zip(score['forecast'], score['expected']), 1) if a != b]
+        if misses:
+            failures.append('forecast_mismatch')
+            evidence.update(forecast=score['forecast'], expected=score['expected'], missed_items=misses)
+    if diagnosis is not None and diagnosis < 4:
+        failures.append('diagnosis_incomplete')
+        evidence['diagnosis_hits'] = diagnosis
+    return dict(failure_types=failures, evidence=evidence)
+
+
+def audit_attempt(task, folder, result):
+    from session import Session
+    path = folder / 'actions.jsonl'
+    if not path.is_file() and result['submitted']:
+        raise ValueError(f'{task}: submitted attempt requires actions.jsonl')
+    lines = path.read_text('utf-8-sig').splitlines() if path.exists() else []
+    records = [json.loads(line) for line in lines if line.strip()]
+    if result['submitted'] or records:
+        if type(result.get('actions')) is not int or result['actions'] != len(records):
+            raise ValueError(f'{task}: recorded action count differs')
+    session = Session.audit(records)
+    if session.closed != result['submitted']:
+        raise ValueError(f'{task}: submission differs from replay')
+    blueprint = folder / 'blueprint.json'
+    if session.closed and blueprint.exists():
+        layout = read(blueprint)
+        if sorted(layout) != sorted(session.game.blueprint()):
+            raise ValueError(f'{task}: blueprint differs from replay')
+    return session
+
+
+def isolated_measure(task, folder, diagnosis):
+    command = [sys.executable, "-B", __file__, "measure", task, str(folder)]
+    if diagnosis is not None:
+        command.extend(["--diagnosis", str(diagnosis)])
+    child = subprocess.run(command, capture_output=True, encoding="utf8", env=dict(os.environ, PYTHONUTF8="1"))
+    if child.returncode:
+        raise ValueError(f"{task}: {child.stderr.strip()}")
+    return json.loads(child.stdout)
+
+
 def measure(task, folder, diagnosis=None):
-    family = next(row["family"] for row in CATALOG if row["id"] == task)
+    meta = BY_ID[task]
+    family = meta["family"]
+    if diagnosis is not None and (family != "repair" or type(diagnosis) is not int or diagnosis not in range(5)):
+        raise ValueError("Diagnosis must be a human rating from 0 to 4 on a repair task")
     result = read(folder / "result.json")
+    if type(result.get("submitted")) is not bool:
+        raise ValueError(f"{task}: submitted must be a boolean")
     source_id = result.get("task_id") or result.get("lesson")
     # Historical PR numbers overlap existing tasks. Verify the immutable lesson name too.
     lesson = result.get("lesson")
     if lesson and lesson not in (task, NAMES.get(task,task)):
         raise ValueError(f"{lesson!r} does not identify {task}")
-    meta = next(row for row in CATALOG if row["id"] == task)
     if meta.get("source_id") == source_id and lesson == NAMES.get(task) and lesson:
         source_id = task
     if source_id not in (task, NAMES.get(task,task)):
         raise ValueError(f"{source_id!r} does not identify {task}")
-    row = dict(task=task, model=result.get("model"), submitted=result["submitted"],
-               actions=result.get("actions"), seconds=result.get("wall_seconds",result.get("seconds")))
-    if row["actions"] is None and (folder/"actions.jsonl").exists():
-        row["actions"] = len((folder/"actions.jsonl").read_text("utf8").splitlines())
+    if task in NAMES:
+        # Each child binds the simulator to exactly one level.
+        from task_catalog import task_id
+        if "engine" not in sys.modules or task_id(sys.modules["engine"].LESSON) != task:
+            return isolated_measure(task, folder, diagnosis)
+        from engine import LEVEL
+        session = audit_attempt(task, folder, result)
+    row = dict(task=task, submitted=result["submitted"], actions=result.get("actions"),
+               seconds=result.get("wall_seconds",result.get("seconds")), **configuration(task, folder, result))
     if not row["submitted"]:
-        row.update(strict_pass=None, note="Classify the stop as an agent failure or infrastructure failure before aggregation.")
+        row.update(strict_pass=None, failure_types=['unsubmitted'], evidence=dict(actions=row['actions']),
+                   note="Review the stop before attributing it to the agent or infrastructure.")
         return row
     score = result["score"]
+    if task in NAMES:
+        actual, run = session.game.cold_run()
+        score = checked_score(task, score, session.submission_score or actual)
+        row.update(failure_analysis(score, LEVEL, diagnosis))
+        if 'order' in score:
+            row.update(order=score['order'], changed_cells=score['changed_cells'])
     row["strict_pass"] = score["passed"]
     if family == "basic":
-        row.update(basic_metrics(folder, NAMES[task]))
+        row.update(basic_metrics(session.first_layout, NAMES[task]))
     elif family in ("construction","repair"):
-        row.update(build_metrics(folder, task, score))
+        row.update(build_metrics(run, LEVEL, score))
         if family=="repair":
             row.update(plant_pass=score["passed"], changed_cells=score["changed_cells"], diagnosis_hits=diagnosis)
             row["strict_pass"] = False if not score["passed"] else (diagnosis==4 if diagnosis is not None else None)
@@ -145,19 +251,74 @@ def measure(task, folder, diagnosis=None):
     return row
 
 
+def report(manifest):
+    """One run per task for one configuration. Missing or pending is never a pass."""
+    attempts = read(manifest)
+    if not isinstance(attempts, list):
+        raise ValueError("Expected a list of attempts")
+    active = {r["id"]: r for r in select()}
+    measured = {}
+    for entry in attempts:
+        task = entry["task"]
+        if task not in active or task in measured:
+            raise ValueError(f"Duplicate or inactive task: {task}")
+        measured[task] = measure(task, manifest.parent / entry["folder"], entry.get("diagnosis"))
+    if len({item["config_sha256"] for item in measured.values()}) > 1:
+        raise ValueError("Use separate reports for different configurations")
+    rows = []
+    for task, meta in active.items():
+        item = dict(task=task, name=meta["name"], role=meta["role"], status="missing")
+        if task in measured:
+            item.update(measured[task])
+            if not item["submitted"]:
+                item["status"] = "unsubmitted"
+            elif item["strict_pass"] is None:
+                item["status"] = "pending_review"
+            else:
+                item["status"] = "passed" if item["strict_pass"] else "failed"
+        rows.append(item)
+    summary = {}
+    for role in ("main", "calibration"):
+        group = [item for item in rows if item["role"] == role]
+        counts = Counter(item["status"] for item in group)
+        scored = counts["passed"] + counts["failed"]
+        failures = Counter(tag for item in group for tag in item.get('failure_types', []))
+        summary[role] = dict(failure_types=dict(failures), total=len(group), scored=scored, counts=dict(counts),
+                             strict_rate=counts["passed"] / scored if scored and scored == len(group) else None)
+    return dict(summary=summary, tasks=rows)
+
+
 if __name__=="__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cmd = cli.add_subparsers(dest="op",required=True)
     listing = cmd.add_parser("list")
     listing.add_argument("--role",choices=["active","all",*sorted({t["role"] for t in CATALOG})],default="active")
+    listing.add_argument("--family", choices=sorted(FAMILIES))
+    listing.add_argument("--difficulty", choices=sorted({r["difficulty"] for r in CATALOG}))
+    listing.add_argument("--source-pr", type=int)
+    listing.add_argument("--format", choices=("names", "tsv", "json"), default="names",
+                         help="Use tsv for the original four-column listing")
     scoring = cmd.add_parser("measure")
     scoring.add_argument("task",choices=[t["id"] for t in CATALOG])
     scoring.add_argument("folder",type=Path)
     scoring.add_argument("--diagnosis",type=int,choices=range(5),help="Existing human review for a repair task, scored out of four.")
+    batch = cmd.add_parser("report", help="Check a single-configuration manifest against the active suite")
+    batch.add_argument("manifest", type=Path)
     args=cli.parse_args()
     if args.op=="list":
-        for row in CATALOG:
-            if args.role in ("all",row["role"]) or args.role=="active" and row["role"] in ("calibration","main"):
-                print(row["id"],row["role"],row["difficulty"],row["family"],sep="\t")
+        rows = select(args.role, family=args.family, difficulty=args.difficulty, source_pr=args.source_pr)
+        if args.format == "json":
+            print(json.dumps(rows, ensure_ascii=False, indent=2))
+        else:
+            for row in rows:
+                fields = [row[k] for k in ("id", "role", "difficulty", "family")]
+                if args.format == "names":
+                    fields.append(row["name"])
+                print(*fields, sep="\t")
+    elif args.op == "report":
+        print(json.dumps(report(args.manifest), ensure_ascii=False, indent=2))
     else:
-        print(json.dumps(measure(args.task,args.folder,args.diagnosis),ensure_ascii=True,indent=2))
+        if args.task in NAMES:
+            os.environ["FACTORY_LESSON"] = args.task
+            import engine  # Bind this CLI process once; the report parent stays unbound.
+        print(json.dumps(measure(args.task, args.folder, args.diagnosis), indent=2))

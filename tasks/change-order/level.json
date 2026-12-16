@@ -1,0 +1,32 @@
+{
+  "width": 16,
+  "height": 9,
+  "hub": [
+    13,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      4,
+      "E",
+      "CcCcCcCc"
+    ],
+    [
+      8,
+      0,
+      "S",
+      "Ru------"
+    ]
+  ],
+  "target": "CcCcCcCc:Rr------",
+  "budget": 32,
+  "rocks": [],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "max_actions": 100,
+  "next_target": "CcCcCcCc:--Rb----",
+  "retool_limit": 2
+}

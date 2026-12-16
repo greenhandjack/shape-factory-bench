@@ -21,5 +21,10 @@
   "SF-020": "four-storey-rate-audit",
   "SF-021": "dogleg-delivery",
   "SF-022": "lower-half-sample",
-  "SF-023": "shared-paint-capacity"
+  "SF-023": "shared-paint-capacity",
+  "SF-024": "asymmetric-capacity",
+  "SF-025": "overlap-handover",
+  "SF-026": "coupled-upgrade",
+  "SF-027": "alternating-shifts",
+  "SF-028": "change-order"
 }

@@ -1,0 +1,59 @@
+{
+  "width": 16,
+  "height": 9,
+  "hub": [
+    11,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      4,
+      "E",
+      "RuRuRuRu"
+    ],
+    [
+      11,
+      8,
+      "N",
+      "RuRuRuRu"
+    ]
+  ],
+  "target": "RcRcRcRc",
+  "budget": 24,
+  "rocks": [
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      5
+    ],
+    [
+      10,
+      6
+    ],
+    [
+      12,
+      6
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 40,
+  "max_actions": 100,
+  "source_periods": [
+    [
+      1,
+      4,
+      2
+    ],
+    [
+      11,
+      8,
+      6
+    ]
+  ]
+}

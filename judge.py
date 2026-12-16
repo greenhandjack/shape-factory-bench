@@ -4,20 +4,8 @@ from pathlib import Path
 from task_catalog import TASKS, ORIGINAL, lesson_name, task_id
 
 def replay(records):
-    from engine import Factory, LEVEL
-    game=Factory.start_session()
-    limit = records[0].get('action_limit') if records else None
-    for rec in records[:limit]:
-        req=rec['request']
-        if rec['result']!='OK':continue
-        if req['op']=='edit':game.edit(req['edits'])
-        elif req['op']=='step':game.advance(req['ticks'])
-        elif req['op']=='reset':game=Factory.start_session()
-        elif req['op']=='submit':
-            if 'upgrade_sites' in LEVEL:
-                game.apply_submission_upgrade(req)
-            break
-    return game
+    from session import Session
+    return Session.audit(records).game
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('file',type=Path)
@@ -28,17 +16,15 @@ if __name__=='__main__':
     content=a.file.read_text('utf-8-sig')
     if a.file.suffix=='.jsonl':
         records=[json.loads(s) for s in content.splitlines() if s]
-        game=replay(records)
-        score=game.score()
-        limit = records[0].get('action_limit') if records else None
-        if limit is not None:
-            submitted = any(r['result']=='OK' and r['request'].get('op')=='submit' for r in records[:limit])
-            score.update(layout_passed=score['passed'], passed=score['passed'] and submitted,
-                         submitted=submitted, action_limit=limit, actions=min(len(records),limit))
-            if submitted and 'upgrade_sites' in LEVEL:
-                req=next(r['request'] for r in records[:limit] if r['result']=='OK' and r['request']['op']=='submit')
-                score.update(game.upgrade_assessment(req['forecast']))
+        from session import Session
+        session=Session.audit(records)
+        score=session.final_score() or session.game.score()
+        score.update(layout_passed=score.get('upgrade_passed',score['passed']),
+                     passed=score['passed'] and session.closed, submitted=session.closed,
+                     action_limit=session.action_limit, actions=len(records))
     else:
         game=Factory.from_blueprint(json.loads(content))
         score=game.score()
+        if 'next_target' in LEVEL or 'upgrade_sites' in LEVEL:
+            score.update(layout_passed=score['passed'], passed=False, requires_action_trail=True)
     print(json.dumps(dict(task_id=task_id(a.level), **score),indent=2))

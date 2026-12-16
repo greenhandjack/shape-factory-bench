@@ -1,9 +1,11 @@
+import hashlib
 import os,sys,shutil,tempfile,json,subprocess,time
 from datetime import datetime,timezone
 from pathlib import Path
 from engine import ROOT,LESSON
-from task_catalog import ADVANCED, CURATED, REPAIRS, rules_for, task_id
-from judge import replay
+from task_catalog import ADVANCED, CURATED, EXTENSION, UPGRADES, REPAIRS, rules_for, task_id
+from session import Session
+from mcode_factory_mcp import schema_for
 from replay_view import write_view
 
 def main():
@@ -15,17 +17,21 @@ def main():
     if not node or not (pi/'dist/bundle/cli.js').is_file():
         sys.exit('Install Node.js >=22.19.0 and run npm ci in the repository root.')
     run_root=ROOT/('advanced' if LESSON in ADVANCED else 'basics')/'runs'/LESSON if LESSON else ROOT/'runs'
-    if LESSON in CURATED:
+    if LESSON in CURATED or LESSON in EXTENSION or LESSON in UPGRADES:
         run_root=ROOT/'runs'/LESSON
     if LESSON in REPAIRS:
         run_root=REPAIRS[LESSON]/'runs'
     out=run_root/datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ');out.mkdir(parents=True)
+    rules = rules_for(LESSON)
+    config = dict(task_id=task_id(LESSON), timeout_seconds=1800, fresh_workspace=True,
+                  allowed_game_tool='factory', rules_sha256=hashlib.sha256(rules.encode()).hexdigest())
+    (out/'config.json').write_text(json.dumps(config, indent=2), encoding='utf8')
     with tempfile.TemporaryDirectory() as temp:
-        env=dict(os.environ,DEEPSEEK_API_KEY=key,PI_OFFLINE='1',PI_CODING_AGENT_DIR=temp,FACTORY_PY=sys.executable,FACTORY_RUN=str(out),FACTORY_LESSON=LESSON)
+        env=dict(os.environ,DEEPSEEK_API_KEY=key,PI_OFFLINE='1',PI_CODING_AGENT_DIR=temp,FACTORY_PY=sys.executable,FACTORY_RUN=str(out),FACTORY_LESSON=LESSON,FACTORY_SCHEMA=json.dumps(schema_for(LESSON)),PYTHONUTF8="1")
         cmd=[node,str(pi/'dist/bundle/cli.js'),'--mode','json','--no-session','--no-context-files',
              '--no-mcp','--no-extensions','--no-skills','--no-prompt-templates','--no-themes','-e',str(ROOT/'pi-extension.mjs'),
              '--provider','deepseek','--model','deepseek-flash','--thinking','high','--tools','factory',
-             rules_for(LESSON)]
+             rules]
         then=time.monotonic()
         try:
             proc=subprocess.run(cmd,cwd=temp,env=env,stdin=subprocess.DEVNULL,capture_output=True,timeout=1800)
@@ -40,11 +46,12 @@ def main():
             messages.append({'stop':msg.get('stopReason'),'error':msg.get('errorMessage'),
                              'text':[v['text'] for v in msg.get('content',[]) if v.get('type')=='text']})
     log=out/'actions.jsonl';records=[json.loads(s) for s in log.read_text('utf8').splitlines()] if log.exists() else []
-    game=replay(records)
+    session=Session.audit(records)
+    game=session.game
     reqs=[json.loads(s) for s in (out/'requests.jsonl').read_text('utf8').splitlines()] if (out/'requests.jsonl').exists() else []
-    submitted=any(r['request']['op']=='submit' and r['result']=='OK' for r in records)
+    submitted=session.closed
     res={'model':'deepseek-flash','agent':'Pi '+json.loads((pi/'package.json').read_text())['version'],'thinking':'high',
-         'submitted':submitted,'score':game.score() if submitted else None,'wall_seconds':round(time.monotonic()-then,1),
+         'submitted':submitted,'score':session.final_score(),'wall_seconds':round(time.monotonic()-then,1),
          'actions':len(records),'requests_with_inline_images':sum(r['inline']>0 for r in reqs),'stop':messages[-1]['stop'] if messages else None,
          'exit':proc.returncode,'error':('Wall-clock limit' if proc.returncode==124 else
                     messages[-1]['error'] if messages else proc.stderr.decode('utf8',errors='replace')[-500:])}

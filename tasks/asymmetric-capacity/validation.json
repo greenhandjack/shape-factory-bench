@@ -1,0 +1,281 @@
+{
+  "cases": [
+    {
+      "name": "allocate-fast",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "cyan_fast",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              9,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              10,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              11,
+              7,
+              "cyan",
+              "N"
+            ],
+            [
+              11,
+              6,
+              "belt",
+              "N"
+            ],
+            [
+              11,
+              5,
+              "belt",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 24
+      }
+    },
+    {
+      "name": "swapped",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "cyan",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              9,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              10,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              11,
+              7,
+              "cyan_fast",
+              "N"
+            ],
+            [
+              11,
+              6,
+              "belt",
+              "N"
+            ],
+            [
+              11,
+              5,
+              "belt",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          20,
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "fast-only",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "cyan_fast",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              9,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              10,
+              4,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

@@ -96,7 +96,7 @@ def device_guide(img):
 def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     width=OX+CELL*LEVEL['width']+20
     img=Image.new('RGB',(width,OY+CELL*LEVEL['height']+36),BG)
-    d=ImageDraw.Draw(img);target=LEVEL['target']
+    d=ImageDraw.Draw(img);target=f.target
     advanced=LESSON in LAYER_TASKS
     expanded = advanced and layer_view
     label(d,(16,10),'ORDER' if advanced else f'BASIC  {LESSON}' if LESSON else 'SPLIT CROWN',23)
@@ -124,6 +124,11 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     label(d,(info_x,15),f'{tick_label}  {f.tick:04d}',18);label(d,(info_x,43),f'BUILD  {f.cost} / {LEVEL["budget"]}',16,MUTED)
     good=sum(part==target for _,part in f.deliveries)
     label(d,(info_x,68),f'GOOD {good}   WRONG {len(f.deliveries)-good}',13,MUTED)
+    if 'next_target' in LEVEL:
+        old=f.commissioned
+        count=sum(f.layout.get(p)!=old.get(p) for p in f.layout.keys()|old.keys()) if old is not None else 0
+        stage='ORDER 1 / 2' if old is None else f"ORDER 2   EDIT {count}/{LEVEL['retool_limit']}"
+        label(d,(565,89),stage,12)
     if 'max_changed_cells' in LEVEL:
         label(d,(565,89),f"EDITED {f.changed_cells()} / {LEVEL['max_changed_cells']} cells",12)
     if f.deliveries:

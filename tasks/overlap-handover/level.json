@@ -1,0 +1,118 @@
+{
+  "width": 16,
+  "height": 9,
+  "hub": [
+    13,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      4,
+      "E",
+      "Cu------"
+    ],
+    [
+      8,
+      0,
+      "S",
+      "Cu------"
+    ]
+  ],
+  "target": "CbCb----",
+  "budget": 31,
+  "rocks": [],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "max_actions": 100,
+  "saved_layout": [
+    [
+      2,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      3,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      4,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      5,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      6,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      7,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      8,
+      1,
+      "belt",
+      "S"
+    ],
+    [
+      8,
+      2,
+      "belt",
+      "S"
+    ],
+    [
+      8,
+      3,
+      "belt",
+      "S"
+    ],
+    [
+      8,
+      4,
+      "fuse",
+      "E"
+    ],
+    [
+      9,
+      4,
+      "red_fast",
+      "E"
+    ],
+    [
+      10,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      11,
+      4,
+      "belt",
+      "E"
+    ],
+    [
+      12,
+      4,
+      "belt",
+      "E"
+    ]
+  ],
+  "save_tick": 80,
+  "max_changed_cells": 2
+}

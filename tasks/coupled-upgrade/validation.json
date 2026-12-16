@@ -1,0 +1,143 @@
+{
+  "cases": [
+    {
+      "name": "site-A",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 4,
+          "y": 4,
+          "forecast": [
+            20,
+            20,
+            30
+          ],
+          "diagnosis": "对比双输入工位与独立工位的来料间隔。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          20,
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          20,
+          20,
+          30
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false
+      }
+    },
+    {
+      "name": "site-B",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 2,
+          "forecast": [
+            20,
+            20,
+            30
+          ],
+          "diagnosis": "对比双输入工位与独立工位的来料间隔。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          20,
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          20,
+          20,
+          30
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false
+      }
+    },
+    {
+      "name": "site-C",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 12,
+          "y": 6,
+          "forecast": [
+            20,
+            20,
+            30
+          ],
+          "diagnosis": "对比双输入工位与独立工位的来料间隔。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          20,
+          20,
+          30
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "bad-forecast",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 12,
+          "y": 6,
+          "forecast": [
+            0,
+            0,
+            0
+          ],
+          "diagnosis": "对比双输入工位与独立工位的来料间隔。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "forecast_hits": 0,
+        "upgrade_passed": true
+      }
+    }
+  ]
+}

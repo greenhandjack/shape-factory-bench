@@ -43,7 +43,10 @@ def process(kind, parts):
     return ':'.join(result) if any(q!='--------' for q in result) else None
 
 class Factory:
-    def __init__(self,layout=None):
+    def __init__(self,layout=None, *, commissioned=None):
+        self.commissioned = commissioned
+        self.target = LEVEL['next_target'] if commissioned is not None else LEVEL['target']
+        self.supply = {(x,y): ranges for x,y,ranges in LEVEL.get('supply_windows', [])}
         self.layout=dict(SAVED_LAYOUT if layout is None else layout)
         self.sources={(x,y):(direction,part) for x,y,direction,part in LEVEL['sources']}
         self.source_periods={(x,y):period for x,y,period in LEVEL.get('source_periods',[])}
@@ -124,7 +127,8 @@ class Factory:
                 expected.extend([sum(result['correct']),sum(result['wrong'])])
             else:
                 windows = result['correct']
-                assert len(set(windows)) == 1
+                if len(set(windows)) != 1:
+                    raise ValueError("Single-site forecast requires a constant rate across windows")
                 expected.append(windows[0])
         if 'upgrade_count' in LEVEL:
             expected.extend([sum(score['correct']),sum(score['wrong'])])
@@ -147,13 +151,21 @@ class Factory:
         if len(draft)>LEVEL.get('max_devices', LEVEL['width']*LEVEL['height']):
             raise ValueError('Device limit exceeded')
         if sum(SPECS[k][0] for k,_ in draft.values())>LEVEL['budget']:raise ValueError('Capital budget exceeded')
-        if draft!=self.layout:self.__init__(draft)
+        if draft!=self.layout:self.__init__(draft, commissioned=self.commissioned)
+
+    def commission(self):
+        """Freeze a passing first order; subsequent cold starts use the replacement order."""
+        if 'next_target' not in LEVEL or self.commissioned is not None or not self.score()['passed']:
+            raise ValueError('Commission requires a passing first order')
+        self.__init__(self.layout, commissioned=self.layout.copy())
 
     def advance(self,n):
         if type(n)!=int or not 0<=n<=500:raise ValueError('ticks must be 0..500')
         for _ in range(n):
             self.tick+=1;t=self.tick
             for p,(_,part) in self.sources.items():
+                if p in self.supply and not any(start <= t <= end for start,end in self.supply[p]):
+                    continue
                 if (t-1) % self.source_periods.get(p,1) == 0:
                     self.out.setdefault(p,(t,part))
             moves=[]
@@ -192,19 +204,25 @@ class Factory:
         return self.cold_test()[0]
 
     def cold_test(self):
-        run=Factory(self.layout)
+        score, run = self.cold_run()
+        sample = run.deliveries[-1] if run.deliveries and run.deliveries[-1][0] > LEVEL['warmup'] else None
+        return score, sample
+
+    def cold_run(self):
+        """Return the score and its exact simulation for host-side product audits."""
+        run=Factory(self.layout, commissioned=self.commissioned)
         warm,span,count=LEVEL['warmup'],LEVEL['window'],LEVEL['windows']
         run.advance(warm+span*count)
         good=[0]*count;wrong=[0]*count
         for t,part in run.deliveries:
             if t>warm:
                 bucket=(t-warm-1)//span
-                (good if part==LEVEL['target'] else wrong)[bucket]+=1
+                (good if part==self.target else wrong)[bucket]+=1
         rate=sum(good)/(span*count)
         score = dict(passed=min(good)>=LEVEL['minimum'] and not any(wrong),correct=good,wrong=wrong,
                     cost=self.cost,devices=len(self.layout),good_per_100_ticks=round(rate*100,3),
                     good_per_100_ticks_per_cost=round(rate*100/self.cost,4) if self.cost else 0,
-                    first_good=next((t for t,p in run.deliveries if p==LEVEL['target']),None))
+                    first_good=next((t for t,p in run.deliveries if p==self.target),None))
         if 'max_changed_cells' in LEVEL:
             score['changed_cells'] = self.changed_cells()
             score['passed'] = score['passed'] and score['changed_cells'] <= LEVEL['max_changed_cells']
@@ -215,8 +233,12 @@ class Factory:
                 self.layout.get(site) == (SAVED_LAYOUT[site][0] + '_fast', SAVED_LAYOUT[site][1])
                 for site in LEVEL['upgrade_sites'])
             score['passed'] = score['passed'] and score['changed_cells'] == required and upgrades == required
-        sample = run.deliveries[-1] if run.deliveries and run.deliveries[-1][0] > warm else None
-        return score, sample
+        if self.commissioned is not None:
+            cells = self.layout.keys() | self.commissioned.keys()
+            changes = sum(self.layout.get(p) != self.commissioned.get(p) for p in cells)
+            score.update(order=2, changed_cells=changes)
+            score['passed'] = score['passed'] and changes <= LEVEL['retool_limit']
+        return score, run
 
     def status(self):
         return dict(tick=self.tick,cost=self.cost,delivered=dict(Counter(p for _,p in self.deliveries)),

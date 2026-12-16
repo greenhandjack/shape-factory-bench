@@ -1,0 +1,224 @@
+"""Regression checks for suite membership, migration and offline scoring."""
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import unittest
+
+from PIL import Image
+from evaluation.scorecard import measure, report
+from evaluation.suite import BY_ID, NAMES, ROOT, read, select, validate_catalog
+from evaluation.update_docs import generated
+from play import menu_choice
+from task_catalog import CURATED_METADATA
+
+
+class CatalogTests(unittest.TestCase):
+    def test_active_suite(self):
+        validate_catalog()
+        rows = select()
+        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 22})
+        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 5, "L3": 16, "L4": 1})
+        self.assertEqual(Counter(r["family"] for r in rows),
+                         {"basic": 3, "construction": 13, "repair": 5, "retrofit": 4})
+        self.assertEqual({r["id"] for r in select("diagnostic")}, {"SF-002", "SF-004", "SF-005"})
+        self.assertEqual([r["id"] for r in select("candidate")], ["shift-dispatch-v3"])
+
+    def test_all_authored_tasks_are_main(self):
+        rows = select("main", source_pr=1)
+        self.assertEqual([r["id"] for r in rows], [f"SF-{n:03}" for n in range(14, 24)])
+        self.assertEqual({NAMES[r["id"]] for r in rows}, set(CURATED_METADATA))
+        for row in rows:
+            self.assertEqual(row["name"], CURATED_METADATA[NAMES[row["id"]]]["title"])
+            self.assertTrue((ROOT / row["prompt"]).read_text("utf8").startswith(f"# {row['id']} {row['name']}"))
+
+    def test_pr2_membership_and_task_titles(self):
+        rows = select("main", source_pr=2)
+        self.assertEqual([row["id"] for row in rows], [f"SF-{i:03}" for i in range(24, 29)])
+        for row in rows:
+            self.assertEqual(row["batch"], "extension")
+            self.assertEqual((ROOT / row["prompt"]).read_text("utf8").splitlines()[0],
+                             f"# {row['id']} {row['name']}")
+
+    def test_menu_keys_and_aliases(self):
+        for task, name in NAMES.items():
+            for key in (task.lower(), str(int(task[3:])), BY_ID[task]["key"].lower(), name, BY_ID[task]["name"]):
+                self.assertEqual(menu_choice(key), name)
+        for invalid in ("", "SF-029", "0", "shift-dispatch-v3"):
+            with self.assertRaises(ValueError):
+                menu_choice(invalid)
+
+    def test_docs_and_images(self):
+        for path, text in generated().items():
+            self.assertEqual(path.read_text("utf8"), text, str(path))
+        for task in NAMES:
+            with Image.open(ROOT / BY_ID[task]["preview"]) as image:
+                self.assertEqual(image.format, "PNG")
+                image.verify()
+
+    def test_cli_filters_and_legacy_columns(self):
+        cmd = [sys.executable, "-B", str(ROOT / "evaluation/scorecard.py"), "list"]
+        rows = json.loads(subprocess.check_output([*cmd, "--format", "json", "--source-pr", "1", "--family", "repair"],
+                                                  env=dict(os.environ, PYTHONUTF8="1")))
+        self.assertEqual([r["id"] for r in rows], ["SF-018", "SF-019", "SF-020"])
+        lines = subprocess.check_output([*cmd, "--format", "tsv"]).splitlines()
+        self.assertEqual(len(lines), 25)
+        self.assertTrue(all(len(line.split(b"\t")) == 4 for line in lines))
+
+
+class ScoringTests(unittest.TestCase):
+    def setUp(self):
+        temp = TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+
+    def write(self, name, obj):
+        path = self.folder / name
+        path.write_text(json.dumps(obj), encoding="utf8")
+        return path
+
+    def log(self, *requests):
+        rows = [json.dumps(dict(request=r, result="OK")) for r in requests]
+        (self.folder/"actions.jsonl").write_text("\n".join(rows)+"\n", encoding="utf8")
+
+    def test_historical_numbers_require_matching_lesson(self):
+        for old, current in zip(("SF-011", "SF-012", "SF-013"), ("SF-021", "SF-022", "SF-023")):
+            self.write("result.json", dict(task_id=old, lesson=NAMES[current], submitted=False))
+            self.assertIsNone(measure(current, self.folder)["strict_pass"])
+            with self.assertRaises(ValueError):
+                measure(old, self.folder)
+            self.write("result.json", dict(task_id=old, submitted=False))
+            with self.assertRaises(ValueError):
+                measure(current, self.folder)
+
+    def test_reject_changed_window_even_when_total_is_identical(self):
+        self.write("blueprint.json", read(ROOT / "references/standard.json"))
+        self.log(dict(op="edit", edits=read(self.folder/"blueprint.json")), dict(op="submit"))
+        score = read(ROOT / "reference_results.json")["standard"]
+        self.write("result.json", dict(task_id="SF-007", submitted=True, actions=2, score=score))
+        self.assertEqual(measure("SF-007", self.folder)["window_success"], 1)
+        score["correct"] = [0, 20, 10]
+        self.write("result.json", dict(task_id="SF-007", submitted=True, actions=2, score=score))
+        with self.assertRaisesRegex(ValueError, "correct differs"):
+            measure("SF-007", self.folder)
+
+    def test_repair_requires_human_review(self):
+        refs = read(ROOT / "tasks/handover-after-trimming/validation.json")["references"]
+        path = self.write("blueprint.json", next(iter(refs.values()))["blueprint"])
+        cmd = [sys.executable, "-B", str(ROOT / "judge.py"), "--level", "SF-018", str(path)]
+        score = json.loads(subprocess.check_output(cmd))
+        self.write("result.json", dict(task_id="SF-018", submitted=True, actions=2, score=score))
+        layout = read(path)
+        from task_catalog import load_level
+        removed = [[x,y,"remove"] for x,y,*_ in load_level("SF-018")["saved_layout"]
+                   if [x,y] not in [r[:2] for r in layout]]
+        self.log(dict(op="edit", edits=removed+layout), dict(op="submit", diagnosis="Reviewed"))
+        for rating, expected in [(None, None), (3, False), (4, True)]:
+            row = measure("SF-018", self.folder, rating)
+            self.assertTrue(row["plant_pass"])
+            self.assertIs(row["strict_pass"], expected)
+        with self.assertRaises(ValueError):
+            measure("SF-018", self.folder, 5)
+
+    def test_report_does_not_hide_missing_or_unsubmitted_tasks(self):
+        self.write("result.json", dict(task_id="SF-014", submitted=False))
+        item = dict(task="SF-014", folder=".")
+        result = report(self.write("round.json", [item]))
+        self.assertEqual(len(result["tasks"]), 25)
+        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 21, "unsubmitted": 1})
+        self.assertIsNone(result["summary"]["main"]["strict_rate"])
+        for invalid in ([item, item], [dict(task="SF-002", folder=".")]):
+            with self.assertRaises(ValueError):
+                report(self.write("round.json", invalid))
+
+    def test_untrusted_submission_and_mismatched_blueprint(self):
+        score = read(ROOT / "reference_results.json")["standard"]
+        layout = read(ROOT / "references/standard.json")
+        self.write("blueprint.json", layout)
+        result = dict(task_id="SF-007", submitted=True, actions=1, score=score)
+        self.write("result.json", result)
+        self.log(dict(op="observe"))
+        with self.assertRaisesRegex(ValueError, "submission differs"):
+            measure("SF-007", self.folder)
+        self.log(dict(op="submit"))
+        with self.assertRaisesRegex(ValueError, "blueprint differs"):
+            measure("SF-007", self.folder)
+        self.log(dict(op="edit", edits=layout), dict(op="submit"))
+        with self.assertRaisesRegex(ValueError, "action count"):
+            measure("SF-007", self.folder)
+
+    def test_receipt_limit_and_lock(self):
+        from session import Session
+        valid = dict(request=dict(op="submit"), result="OK")
+        for records in ([dict(valid, action_limit=999)], [dict(valid, result="Rejected")], [valid, valid]):
+            with self.assertRaises(ValueError):
+                Session.audit(records)
+
+    def test_config_fingerprint_separates_controls_not_task_limits(self):
+        from task_catalog import load_level
+        from evaluation.scorecard import configuration
+        base = dict(model="M", agent="X", submitted=False)
+        self.write("result.json", dict(base, task_id="SF-026"))
+        self.write("config.json", dict(action_limit=40))
+        other = self.folder / "other"
+        other.mkdir()
+        task = "SF-028"
+        self.write("other/result.json", dict(base, task_id=task))
+        config = dict(action_limit=load_level(task)["max_actions"])
+        self.write("other/config.json", config)
+        manifest = self.write("round.json", [dict(task="SF-026", folder="."), dict(task=task, folder="other")])
+        report(manifest)
+        fingerprint = configuration(task, other, base)["config_sha256"]
+        for field in ("timeout_seconds", "permissions", "requested_effort", "cli_version"):
+            self.write("other/config.json", {**config, field: "different"})
+            self.assertNotEqual(fingerprint, configuration(task, other, base)["config_sha256"])
+        with self.assertRaisesRegex(ValueError, "different configurations"):
+            report(manifest)
+        self.write("other/config.json", dict(config, rules_sha256="fake"))
+        with self.assertRaisesRegex(ValueError, "rules differ"):
+            configuration(task, other, base)
+
+    def mcp(self, task, requests):
+        calls = [dict(jsonrpc="2.0", id=i, method="tools/call", params=dict(name="factory", arguments=req))
+                 for i, req in enumerate(requests)]
+        output = subprocess.check_output([sys.executable, "-B", str(ROOT/"mcode_factory_mcp.py"),
+                                          str(self.folder), task, "--model", "offline-fixture"],
+                                         input="".join(json.dumps(c)+"\n" for c in calls).encode())
+        return [json.loads(line)["result"] for line in output.splitlines()]
+
+    def test_mcp_retrofit_requires_correct_forecast(self):
+        fixture = read(ROOT/"tasks/coupled-upgrade/validation.json")["cases"][-1]
+        responses = self.mcp("SF-026", [*fixture["requests"], dict(op="observe")])
+        self.assertTrue(responses[-1]["isError"])
+        self.assertTrue((self.folder/"blueprint.json").is_file())
+        row = measure("SF-026", self.folder)
+        self.assertEqual(row["model"], "offline-fixture")
+        self.assertTrue(row["optimal_install"])
+        self.assertFalse(row["strict_pass"])
+        self.assertEqual(row["failure_types"], ["forecast_mismatch"])
+        self.assertEqual(row["actions"], 1)
+
+    def test_mcp_order_change_and_reset(self):
+        from mcode_factory_mcp import schema_for
+        self.assertIn("commission", schema_for("SF-028")["properties"]["op"]["enum"])
+        self.assertNotIn("commission", schema_for("SF-027")["properties"]["op"]["enum"])
+        reqs = read(ROOT/"tasks/change-order/validation.json")["cases"][0]["requests"]
+        calls = [dict(op="commission"), *reqs[:2], dict(op="reset"), dict(op="submit"), *reqs]
+        self.mcp("SF-028", calls)
+        log = [json.loads(s) for s in (self.folder/"actions.jsonl").read_text("utf8").splitlines()]
+        self.assertNotEqual(log[0]["result"], "OK")
+        self.assertNotEqual(log[4]["result"], "OK")
+        row = measure("SF-028", self.folder)
+        self.assertTrue(row["strict_pass"])
+        self.assertEqual((row["order"], row["changed_cells"], row["structure"]), (2,2,1))
+
+    def test_replay_archived_retrofit(self):
+        result = report(ROOT / "evaluation/example.json")
+        trial = next(r for r in result["tasks"] if r["task"] == "SF-013")
+        self.assertEqual(trial["forecast_items"], 6)
+        self.assertEqual(trial["status"], "failed")
+        self.assertEqual(trial["evidence"]["missed_items"], [1,2,5,6])
+        self.assertEqual(result["summary"]["main"]["failure_types"]["forecast_mismatch"], 1)
