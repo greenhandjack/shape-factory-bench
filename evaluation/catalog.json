@@ -27,7 +27,13 @@
   {"id":"SF-026","role":"main","difficulty":"L3","family":"retrofit","name":"耦合工位技改","batch":"extension","source_pr":2,"key":"N","prompt":"tasks/coupled-upgrade/task.md","preview":"tasks/coupled-upgrade/initial.png","focus":"比较三种单机提速的反事实产量，选择满足合同的工位"},
   {"id":"SF-027","role":"main","difficulty":"L3","family":"construction","name":"交替供料班","batch":"extension","source_pr":2,"key":"P","prompt":"tasks/alternating-shifts/task.md","preview":"tasks/alternating-shifts/initial.png","focus":"在三段供料日历下，用同一布局使每个交付窗口独立达标"},
   {"id":"SF-028","role":"main","difficulty":"L4","family":"construction","name":"临时换单","batch":"extension","source_pr":2,"key":"S","prompt":"tasks/change-order/task.md","preview":"tasks/change-order/initial.png","focus":"首单验收后才公布新订单，最多改两格完成转产"},
+  {"id":"SF-029","role":"development","difficulty":"L3","family":"repair","name":"双模混检","batch":"extension","key":"T","prompt":"tasks/twin-mold-audit/task.md","preview":"tasks/twin-mold-audit/initial.png","focus":"从混合质检记录分离两条产线的形状、颜色与节拍故障"},
+  {"id":"SF-030","role":"development","difficulty":"L3","family":"retrofit","name":"三站联装","batch":"extension","key":"U","prompt":"tasks/three-stack-limit/task.md","preview":"tasks/three-stack-limit/initial.png","focus":"比较叠层两侧的供料周期和非候选设备带来的限速"},
+  {"id":"SF-031","role":"development","difficulty":"L3","family":"retrofit","name":"共口争料","batch":"extension","key":"V","prompt":"tasks/inlet-tiebreak/task.md","preview":"tasks/inlet-tiebreak/initial.png","focus":"利用同拍仲裁消除错料，预测旁路和正料提速效果"},
+  {"id":"SF-032","role":"development","difficulty":"L4","family":"construction","name":"三层模具换单","batch":"extension","key":"W","prompt":"tasks/triple-die-change/task.md","preview":"tasks/triple-die-change/initial.png","focus":"从空图装配三层件，在冻结的首单布局上限两格转产"},
   {"id":"shift-dispatch-v1","role":"development","difficulty":"L4","family":"dispatch","name":"单闸改单"},
   {"id":"shift-dispatch-v2","role":"development","difficulty":"L4","family":"dispatch","name":"双票分流"},
-  {"id":"shift-dispatch-v3","role":"candidate","difficulty":"L4","family":"dispatch","name":"双票连续供货班"}
+  {"id":"shift-dispatch-v3","role":"candidate","difficulty":"L4","family":"dispatch","name":"双票连续供货班"},
+  {"id":"shift-dispatch-pigment","role":"development","difficulty":"L4","family":"dispatch","name":"异色复供","cluster":"northport","prompt":"dispatch/pigment-order.md","preview":"dispatch/pigment.png","focus":"判断新料是否影响最终规格并同步处理单票改港"},
+  {"id":"shift-dispatch-late-berth","role":"development","difficulty":"L4","family":"dispatch","name":"末班泊位","cluster":"northport","prompt":"dispatch/late-berth-order.md","preview":"dispatch/late-berth.png","focus":"根据晚到预约选择机组并协调复供、改港和两票发运"}
 ]

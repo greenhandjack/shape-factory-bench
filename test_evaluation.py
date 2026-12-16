@@ -47,7 +47,7 @@ class CatalogTests(unittest.TestCase):
         for task, name in NAMES.items():
             for key in (task.lower(), str(int(task[3:])), BY_ID[task]["key"].lower(), name, BY_ID[task]["name"]):
                 self.assertEqual(menu_choice(key), name)
-        for invalid in ("", "SF-029", "0", "shift-dispatch-v3"):
+        for invalid in ("", "SF-999", "0", "shift-dispatch-v3"):
             with self.assertRaises(ValueError):
                 menu_choice(invalid)
 

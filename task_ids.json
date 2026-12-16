@@ -26,5 +26,9 @@
   "SF-025": "overlap-handover",
   "SF-026": "coupled-upgrade",
   "SF-027": "alternating-shifts",
-  "SF-028": "change-order"
+  "SF-028": "change-order",
+  "SF-029": "twin-mold-audit",
+  "SF-030": "three-stack-limit",
+  "SF-031": "inlet-tiebreak",
+  "SF-032": "triple-die-change"
 }

@@ -1,0 +1,483 @@
+{
+  "cases": [
+    {
+      "name": "subset-000",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 0,
+        "cost": 70
+      }
+    },
+    {
+      "name": "subset-001",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              11,
+              6,
+              "blue_fast",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 1,
+        "cost": 70
+      }
+    },
+    {
+      "name": "subset-010",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              11,
+              7,
+              "cut",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 1,
+        "cost": 72
+      }
+    },
+    {
+      "name": "subset-011",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              11,
+              7,
+              "cut",
+              "N"
+            ],
+            [
+              11,
+              6,
+              "blue_fast",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 2,
+        "cost": 72
+      }
+    },
+    {
+      "name": "subset-100",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              5,
+              "red_fast",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 1,
+        "cost": 76
+      }
+    },
+    {
+      "name": "subset-101",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              5,
+              "red_fast",
+              "E"
+            ],
+            [
+              11,
+              6,
+              "blue_fast",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 2,
+        "cost": 76
+      }
+    },
+    {
+      "name": "subset-110",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              5,
+              "red_fast",
+              "E"
+            ],
+            [
+              11,
+              7,
+              "cut",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "局部修复。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 2,
+        "cost": 78
+      }
+    },
+    {
+      "name": "subset-111",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              5,
+              "red_fast",
+              "E"
+            ],
+            [
+              11,
+              7,
+              "cut",
+              "N"
+            ],
+            [
+              11,
+              6,
+              "blue_fast",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "每窗10合格和30错品。西线红漆普通机限制合格量，东线顶件是红色上半方片，缺一次裁切且染错色。东线在旋转后取左半得到左上，改高速蓝漆，保留两套叠层。仅修东线每窗40件，不够55件。西侧红漆同位提速，最终改3格，成本78，三窗各60合格零错品。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 3,
+        "cost": 78
+      }
+    },
+    {
+      "name": "over-limit",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              1,
+              5,
+              "red_fast",
+              "E"
+            ],
+            [
+              2,
+              5,
+              "belt",
+              "E"
+            ],
+            [
+              11,
+              7,
+              "cut",
+              "N"
+            ],
+            [
+              11,
+              6,
+              "blue_fast",
+              "N"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "移动红漆工位。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 78
+      }
+    },
+    {
+      "name": "disable-east",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              5,
+              "red_fast",
+              "E"
+            ],
+            [
+              10,
+              5,
+              "remove"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "停掉东线。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 2,
+        "cost": 75
+      }
+    }
+  ],
+  "diagnosis_rubric": {
+    "policy": "组内人工评阅。结合随提交说明、样品与动作记录，每项 1 分，允许等效修法。产线达标后仍需 4/4，未评保留 null。",
+    "items": [
+      "交接冷测每窗 10 件合格、30 件错品。依据两条支路和交付样品区分西线低速合格与东线高速错料，说明只停东线无法达到每窗 55 件。",
+      "解释东线上层方片的两个独立问题。第一次裁切后转到上半，未再裁切，且使用了红漆。应得到蓝色左上象限，底层红圆和叠层顺序可保留。",
+      "解释西侧普通红漆每 6 拍一件的瓶颈。即使修好东侧，两线合计也仅每窗 40 件。结合实际修复工位说明如何兼顾质量与节拍。",
+      "核对最终试车与约束。参考方案在 (2,5) 提速红漆、(11,7) 换切割、(11,6) 换高速蓝漆，改 3 格，造价 78，三窗各 60 合格、零错品。其他解按实际记录评分。"
+    ]
+  }
+}

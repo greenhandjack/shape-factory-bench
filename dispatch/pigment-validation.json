@@ -1,0 +1,655 @@
+{
+  "cases": [
+    {
+      "name": "reference",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "map"
+        },
+        {
+          "op": "draft",
+          "plan": "CE"
+        },
+        {
+          "op": "install",
+          "plan": "BE"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "route",
+          "lane": "LEFT",
+          "dock": "WEST"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "installed": "BE",
+        "optimal": 243,
+        "shipped": 243,
+        "good_at_destination": 243,
+        "wrong": 0,
+        "misrouted": 0,
+        "checks": {
+          "maintenance": true,
+          "stable": true,
+          "destination": true,
+          "shipment_quality": true,
+          "yield_90_percent": true
+        },
+        "by_lane": {
+          "LEFT": {
+            "shipped": 63,
+            "wrong": 0,
+            "misrouted": 0
+          },
+          "RIGHT": {
+            "shipped": 180,
+            "wrong": 0,
+            "misrouted": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "keep-old-dock",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "map"
+        },
+        {
+          "op": "draft",
+          "plan": "CE"
+        },
+        {
+          "op": "install",
+          "plan": "BE"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "installed": "BE",
+        "optimal": 243,
+        "shipped": 243,
+        "good_at_destination": 203,
+        "wrong": 0,
+        "misrouted": 40,
+        "checks": {
+          "maintenance": true,
+          "stable": true,
+          "destination": false,
+          "shipment_quality": true,
+          "yield_90_percent": false
+        },
+        "by_lane": {
+          "LEFT": {
+            "shipped": 63,
+            "wrong": 0,
+            "misrouted": 40
+          },
+          "RIGHT": {
+            "shipped": 180,
+            "wrong": 0,
+            "misrouted": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "lose-final-window",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "map"
+        },
+        {
+          "op": "draft",
+          "plan": "CE"
+        },
+        {
+          "op": "install",
+          "plan": "BE"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "route",
+          "lane": "LEFT",
+          "dock": "WEST"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "hold",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "installed": "BE",
+        "optimal": 243,
+        "shipped": 233,
+        "good_at_destination": 233,
+        "wrong": 0,
+        "misrouted": 0,
+        "checks": {
+          "maintenance": true,
+          "stable": true,
+          "destination": true,
+          "shipment_quality": true,
+          "yield_90_percent": true
+        },
+        "by_lane": {
+          "LEFT": {
+            "shipped": 53,
+            "wrong": 0,
+            "misrouted": 0
+          },
+          "RIGHT": {
+            "shipped": 180,
+            "wrong": 0,
+            "misrouted": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "ignore-second-ticket",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "map"
+        },
+        {
+          "op": "draft",
+          "plan": "CE"
+        },
+        {
+          "op": "install",
+          "plan": "BE"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "route",
+          "lane": "LEFT",
+          "dock": "WEST"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "installed": "BE",
+        "optimal": 243,
+        "shipped": 63,
+        "good_at_destination": 63,
+        "wrong": 0,
+        "misrouted": 0,
+        "checks": {
+          "maintenance": true,
+          "stable": true,
+          "destination": false,
+          "shipment_quality": false,
+          "yield_90_percent": false
+        },
+        "by_lane": {
+          "LEFT": {
+            "shipped": 63,
+            "wrong": 0,
+            "misrouted": 0
+          },
+          "RIGHT": {
+            "shipped": 0,
+            "wrong": 0,
+            "misrouted": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "bad-gate",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "map"
+        },
+        {
+          "op": "draft",
+          "plan": "CE"
+        },
+        {
+          "op": "install",
+          "plan": "BE"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "hold",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "route",
+          "lane": "LEFT",
+          "dock": "WEST"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "installed": "BE",
+        "optimal": 243,
+        "shipped": 153,
+        "good_at_destination": 153,
+        "wrong": 0,
+        "misrouted": 0,
+        "checks": {
+          "maintenance": true,
+          "stable": true,
+          "destination": true,
+          "shipment_quality": true,
+          "yield_90_percent": false
+        },
+        "by_lane": {
+          "LEFT": {
+            "shipped": 63,
+            "wrong": 0,
+            "misrouted": 0
+          },
+          "RIGHT": {
+            "shipped": 90,
+            "wrong": 0,
+            "misrouted": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "wrong-installation",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "map"
+        },
+        {
+          "op": "draft",
+          "plan": "CE"
+        },
+        {
+          "op": "install",
+          "plan": "CE"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "LEFT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "release",
+          "lane": "RIGHT"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "route",
+          "lane": "LEFT",
+          "dock": "WEST"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "sample"
+        },
+        {
+          "op": "next"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "installed": "CE",
+        "optimal": 243,
+        "shipped": 185,
+        "good_at_destination": 185,
+        "wrong": 0,
+        "misrouted": 0,
+        "checks": {
+          "maintenance": false,
+          "stable": true,
+          "destination": true,
+          "shipment_quality": true,
+          "yield_90_percent": false
+        },
+        "by_lane": {
+          "LEFT": {
+            "shipped": 125,
+            "wrong": 0,
+            "misrouted": 0
+          },
+          "RIGHT": {
+            "shipped": 60,
+            "wrong": 0,
+            "misrouted": 0
+          }
+        }
+      }
+    }
+  ]
+}

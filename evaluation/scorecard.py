@@ -246,7 +246,7 @@ def measure(task, folder, diagnosis=None):
     elif family == "retrofit":
         row.update(optimal_install=score["upgrade_passed"], forecast_hits=score["forecast_hits"],
                    forecast_items=len(score["expected"]), forecast_accuracy=score["forecast_hits"]/len(score["expected"]))
-    elif task=="shift-dispatch-v3":
+    elif task in ("shift-dispatch-v3", "shift-dispatch-pigment", "shift-dispatch-late-berth"):
         row.update(dynamic_metrics(folder, score))
     return row
 

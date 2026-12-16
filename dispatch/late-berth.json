@@ -1,0 +1,24 @@
+{
+  "revision": 3,
+  "dispatch_cold_label": true,
+  "tags": [
+    "A",
+    "D"
+  ],
+  "final_group": 2,
+  "loaded": false,
+  "stamps": {
+    "LEFT": "DIAMOND",
+    "RIGHT": "RING"
+  },
+  "watermark": "DIAMOND",
+  "dispatch_at": 300,
+  "right_from": 300,
+  "inlet": [
+    11,
+    16
+  ],
+  "swap_at": 240,
+  "restore_at": 300,
+  "alternate": "RbRbSbRb"
+}
