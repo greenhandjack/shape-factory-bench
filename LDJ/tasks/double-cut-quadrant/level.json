@@ -1,0 +1,47 @@
+{
+  "width": 12,
+  "height": 9,
+  "hub": [
+    10,
+    3
+  ],
+  "sources": [
+    [
+      1,
+      2,
+      "E",
+      "RuCuSuRu"
+    ],
+    [
+      1,
+      6,
+      "E",
+      "RuCuSuRu"
+    ]
+  ],
+  "target": "RbSy----",
+  "budget": 43,
+  "rocks": [
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 9,
+  "max_actions": 100
+}

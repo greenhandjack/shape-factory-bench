@@ -1,0 +1,96 @@
+{
+  "width": 8,
+  "height": 7,
+  "hub": [
+    6,
+    2
+  ],
+  "sources": [
+    [
+      1,
+      2,
+      "E",
+      "CuCuCuCu"
+    ],
+    [
+      6,
+      6,
+      "N",
+      "CuCuCuCu"
+    ]
+  ],
+  "source_periods": [
+    [
+      6,
+      6,
+      4
+    ]
+  ],
+  "target": "CbCbCbCb",
+  "budget": 19,
+  "rocks": [
+    [
+      3,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      4
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 35,
+  "max_actions": 100,
+  "save_tick": 80,
+  "max_changed_cells": 2,
+  "saved_layout": [
+    [
+      2,
+      2,
+      "blue",
+      "E"
+    ],
+    [
+      3,
+      2,
+      "belt",
+      "E"
+    ],
+    [
+      4,
+      2,
+      "belt",
+      "E"
+    ],
+    [
+      5,
+      2,
+      "belt",
+      "E"
+    ],
+    [
+      6,
+      5,
+      "blue",
+      "N"
+    ],
+    [
+      6,
+      4,
+      "belt",
+      "N"
+    ],
+    [
+      6,
+      3,
+      "belt",
+      "N"
+    ]
+  ]
+}

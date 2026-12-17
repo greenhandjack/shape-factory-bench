@@ -1,0 +1,61 @@
+{
+  "width": 8,
+  "height": 6,
+  "hub": [
+    6,
+    3
+  ],
+  "sources": [
+    [
+      1,
+      3,
+      "E",
+      "CuCuCuCu"
+    ]
+  ],
+  "target": "Cb----Cb",
+  "budget": 15,
+  "rocks": [
+    [
+      3,
+      1
+    ],
+    [
+      4,
+      1
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "max_actions": 80,
+  "save_tick": 80,
+  "max_changed_cells": 1,
+  "saved_layout": [
+    [
+      2,
+      3,
+      "cut",
+      "E"
+    ],
+    [
+      3,
+      3,
+      "blue",
+      "E"
+    ],
+    [
+      4,
+      3,
+      "belt",
+      "E"
+    ],
+    [
+      5,
+      3,
+      "belt",
+      "E"
+    ]
+  ]
+}

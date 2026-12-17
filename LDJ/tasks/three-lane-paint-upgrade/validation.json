@@ -1,0 +1,152 @@
+{
+  "cases": [
+    {
+      "name": "site-A-optimal",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 3,
+          "y": 4,
+          "forecast": [
+            50,
+            40,
+            30
+          ],
+          "diagnosis": "按各支路供料周期估计单机提速后的每窗产量。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          50,
+          40,
+          30
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": true,
+        "changed_cells": 1
+      }
+    },
+    {
+      "name": "site-B",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 2,
+          "forecast": [
+            50,
+            40,
+            30
+          ],
+          "diagnosis": "按各支路供料周期估计单机提速后的每窗产量。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          50,
+          40,
+          30
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false,
+        "changed_cells": 1
+      }
+    },
+    {
+      "name": "site-C",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 6,
+          "forecast": [
+            50,
+            40,
+            30
+          ],
+          "diagnosis": "按各支路供料周期估计单机提速后的每窗产量。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          50,
+          40,
+          30
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false,
+        "changed_cells": 1
+      }
+    },
+    {
+      "name": "site-A-wrong-forecast",
+      "requests": [
+        {
+          "op": "submit",
+          "x": 3,
+          "y": 4,
+          "forecast": [
+            50,
+            50,
+            50
+          ],
+          "diagnosis": "预测全部为五十件。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "expected": [
+          50,
+          40,
+          30
+        ],
+        "forecast_hits": 1,
+        "upgrade_passed": true,
+        "changed_cells": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "width": 11,
+  "height": 7,
+  "hub": [
+    9,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      4,
+      "E",
+      "CuCuCuCu"
+    ],
+    [
+      7,
+      1,
+      "S",
+      "RuRuRuRu"
+    ]
+  ],
+  "target": "Cc----Cc:Rr----Rr",
+  "budget": 22,
+  "rocks": [
+    [
+      4,
+      2
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      5
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 9,
+  "max_actions": 100
+}

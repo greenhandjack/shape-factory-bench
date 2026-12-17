@@ -1,0 +1,200 @@
+{
+  "cases": [
+    {
+      "name": "retool",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              2,
+              "red",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              2,
+              "blue",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "cut",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "turn",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "order": 2,
+        "changed_cells": 3,
+        "cost": 9
+      }
+    },
+    {
+      "name": "unchanged",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              2,
+              "red",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "order": 2,
+        "changed_cells": 0,
+        "cost": 6
+      }
+    },
+    {
+      "name": "reverse-order",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              2,
+              "red",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              2,
+              "blue",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "turn",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "cut",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "order": 2,
+        "changed_cells": 3,
+        "cost": 9
+      }
+    }
+  ]
+}
