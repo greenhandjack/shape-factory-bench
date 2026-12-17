@@ -238,7 +238,7 @@ def measure(task, folder, diagnosis=None):
     row["strict_pass"] = score["passed"]
     if family == "basic":
         row.update(basic_metrics(session.first_layout, NAMES[task]))
-    elif family in ("construction","repair"):
+    elif family in ("construction","repair") or (family == "dispatch" and task in NAMES):
         row.update(build_metrics(run, LEVEL, score))
         if family=="repair":
             row.update(plant_pass=score["passed"], changed_cells=score["changed_cells"], diagnosis_hits=diagnosis)
@@ -246,7 +246,7 @@ def measure(task, folder, diagnosis=None):
     elif family == "retrofit":
         row.update(optimal_install=score["upgrade_passed"], forecast_hits=score["forecast_hits"],
                    forecast_items=len(score["expected"]), forecast_accuracy=score["forecast_hits"]/len(score["expected"]))
-    elif task in ("shift-dispatch-v3", "shift-dispatch-pigment", "shift-dispatch-late-berth"):
+    elif task == "shift-dispatch-v3":
         row.update(dynamic_metrics(folder, score))
     return row
 

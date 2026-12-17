@@ -30,5 +30,7 @@
   "SF-029": "twin-mold-audit",
   "SF-030": "three-stack-limit",
   "SF-031": "inlet-tiebreak",
-  "SF-032": "triple-die-change"
+  "SF-032": "triple-die-change",
+  "SF-033": "staggered-feeds",
+  "SF-034": "burst-retool"
 }

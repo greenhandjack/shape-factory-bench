@@ -31,9 +31,9 @@
   {"id":"SF-030","role":"development","difficulty":"L3","family":"retrofit","name":"三站联装","batch":"extension","key":"U","prompt":"tasks/three-stack-limit/task.md","preview":"tasks/three-stack-limit/initial.png","focus":"比较叠层两侧的供料周期和非候选设备带来的限速"},
   {"id":"SF-031","role":"development","difficulty":"L3","family":"retrofit","name":"共口争料","batch":"extension","key":"V","prompt":"tasks/inlet-tiebreak/task.md","preview":"tasks/inlet-tiebreak/initial.png","focus":"利用同拍仲裁消除错料，预测旁路和正料提速效果"},
   {"id":"SF-032","role":"development","difficulty":"L4","family":"construction","name":"三层模具换单","batch":"extension","key":"W","prompt":"tasks/triple-die-change/task.md","preview":"tasks/triple-die-change/initial.png","focus":"从空图装配三层件，在冻结的首单布局上限两格转产"},
+  {"id":"SF-033","role":"development","difficulty":"L4","family":"dispatch","name":"错峰接驳","batch":"extension","key":"X","prompt":"tasks/staggered-feeds/task.md","preview":"tasks/staggered-feeds/initial.png","focus":"为下一单预留接驳点，在两套不同的轮供时段内连续交付双层件"},
+  {"id":"SF-034","role":"development","difficulty":"L4","family":"dispatch","name":"脉冲调机","batch":"extension","key":"Y","prompt":"tasks/burst-retool/task.md","preview":"tasks/burst-retool/initial.png","focus":"在两条间歇供料的产线间调拨高速机，利用机前缓存稳住各窗产量"},
   {"id":"shift-dispatch-v1","role":"development","difficulty":"L4","family":"dispatch","name":"单闸改单"},
   {"id":"shift-dispatch-v2","role":"development","difficulty":"L4","family":"dispatch","name":"双票分流"},
-  {"id":"shift-dispatch-v3","role":"candidate","difficulty":"L4","family":"dispatch","name":"双票连续供货班"},
-  {"id":"shift-dispatch-pigment","role":"development","difficulty":"L4","family":"dispatch","name":"异色复供","cluster":"northport","prompt":"dispatch/pigment-order.md","preview":"dispatch/pigment.png","focus":"判断新料是否影响最终规格并同步处理单票改港"},
-  {"id":"shift-dispatch-late-berth","role":"development","difficulty":"L4","family":"dispatch","name":"末班泊位","cluster":"northport","prompt":"dispatch/late-berth-order.md","preview":"dispatch/late-berth.png","focus":"根据晚到预约选择机组并协调复供、改港和两票发运"}
+  {"id":"shift-dispatch-v3","role":"candidate","difficulty":"L4","family":"dispatch","name":"双票连续供货班"}
 ]
