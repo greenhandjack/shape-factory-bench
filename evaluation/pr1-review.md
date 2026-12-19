@@ -1,6 +1,6 @@
 # PR #1 题目验收与分级
 
-> **当前状态：** SF-014 至 SF-023 已全部进入主测。加上后续 SF-024 至 SF-028，默认清单为 3 道校准、22 道主测，详见[评分说明](guide.md)。以下保留初次评审时的候选结论和旧版实验数据。
+> SF-014 至 SF-023 已全部进入主测。最新题单见[评分说明](guide.md)。以下保留初次评审时的候选结论和旧版实验数据。
 
 验收对象为 [Shira293 的 PR #1](https://github.com/greenhandjack/shape-factory-bench/pull/1)，提交 [bdc47ec](https://github.com/greenhandjack/shape-factory-bench/commit/bdc47ec4ec04a85c377ab910474e1d1ab611ef30)，对照主分支 1cafbd6。
 

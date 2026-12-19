@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "name": "A",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 2,
+          "y": 5,
+          "forecast": [
+            52,
+            42,
+            32
+          ],
+          "diagnosis": "同拍西侧优先，西口提速后占满共用工位，避免错料进入。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          52,
+          52,
+          52
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 54,
+        "expected": [
+          52,
+          42,
+          32
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "wrong-forecast-A",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 2,
+          "y": 5,
+          "forecast": [
+            53,
+            42,
+            32
+          ],
+          "diagnosis": "同拍西侧优先，西口提速后占满共用工位，避免错料进入。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          52,
+          52,
+          52
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 54,
+        "expected": [
+          52,
+          42,
+          32
+        ],
+        "forecast_hits": 2,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "wrong-forecast-B",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 2,
+          "y": 5,
+          "forecast": [
+            52,
+            43,
+            32
+          ],
+          "diagnosis": "同拍西侧优先，西口提速后占满共用工位，避免错料进入。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          52,
+          52,
+          52
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 54,
+        "expected": [
+          52,
+          42,
+          32
+        ],
+        "forecast_hits": 2,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "wrong-forecast-C",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 2,
+          "y": 5,
+          "forecast": [
+            52,
+            42,
+            33
+          ],
+          "diagnosis": "同拍西侧优先，西口提速后占满共用工位，避免错料进入。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          52,
+          52,
+          52
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 54,
+        "expected": [
+          52,
+          42,
+          32
+        ],
+        "forecast_hits": 2,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "B",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 14,
+          "y": 5,
+          "forecast": [
+            52,
+            42,
+            32
+          ],
+          "diagnosis": "按预测提交。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          42,
+          42,
+          42
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "changed_cells": 1,
+        "cost": 54,
+        "expected": [
+          52,
+          42,
+          32
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false
+      }
+    },
+    {
+      "name": "C",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 5,
+          "y": 2,
+          "forecast": [
+            52,
+            42,
+            32
+          ],
+          "diagnosis": "按预测提交。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          32,
+          32,
+          32
+        ],
+        "wrong": [
+          20,
+          20,
+          20
+        ],
+        "changed_cells": 1,
+        "cost": 54,
+        "expected": [
+          52,
+          42,
+          32
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false
+      }
+    }
+  ]
+}

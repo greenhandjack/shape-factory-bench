@@ -59,3 +59,8 @@
 | [026](../tasks/coupled-upgrade/validation.json) | 升级 C 但将三项预测都填 0 | 产线达标，预测 0/3，整题失败。 |
 | [027](../tasks/alternating-shifts/validation.json) | 只接上路 | 合格数 30、0、30，第二窗断供。 |
 | [028](../tasks/change-order/validation.json) | 二单多改一处无关格 | 各窗仍交付 30 件合格品，但改了 3 格，超过 2 格合同。 |
+| [033](../tasks/bottleneck-boost/validation.json) | 只提速南线 | 每窗从 20 件增至 25 件，供料周期限制了提速收益，未达 35 件。 |
+| [035](../tasks/twin-mold-audit/validation.json) | 修好东线的裁切与颜色，保留西线原速 | 错品清零，每窗只有 40 件合格品，低于要求的 55 件。 |
+| [037](../tasks/inlet-tiebreak/validation.json) | 选择 B，三项产量预测均正确 | 每窗 42 件合格品达到下限，另有 10 件错品，整题失败。 |
+| [039](../tasks/staggered-feeds/validation.json) | 将转向分散到多条支路 | 每窗 30 件合格、零错品，换单改了 5 格，超限 1 格。 |
+| [040](../tasks/burst-retool/validation.json) | 只看二单总量 | 三窗 38、41、38 合计 117 件，首尾两窗都少 1 件。 |

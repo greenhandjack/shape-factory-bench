@@ -1,0 +1,116 @@
+{
+  "cases": [
+    {
+      "name": "fast-blue",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              3,
+              3,
+              "blue_fast",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "交接冷测每窗 10 件蓝色半圆、0 错品。供料与裁切每拍可处理一件，(3,3) 普通蓝漆却要 6 拍，限制整线。保留蓝色和朝东出口，同位改用 2 拍高速蓝漆。改 1 格、成本 15，复测三窗各 30 件合格、0 错品，均超过 25 件。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 15
+      }
+    },
+    {
+      "name": "as-saved",
+      "requests": [
+        {
+          "op": "submit",
+          "diagnosis": "存档成品正确但慢速涂装使每窗只有十件。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 0,
+        "cost": 9
+      }
+    },
+    {
+      "name": "fast-wrong-color",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              3,
+              3,
+              "cyan_fast",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "只提速但把颜色改成青色。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 1,
+        "cost": 15
+      }
+    }
+  ],
+  "diagnosis_rubric": {
+    "policy": "组内人工评阅。结合随提交说明、样品与动作记录，每项 1 分，允许等效修法。产线达标后仍需 4/4，未评保留 null。",
+    "items": [
+      "从交接图或试车识别颜色和半圆形状合格，每窗 10 件、零错品，未达 25 件。",
+      "定位 (3,3) 的普通蓝色涂装，每件占用 6 拍。供料与裁切均能跟上，提速应作用在涂装工位。",
+      "说明保持蓝色与向东出料，提速到 2 拍一件。改用青漆会得到错误颜色，无法解决合格产量不足。",
+      "依据操作和试车核对结果。参考为 (3,3) 换 blue_fast E，成本 15，改 1 格，三窗各 30 件合格、零错品。"
+    ]
+  }
+}

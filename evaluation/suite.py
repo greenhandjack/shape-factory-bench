@@ -1,5 +1,6 @@
 """Public evaluation catalog. Loading the menu must not bind the simulator to a level."""
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,7 +34,7 @@ def validate_catalog():
     for task in NAMES:
         row = BY_ID[task]
         key = row["key"]
-        if len(key) != 1 or key != key.upper() or key in keys:
+        if not re.fullmatch(r"[1-9]|[A-Z][0-9]*", key) or key in keys:
             raise ValueError(f"Invalid or duplicate menu key: {key}")
         keys.add(key)
         for field in ("prompt", "preview"):

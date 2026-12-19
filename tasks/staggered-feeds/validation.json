@@ -1,0 +1,1212 @@
+{
+  "cases": [
+    {
+      "name": "shared-final-turn",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "shape-before-switch",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "belt", "E"],
+            [17, 7, "turn", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "turn", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "belt", "E"],
+            [11, 3, "belt", "W"],
+            [17, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "buffer-one-short",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "blue_fast", "S"],
+            [10, 6, "belt", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          29,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "paint-at-merge",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "blue_fast", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "belt", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          27,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "paint-after-merge",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "blue_fast", "S"],
+            [10, 5, "cut", "S"],
+            [10, 6, "belt", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          28,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "no-spare",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 8,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "one-cell-late",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 5,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "miss-west-feed",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          7,
+          17,
+          12
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 3,
+        "cost": 74,
+        "order": 2
+      }
+    },
+    {
+      "name": "miss-east-feed",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          27,
+          12,
+          21
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 3,
+        "cost": 75,
+        "order": 2
+      }
+    },
+    {
+      "name": "no-alignment",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "belt", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          3,
+          18,
+          9
+        ],
+        "wrong": [
+          27,
+          12,
+          21
+        ],
+        "changed_cells": 4,
+        "cost": 75,
+        "order": 2
+      }
+    },
+    {
+      "name": "keep-final-turn",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [10, 2, "remove"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 4,
+        "cost": 76,
+        "order": 2
+      }
+    },
+    {
+      "name": "omit-first-cut",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "belt", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [16, 7, "belt", "E"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          3,
+          18,
+          9
+        ],
+        "wrong": [
+          27,
+          12,
+          21
+        ],
+        "changed_cells": 4,
+        "cost": 74,
+        "order": 2
+      }
+    },
+    {
+      "name": "keep-square",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "belt", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "turn", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "belt", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 0,
+        "cost": 75,
+        "order": 2
+      }
+    },
+    {
+      "name": "separate-turns-over-limit",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [1, 7, "belt", "E"],
+            [2, 7, "belt", "E"],
+            [3, 7, "belt", "E"],
+            [4, 7, "belt", "E"],
+            [5, 7, "belt", "E"],
+            [6, 7, "belt", "E"],
+            [7, 7, "belt", "E"],
+            [8, 7, "belt", "E"],
+            [9, 7, "red_fast", "E"],
+            [10, 7, "stack", "E"],
+            [11, 7, "turn", "E"],
+            [12, 7, "belt", "E"],
+            [13, 7, "belt", "E"],
+            [14, 7, "belt", "E"],
+            [15, 7, "stack", "E"],
+            [16, 7, "belt", "E"],
+            [17, 7, "belt", "E"],
+            [5, 11, "belt", "N"],
+            [5, 10, "cut", "N"],
+            [5, 9, "belt", "N"],
+            [5, 8, "belt", "N"],
+            [10, 1, "belt", "S"],
+            [10, 2, "belt", "S"],
+            [10, 3, "belt", "S"],
+            [10, 4, "cut", "S"],
+            [10, 5, "belt", "S"],
+            [10, 6, "blue_fast", "S"],
+            [15, 1, "cut", "S"],
+            [15, 2, "turn", "S"],
+            [15, 3, "turn", "S"],
+            [15, 4, "belt", "S"],
+            [15, 5, "belt", "S"],
+            [15, 6, "belt", "S"],
+            [6, 3, "cut", "E"],
+            [7, 3, "belt", "E"],
+            [8, 3, "belt", "E"],
+            [12, 3, "belt", "W"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "commission"
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [10, 1, "remove"],
+            [9, 3, "turn", "E"],
+            [11, 3, "belt", "W"],
+            [11, 7, "belt", "E"],
+            [15, 3, "belt", "S"]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 5,
+        "cost": 76,
+        "order": 2
+      }
+    }
+  ]
+}

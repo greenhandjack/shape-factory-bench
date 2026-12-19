@@ -121,3 +121,99 @@
 预算 32，两单分别验收，换单最多改 2 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-028`
 
 [![SF-028 初始画面](change-order/initial.png)](change-order/initial.png)
+
+## [SF-029 叠后裁边](stack-then-trim/task.md) · L3 构建
+
+先染色叠层再统一裁边，在预算内共享一台裁切机。
+
+预算 22。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 9 件合格品。`python play.py --level SF-029`
+
+[![SF-029 初始画面](stack-then-trim/initial.png)](stack-then-trim/initial.png)
+
+## [SF-030 双裁定位](double-cut-quadrant/task.md) · L3 构建
+
+连续两次裁切从混形原料定位单个象限再拼合。
+
+预算 43。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 9 件合格品。`python play.py --level SF-030`
+
+[![SF-030 初始画面](double-cut-quadrant/initial.png)](double-cut-quadrant/initial.png)
+
+## [SF-031 三线涂装技改](three-lane-paint-upgrade/task.md) · L2 技改
+
+结合供料周期预测三条支路的单机提速效果并选点。
+
+预算 27，仅升级一台且三项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 45 件合格品。`python play.py --level SF-031`
+
+[![SF-031 初始画面](three-lane-paint-upgrade/initial.png)](three-lane-paint-upgrade/initial.png)
+
+## [SF-032 走廊换型](corridor-retool/task.md) · L4 构建
+
+首单后在单格走廊内改三格完成裁切旋转与换色转产。
+
+预算 9，两单分别验收，换单最多改 3 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 9 件合格品。`python play.py --level SF-032`
+
+[![SF-032 初始画面](corridor-retool/initial.png)](corridor-retool/initial.png)
+
+## [SF-033 双线瓶颈提速](bottleneck-boost/task.md) · L2 维修
+
+结合两条支路的供料周期定位真瓶颈，两格内单线提速达标。
+
+预算 19，最多改 2 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 35 件合格品。`python play.py --level SF-033`
+
+[![SF-033 初始画面](bottleneck-boost/initial.png)](bottleneck-boost/initial.png)
+
+## [SF-034 单点提速](single-paint-boost/task.md) · L2 维修
+
+识别唯一慢速涂装瓶颈，一格改动保持颜色并达到新产能。
+
+预算 15，最多改 1 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-034`
+
+[![SF-034 初始画面](single-paint-boost/initial.png)](single-paint-boost/initial.png)
+
+## [SF-035 双模混检](twin-mold-audit/task.md) · L3 维修
+
+从混合质检记录分离两条产线的形状、颜色与节拍故障。
+
+预算 78，最多改 3 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 55 件合格品。`python play.py --level SF-035`
+
+[![SF-035 初始画面](twin-mold-audit/initial.png)](twin-mold-audit/initial.png)
+
+## [SF-036 三站联装](three-stack-limit/task.md) · L3 技改
+
+比较叠层两侧的供料周期和非候选设备带来的限速。
+
+预算 80，仅升级一台且三项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 44 件合格品。`python play.py --level SF-036`
+
+[![SF-036 初始画面](three-stack-limit/initial.png)](three-stack-limit/initial.png)
+
+## [SF-037 共口争料](inlet-tiebreak/task.md) · L3 技改
+
+利用同拍仲裁消除错料，预测旁路和正料提速效果。
+
+预算 54，仅升级一台且三项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 42 件合格品。`python play.py --level SF-037`
+
+[![SF-037 初始画面](inlet-tiebreak/initial.png)](inlet-tiebreak/initial.png)
+
+## [SF-038 三层模具换单](triple-die-change/task.md) · L4 构建
+
+从空图装配三层件，在冻结的首单布局上限两格转产。
+
+预算 76，两单分别验收，换单最多改 2 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 30 件合格品。`python play.py --level SF-038`
+
+[![SF-038 初始画面](triple-die-change/initial.png)](triple-die-change/initial.png)
+
+## [SF-039 错峰接驳](staggered-feeds/task.md) · L4 调度
+
+协调圆片与星片的供料空档，在四格内完成三层件换料和转向。
+
+预算 76，两单分别验收，换单最多改 4 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 30 件合格品。`python play.py --level SF-039`
+
+[![SF-039 初始画面](staggered-feeds/initial.png)](staggered-feeds/initial.png)
+
+## [SF-040 脉冲调机](burst-retool/task.md) · L4 调度
+
+兼顾分批供料与拼合工位布局，四格内完成双线换色与转向。
+
+预算 63，两单分别验收，换单最多改 4 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 39 件合格品。`python play.py --level SF-040`
+
+[![SF-040 初始画面](burst-retool/initial.png)](burst-retool/initial.png)

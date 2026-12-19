@@ -1,0 +1,268 @@
+{
+  "cases": [
+    {
+      "name": "A",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 2,
+          "y": 5,
+          "forecast": [
+            30,
+            50,
+            35
+          ],
+          "diagnosis": "按预测提交。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 80,
+        "expected": [
+          30,
+          50,
+          35
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false
+      }
+    },
+    {
+      "name": "B",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 1,
+          "forecast": [
+            30,
+            50,
+            35
+          ],
+          "diagnosis": "西线仍受星形漆机限制，东线底件每4拍供一件。北线提速后两侧均能每2拍供件。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 80,
+        "expected": [
+          30,
+          50,
+          35
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "wrong-forecast-A",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 1,
+          "forecast": [
+            31,
+            50,
+            35
+          ],
+          "diagnosis": "西线仍受星形漆机限制，东线底件每4拍供一件。北线提速后两侧均能每2拍供件。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 80,
+        "expected": [
+          30,
+          50,
+          35
+        ],
+        "forecast_hits": 2,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "wrong-forecast-B",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 1,
+          "forecast": [
+            30,
+            51,
+            35
+          ],
+          "diagnosis": "西线仍受星形漆机限制，东线底件每4拍供一件。北线提速后两侧均能每2拍供件。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 80,
+        "expected": [
+          30,
+          50,
+          35
+        ],
+        "forecast_hits": 2,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "wrong-forecast-C",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 8,
+          "y": 1,
+          "forecast": [
+            30,
+            50,
+            36
+          ],
+          "diagnosis": "西线仍受星形漆机限制，东线底件每4拍供一件。北线提速后两侧均能每2拍供件。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 80,
+        "expected": [
+          30,
+          50,
+          35
+        ],
+        "forecast_hits": 2,
+        "upgrade_passed": true
+      }
+    },
+    {
+      "name": "C",
+      "requests": [
+        {
+          "op": "observe"
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "x": 12,
+          "y": 8,
+          "forecast": [
+            30,
+            50,
+            35
+          ],
+          "diagnosis": "按预测提交。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          35,
+          35,
+          35
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 1,
+        "cost": 80,
+        "expected": [
+          30,
+          50,
+          35
+        ],
+        "forecast_hits": 3,
+        "upgrade_passed": false
+      }
+    }
+  ]
+}

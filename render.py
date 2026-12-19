@@ -2,7 +2,7 @@
 import io,math
 from PIL import Image,ImageDraw,ImageFont
 from engine import LEVEL,DIR,LESSON
-from task_catalog import LAYER_TASKS
+from task_catalog import EXTENSION, LAYER_TASKS
 
 BG='#101923';PANEL='#1d2c39';INK='#eff5fa';MUTED='#a7bac8'
 COLORS={'r':'#ff696d','b':'#61adff','u':'#d7dfe6'}
@@ -95,6 +95,9 @@ def device_guide(img):
 
 def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     width=OX+CELL*LEVEL['width']+20
+    # The status strip, stage counter and last delivery need space even on narrow maps.
+    if LESSON in EXTENSION:
+        width=max(width,780)
     img=Image.new('RGB',(width,OY+CELL*LEVEL['height']+36),BG)
     d=ImageDraw.Draw(img);target=f.target
     advanced=LESSON in LAYER_TASKS
@@ -201,7 +204,7 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
             label(d,(18,py+38),f"Good / window   {report['correct']}       Wrong / window   {report['wrong']}",16)
             label(d,(18,py+69),f"Good / 100 ticks   {report['good_per_100_ticks']}       Build cost   {report['cost']}",16)
             if 'forecast_hits' in report:
-                label(d,(580,py+38),f"Upgrade: {'PASS' if report['upgrade_passed'] else 'FAIL'}    Forecasts: {report['forecast_hits']} / {len(report['forecast'])}",16)
+                label(d,(250,py+6),f"Upgrade: {'PASS' if report['upgrade_passed'] else 'FAIL'}    Forecasts: {report['forecast_hits']} / {len(report['forecast'])}",16)
             if expanded:
                 img=layer_panel(img,target,sample,'COLD TEST / SCORED WINDOWS')
     elif expanded and f.deliveries:

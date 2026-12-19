@@ -26,5 +26,17 @@
   "SF-025": "overlap-handover",
   "SF-026": "coupled-upgrade",
   "SF-027": "alternating-shifts",
-  "SF-028": "change-order"
+  "SF-028": "change-order",
+  "SF-029": "stack-then-trim",
+  "SF-030": "double-cut-quadrant",
+  "SF-031": "three-lane-paint-upgrade",
+  "SF-032": "corridor-retool",
+  "SF-033": "bottleneck-boost",
+  "SF-034": "single-paint-boost",
+  "SF-035": "twin-mold-audit",
+  "SF-036": "three-stack-limit",
+  "SF-037": "inlet-tiebreak",
+  "SF-038": "triple-die-change",
+  "SF-039": "staggered-feeds",
+  "SF-040": "burst-retool"
 }

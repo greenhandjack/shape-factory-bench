@@ -1,0 +1,178 @@
+{
+  "width": 17,
+  "height": 11,
+  "hub": [
+    8,
+    5
+  ],
+  "rocks": [],
+  "sources": [
+    [
+      0,
+      5,
+      "E",
+      "CuCuCuCu"
+    ],
+    [
+      5,
+      0,
+      "S",
+      "RuRuRuRu"
+    ],
+    [
+      16,
+      5,
+      "W",
+      "CuCuCuCu"
+    ],
+    [
+      11,
+      10,
+      "N",
+      "RuRuRuRu"
+    ]
+  ],
+  "target": "CrCrCrCr:Rb------",
+  "saved_layout": [
+    [
+      1,
+      5,
+      "belt",
+      "E"
+    ],
+    [
+      2,
+      5,
+      "red",
+      "E"
+    ],
+    [
+      3,
+      5,
+      "belt",
+      "E"
+    ],
+    [
+      4,
+      5,
+      "belt",
+      "E"
+    ],
+    [
+      5,
+      5,
+      "stack",
+      "E"
+    ],
+    [
+      6,
+      5,
+      "belt",
+      "E"
+    ],
+    [
+      7,
+      5,
+      "belt",
+      "E"
+    ],
+    [
+      15,
+      5,
+      "belt",
+      "W"
+    ],
+    [
+      14,
+      5,
+      "red_fast",
+      "W"
+    ],
+    [
+      13,
+      5,
+      "belt",
+      "W"
+    ],
+    [
+      12,
+      5,
+      "belt",
+      "W"
+    ],
+    [
+      11,
+      5,
+      "stack",
+      "W"
+    ],
+    [
+      10,
+      5,
+      "belt",
+      "W"
+    ],
+    [
+      9,
+      5,
+      "belt",
+      "W"
+    ],
+    [
+      5,
+      1,
+      "cut",
+      "S"
+    ],
+    [
+      5,
+      2,
+      "turn",
+      "S"
+    ],
+    [
+      5,
+      3,
+      "cut",
+      "S"
+    ],
+    [
+      5,
+      4,
+      "blue_fast",
+      "S"
+    ],
+    [
+      11,
+      9,
+      "cut",
+      "N"
+    ],
+    [
+      11,
+      8,
+      "turn",
+      "N"
+    ],
+    [
+      11,
+      7,
+      "belt",
+      "N"
+    ],
+    [
+      11,
+      6,
+      "red_fast",
+      "N"
+    ]
+  ],
+  "max_changed_cells": 3,
+  "minimum": 55,
+  "warmup": 40,
+  "windows": 3,
+  "window": 60,
+  "max_actions": 100,
+  "save_tick": 100,
+  "budget": 78
+}

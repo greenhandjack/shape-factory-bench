@@ -4,15 +4,21 @@
 
 《智能推理》作业三 · Shape Factory Bench
 
-**默认测评 25 / 50 题**，含 3 道基础校准和 22 道主测。另有 1 道调度候选，计入候选后共准备 **26 / 50 题**。3 道专项诊断单列。
+**默认测评 37 / 50 题**，含 3 道基础校准和 34 道主测。另有 1 道调度候选，计入候选后共准备 **38 / 50 题**。3 道专项诊断单列。
 
-[更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [两批 15 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
+[更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增 27 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## 更新日志
 
+### 2026-12-19 · 新增十二题，主测扩至 34 题
+
+- 合并 [PR #3](https://github.com/greenhandjack/shape-factory-bench/pull/3) 和 [PR #4](https://github.com/greenhandjack/shape-factory-bench/pull/4)。两批各 6 题，分别使用 SF-029 至 SF-034 和 SF-035 至 SF-040。[逐题难度、验收结果与原编号](evaluation/pr3-pr4-review.md)
+- 从单点提速到多工位争料，再到两次订单间的限格改线。可用 `python play.py --level SF-039` 试玩错峰接驳，或输入 `Z6` 体验脉冲调机。小地图完整显示预算、改动格数和换单阶段。
+- [默认 37 题离线验收](evaluation/offline-results.json)全部通过。新增题的 17 组参考方案和 64 组反例均符合模拟器预期。维修说明另行人工核对，Agent 基线单独统计。
+
 ### 2026-12-16 · 新增五题，主测扩至 22 题
 
-- 合并 Shira293 的 [PR #2](https://github.com/greenhandjack/shape-factory-bench/pull/2)，新增 [SF-024 至 SF-028](#本次新增的五道主测)。SF-014 至 SF-023 十题从候选转入主测，已有题号保持不变。
+- 合并 Shira293 的 [PR #2](https://github.com/greenhandjack/shape-factory-bench/pull/2)，新增 [SF-024 至 SF-028](#分窗供料与临时换单)。SF-014 至 SF-023 十题从候选转入主测，已有题号保持不变。
 - 新增按窗口切换供料、首单交付后换单两种机制。运行 `python play.py --menu` 选题，或用 `python play.py --level SF-028` 体验临时换单。
 - 默认 25 题均通过[离线验收](evaluation/offline-results.json)。五道新题的 5 份参考方案全部通过，14 个反例全部按预期未通过。模型基线结果另行统计。
 
@@ -58,7 +64,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 [会话控制](session.py)统一处理人工试玩、Pi、Codex 和 MCP 的动作。参测端拿不到内部地图、评分答案或下一单的目标。宿主端用[模拟器](engine.py)重放轨迹，再由[评分器](evaluation/scorecard.py)核对结果。出题方的参考解验收与模型实验分开执行。
 
-## 本次新增的五道主测
+## 分窗供料与临时换单
 
 | 题目 | 要区分的两种表现 |
 | --- | --- |
@@ -72,7 +78,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 ## 题目目录
 
-默认 25 题按题型分为 **基础 3、构建 13、维修 5、技改 4**；按设计难度分为 **L1 3、L2 5、L3 16、L4 1**。主测成绩只汇总 22 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
+默认 37 题覆盖 **基础 3、构建 17、维修 8、技改 7、调度 2**。设计难度分布为 **L1 3、L2 8、L3 21、L4 5**。主测成绩只汇总 34 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
 
 <!-- suite:start -->
 
@@ -84,7 +90,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-003 | [四分之一圆旋转](basics/rules.md) | L1 · 基础 | 把左上四分之一蓝圆旋转到右上 | [查看](basics/validation/B03/initial.png) | `3` |
 | SF-006 | [双层堆叠](basics/rules.md) | L1 · 基础 | 以蓝圆打底，在右上叠一块红色方块 | [查看](basics/validation/B06/initial.png) | `6` |
 
-### 主测 · 22 题
+### 主测 · 34 题
 
 | 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
 | --- | --- | --- | --- | --- | --- |
@@ -110,6 +116,18 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-026 | [耦合工位技改](tasks/coupled-upgrade/task.md) | L3 · 技改 | 比较三种单机提速的反事实产量，选择满足合同的工位 | [查看](tasks/coupled-upgrade/initial.png) | `N` |
 | SF-027 | [交替供料班](tasks/alternating-shifts/task.md) | L3 · 构建 | 在三段供料日历下，用同一布局使每个交付窗口独立达标 | [查看](tasks/alternating-shifts/initial.png) | `P` |
 | SF-028 | [临时换单](tasks/change-order/task.md) | L4 · 构建 | 首单验收后才公布新订单，最多改两格完成转产 | [查看](tasks/change-order/initial.png) | `S` |
+| SF-029 | [叠后裁边](tasks/stack-then-trim/task.md) | L3 · 构建 | 先染色叠层再统一裁边，在预算内共享一台裁切机 | [查看](tasks/stack-then-trim/initial.png) | `T` |
+| SF-030 | [双裁定位](tasks/double-cut-quadrant/task.md) | L3 · 构建 | 连续两次裁切从混形原料定位单个象限再拼合 | [查看](tasks/double-cut-quadrant/initial.png) | `U` |
+| SF-031 | [三线涂装技改](tasks/three-lane-paint-upgrade/task.md) | L2 · 技改 | 结合供料周期预测三条支路的单机提速效果并选点 | [查看](tasks/three-lane-paint-upgrade/initial.png) | `V` |
+| SF-032 | [走廊换型](tasks/corridor-retool/task.md) | L4 · 构建 | 首单后在单格走廊内改三格完成裁切旋转与换色转产 | [查看](tasks/corridor-retool/initial.png) | `W` |
+| SF-033 | [双线瓶颈提速](tasks/bottleneck-boost/task.md) | L2 · 维修 | 结合两条支路的供料周期定位真瓶颈，两格内单线提速达标 | [查看](tasks/bottleneck-boost/initial.png) | `X` |
+| SF-034 | [单点提速](tasks/single-paint-boost/task.md) | L2 · 维修 | 识别唯一慢速涂装瓶颈，一格改动保持颜色并达到新产能 | [查看](tasks/single-paint-boost/initial.png) | `Y` |
+| SF-035 | [双模混检](tasks/twin-mold-audit/task.md) | L3 · 维修 | 从混合质检记录分离两条产线的形状、颜色与节拍故障 | [查看](tasks/twin-mold-audit/initial.png) | `Z1` |
+| SF-036 | [三站联装](tasks/three-stack-limit/task.md) | L3 · 技改 | 比较叠层两侧的供料周期和非候选设备带来的限速 | [查看](tasks/three-stack-limit/initial.png) | `Z2` |
+| SF-037 | [共口争料](tasks/inlet-tiebreak/task.md) | L3 · 技改 | 利用同拍仲裁消除错料，预测旁路和正料提速效果 | [查看](tasks/inlet-tiebreak/initial.png) | `Z3` |
+| SF-038 | [三层模具换单](tasks/triple-die-change/task.md) | L4 · 构建 | 从空图装配三层件，在冻结的首单布局上限两格转产 | [查看](tasks/triple-die-change/initial.png) | `Z4` |
+| SF-039 | [错峰接驳](tasks/staggered-feeds/task.md) | L4 · 调度 | 协调圆片与星片的供料空档，在四格内完成三层件换料和转向 | [查看](tasks/staggered-feeds/initial.png) | `Z5` |
+| SF-040 | [脉冲调机](tasks/burst-retool/task.md) | L4 · 调度 | 兼顾分批供料与拼合工位布局，四格内完成双线换色与转向 | [查看](tasks/burst-retool/initial.png) | `Z6` |
 
 ### 专项诊断（不计入默认测评） · 3 题
 
@@ -121,9 +139,9 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 <!-- suite:end -->
 
-**为什么有 28 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收。[换班调度](dispatch/README.md)使用独立接口，v1、v2 为开发记录，v3 为 L4 候选，均不计入默认测评。
+**为什么有 40 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收。[换班调度](dispatch/README.md)使用独立接口，v1、v2 为开发记录，v3 为 L4 候选，均不计入默认测评。
 
-**旧日志如何对应？** 主线 SF-011、012、013 仍是三道技改。原出题分支的 SF-011 狭道绕行、SF-012 底部取样、SF-013 紧预算下的涂装节拍分别对应 **SF-021、022、023**；SF-014 至 020 不变。复判时使用现编号，旧日志必须同时匹配来源编号与英文关卡名。[编号映射](task_ids.json) · [新增题验收及历史记录](evaluation/pr1-review.md)
+**旧日志如何对应？** 主线 SF-011、012、013 仍是三道技改。原出题分支的 SF-011 狭道绕行、SF-012 底部取样、SF-013 紧预算下的涂装节拍分别对应 **SF-021、022、023**；SF-014 至 020 不变。[PR #4 的六题](evaluation/pr3-pr4-review.md)由 SF-029 至 SF-034 依次改为 SF-035 至 SF-040。复判时使用现编号，旧日志必须同时匹配来源编号与英文关卡名。[编号映射](task_ids.json) · [新增题验收及历史记录](evaluation/pr1-review.md)
 
 ## 数据组织与复核方法
 
@@ -143,9 +161,9 @@ python evaluation/scorecard.py report evaluation/example.json
 ```
 
 - `verify_suite.py` 按默认清单逐题启动独立模拟器，检查参考布局、维修存档或技改组合。加 `--json` 可导出报告，任一题异常时退出码非零。**这是出题方验收，不是模型通过率。** [本版逐题验收结果](evaluation/offline-results.json) · `python evaluation/verify_pr1.py` 只查原 PR 的 10 题，覆盖 10 份参考解与 71 个反例。
-- `list` 默认带中文题名，`--role main` 只列 22 道主测，`--role all` 包含专项和调度。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
+- `list` 默认带中文题名，`--role main` 只列 34 道主测，`--role all` 还包括专项诊断、候选及开发题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
 - `measure` 从初始状态重放完整动作，核对提交、回执、动作数、分窗结果和成本；保存过蓝图的还要核对布局。单独提交蓝图不算正式成绩。维修题产线达标但说明未评时，`strict_pass` 为 `null`；仅在完成人工评阅后传入 `--diagnosis 0` 至 `--diagnosis 4`，4 项全中且产线达标才通过。
-- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 25 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
+- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 37 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
 - 维护题库时更新 [测评清单](evaluation/catalog.json) 后执行 `python evaluation/update_docs.py` 同步题表和图览；`python evaluation/update_docs.py --check` 只检查。回归测试：`python -m unittest discover -v`。
 
 ## 推理失败类型分析
@@ -189,7 +207,7 @@ python play.py
 
 ## 历史基线与执行证据
 
-以下记录覆盖早期的六道基础题和一道综合题，并非全部 25 题的成绩。
+以下记录覆盖早期的六道基础题和一道综合题。
 
 Pi 1.8.0 搭配 DeepSeek Flash（high），每题独立运行一次。基础题首次完整摆放通过 **4/6**，修改并提交后通过 **6/6**。综合题建成了稳定产线，三个窗口均为 0 件正确品、10 件错品；最终产品的蓝色顶层多出一个象限。[基础题逐帧回放索引](basics/README.md) · [综合题轨迹和错误分析](runs/20261209T032241573500Z/REPORT.md)
 
@@ -203,7 +221,7 @@ python judge.py runs/20261209T032241573500Z/actions.jsonl
 
 ## 接入 Agent
 
-支持 stdio MCP 的 Agent 可使用 `python mcode_factory_mcp.py <本次运行目录> <题目编号>` 启动游戏工具，例如 `python mcode_factory_mcp.py runs/night-shift-01 SF-010 --model my-model`。每次测评使用新目录，并另行向模型提供本题公开规则。工具保存动作与对应截图；有效提交或用尽次数后自动写出 `result.json` 和 `blueprint.json`。SF-028 另有 `commission` 动作。
+支持 stdio MCP 的 Agent 可使用 `python mcode_factory_mcp.py <本次运行目录> <题目编号>` 启动游戏工具，例如 `python mcode_factory_mcp.py runs/night-shift-01 SF-010 --model my-model`。每次测评使用新目录，并另行向模型提供本题公开规则。工具保存动作与对应截图；有效提交或用尽次数后自动写出 `result.json` 和 `blueprint.json`。SF-028、032、038、039、040 用 `commission` 交付首单并接收下一单。
 
 默认的 `python session.py` 提供综合题的标准输入输出接口。每行输入一个 JSON 动作，响应含通用回执、MIME 类型和 Base64 编码的 PNG。支持 `observe`、`inspect`、`edit`、`step`、`test`、`reset`、`submit`。仅把画面与回执传给参测模型。模型可见的设备规则随关卡提供。[基础规则](basics/rules.md) · [综合规则](agent_rules.md) · [Pi 适配器](pi-extension.mjs)
 

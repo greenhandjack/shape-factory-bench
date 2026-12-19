@@ -20,10 +20,10 @@ class CatalogTests(unittest.TestCase):
     def test_active_suite(self):
         validate_catalog()
         rows = select()
-        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 22})
-        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 5, "L3": 16, "L4": 1})
+        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 34})
+        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 8, "L3": 21, "L4": 5})
         self.assertEqual(Counter(r["family"] for r in rows),
-                         {"basic": 3, "construction": 13, "repair": 5, "retrofit": 4})
+                         {"basic": 3, "construction": 17, "repair": 8, "retrofit": 7, "dispatch": 2})
         self.assertEqual({r["id"] for r in select("diagnostic")}, {"SF-002", "SF-004", "SF-005"})
         self.assertEqual([r["id"] for r in select("candidate")], ["shift-dispatch-v3"])
 
@@ -43,11 +43,25 @@ class CatalogTests(unittest.TestCase):
             self.assertEqual((ROOT / row["prompt"]).read_text("utf8").splitlines()[0],
                              f"# {row['id']} {row['name']}")
 
+    def test_pr3_pr4_numbering_and_previews(self):
+        for pr, start in ((3, 29), (4, 35)):
+            rows = select("main", source_pr=pr)
+            self.assertEqual([r["id"] for r in rows], [f"SF-{n:03}" for n in range(start, start+6)])
+            for i, row in enumerate(rows):
+                self.assertEqual(row.get("source_id", row["id"]), f"SF-{29+i:03}")
+                self.assertEqual(row["batch"], "extension")
+                prompt = ROOT / row["prompt"]
+                self.assertEqual(prompt.read_text("utf8").splitlines()[0], f"# {row['id']} {row['name']}")
+                with Image.open(ROOT / row["preview"]) as preview:
+                    self.assertGreaterEqual(preview.width, 780)
+                if row["family"] == "repair":
+                    self.assertEqual(len(read(prompt.with_name("validation.json"))["diagnosis_rubric"]["items"]), 4)
+
     def test_menu_keys_and_aliases(self):
         for task, name in NAMES.items():
             for key in (task.lower(), str(int(task[3:])), BY_ID[task]["key"].lower(), name, BY_ID[task]["name"]):
                 self.assertEqual(menu_choice(key), name)
-        for invalid in ("", "SF-029", "0", "shift-dispatch-v3"):
+        for invalid in ("", "SF-999", "0", "shift-dispatch-v3"):
             with self.assertRaises(ValueError):
                 menu_choice(invalid)
 
@@ -65,7 +79,7 @@ class CatalogTests(unittest.TestCase):
                                                   env=dict(os.environ, PYTHONUTF8="1")))
         self.assertEqual([r["id"] for r in rows], ["SF-018", "SF-019", "SF-020"])
         lines = subprocess.check_output([*cmd, "--format", "tsv"]).splitlines()
-        self.assertEqual(len(lines), 25)
+        self.assertEqual(len(lines), 37)
         self.assertTrue(all(len(line.split(b"\t")) == 4 for line in lines))
 
 
@@ -127,8 +141,8 @@ class ScoringTests(unittest.TestCase):
         self.write("result.json", dict(task_id="SF-014", submitted=False))
         item = dict(task="SF-014", folder=".")
         result = report(self.write("round.json", [item]))
-        self.assertEqual(len(result["tasks"]), 25)
-        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 21, "unsubmitted": 1})
+        self.assertEqual(len(result["tasks"]), 37)
+        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 33, "unsubmitted": 1})
         self.assertIsNone(result["summary"]["main"]["strict_rate"])
         for invalid in ([item, item], [dict(task="SF-002", folder=".")]):
             with self.assertRaises(ValueError):
@@ -214,6 +228,25 @@ class ScoringTests(unittest.TestCase):
         row = measure("SF-028", self.folder)
         self.assertTrue(row["strict_pass"])
         self.assertEqual((row["order"], row["changed_cells"], row["structure"]), (2,2,1))
+
+    def test_narrow_repair_map_and_manual_review(self):
+        fixture = read(ROOT/"tasks/single-paint-boost/validation.json")["cases"][0]
+        self.mcp("SF-034", fixture["requests"])
+        with Image.open(self.folder/"frame-000.png") as frame:
+            self.assertGreaterEqual(frame.width, 780)
+        pending = measure("SF-034", self.folder)
+        self.assertTrue(pending["plant_pass"])
+        self.assertIsNone(pending["strict_pass"])
+        self.assertFalse(measure("SF-034", self.folder, 3)["strict_pass"])
+        self.assertTrue(measure("SF-034", self.folder, 4)["strict_pass"])
+
+    def test_mcp_dispatch_checks_each_window(self):
+        cases = read(ROOT/"tasks/burst-retool/validation.json")["cases"]
+        fixture = next(c for c in cases if c["name"] == "aggregate-only")
+        self.mcp("SF-040", fixture["requests"])
+        row = measure("SF-040", self.folder)
+        self.assertFalse(row["strict_pass"])
+        self.assertEqual((row["order"], row["changed_cells"], row["structure"]), (2, 4, 1))
 
     def test_replay_archived_retrofit(self):
         result = report(ROOT / "evaluation/example.json")
