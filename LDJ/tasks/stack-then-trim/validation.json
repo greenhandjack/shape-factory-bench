@@ -1,0 +1,275 @@
+{
+  "cases": [
+    {
+      "name": "reference",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "cyan",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "stack",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "cut",
+              "E"
+            ],
+            [
+              7,
+              2,
+              "red",
+              "S"
+            ],
+            [
+              7,
+              3,
+              "belt",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 22
+      }
+    },
+    {
+      "name": "swapped-colors",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "cyan",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "stack",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "cut",
+              "E"
+            ],
+            [
+              7,
+              2,
+              "red",
+              "S"
+            ],
+            [
+              7,
+              3,
+              "belt",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "red",
+              "E"
+            ],
+            [
+              7,
+              2,
+              "cyan",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 22
+      }
+    },
+    {
+      "name": "turn-instead-of-cut",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "cyan",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "stack",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "cut",
+              "E"
+            ],
+            [
+              7,
+              2,
+              "red",
+              "S"
+            ],
+            [
+              7,
+              3,
+              "belt",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              8,
+              4,
+              "turn",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "cost": 21
+      }
+    }
+  ]
+}
