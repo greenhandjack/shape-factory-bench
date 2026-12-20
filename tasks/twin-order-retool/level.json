@@ -1,0 +1,105 @@
+{
+  "width": 16,
+  "height": 11,
+  "hub": [
+    14,
+    5
+  ],
+  "sources": [
+    [
+      0,
+      5,
+      "E",
+      "RuRuSuSu"
+    ],
+    [
+      0,
+      2,
+      "E",
+      "CuCuCuCu"
+    ],
+    [
+      8,
+      1,
+      "E",
+      "Ru------"
+    ],
+    [
+      11,
+      0,
+      "S",
+      "--Ru----"
+    ]
+  ],
+  "supply_windows": [
+    [
+      0,
+      2,
+      [
+        [
+          1,
+          80
+        ],
+        [
+          130,
+          220
+        ]
+      ]
+    ]
+  ],
+  "source_periods": [
+    [
+      11,
+      0,
+      3
+    ]
+  ],
+  "target": "SrSr----:CcCc----:RwRw----",
+  "next_target": "RrRr----:CyCy----:RwRw----",
+  "budget": 84,
+  "max_devices": 33,
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 16,
+  "retool_limit": 3,
+  "rocks": [
+    [
+      2,
+      0
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      8,
+      8
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      13,
+      8
+    ],
+    [
+      1,
+      9
+    ],
+    [
+      15,
+      1
+    ],
+    [
+      14,
+      9
+    ]
+  ],
+  "max_actions": 40
+}

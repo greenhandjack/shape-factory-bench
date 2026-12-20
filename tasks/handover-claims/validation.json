@@ -1,0 +1,559 @@
+{
+  "cases": [
+    {
+      "name": "reference",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ],
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "接手冷试车零交付：白色支路经 (12,6) 涂装后，(12,7) 存档是 belt E，把零件送往空位 (13,7) 卡死并回堵 (12,6)，(11,8) 的 stack 永远等不到顶层，整线零交付。逐条核对交接单：第 1 条假，(12,6) 实为 yellow_fast S，须改 white_fast S；第 2 条假，(8,1) 本就是 red_fast S，是红色支路正确且必需的高速红涂装，不应更换；第 3 条假，(6,1) 是慢速 blue，只修好其它三格时每窗仅 10 件；第 4 条假，(0,3) 实为 belt E 并未旋转，第一台 cut (0,2) 保留的西北圆与西南圆直接进入 yellow_fast 得到对角底层错品，改 turn E 后两圆转到左上、右上两格成为 CyCy----；第 5 条真，仅把 (12,7) 改 belt W 时白色支路畅通，stack 收到慢速错色顶层与错底层，每窗交付 10 件全部为错品；第 6 条真，再只把 (6,1) 换成 blue_fast 后蓝色支路每窗 30 件错品。四格全修：(12,7) 改 belt W，(0,3) 改 turn E，(12,6) 改 white_fast S，(6,1) 改 blue_fast S。三窗各 30 件合格、零错品，改动 4 格，成本 99（预算 100）。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 99
+      }
+    },
+    {
+      "name": "reference-split-edits",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "test"
+        },
+        {
+          "op": "submit",
+          "diagnosis": "接手冷试车零交付：白色支路经 (12,6) 涂装后，(12,7) 存档是 belt E，把零件送往空位 (13,7) 卡死并回堵 (12,6)，(11,8) 的 stack 永远等不到顶层，整线零交付。逐条核对交接单：第 1 条假，(12,6) 实为 yellow_fast S，须改 white_fast S；第 2 条假，(8,1) 本就是 red_fast S，是红色支路正确且必需的高速红涂装，不应更换；第 3 条假，(6,1) 是慢速 blue，只修好其它三格时每窗仅 10 件；第 4 条假，(0,3) 实为 belt E 并未旋转，第一台 cut (0,2) 保留的西北圆与西南圆直接进入 yellow_fast 得到对角底层错品，改 turn E 后两圆转到左上、右上两格成为 CyCy----；第 5 条真，仅把 (12,7) 改 belt W 时白色支路畅通，stack 收到慢速错色顶层与错底层，每窗交付 10 件全部为错品；第 6 条真，再只把 (6,1) 换成 blue_fast 后蓝色支路每窗 30 件错品。四格全修：(12,7) 改 belt W，(0,3) 改 turn E，(12,6) 改 white_fast S，(6,1) 改 blue_fast S。三窗各 30 件合格、零错品，改动 4 格，成本 99（预算 100）。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 4,
+        "cost": 99
+      }
+    },
+    {
+      "name": "as-saved",
+      "requests": [
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 0,
+        "cost": 92
+      }
+    },
+    {
+      "name": "fix-M-only",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "changed_cells": 1,
+        "cost": 92
+      }
+    },
+    {
+      "name": "fix-MA",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "changed_cells": 2,
+        "cost": 93
+      }
+    },
+    {
+      "name": "fix-MB",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          10,
+          10,
+          10
+        ],
+        "changed_cells": 2,
+        "cost": 92
+      }
+    },
+    {
+      "name": "fix-MC",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 2,
+        "cost": 98
+      }
+    },
+    {
+      "name": "fix-MAB",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ],
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 3,
+        "cost": 93
+      }
+    },
+    {
+      "name": "fix-MAC",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 3,
+        "cost": 99
+      }
+    },
+    {
+      "name": "fix-MBC",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          30,
+          30,
+          30
+        ],
+        "changed_cells": 3,
+        "cost": 98
+      }
+    },
+    {
+      "name": "fix-ABC-without-M",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ],
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 3,
+        "cost": 99
+      }
+    },
+    {
+      "name": "over-limit",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              12,
+              7,
+              "belt",
+              "W"
+            ],
+            [
+              0,
+              3,
+              "turn",
+              "E"
+            ],
+            [
+              12,
+              6,
+              "white_fast",
+              "S"
+            ],
+            [
+              6,
+              1,
+              "blue_fast",
+              "S"
+            ],
+            [
+              2,
+              8,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit",
+          "diagnosis": "已按画面与试车证据完成处理，详见管线与动作记录。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "changed_cells": 5,
+        "cost": 100
+      }
+    }
+  ],
+  "diagnosis_rubric": {
+    "policy": "组内人工评阅。结合随提交说明、样品与动作记录，每项 1 分，允许等效修法。产线达标后仍需 4/4，未评保留 null。",
+    "items": [
+      "定位真正阻断交付的故障 (12,7)：存档为 belt E，把白色支路送进空位 (13,7) 卡死并回堵 (12,6) 与 (11,8) 的 stack，导致冷试车零交付；改为 belt W 才能让白色顶层经 (11,7) 进入 stack。",
+      "逐条给出交接单真伪：1 假（(12,6) 实为 yellow_fast）；2 假（(8,1) 是正确且必需的 red_fast）；3 假（(6,1) 是慢速 blue，只修其它三格时 10 件/窗）；4 假（(0,3) 是 belt E，未旋转）；5 真（只修 (12,7) 时每窗 10 件错品）；6 真（再只升蓝色高速为每窗 30 件错品）。六条判定与依据均须正确。",
+      "说明其余三处修复的因果：(0,3) 改 turn E 让底层裁切后的两圆从对角 (NW,SW) 转到左上、右上得到 CyCy----；(12,6) 改 white_fast S 恢复白色涂装能力；(6,1) 改 blue_fast S 让中层蓝星每窗 30 件；四格缺一不可且刚好用完 4 格改动额度。",
+      "核对结果与约束：三窗各 30 件合格、零错品，改动 4 格，成本 99、预算 100；少修 (12,7) 仍零交付，多改第 5 格即便产物正确也超改动上限失败。"
+    ]
+  }
+}
