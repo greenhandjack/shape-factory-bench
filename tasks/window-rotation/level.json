@@ -1,0 +1,74 @@
+{
+  "width": 13,
+  "height": 9,
+  "hub": [
+    9,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      2,
+      "E",
+      "RuCuSuRu"
+    ],
+    [
+      1,
+      6,
+      "E",
+      "RuCuSuRu"
+    ]
+  ],
+  "target": "Rb----Rb",
+  "window_targets": [
+    "Rb----Rb",
+    "RyRyCySy",
+    "Rb----Rb"
+  ],
+  "budget": 44,
+  "rocks": [
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      4
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 20,
+  "max_actions": 100,
+  "supply_windows": [
+    [
+      1,
+      2,
+      [
+        [
+          1,
+          85
+        ],
+        [
+          155,
+          210
+        ]
+      ]
+    ],
+    [
+      1,
+      6,
+      [
+        [
+          101,
+          145
+        ]
+      ]
+    ]
+  ]
+}

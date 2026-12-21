@@ -28,18 +28,18 @@ def checked_score(task, recorded, actual):
 
 def build_metrics(game, level, score):
     warm, n = level["warmup"], level["windows"]
-    target = game.target
-    products = Counter(p for t, p in game.deliveries if t > warm)
-    total = sum(products.values())
-    expected = occupied(target)
+    delivered = [(p, game.target_for_tick(t)) for t, p in game.deliveries if t > warm]
+    total = len(delivered)
+    good = sum(product == expected for product, expected in delivered)
     fidelity = 0.0
-    for product, count in products.items():
+    for product, expected_part in delivered:
         actual = occupied(product)
+        expected = occupied(expected_part)
         hits = sum(actual.get(place) == value for place,value in expected.items())
-        fidelity += count * hits / len(actual.keys() | expected.keys())
+        fidelity += hits / len(actual.keys() | expected.keys())
     valid_windows=sum(g >= level["minimum"] and w == 0 for g,w in zip(score["correct"],score["wrong"]))
-    return dict(good=products[target], wrong=total-products[target], budget=level["budget"], cost=game.cost,
-                quality=products[target]/total if total else None,
+    return dict(good=good, wrong=total-good, budget=level["budget"], cost=game.cost,
+                quality=good/total if total else None,
                 structure=fidelity/total if total else 0.0, no_product=not total,
                 good_by_window=score["correct"], worst_window_good=min(score["correct"]),
                 good_per_100_ticks_per_cost=score["good_per_100_ticks_per_cost"],

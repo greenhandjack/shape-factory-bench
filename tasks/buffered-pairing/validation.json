@@ -1,0 +1,257 @@
+{
+  "cases": [
+    {
+      "name": "reference-buffered-pairing",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "N"],
+            [5, 0, "belt", "E"],
+            [6, 0, "belt", "E"],
+            [7, 0, "belt", "S"],
+            [7, 1, "belt", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "S"],
+            [2, 6, "belt", "E"],
+            [3, 6, "belt", "E"],
+            [4, 6, "belt", "E"],
+            [5, 6, "belt", "E"],
+            [6, 6, "belt", "N"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "yellow_fast", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [27, 26, 26],
+        "wrong": [0, 0, 0],
+        "cost": 33
+      }
+    },
+    {
+      "name": "minimal-buffers",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "E"],
+            [6, 1, "belt", "E"],
+            [7, 1, "belt", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "E"],
+            [3, 5, "belt", "E"],
+            [4, 5, "belt", "E"],
+            [5, 5, "belt", "E"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "yellow_fast", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [26, 24, 24],
+        "wrong": [0, 0, 0],
+        "cost": 29
+      }
+    },
+    {
+      "name": "only-top-buffer-extended",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "N"],
+            [5, 0, "belt", "E"],
+            [6, 0, "belt", "E"],
+            [7, 0, "belt", "S"],
+            [7, 1, "belt", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "E"],
+            [3, 5, "belt", "E"],
+            [4, 5, "belt", "E"],
+            [5, 5, "belt", "E"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "yellow_fast", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [27, 24, 24],
+        "wrong": [0, 0, 0],
+        "cost": 31
+      }
+    },
+    {
+      "name": "turn-on-top-branch",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "N"],
+            [5, 0, "belt", "E"],
+            [6, 0, "belt", "E"],
+            [7, 0, "belt", "S"],
+            [7, 1, "turn", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "S"],
+            [2, 6, "belt", "E"],
+            [3, 6, "belt", "E"],
+            [4, 6, "belt", "E"],
+            [5, 6, "belt", "E"],
+            [6, 6, "belt", "N"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "yellow_fast", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [0, 0, 0],
+        "wrong": [0, 0, 0],
+        "cost": 34
+      }
+    },
+    {
+      "name": "turn-on-bottom-branch",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "N"],
+            [5, 0, "belt", "E"],
+            [6, 0, "belt", "E"],
+            [7, 0, "belt", "S"],
+            [7, 1, "belt", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "S"],
+            [2, 6, "belt", "E"],
+            [3, 6, "belt", "E"],
+            [4, 6, "belt", "E"],
+            [5, 6, "belt", "E"],
+            [6, 6, "turn", "N"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "yellow_fast", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [0, 0, 0],
+        "wrong": [27, 26, 26],
+        "cost": 34
+      }
+    },
+    {
+      "name": "slow-yellow-paint",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "N"],
+            [5, 0, "belt", "E"],
+            [6, 0, "belt", "E"],
+            [7, 0, "belt", "S"],
+            [7, 1, "belt", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "S"],
+            [2, 6, "belt", "E"],
+            [3, 6, "belt", "E"],
+            [4, 6, "belt", "E"],
+            [5, 6, "belt", "E"],
+            [6, 6, "belt", "N"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "yellow", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [9, 10, 10],
+        "wrong": [0, 0, 0],
+        "cost": 27
+      }
+    },
+    {
+      "name": "unpainted-output",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [2, 1, "belt", "E"],
+            [3, 1, "belt", "E"],
+            [4, 1, "belt", "E"],
+            [5, 1, "belt", "N"],
+            [5, 0, "belt", "E"],
+            [6, 0, "belt", "E"],
+            [7, 0, "belt", "S"],
+            [7, 1, "belt", "S"],
+            [7, 2, "belt", "S"],
+            [2, 5, "belt", "S"],
+            [2, 6, "belt", "E"],
+            [3, 6, "belt", "E"],
+            [4, 6, "belt", "E"],
+            [5, 6, "belt", "E"],
+            [6, 6, "belt", "N"],
+            [6, 5, "belt", "N"],
+            [6, 4, "belt", "N"],
+            [6, 3, "belt", "E"],
+            [7, 3, "fuse", "E"],
+            [8, 3, "belt", "E"]
+          ]
+        },
+        {"op": "submit"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [0, 0, 0],
+        "wrong": [35, 30, 30],
+        "cost": 24
+      }
+    }
+  ]
+}

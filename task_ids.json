@@ -44,5 +44,11 @@
   "SF-043": "dual-fuse-upgrade",
   "SF-044": "contention-upgrade",
   "SF-045": "bilayer-upgrade",
-  "SF-046": "twin-order-retool"
+  "SF-046": "twin-order-retool",
+  "SF-047": "window-rotation",
+  "SF-048": "merge-share",
+  "SF-049": "handover-timed",
+  "SF-050": "two-tone-fusion",
+  "SF-051": "buffered-pairing",
+  "SF-052": "stack-then-paint"
 }

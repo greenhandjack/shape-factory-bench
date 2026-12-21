@@ -4,11 +4,17 @@
 
 《智能推理》作业三 · Shape Factory Bench
 
-**编号题 46 道，默认测评 43 / 50 道**。默认题单包括 40 道主测和 3 道基础校准。另有 3 道专项诊断，独立调度候选「双票连续供货班」各版合计 1 道。计入候选后为 **44 / 50 道**。
+**编号题 52 道，默认测评 49 / 50 道**。默认题单包括 46 道主测和 3 道基础校准。另有 3 道专项诊断，独立调度候选「双票连续供货班」各版合计 1 道。计入候选后为 **50 / 50 道**。
 
-[最新 Astra 跑测结果](results/README.md) · [逐题数据](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增 33 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
+[最新 Astra 跑测结果](results/README.md) · [逐题数据](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增 39 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## 更新日志
+
+### 2026-12-21 · 合入六道扩展题，默认题单达到 49 题
+
+- 新增 SF-047 窗口轮单、SF-048 汇流共线、SF-049 时窗交接、SF-050 双色拼合、SF-051 蓄流配对、SF-052 叠后单涂，快捷键为 `Z13` 至 `Z18`。其中 SF-047 引入分窗轮换目标、分时供料与逐窗判定；SF-049 为限改两格的交替供料维修题；SF-051 为交替供料下的融合配对构建题。
+- [49 道默认题离线验收](evaluation/offline-results.json)全部通过，新增六题的 8 组参考方案与 23 组反例符合预期。
+- [新增 6 题设计、区分度与验收依据（含解答）](tasks/EXTENSION_SF-047-052.md)。
 
 ### 2026-12-21 · 六题进入主测，公布 Astra 全题记录
 
@@ -85,7 +91,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 ## 题目目录
 
-默认 43 题覆盖 **基础 3、构建 17、维修 9、技改 11、调度 3**。设计难度分布为 **L1 3、L2 8、L3 26、L4 6**。主测成绩只汇总 40 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
+默认 49 题覆盖 **基础 3、构建 22、维修 10、技改 11、调度 3**。设计难度分布为 **L1 3、L2 9、L3 31、L4 6**。主测成绩只汇总 46 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
 
 <!-- suite:start -->
 
@@ -97,7 +103,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-003 | [四分之一圆旋转](basics/rules.md) | L1 · 基础 | 把左上四分之一蓝圆旋转到右上 | [查看](basics/validation/B03/initial.png) | `3` |
 | SF-006 | [双层堆叠](basics/rules.md) | L1 · 基础 | 以蓝圆打底，在右上叠一块红色方块 | [查看](basics/validation/B06/initial.png) | `6` |
 
-### 主测 · 40 题
+### 主测 · 46 题
 
 | 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
 | --- | --- | --- | --- | --- | --- |
@@ -141,6 +147,12 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-044 | [抢道双升](tasks/contention-upgrade/task.md) | L3 · 技改 | 结合汇流优先级推算竞争支路的单站和双站产量 | [查看](tasks/contention-upgrade/initial.png) | `Z10` |
 | SF-045 | [叠层双升](tasks/bilayer-upgrade/task.md) | L3 · 技改 | 跟踪多级抢道对双层成品节奏的影响，提交分情形预报 | [查看](tasks/bilayer-upgrade/initial.png) | `Z11` |
 | SF-046 | [双单换形](tasks/twin-order-retool/task.md) | L4 · 调度 | 先建成三层产线，再在三格限制内完成第二单的换形与换色 | [查看](tasks/twin-order-retool/initial.png) | `Z12` |
+| SF-047 | [窗口轮单](tasks/window-rotation/task.md) | L3 · 构建 | 跟随三个计分窗的轮换目标，为重排分时供料的两条支路配置裁切、转向与涂装 | [查看](tasks/window-rotation/initial.png) | `Z13` |
+| SF-048 | [汇流共线](tasks/merge-share/task.md) | L3 · 构建 | 让三条周期限供的同料源从不同方向汇入同一台高速涂装机 | [查看](tasks/merge-share/initial.png) | `Z14` |
+| SF-049 | [时窗交接](tasks/handover-timed/task.md) | L3 · 维修 | 利用交替供料窗与逐窗记录，诊断缺裁切与慢涂装两处缺陷，两格内修复 | [查看](tasks/handover-timed/initial.png) | `Z15` |
+| SF-050 | [双色拼合](tasks/two-tone-fusion/task.md) | L3 · 构建 | 两路半片分别裁切转向染色，再在融合机拼合整件 | [查看](tasks/two-tone-fusion/initial.png) | `Z16` |
+| SF-051 | [蓄流配对](tasks/buffered-pairing/task.md) | L3 · 构建 | 在交替供料窗下用两条带缓冲的支路为融合机持续配对互补星形象限 | [查看](tasks/buffered-pairing/initial.png) | `Z17` |
+| SF-052 | [叠后单涂](tasks/stack-then-paint/task.md) | L2 · 构建 | 先叠层再用一台高速涂装机整体染色，利用涂装作用于整件所有层 | [查看](tasks/stack-then-paint/initial.png) | `Z18` |
 
 ### 专项诊断（不计入默认测评） · 3 题
 
@@ -152,7 +164,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 <!-- suite:end -->
 
-**为什么有 46 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收。[换班调度](dispatch/README.md)使用独立接口，v1 至 v3 保留为历史版本，联检改期版为 L4 候选，均不计入默认测评。
+**为什么有 52 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收；SF-047 至 SF-052 为扩展批次使用新编号。换班调度使用独立接口，v1 至 v3 保留为历史版本，联检改期版为 L4 候选，均不计入默认测评。
 
 **旧日志如何对应？** 主线 SF-011、012、013 仍是三道技改。原出题分支的 SF-011 狭道绕行、SF-012 底部取样、SF-013 紧预算下的涂装节拍分别对应 **SF-021、022、023**；SF-014 至 020 不变。[PR #4 的六题](evaluation/pr3-pr4-review.md)由 SF-029 至 SF-034 依次改为 SF-035 至 SF-040。复判时使用现编号，旧日志必须同时匹配来源编号与英文关卡名。[编号映射](task_ids.json) · [新增题验收及历史记录](evaluation/pr1-review.md)
 
@@ -168,15 +180,16 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 python evaluation/verify_suite.py
 python evaluation/scorecard.py list --source-pr 1
 python evaluation/scorecard.py list --source-pr 2
+python evaluation/scorecard.py list --source-pr 5
 python evaluation/scorecard.py list --family repair --difficulty L3
 python evaluation/scorecard.py measure SF-013 qoder_runs/SF-013/20261210T140556896131Z
 python evaluation/scorecard.py report evaluation/example.json
 ```
 
 - `verify_suite.py` 按默认清单逐题启动独立模拟器，检查参考布局、维修存档或技改组合。加 `--json` 可导出报告，任一题异常时退出码非零。**这是出题方验收，不是模型通过率。** [本版逐题验收结果](evaluation/offline-results.json) · `python evaluation/verify_pr1.py` 只查原 PR 的 10 题，覆盖 10 份参考解与 71 个反例。
-- `list` 默认带中文题名，`--role main` 只列 40 道主测，`--role all` 还包括专项诊断、候选及开发题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
+- `list` 默认带中文题名，`--role main` 只列 46 道主测，`--role all` 还包括专项诊断、候选及开发题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
 - `measure` 从初始状态重放完整动作，核对提交、回执、动作数、分窗结果和成本；保存过蓝图的还要核对布局。单独提交蓝图不算正式成绩。维修题产线达标但说明未评时，`strict_pass` 为 `null`；仅在完成人工评阅后传入 `--diagnosis 0` 至 `--diagnosis 4`，4 项全中且产线达标才通过。
-- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 43 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
+- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 49 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
 - 维护题库时更新 [测评清单](evaluation/catalog.json) 后执行 `python evaluation/update_docs.py` 同步题表和图览；`python evaluation/update_docs.py --check` 只检查。回归测试：`python -m unittest discover -v`。
 
 ## 推理失败类型分析

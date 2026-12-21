@@ -1,6 +1,6 @@
 {
-  "verified": 43,
-  "total": 43,
+  "verified": 49,
+  "total": 49,
   "tasks": [
     {
       "id": "SF-001",
@@ -255,6 +255,42 @@
       "id": "SF-046",
       "references": 2,
       "negatives": 6,
+      "ok": true
+    },
+    {
+      "id": "SF-047",
+      "references": 1,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-048",
+      "references": 2,
+      "negatives": 3,
+      "ok": true
+    },
+    {
+      "id": "SF-049",
+      "references": 1,
+      "negatives": 4,
+      "ok": true
+    },
+    {
+      "id": "SF-050",
+      "references": 1,
+      "negatives": 4,
+      "ok": true
+    },
+    {
+      "id": "SF-051",
+      "references": 1,
+      "negatives": 6,
+      "ok": true
+    },
+    {
+      "id": "SF-052",
+      "references": 2,
+      "negatives": 3,
       "ok": true
     }
   ]
