@@ -1,0 +1,58 @@
+# SF-041..SF-046 extension verification log (branch XSQ)
+# date: 2026-12-21 01:18:41
+# python: 3.14.7
+
+$ python -m unittest discover
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 6.664s
+
+OK
+
+$ python evaluation/verify_suite.py
+OK SF-001 弯道输送
+OK SF-003 四分之一圆旋转
+OK SF-006 双层堆叠
+OK SF-007 双层皇冠产线
+OK SF-008 三层交错装配
+OK SF-009 四层双色装配
+OK SF-010 夜班交接
+OK SF-011 鸢尾厂单机技改
+OK SF-012 墨玉厂单机技改
+OK SF-013 双线质检技改
+OK SF-014 四层交错订单
+OK SF-015 共轴三层订单
+OK SF-016 双色稀疏叠片
+OK SF-017 双闸道装配
+OK SF-018 裁切线交接
+OK SF-019 停线后的第二个故障
+OK SF-020 四层产线验收
+OK SF-021 狭道绕行
+OK SF-022 底部取样
+OK SF-023 紧预算下的涂装节拍
+OK SF-024 双速分流
+OK SF-025 重叠堵塞后的交接
+OK SF-026 耦合工位技改
+OK SF-027 交替供料班
+OK SF-028 临时换单
+OK SF-029 叠后裁边
+OK SF-030 双裁定位
+OK SF-031 三线涂装技改
+OK SF-032 走廊换型
+OK SF-033 双线瓶颈提速
+OK SF-034 单点提速
+OK SF-035 双模混检
+OK SF-036 三站联装
+OK SF-037 共口争料
+OK SF-038 三层模具换单
+OK SF-039 错峰接驳
+OK SF-040 脉冲调机
+Offline checks: 37/37 (not agent scores)
+
+$ verify_extension(level) for each extension task (driver: _scratch/check_ext.py)
+{'id': 'SF-041', 'references': 2, 'negatives': 10}
+{'id': 'SF-042', 'references': 3, 'negatives': 11}
+{'id': 'SF-043', 'references': 3, 'negatives': 11}
+{'id': 'SF-044', 'references': 3, 'negatives': 10}
+{'id': 'SF-045', 'references': 3, 'negatives': 11}
+{'id': 'SF-046', 'references': 2, 'negatives': 6}

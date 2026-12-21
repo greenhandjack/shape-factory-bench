@@ -1,0 +1,70 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 9,
+    "reasoning": 4
+  },
+  "task_id": "SF-011",
+  "lesson": "junction-iris",
+  "actions": 9,
+  "ops": {
+    "observe": 3,
+    "inspect": 4,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 192,
+    "devices": 148,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 0.3472,
+    "first_good": 46,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      20,
+      20,
+      40
+    ],
+    "expected": [
+      20,
+      20,
+      40
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "totalTokens": 344858,
+    "inputTokens": 343757,
+    "cachedInputTokens": 303588,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1101,
+    "reasoningOutputTokens": 205
+  },
+  "invalid": 0,
+  "first_action_seconds": 18.767,
+  "submit_seconds": 80.517,
+  "wall_seconds": 87.574,
+  "ended_utc": "2026-12-20T07:37:56.051+00:00",
+  "verified_frames": 9,
+  "replay_ok": true
+}

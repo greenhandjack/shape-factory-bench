@@ -1,0 +1,1100 @@
+{
+  "controls": {
+    "early_reopen_defects": 4,
+    "missed_reroute": 30,
+    "greedy_w7": {
+      "installed": "BE",
+      "draft": "AE",
+      "shipped": 310,
+      "wrong": 0,
+      "misrouted": 0,
+      "good_at_destination": 310,
+      "by_lane": {
+        "LEFT": 70,
+        "RIGHT": 240
+      },
+      "milestones": {
+        "W4": true,
+        "W9": true,
+        "W14": true
+      },
+      "joint": {
+        "W10": true,
+        "W13": true
+      },
+      "optimal": 320,
+      "installation_caps": {
+        "AE": null,
+        "BE": 320,
+        "DE": null,
+        "EF": null
+      },
+      "prefix_ceiling": [
+        320,
+        320,
+        320,
+        320,
+        320,
+        320,
+        320,
+        310,
+        310,
+        310,
+        310,
+        310,
+        310,
+        310,
+        310
+      ],
+      "first_loss": 7,
+      "rush": {
+        "window": 12,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 14,
+        "rush": true
+      },
+      "checks": {
+        "maintenance": true,
+        "stable": true,
+        "destination": true,
+        "shipment_quality": true,
+        "milestones": true,
+        "joint": true
+      },
+      "completed_windows": 14,
+      "compliant_yield": 0.96875,
+      "passed": false
+    }
+  },
+  "production": [
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        10,
+        17
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        17,
+        13
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        26,
+        4
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        4,
+        26
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    },
+    {
+      "LEFT": [
+        10,
+        0
+      ],
+      "RIGHT": [
+        30,
+        0
+      ]
+    }
+  ],
+  "[10, 13]": {
+    "by_plan": {
+      "AE": null,
+      "BE": 320,
+      "DE": null,
+      "EF": null
+    },
+    "optimal": 320,
+    "optimal_schedules": 2,
+    "legal_schedules": 1852,
+    "without_rush": 290,
+    "ceilings": [
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+    ],
+    "w7_optimum_without_immediate_rush": {
+      "LEFT": 320,
+      "RIGHT": 310,
+      "NONE": 310
+    },
+    "example": [
+      {
+        "window": 1,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "NORTH"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 27
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 17
+        },
+        "credited": {
+          "LEFT": 10,
+          "RIGHT": 0
+        }
+      },
+      {
+        "window": 2,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "NORTH"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 13
+        },
+        "credited": {
+          "LEFT": 20,
+          "RIGHT": 0
+        }
+      },
+      {
+        "window": 3,
+        "load": "BOTH",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "NORTH"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 30,
+          "RIGHT": 30
+        }
+      },
+      {
+        "window": 4,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 30,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 5,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 4
+        },
+        "credited": {
+          "LEFT": 40,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 6,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 26
+        },
+        "credited": {
+          "LEFT": 50,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 7,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 60,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 8,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 60,
+          "RIGHT": 90
+        }
+      },
+      {
+        "window": 9,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 60,
+          "RIGHT": 120
+        }
+      },
+      {
+        "window": 10,
+        "load": "BOTH",
+        "rush": "RIGHT",
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 70,
+          "RIGHT": 150
+        }
+      },
+      {
+        "window": 11,
+        "load": "NONE",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 70,
+          "RIGHT": 150
+        }
+      },
+      {
+        "window": 12,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 70,
+          "RIGHT": 180
+        }
+      },
+      {
+        "window": 13,
+        "load": "BOTH",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 80,
+          "RIGHT": 210
+        }
+      },
+      {
+        "window": 14,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 80,
+          "RIGHT": 240
+        }
+      }
+    ],
+    "trips": [
+      {
+        "window": 1,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 4,
+        "rush": false
+      },
+      {
+        "window": 2,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 5,
+        "rush": false
+      },
+      {
+        "window": 3,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 6,
+        "rush": false
+      },
+      {
+        "window": 3,
+        "lane": "RIGHT",
+        "dock": "NORTH",
+        "due": 6,
+        "rush": false
+      },
+      {
+        "window": 4,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 9,
+        "rush": false
+      },
+      {
+        "window": 5,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 8,
+        "rush": false
+      },
+      {
+        "window": 6,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 9,
+        "rush": false
+      },
+      {
+        "window": 7,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 10,
+        "rush": false
+      },
+      {
+        "window": 8,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 13,
+        "rush": false
+      },
+      {
+        "window": 9,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 14,
+        "rush": false
+      },
+      {
+        "window": 10,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 13,
+        "rush": false
+      },
+      {
+        "window": 10,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 12,
+        "rush": true
+      },
+      {
+        "window": 12,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 17,
+        "rush": false
+      },
+      {
+        "window": 13,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 16,
+        "rush": false
+      },
+      {
+        "window": 13,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 18,
+        "rush": false
+      },
+      {
+        "window": 14,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 19,
+        "rush": false
+      }
+    ]
+  },
+  "[11, 14]": {
+    "by_plan": {
+      "AE": null,
+      "BE": 320,
+      "DE": null,
+      "EF": null
+    },
+    "optimal": 320,
+    "optimal_schedules": 4,
+    "legal_schedules": 4976,
+    "without_rush": 290,
+    "ceilings": [
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320,
+      320
+    ],
+    "w7_optimum_without_immediate_rush": {
+      "LEFT": 300,
+      "RIGHT": 320,
+      "NONE": 300
+    },
+    "example": [
+      {
+        "window": 1,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "NORTH"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 27
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 17
+        },
+        "credited": {
+          "LEFT": 10,
+          "RIGHT": 0
+        }
+      },
+      {
+        "window": 2,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "NORTH"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 13
+        },
+        "credited": {
+          "LEFT": 20,
+          "RIGHT": 0
+        }
+      },
+      {
+        "window": 3,
+        "load": "BOTH",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "NORTH"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 30,
+          "RIGHT": 30
+        }
+      },
+      {
+        "window": 4,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 30,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 5,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 4
+        },
+        "credited": {
+          "LEFT": 40,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 6,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 26
+        },
+        "credited": {
+          "LEFT": 50,
+          "RIGHT": 60
+        }
+      },
+      {
+        "window": 7,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 50,
+          "RIGHT": 90
+        }
+      },
+      {
+        "window": 8,
+        "load": "LEFT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 60,
+          "RIGHT": 90
+        }
+      },
+      {
+        "window": 9,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 60,
+          "RIGHT": 120
+        }
+      },
+      {
+        "window": 10,
+        "load": "NONE",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 60,
+          "RIGHT": 120
+        }
+      },
+      {
+        "window": 11,
+        "load": "BOTH",
+        "rush": "RIGHT",
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 70,
+          "RIGHT": 150
+        }
+      },
+      {
+        "window": 12,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 70,
+          "RIGHT": 180
+        }
+      },
+      {
+        "window": 13,
+        "load": "RIGHT",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 70,
+          "RIGHT": 210
+        }
+      },
+      {
+        "window": 14,
+        "load": "BOTH",
+        "rush": null,
+        "docks": {
+          "LEFT": "NORTH",
+          "RIGHT": "WEST"
+        },
+        "production": {
+          "LEFT": 10,
+          "RIGHT": 30
+        },
+        "defects": {
+          "LEFT": 0,
+          "RIGHT": 0
+        },
+        "credited": {
+          "LEFT": 80,
+          "RIGHT": 240
+        }
+      }
+    ],
+    "trips": [
+      {
+        "window": 1,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 4,
+        "rush": false
+      },
+      {
+        "window": 2,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 5,
+        "rush": false
+      },
+      {
+        "window": 3,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 6,
+        "rush": false
+      },
+      {
+        "window": 3,
+        "lane": "RIGHT",
+        "dock": "NORTH",
+        "due": 6,
+        "rush": false
+      },
+      {
+        "window": 4,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 9,
+        "rush": false
+      },
+      {
+        "window": 5,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 8,
+        "rush": false
+      },
+      {
+        "window": 6,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 9,
+        "rush": false
+      },
+      {
+        "window": 7,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 12,
+        "rush": false
+      },
+      {
+        "window": 8,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 11,
+        "rush": false
+      },
+      {
+        "window": 9,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 14,
+        "rush": false
+      },
+      {
+        "window": 11,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 14,
+        "rush": false
+      },
+      {
+        "window": 11,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 13,
+        "rush": true
+      },
+      {
+        "window": 12,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 17,
+        "rush": false
+      },
+      {
+        "window": 13,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 18,
+        "rush": false
+      },
+      {
+        "window": 14,
+        "lane": "LEFT",
+        "dock": "NORTH",
+        "due": 17,
+        "rush": false
+      },
+      {
+        "window": 14,
+        "lane": "RIGHT",
+        "dock": "WEST",
+        "due": 19,
+        "rush": false
+      }
+    ]
+  }
+}

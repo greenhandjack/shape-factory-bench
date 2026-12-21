@@ -1,0 +1,60 @@
+{
+  "name": "factory",
+  "description": "Operate the dispatch shift. Start with observe. State and samples appear in the PNG. Read dispatched notices.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "op": {
+        "type": "string",
+        "enum": [
+          "observe",
+          "map",
+          "inspect",
+          "scan",
+          "test",
+          "bulletins",
+          "draft",
+          "install",
+          "next",
+          "route",
+          "release",
+          "submit",
+          "hold",
+          "sample"
+        ]
+      },
+      "plan": {
+        "type": "string"
+      },
+      "x": {
+        "type": "integer"
+      },
+      "y": {
+        "type": "integer"
+      },
+      "dock": {
+        "type": "string",
+        "enum": [
+          "NORTH",
+          "EAST",
+          "WEST",
+          "SOUTH"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      },
+      "lane": {
+        "type": "string",
+        "enum": [
+          "LEFT",
+          "RIGHT"
+        ]
+      }
+    },
+    "required": [
+      "op"
+    ],
+    "additionalProperties": false
+  }
+}

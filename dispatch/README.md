@@ -2,7 +2,9 @@
 
 [单闸工单](order.md) · [双闸工单](v2-order.md) · [连续供货工单](v3-order.md)
 
-v3 为 L4 候选题，v1、v2 为开发版本，不重复计入正式题数。v3 冷试车按三个窗口各有产出且零错品显示判定，旧存档保留原显示。
+当前 L4 候选为[联检改期版](../candidate_v4/v4-rebook-order.md)。运行 `python play.py --level shift-dispatch-v4-rebook` 试玩。v1 到 v3 保留为历史版本，各版不重复计数。[Astra 分版记录](../results/astra-v1/REPORT.md)
+
+v3 冷试车按三个窗口各有产出且零错品显示判定，旧存档保留原显示。
 
 从仓库根目录运行。使用项目的 Python 和 Pillow。离线校验不需要模型账号。
 

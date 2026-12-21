@@ -38,5 +38,11 @@
   "SF-037": "inlet-tiebreak",
   "SF-038": "triple-die-change",
   "SF-039": "staggered-feeds",
-  "SF-040": "burst-retool"
+  "SF-040": "burst-retool",
+  "SF-041": "handover-claims",
+  "SF-042": "six-site-upgrade",
+  "SF-043": "dual-fuse-upgrade",
+  "SF-044": "contention-upgrade",
+  "SF-045": "bilayer-upgrade",
+  "SF-046": "twin-order-retool"
 }

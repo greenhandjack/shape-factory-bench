@@ -1,0 +1,61 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 10,
+    "reasoning": 2
+  },
+  "task_id": "SF-038",
+  "lesson": "triple-die-change",
+  "actions": 10,
+  "ops": {
+    "observe": 3,
+    "inspect": 1,
+    "edit": 2,
+    "test": 2,
+    "commission": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 74,
+    "devices": 25,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.6757,
+    "first_good": 17,
+    "order": 2,
+    "changed_cells": 2
+  },
+  "usage": {
+    "totalTokens": 390897,
+    "inputTokens": 389356,
+    "cachedInputTokens": 351568,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1541,
+    "reasoningOutputTokens": 352
+  },
+  "invalid": 0,
+  "first_action_seconds": 15.759,
+  "submit_seconds": 85.405,
+  "wall_seconds": 92.148,
+  "ended_utc": "2026-12-20T07:25:12.267+00:00",
+  "verified_frames": 10,
+  "replay_ok": true
+}

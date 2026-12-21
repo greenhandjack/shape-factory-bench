@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 10,
+    "reasoning": 2
+  },
+  "task_id": "SF-018",
+  "lesson": "handover-after-trimming",
+  "actions": 10,
+  "ops": {
+    "observe": 4,
+    "test": 3,
+    "edit": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 134,
+    "devices": 48,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.7463,
+    "first_good": 19,
+    "changed_cells": 3
+  },
+  "usage": {
+    "totalTokens": 362081,
+    "inputTokens": 361119,
+    "cachedInputTokens": 314497,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 962,
+    "reasoningOutputTokens": 111
+  },
+  "invalid": 0,
+  "first_action_seconds": 13.913,
+  "submit_seconds": 65.895,
+  "wall_seconds": 72.888,
+  "ended_utc": "2026-12-20T07:26:28.094+00:00",
+  "verified_frames": 10,
+  "replay_ok": true
+}

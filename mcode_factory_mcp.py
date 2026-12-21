@@ -21,14 +21,17 @@ def schema_for(lesson):
         fields = dict(SCHEMA["properties"], diagnosis={"type":"string","description":"Routing evidence for the chosen upgrade."},
                       forecast={"type":"array","items":{"type":"integer","minimum":0},"minItems":3,"maxItems":3,
                                 "description":"Predicted good deliveries per window for A, B, C independently."})
-        if lesson_name(lesson) == OVERFLOW:
+        if 'upgrade_count' in load_level(lesson):
             fields['plan'] = {"type":"string","description":"Two distinct asset letters A to F."}
             fields['forecast'] = {"type":"array","items":{"type":"integer","minimum":0},"minItems":6,"maxItems":6,
                                   "description":"Totals over 180 scored ticks: good and wrong for first letter alone, second alone, then both. Sort letters alphabetically."}
         return dict(SCHEMA, properties=fields)
-    if 'next_target' in load_level(lesson):
+    level = load_level(lesson)
+    if 'next_target' in level:
         op = SCHEMA['properties']['op']
         fields = dict(SCHEMA['properties'], op=dict(op, enum=[*op['enum'], 'commission']))
+        if 'saved_layout' in level:
+            fields['diagnosis'] = {"type":"string","description":"Written fault diagnosis and verification evidence for submit."}
         return dict(SCHEMA, properties=fields)
     if lesson_name(lesson) not in REPAIR_TASKS:
         return SCHEMA

@@ -1,0 +1,29 @@
+{
+  "task": "SF-045",
+  "submitted": true,
+  "actions": 7,
+  "seconds": 127.316,
+  "model": "gpt-6-astra",
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+  "rules_verified": true,
+  "failure_types": [],
+  "evidence": {
+    "good": [
+      40,
+      44,
+      43
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "minimum": 40
+  },
+  "strict_pass": true,
+  "optimal_install": true,
+  "forecast_hits": 6,
+  "forecast_items": 6,
+  "forecast_accuracy": 1.0
+}

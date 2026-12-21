@@ -1,0 +1,57 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 7,
+    "reasoning": 3
+  },
+  "task_id": "SF-021",
+  "lesson": "dogleg-delivery",
+  "actions": 7,
+  "ops": {
+    "observe": 4,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 14,
+    "devices": 14,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 7.1429,
+    "first_good": 15
+  },
+  "usage": {
+    "totalTokens": 219711,
+    "inputTokens": 218920,
+    "cachedInputTokens": 186714,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 791,
+    "reasoningOutputTokens": 166
+  },
+  "invalid": 0,
+  "first_action_seconds": 15.472,
+  "submit_seconds": 53.974,
+  "wall_seconds": 62.238,
+  "ended_utc": "2026-12-20T07:37:47.252+00:00",
+  "verified_frames": 7,
+  "replay_ok": true
+}

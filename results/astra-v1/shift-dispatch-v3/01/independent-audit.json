@@ -1,0 +1,8 @@
+{
+  "replayed_actions": 28,
+  "matched_shipments": 160,
+  "lane_counts": {
+    "LEFT": 70,
+    "RIGHT": 90
+  }
+}

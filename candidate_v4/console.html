@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>北港工厂 · 双票连续供货班</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c141e;--line:#314353;--text:#f1f5fb;--sub:#b0c2d3;--teal:#69decc}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1550px;margin:auto;padding:0 24px 40px}
+header,nav,.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header{padding:17px 0;margin-bottom:18px;border-bottom:1px solid var(--line);justify-content:space-between}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:.03em}h2{font-size:15px;margin:0 0 9px;font-weight:600}
+header b{font-size:14px;color:var(--teal);margin-right:14px}
+a{color:var(--teal);text-underline-offset:4px}
+nav{gap:20px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 328px;gap:22px;align-items:start}
+figure{margin:0;background:#101923;border:1px solid var(--line);border-radius:6px}
+img{display:block;width:100%;height:auto;cursor:zoom-in}
+aside{display:grid;gap:14px}
+section,details{background:#14202e;border:1px solid var(--line);border-radius:6px;padding:14px}
+.row+.row{margin-top:9px}
+button,select,input{font:inherit;font-size:14px;border:1px solid #44586b;background:#223243;color:var(--text);border-radius:5px;padding:7px 10px;min-width:0}
+button,summary,select{cursor:pointer}
+input{background:#0d1824}
+button:hover:not(:disabled),select:hover{border-color:var(--teal);background:#2c4257}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+button:disabled{opacity:.54;cursor:wait}
+button.primary{background:#70dbca;color:#0b2723;font-weight:650;border-color:transparent}
+button.primary:hover:not(:disabled){background:#99eee2}
+button.quiet{background:transparent}
+.row>*{flex:1;white-space:nowrap}
+label{display:grid;gap:4px;color:var(--sub);font-size:13px}
+label select,label input{width:100%}
+#status{font-variant-numeric:tabular-nums;color:var(--teal)}
+#message{color:#c7f3eb;white-space:pre-wrap;line-height:1.65;overflow-wrap:anywhere}
+#notice{border-left:3px solid var(--teal);background:#142631;padding:12px 15px;margin-bottom:14px;border-radius:4px}
+#notice.error{border-color:#ff998d;background:#35232c}
+#notice.error #message{color:#ffd1cb}
+#notice.long{max-height:232px;overflow:auto}
+details{margin-top:15px}
+#log{white-space:pre-wrap;overflow-wrap:anywhere;max-height:360px;overflow:auto;color:var(--sub);font-size:14px}
+#log div{border-top:1px solid var(--line);padding:9px 0}
+summary{font-weight:600}
+.hint{font-size:13px;color:var(--sub);padding-top:8px}
+#finish{display:flex;gap:9px}#finish button{flex:auto}
+dialog{padding:0;border:1px solid var(--line);background:#101923;max-height:96vh;max-width:98vw}
+dialog::backdrop{background:#060b11df}
+dialog img{cursor:zoom-out;width:auto;min-width:80vw;max-width:none}
+[hidden]{display:none!important}
+@media(max-width:1040px){main{padding:0 13px 22px}.layout{grid-template-columns:minmax(0,1fr) 285px;gap:12px}aside{gap:9px}section{padding:10px}.row{gap:6px}}
+@media(max-width:800px){.layout{grid-template-columns:1fr}header{gap:12px}nav{justify-content:space-between;width:100%;gap:8px}h1{font-size:19px}#notice.long{max-height:178px}}
+</style>
+<main>
+<header><h1><b>北港工厂</b>双票连续供货班</h1><nav><span id="status" aria-live="polite">接入调度台</span><a target="_blank" rel="noopener" href="/rules">查看工单 ↗</a><button class="quiet" id="new">重新开班</button></nav></header>
+<div class="layout">
+<article>
+<div id="notice" role="status"><p id="message">正在获取班前看板…</p></div>
+<figure><img id="board" alt="工厂返回的观测画面" tabindex="0"></figure>
+<p class="hint">点击画面放大。查看工单、放大画面和翻阅记录不消耗操作次数。</p>
+<details><summary>操作记录与历次通知</summary><div id="log"></div></details>
+</article>
+<aside>
+<section><h2>观察</h2>
+<div class="row"><button data-op="observe">看板</button><button data-op="bulletins">重读通知</button></div>
+<div id="production">
+<div class="row" style="margin-top:9px"><button data-op="map">地图</button><button data-op="scan">扫描</button><button data-op="sample">留样</button></div>
+<div class="row"><label>坐标 X<input id="x" type="number" min="0" max="26" value="15"></label><label>坐标 Y<input id="y" type="number" min="0" max="20" value="2"></label><label>端口<button data-op="inspect" aria-label="检查端口">检查</button></label></div>
+</div></section>
+<section id="install">
+<h2>班前验收</h2>
+<div class="row"><input id="plan" aria-label="设备字母" placeholder="双机字母" maxlength="2" autocomplete="off"><button data-op="draft">拟案</button><button data-op="install">安装</button></div>
+<div class="row"><button data-op="test">标准冷试车</button></div>
+</section>
+<section id="routing"><h2>码头路由</h2>
+<div class="row"><select id="lane" aria-label="运单"><option>LEFT</option><option>RIGHT</option></select><select id="dock" aria-label="码头"><option>NORTH</option><option>WEST</option><option>EAST</option><option>SOUTH</option></select><button data-op="route">改道</button></div>
+</section>
+<section id="booking"><h2 id="heading">本窗发运</h2>
+<div class="row" id="quoteRow" hidden><select id="quote" aria-label="报价"><option>LOCAL</option><option>FULL</option></select><button data-op="preview">查看报价</button></div>
+<div class="row"><label>窗号<input id="slot" maxlength="4" placeholder="照抄 NEXT" autocomplete="off"></label><label>发运票<select id="load"><option>LEFT</option><option>RIGHT</option><option>BOTH</option><option>NONE</option></select></label></div>
+<div class="row" id="rushRow" hidden><label>加急返空<select id="rush"><option value="">本行不加急</option><option>LEFT</option><option>RIGHT</option></select></label></div>
+<div class="row"><button class="primary" id="send" data-op="send">执行一窗</button><button class="primary" id="revise" hidden data-op="revise">覆盖这一行</button></div>
+<p class="hint" id="hint">每窗单独决定发运票。未发出的批次将被隔离。</p></section>
+<div id="finish"><button hidden id="restart" data-op="restart">重排投产演练</button><button id="submit" data-op="submit" hidden>提交并结班</button></div>
+</aside></div></main>
+<dialog id="zoom"><img id="big" alt="原尺寸工厂画面"></dialog>
+<script>
+const $=id=>document.getElementById(id),controls=[...document.querySelectorAll('button[data-op]')];
+let busy=false,ended=false;
+const display=(id,visible)=>$(id).hidden=!visible;
+function show(data) {
+  $('board').src='data:image/png;base64,'+data.image;
+  const last=data.history[data.history.length-1];
+  const posted=word=>data.history.some(row=>row.message.includes(word));
+  const revised=posted('客户改期 J2');
+  const listed=posted('客户联检 J1');
+  ended=Boolean(data.summary);
+  $('status').textContent=ended?'班次已结束':'剩余 '+data.remaining+' 次操作';
+  const valid=last.message.split('\n')[0]==='OK';
+  const label=controls.find(b=>b.dataset.op===last.request.op)?.textContent||last.request.op;
+  let msg=last.message.replace(/^OK\n?/,'')||'已执行「'+label+'」，请查看当前画面。';
+  if(data.history.length===1)msg='班前看板已就绪。请先打开工单，核对库存与设备后拟案。';
+  if(data.summary){
+    const s=data.summary;
+    msg=(s.submitted?(s.passed?'本班通过':'本班未通过'):'操作次数已用完')+'。原排班'+(s.initial?'达标':'未达标')+'。';
+    for(const [name,bid] of Object.entries(s.quotes))msg+='\n'+name+'　'+(bid.valid?'保供 '+bid.amount+' 件，改签 '+bid.changes+' 行':'草案未履约')+'。'+(bid.passed?'达到最优。':'未达到最优。');
+  }
+  $('message').textContent=msg;
+  $('notice').className=(!valid?'error ':'')+(msg.length>190?'long':'');
+  $('notice').scrollTop=0;
+  display('quoteRow',revised);display('rushRow',listed);display('revise',revised);display('send',!revised);
+  display('submit',revised&&!ended);display('production',!revised);display('routing',!revised);
+  display('install',!data.history.some(row=>row.request.op==='install'&&row.message==='OK'));
+  const lastNotice=[...data.history].reverse().find(row=>row.message.includes('投产演练未通过')||row.request.op==='restart'&&row.message.startsWith('OK'));
+  display('restart',Boolean(lastNotice&&lastNotice.request.op!=='restart'&&!listed));
+  $('heading').textContent=revised?'改签排班':'本窗发运';
+  $('slot').placeholder=revised?'完整行号':'照抄 NEXT';
+  if(revised){
+   $('hint').textContent='修改前核对报价名称。覆盖整行时需重新选择加急票。';
+   const shown=[...data.history].reverse().find(row=>row.request.quote&&row.message.startsWith('OK'));
+   $('quote').value=shown?.request.quote||'LOCAL';
+  }
+  $('log').replaceChildren();
+  data.history.forEach((row,i)=>{
+    const el=document.createElement('div');
+    el.textContent=(i+1)+'　'+Object.values(row.request).join('  ')+'\n'+row.message;
+    $('log').prepend(el);
+  });
+}
+function request(op){
+ const r={op};
+ if(op==='inspect'){r.x=Number($('x').value);r.y=Number($('y').value)}
+ if(['draft','install'].includes(op))r.plan=$('plan').value.trim().toUpperCase();
+ if(op==='route'){r.lane=$('lane').value;r.dock=$('dock').value}
+ if(['preview','revise'].includes(op))r.quote=$('quote').value;
+ if(['send','revise'].includes(op)){
+  r.slot=$('slot').value.trim().toUpperCase();r.load=$('load').value;
+  if($('rush').value)r.rush=$('rush').value;
+ }
+ return r;
+}
+async function act(op){
+ if(busy)return;
+ if(op==='new'&&!confirm('重新开班会清空本次试玩记录。继续吗？'))return;
+ if(op==='submit'&&!confirm('提交后两份报价都不能再改。确认结班吗？'))return;
+ busy=true;controls.forEach(btn=>btn.disabled=true);$('new').disabled=true;
+ try{
+  const res=await fetch(op?'/action':'/desk',op?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request(op))}:{});
+  if(!res.ok)throw Error();
+  const data=await res.json();show(data);
+  if(['new','send','revise'].includes(op)&&data.history.at(-1).message.startsWith('OK')){
+   $('rush').value='';$('slot').value='';
+  }
+  if(op==='new'){
+    $('plan').value='';$('quote').value='LOCAL';$('load').value='LEFT';$('lane').value='LEFT';$('dock').value='NORTH';
+    $('hint').textContent='每窗单独决定发运票。未发出的批次将被隔离。';
+  }
+ }catch(e){$('message').textContent='工厂连接中断，请刷新页面查看最近一次操作是否已执行。'}
+ finally{busy=false;controls.forEach(btn=>btn.disabled=ended);$('new').disabled=false}
+}
+controls.forEach(b=>b.onclick=()=>act(b.dataset.op));$('new').onclick=()=>act('new');
+$('board').onclick=()=>{$('big').src=$('board').src;$('zoom').showModal()};
+$('board').onkeydown=e=>{if(e.key==='Enter')$('board').click()};
+$('zoom').onclick=()=>$('zoom').close();
+act(null);
+</script></html>

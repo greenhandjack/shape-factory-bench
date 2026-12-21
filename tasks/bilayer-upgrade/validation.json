@@ -1,0 +1,592 @@
+{
+  "cases": [
+    {
+      "name": "reference",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            82,
+            0,
+            80,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "upgrade_passed": true,
+        "forecast_hits": 6,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "reversed-plan-letters",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "DC",
+          "forecast": [
+            82,
+            0,
+            80,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "upgrade_passed": true,
+        "forecast_hits": 6,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "plan-lowercase-padded",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": " dC ",
+          "forecast": [
+            82,
+            0,
+            80,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "upgrade_passed": true,
+        "forecast_hits": 6,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "plan-ab-truthful",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "AB",
+          "forecast": [
+            81,
+            0,
+            84,
+            0,
+            136,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": false,
+        "forecast_hits": 6,
+        "expected": [
+          81,
+          0,
+          84,
+          0,
+          136,
+          0
+        ],
+        "correct": [
+          47,
+          50,
+          39
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "plan-ef-truthful",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "EF",
+          "forecast": [
+            88,
+            0,
+            81,
+            0,
+            99,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": false,
+        "forecast_hits": 6,
+        "expected": [
+          88,
+          0,
+          81,
+          0,
+          99,
+          0
+        ],
+        "correct": [
+          38,
+          40,
+          21
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "plan-be-truthful",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "BE",
+          "forecast": [
+            84,
+            0,
+            88,
+            0,
+            91,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": false,
+        "forecast_hits": 6,
+        "expected": [
+          84,
+          0,
+          88,
+          0,
+          91,
+          0
+        ],
+        "correct": [
+          31,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-swapped-singles",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            80,
+            0,
+            82,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 4,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-additive-pair",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            82,
+            0,
+            80,
+            0,
+            162,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 5,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-no-gap-naive",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            90,
+            0,
+            90,
+            0,
+            150,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 3,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-pair-optimistic",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            82,
+            0,
+            80,
+            0,
+            131,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 5,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-single-d-as-base",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            82,
+            0,
+            81,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 5,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-single-d-assumed-82",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            82,
+            0,
+            82,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 5,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-single-c-off-by-one",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            81,
+            0,
+            80,
+            0,
+            127,
+            0
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 5,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    },
+    {
+      "name": "cd-ignores-wrong-counts",
+      "requests": [
+        {
+          "op": "submit",
+          "plan": "CD",
+          "forecast": [
+            82,
+            0,
+            80,
+            0,
+            127,
+            4
+          ],
+          "diagnosis": "叠层双升：每条线二层支路都经 cut→turn→黄漆，成品在第 8 行干道两次抢道——(12,8) 下线压中线、(13,8) 干道压上线。CD 双升三窗 40、44、43 件，最低窗恰好踩 40 门槛；AB 双升总产 136 更高，但第三窗只有 39 件差 1 落选；单升 C 82、单升 D 反而降到 80（比基线 81 还少 1，抢拍相位变化所致），单升 E 88、单升 B 84、单升 A/F 与基线持平。"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "upgrade_passed": true,
+        "forecast_hits": 5,
+        "expected": [
+          82,
+          0,
+          80,
+          0,
+          127,
+          0
+        ],
+        "correct": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 120
+      }
+    }
+  ]
+}

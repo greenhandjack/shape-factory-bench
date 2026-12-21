@@ -1,0 +1,47 @@
+{
+  "task": "SF-033",
+  "submitted": true,
+  "actions": 12,
+  "seconds": 103.283,
+  "model": "gpt-6-astra",
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "config_sha256": "74a559fe9b31cdf16174d6ccad829b798ab13c32cc06c80b193853aabaafc857",
+  "rules_verified": true,
+  "failure_types": [],
+  "evidence": {
+    "good": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "minimum": 35,
+    "changed_cells": 1,
+    "limit": 2
+  },
+  "strict_pass": null,
+  "good": 120,
+  "wrong": 0,
+  "budget": 19,
+  "cost": 19,
+  "quality": 1.0,
+  "structure": 1.0,
+  "no_product": false,
+  "good_by_window": [
+    40,
+    40,
+    40
+  ],
+  "worst_window_good": 40,
+  "good_per_100_ticks_per_cost": 3.5088,
+  "window_success": 1.0,
+  "windows_meeting_contract": 3,
+  "windows": 3,
+  "plant_pass": true,
+  "changed_cells": 1,
+  "diagnosis_hits": null
+}

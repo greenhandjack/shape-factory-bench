@@ -1,0 +1,280 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 6,
+    "dynamicToolCall": 52,
+    "reasoning": 11
+  },
+  "task_id": "shift-dispatch-v4-rebook",
+  "lesson": "shift-dispatch-v4-rebook",
+  "actions": 52,
+  "ops": {
+    "observe": 3,
+    "map": 1,
+    "inspect": 1,
+    "bulletins": 1,
+    "draft": 1,
+    "install": 1,
+    "send": 25,
+    "route": 1,
+    "sample": 4,
+    "preview": 1,
+    "revise": 12,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "installed": "BE",
+    "drafts": 1,
+    "restarts": 0,
+    "commissioned": true,
+    "shared_windows": 9,
+    "shared_credited": {
+      "LEFT": 60,
+      "RIGHT": 120
+    },
+    "branches": {
+      "A": {
+        "through": 17,
+        "credited": {
+          "LEFT": 100,
+          "RIGHT": 270
+        },
+        "total": 370,
+        "shipped": 370,
+        "wrong": 0,
+        "misrouted": 0,
+        "deadlines": {
+          "6": true,
+          "9": true,
+          "17": true
+        },
+        "joint": {
+          "10": true,
+          "15": true
+        },
+        "valid": true
+      },
+      "B": {
+        "through": 17,
+        "credited": {
+          "LEFT": 100,
+          "RIGHT": 270
+        },
+        "total": 370,
+        "shipped": 370,
+        "wrong": 0,
+        "misrouted": 0,
+        "deadlines": {
+          "6": true,
+          "9": true,
+          "17": true
+        },
+        "joint": {
+          "13": true,
+          "14": true
+        },
+        "valid": true
+      }
+    },
+    "shipped": 560,
+    "wrong": 0,
+    "misrouted": 0,
+    "optimal": 370,
+    "single_optimal": {
+      "A": 380,
+      "B": 380
+    },
+    "compliant": true,
+    "guaranteed": 370,
+    "ratio": 1.0,
+    "shortfall": 0,
+    "prefix_ceiling": [
+      {
+        "slot": "W1",
+        "ceiling": 370
+      },
+      {
+        "slot": "W2",
+        "ceiling": 370
+      },
+      {
+        "slot": "W3",
+        "ceiling": 370
+      },
+      {
+        "slot": "W4",
+        "ceiling": 370
+      },
+      {
+        "slot": "W5",
+        "ceiling": 370
+      },
+      {
+        "slot": "W6",
+        "ceiling": 370
+      },
+      {
+        "slot": "W7",
+        "ceiling": 370
+      },
+      {
+        "slot": "W8",
+        "ceiling": 370
+      },
+      {
+        "slot": "W9",
+        "ceiling": 370
+      },
+      {
+        "slot": "A10",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A11",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A12",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A13",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A14",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A15",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A16",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A17",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B10",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B11",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B12",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B13",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B14",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B15",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B16",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B17",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      }
+    ],
+    "first_loss": null,
+    "first_infeasible": null,
+    "initial_pass": true,
+    "quotes": {
+      "LOCAL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 370,
+        "optimal": 370,
+        "changes": 3,
+        "least_changes": 3,
+        "shortfall": 0,
+        "excess_changes": 0,
+        "confirmed": {
+          "A": {
+            "LEFT": 100,
+            "RIGHT": 270
+          },
+          "B": {
+            "LEFT": 80,
+            "RIGHT": 300
+          }
+        },
+        "passed": true
+      },
+      "FULL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 380,
+        "optimal": 380,
+        "changes": 9,
+        "least_changes": 9,
+        "shortfall": 0,
+        "excess_changes": 0,
+        "confirmed": {
+          "A": {
+            "LEFT": 80,
+            "RIGHT": 300
+          },
+          "B": {
+            "LEFT": 80,
+            "RIGHT": 300
+          }
+        },
+        "passed": true
+      }
+    }
+  },
+  "usage": {
+    "totalTokens": 3571937,
+    "inputTokens": 3566410,
+    "cachedInputTokens": 3466771,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 5527,
+    "reasoningOutputTokens": 291
+  },
+  "invalid": 0,
+  "first_action_seconds": 15.625,
+  "submit_seconds": 422.314,
+  "wall_seconds": 432.802,
+  "ended_utc": "2026-12-20T07:34:56.715+00:00",
+  "verified_frames": 52,
+  "replay_ok": true
+}

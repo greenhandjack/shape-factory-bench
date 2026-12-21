@@ -1,0 +1,59 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 10,
+    "reasoning": 4
+  },
+  "task_id": "SF-010",
+  "lesson": "shift-change",
+  "actions": 10,
+  "ops": {
+    "observe": 3,
+    "test": 3,
+    "inspect": 1,
+    "edit": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 230,
+    "devices": 72,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 0.4348,
+    "first_good": 17,
+    "changed_cells": 3
+  },
+  "usage": {
+    "totalTokens": 394366,
+    "inputTokens": 392963,
+    "cachedInputTokens": 346279,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1403,
+    "reasoningOutputTokens": 433
+  },
+  "invalid": 0,
+  "first_action_seconds": 12.16,
+  "submit_seconds": 74.171,
+  "wall_seconds": 78.325,
+  "ended_utc": "2026-12-20T07:21:49.272+00:00",
+  "verified_frames": 10,
+  "replay_ok": true
+}

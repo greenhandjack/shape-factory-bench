@@ -1,0 +1,69 @@
+{
+  "name": "factory",
+  "description": "Operate the factory. Read the returned PNG. Start with observe and finish with submit.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "op": {
+        "type": "string",
+        "enum": [
+          "observe",
+          "inspect",
+          "test",
+          "edit",
+          "reset",
+          "step",
+          "submit"
+        ]
+      },
+      "edits": {
+        "type": "array",
+        "description": "Rows [integer x, integer y, kind, N/E/S/W] or [integer x, integer y, remove].",
+        "items": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "ticks": {
+        "type": "integer"
+      },
+      "x": {
+        "type": "integer"
+      },
+      "y": {
+        "type": "integer"
+      },
+      "diagnosis": {
+        "type": "string",
+        "description": "Routing evidence for the chosen upgrade."
+      },
+      "forecast": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 6,
+        "maxItems": 6,
+        "description": "Totals over 180 scored ticks: good and wrong for first letter alone, second alone, then both. Sort letters alphabetically."
+      },
+      "plan": {
+        "type": "string",
+        "description": "Two distinct asset letters A to F."
+      }
+    },
+    "required": [
+      "op"
+    ],
+    "additionalProperties": false
+  }
+}

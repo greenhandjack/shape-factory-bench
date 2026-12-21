@@ -4,11 +4,18 @@
 
 《智能推理》作业三 · Shape Factory Bench
 
-**默认测评 37 / 50 题**，含 3 道基础校准和 34 道主测。另有 1 道调度候选，计入候选后共准备 **38 / 50 题**。3 道专项诊断单列。
+**编号题 46 道，默认测评 43 / 50 道**。默认题单包括 40 道主测和 3 道基础校准。另有 3 道专项诊断，独立调度候选「双票连续供货班」各版合计 1 道。计入候选后为 **44 / 50 道**。
 
-[更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增 27 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
+[最新 Astra 跑测结果](results/README.md) · [逐题数据](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增 33 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## 更新日志
+
+### 2026-12-21 · 六题进入主测，公布 Astra 全题记录
+
+- 合入 [XSQ 分支提交](https://github.com/greenhandjack/shape-factory-bench/commit/3612ba6f415461e0dc8eceee46fce8ccad97e3e7)。SF-041 核对交接单，SF-042 至 045 在六个工位中选择两个升级并预测三种配置，SF-046 在两笔订单之间限改三格。快捷键为 `Z7` 至 `Z12`。
+- [43 道默认题离线验收](evaluation/offline-results.json)全部通过，新增 16 组正例与 59 组反例符合预期。[设计与验收依据（含解答）](tasks/EXTENSION_SF-041-046.md)
+- [Astra 跑测与逐题轨迹](results/README.md)覆盖全部 46 道编号题及两版独立调度。新增六题机器验收通过 5 题，主测合计 **39/40**，其中 9 份维修诊断待人工评阅。[SF-042](results/astra-xsq/SF-042/01/trace.txt) 选对两台设备，单升 A 的预报少计一件。
+- [联检改期版](candidate_v4/README.md)可用菜单键 `V4` 或 `python play.py --level shift-dispatch-v4-rebook` 试玩。
 
 ### 2026-12-19 · 新增十二题，主测扩至 34 题
 
@@ -62,7 +69,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 ![参测端通过会话操作模拟器，宿主端独立复判动作、分窗得分与预测](evaluation/architecture.png)
 
-[会话控制](session.py)统一处理人工试玩、Pi、Codex 和 MCP 的动作。参测端拿不到内部地图、评分答案或下一单的目标。宿主端用[模拟器](engine.py)重放轨迹，再由[评分器](evaluation/scorecard.py)核对结果。出题方的参考解验收与模型实验分开执行。
+[会话控制](session.py)统一处理人工试玩、Pi、Codex 和 MCP 的动作。参测端只接收公开题面、图像与回执，部分换单题会在题面预告变更范围。宿主端用[模拟器](engine.py)重放轨迹，再由[评分器](evaluation/scorecard.py)核对结果。出题方的参考解验收与模型实验分开执行。
 
 ## 分窗供料与临时换单
 
@@ -78,7 +85,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 ## 题目目录
 
-默认 37 题覆盖 **基础 3、构建 17、维修 8、技改 7、调度 2**。设计难度分布为 **L1 3、L2 8、L3 21、L4 5**。主测成绩只汇总 34 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
+默认 43 题覆盖 **基础 3、构建 17、维修 9、技改 11、调度 3**。设计难度分布为 **L1 3、L2 8、L3 26、L4 6**。主测成绩只汇总 40 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
 
 <!-- suite:start -->
 
@@ -90,7 +97,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-003 | [四分之一圆旋转](basics/rules.md) | L1 · 基础 | 把左上四分之一蓝圆旋转到右上 | [查看](basics/validation/B03/initial.png) | `3` |
 | SF-006 | [双层堆叠](basics/rules.md) | L1 · 基础 | 以蓝圆打底，在右上叠一块红色方块 | [查看](basics/validation/B06/initial.png) | `6` |
 
-### 主测 · 34 题
+### 主测 · 40 题
 
 | 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
 | --- | --- | --- | --- | --- | --- |
@@ -128,6 +135,12 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-038 | [三层模具换单](tasks/triple-die-change/task.md) | L4 · 构建 | 从空图装配三层件，在冻结的首单布局上限两格转产 | [查看](tasks/triple-die-change/initial.png) | `Z4` |
 | SF-039 | [错峰接驳](tasks/staggered-feeds/task.md) | L4 · 调度 | 协调圆片与星片的供料空档，在四格内完成三层件换料和转向 | [查看](tasks/staggered-feeds/initial.png) | `Z5` |
 | SF-040 | [脉冲调机](tasks/burst-retool/task.md) | L4 · 调度 | 兼顾分批供料与拼合工位布局，四格内完成双线换色与转向 | [查看](tasks/burst-retool/initial.png) | `Z6` |
+| SF-041 | [交接单核对](tasks/handover-claims/task.md) | L3 · 维修 | 核对六条相互关联的交接记录，在四格限制内恢复三层产线并解释依据 | [查看](tasks/handover-claims/initial.png) | `Z7` |
+| SF-042 | [六站双升](tasks/six-site-upgrade/task.md) | L3 · 技改 | 判断断续供料与串联涂装对单站和双站改造的影响 | [查看](tasks/six-site-upgrade/initial.png) | `Z8` |
+| SF-043 | [星方双升](tasks/dual-fuse-upgrade/task.md) | L3 · 技改 | 在三条拼合线上选择两台设备，兼顾总产量与各窗口的最低交付 | [查看](tasks/dual-fuse-upgrade/initial.png) | `Z9` |
+| SF-044 | [抢道双升](tasks/contention-upgrade/task.md) | L3 · 技改 | 结合汇流优先级推算竞争支路的单站和双站产量 | [查看](tasks/contention-upgrade/initial.png) | `Z10` |
+| SF-045 | [叠层双升](tasks/bilayer-upgrade/task.md) | L3 · 技改 | 跟踪多级抢道对双层成品节奏的影响，提交分情形预报 | [查看](tasks/bilayer-upgrade/initial.png) | `Z11` |
+| SF-046 | [双单换形](tasks/twin-order-retool/task.md) | L4 · 调度 | 先建成三层产线，再在三格限制内完成第二单的换形与换色 | [查看](tasks/twin-order-retool/initial.png) | `Z12` |
 
 ### 专项诊断（不计入默认测评） · 3 题
 
@@ -139,7 +152,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 <!-- suite:end -->
 
-**为什么有 40 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收。[换班调度](dispatch/README.md)使用独立接口，v1、v2 为开发记录，v3 为 L4 候选，均不计入默认测评。
+**为什么有 46 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收。[换班调度](dispatch/README.md)使用独立接口，v1 至 v3 保留为历史版本，联检改期版为 L4 候选，均不计入默认测评。
 
 **旧日志如何对应？** 主线 SF-011、012、013 仍是三道技改。原出题分支的 SF-011 狭道绕行、SF-012 底部取样、SF-013 紧预算下的涂装节拍分别对应 **SF-021、022、023**；SF-014 至 020 不变。[PR #4 的六题](evaluation/pr3-pr4-review.md)由 SF-029 至 SF-034 依次改为 SF-035 至 SF-040。复判时使用现编号，旧日志必须同时匹配来源编号与英文关卡名。[编号映射](task_ids.json) · [新增题验收及历史记录](evaluation/pr1-review.md)
 
@@ -161,9 +174,9 @@ python evaluation/scorecard.py report evaluation/example.json
 ```
 
 - `verify_suite.py` 按默认清单逐题启动独立模拟器，检查参考布局、维修存档或技改组合。加 `--json` 可导出报告，任一题异常时退出码非零。**这是出题方验收，不是模型通过率。** [本版逐题验收结果](evaluation/offline-results.json) · `python evaluation/verify_pr1.py` 只查原 PR 的 10 题，覆盖 10 份参考解与 71 个反例。
-- `list` 默认带中文题名，`--role main` 只列 34 道主测，`--role all` 还包括专项诊断、候选及开发题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
+- `list` 默认带中文题名，`--role main` 只列 40 道主测，`--role all` 还包括专项诊断、候选及开发题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
 - `measure` 从初始状态重放完整动作，核对提交、回执、动作数、分窗结果和成本；保存过蓝图的还要核对布局。单独提交蓝图不算正式成绩。维修题产线达标但说明未评时，`strict_pass` 为 `null`；仅在完成人工评阅后传入 `--diagnosis 0` 至 `--diagnosis 4`，4 项全中且产线达标才通过。
-- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 37 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
+- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 43 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
 - 维护题库时更新 [测评清单](evaluation/catalog.json) 后执行 `python evaluation/update_docs.py` 同步题表和图览；`python evaluation/update_docs.py --check` 只检查。回归测试：`python -m unittest discover -v`。
 
 ## 推理失败类型分析
@@ -221,7 +234,7 @@ python judge.py runs/20261209T032241573500Z/actions.jsonl
 
 ## 接入 Agent
 
-支持 stdio MCP 的 Agent 可使用 `python mcode_factory_mcp.py <本次运行目录> <题目编号>` 启动游戏工具，例如 `python mcode_factory_mcp.py runs/night-shift-01 SF-010 --model my-model`。每次测评使用新目录，并另行向模型提供本题公开规则。工具保存动作与对应截图；有效提交或用尽次数后自动写出 `result.json` 和 `blueprint.json`。SF-028、032、038、039、040 用 `commission` 交付首单并接收下一单。
+支持 stdio MCP 的 Agent 可使用 `python mcode_factory_mcp.py <本次运行目录> <题目编号>` 启动游戏工具，例如 `python mcode_factory_mcp.py runs/night-shift-01 SF-010 --model my-model`。每次测评使用新目录，并另行向模型提供本题公开规则。此旧版入口保存动作与对应截图，新一轮基线使用[纯文本记录入口](evaluation/protocol-use.md)；有效提交或用尽次数后自动写出 `result.json` 和 `blueprint.json`。SF-028、032、038、039、040、046 用 `commission` 交付首单并接收下一单。
 
 默认的 `python session.py` 提供综合题的标准输入输出接口。每行输入一个 JSON 动作，响应含通用回执、MIME 类型和 Base64 编码的 PNG。支持 `observe`、`inspect`、`edit`、`step`、`test`、`reset`、`submit`。仅把画面与回执传给参测模型。模型可见的设备规则随关卡提供。[基础规则](basics/rules.md) · [综合规则](agent_rules.md) · [Pi 适配器](pi-extension.mjs)
 

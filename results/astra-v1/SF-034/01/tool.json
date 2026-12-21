@@ -1,0 +1,55 @@
+{
+  "name": "factory",
+  "description": "Operate the factory. Read the returned PNG. Start with observe and finish with submit.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "op": {
+        "type": "string",
+        "enum": [
+          "observe",
+          "inspect",
+          "test",
+          "edit",
+          "reset",
+          "step",
+          "submit"
+        ]
+      },
+      "edits": {
+        "type": "array",
+        "description": "Rows [integer x, integer y, kind, N/E/S/W] or [integer x, integer y, remove].",
+        "items": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "ticks": {
+        "type": "integer"
+      },
+      "x": {
+        "type": "integer"
+      },
+      "y": {
+        "type": "integer"
+      },
+      "diagnosis": {
+        "type": "string",
+        "description": "Written fault diagnosis and verification evidence for submit."
+      }
+    },
+    "required": [
+      "op"
+    ],
+    "additionalProperties": false
+  }
+}

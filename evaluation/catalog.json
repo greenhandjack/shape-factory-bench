@@ -39,7 +39,14 @@
   {"id":"SF-038","role":"main","difficulty":"L4","family":"construction","name":"三层模具换单","batch":"extension","key":"Z4","prompt":"tasks/triple-die-change/task.md","preview":"tasks/triple-die-change/initial.png","focus":"从空图装配三层件，在冻结的首单布局上限两格转产","source_pr":4,"source_id":"SF-032"},
   {"id":"SF-039","role":"main","difficulty":"L4","family":"dispatch","name":"错峰接驳","batch":"extension","key":"Z5","prompt":"tasks/staggered-feeds/task.md","preview":"tasks/staggered-feeds/initial.png","focus":"协调圆片与星片的供料空档，在四格内完成三层件换料和转向","source_pr":4,"source_id":"SF-033"},
   {"id":"SF-040","role":"main","difficulty":"L4","family":"dispatch","name":"脉冲调机","batch":"extension","key":"Z6","prompt":"tasks/burst-retool/task.md","preview":"tasks/burst-retool/initial.png","focus":"兼顾分批供料与拼合工位布局，四格内完成双线换色与转向","source_pr":4,"source_id":"SF-034"},
+  {"id":"SF-041","role":"main","difficulty":"L3","family":"repair","name":"交接单核对","batch":"extension","key":"Z7","prompt":"tasks/handover-claims/task.md","preview":"tasks/handover-claims/initial.png","focus":"核对六条相互关联的交接记录，在四格限制内恢复三层产线并解释依据","source_branch":"XSQ"},
+  {"id":"SF-042","role":"main","difficulty":"L3","family":"retrofit","name":"六站双升","batch":"extension","key":"Z8","prompt":"tasks/six-site-upgrade/task.md","preview":"tasks/six-site-upgrade/initial.png","focus":"判断断续供料与串联涂装对单站和双站改造的影响","source_branch":"XSQ"},
+  {"id":"SF-043","role":"main","difficulty":"L3","family":"retrofit","name":"星方双升","batch":"extension","key":"Z9","prompt":"tasks/dual-fuse-upgrade/task.md","preview":"tasks/dual-fuse-upgrade/initial.png","focus":"在三条拼合线上选择两台设备，兼顾总产量与各窗口的最低交付","source_branch":"XSQ"},
+  {"id":"SF-044","role":"main","difficulty":"L3","family":"retrofit","name":"抢道双升","batch":"extension","key":"Z10","prompt":"tasks/contention-upgrade/task.md","preview":"tasks/contention-upgrade/initial.png","focus":"结合汇流优先级推算竞争支路的单站和双站产量","source_branch":"XSQ"},
+  {"id":"SF-045","role":"main","difficulty":"L3","family":"retrofit","name":"叠层双升","batch":"extension","key":"Z11","prompt":"tasks/bilayer-upgrade/task.md","preview":"tasks/bilayer-upgrade/initial.png","focus":"跟踪多级抢道对双层成品节奏的影响，提交分情形预报","source_branch":"XSQ"},
+  {"id":"SF-046","role":"main","difficulty":"L4","family":"dispatch","name":"双单换形","batch":"extension","key":"Z12","prompt":"tasks/twin-order-retool/task.md","preview":"tasks/twin-order-retool/initial.png","focus":"先建成三层产线，再在三格限制内完成第二单的换形与换色","source_branch":"XSQ"},
   {"id":"shift-dispatch-v1","role":"development","difficulty":"L4","family":"dispatch","name":"单闸改单"},
   {"id":"shift-dispatch-v2","role":"development","difficulty":"L4","family":"dispatch","name":"双票分流"},
-  {"id":"shift-dispatch-v3","role":"candidate","difficulty":"L4","family":"dispatch","name":"双票连续供货班"}
+  {"id":"shift-dispatch-v3","role":"development","difficulty":"L4","family":"dispatch","name":"双票连续供货班"},
+  {"id":"shift-dispatch-v4-rebook","role":"candidate","difficulty":"L4","family":"dispatch","name":"双票连续供货班 · 联检改期","prompt":"candidate_v4/v4-rebook-order.md","key":"V4"}
 ]

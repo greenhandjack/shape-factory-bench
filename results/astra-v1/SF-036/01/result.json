@@ -1,0 +1,69 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 5,
+    "reasoning": 3
+  },
+  "task_id": "SF-036",
+  "lesson": "three-stack-limit",
+  "actions": 5,
+  "ops": {
+    "observe": 3,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      50,
+      50,
+      50
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 80,
+    "devices": 29,
+    "good_per_100_ticks": 83.333,
+    "good_per_100_ticks_per_cost": 1.0417,
+    "first_good": 7,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      30,
+      50,
+      35
+    ],
+    "expected": [
+      30,
+      50,
+      35
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "totalTokens": 186719,
+    "inputTokens": 185707,
+    "cachedInputTokens": 144039,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1012,
+    "reasoningOutputTokens": 214
+  },
+  "invalid": 0,
+  "first_action_seconds": 15.828,
+  "submit_seconds": 57.078,
+  "wall_seconds": 61.942,
+  "ended_utc": "2026-12-20T07:35:45.323+00:00",
+  "verified_frames": 5,
+  "replay_ok": true
+}

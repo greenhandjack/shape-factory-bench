@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 11,
+    "reasoning": 5
+  },
+  "task_id": "SF-015",
+  "lesson": "coaxial-three-storey",
+  "actions": 11,
+  "ops": {
+    "observe": 4,
+    "inspect": 4,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 44,
+    "devices": 19,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 1.1364,
+    "first_good": 19
+  },
+  "usage": {
+    "totalTokens": 606095,
+    "inputTokens": 604444,
+    "cachedInputTokens": 542830,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1651,
+    "reasoningOutputTokens": 836
+  },
+  "invalid": 0,
+  "first_action_seconds": 16.889,
+  "submit_seconds": 108.518,
+  "wall_seconds": 115.872,
+  "ended_utc": "2026-12-20T07:28:27.147+00:00",
+  "verified_frames": 11,
+  "replay_ok": true
+}

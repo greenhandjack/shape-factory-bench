@@ -20,12 +20,12 @@ class CatalogTests(unittest.TestCase):
     def test_active_suite(self):
         validate_catalog()
         rows = select()
-        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 34})
-        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 8, "L3": 21, "L4": 5})
+        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 40})
+        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 8, "L3": 26, "L4": 6})
         self.assertEqual(Counter(r["family"] for r in rows),
-                         {"basic": 3, "construction": 17, "repair": 8, "retrofit": 7, "dispatch": 2})
+                         {"basic": 3, "construction": 17, "repair": 9, "retrofit": 11, "dispatch": 3})
         self.assertEqual({r["id"] for r in select("diagnostic")}, {"SF-002", "SF-004", "SF-005"})
-        self.assertEqual([r["id"] for r in select("candidate")], ["shift-dispatch-v3"])
+        self.assertEqual([r["id"] for r in select("candidate")], ["shift-dispatch-v4-rebook"])
 
     def test_all_authored_tasks_are_main(self):
         rows = select("main", source_pr=1)
@@ -65,6 +65,25 @@ class CatalogTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 menu_choice(invalid)
 
+    def test_xsq_suite_and_tools(self):
+        from mcode_factory_mcp import schema_for
+        rows = [r for r in select('main') if r.get('source_branch') == 'XSQ']
+        self.assertEqual([r['id'] for r in rows], [f'SF-{n:03d}' for n in range(41, 47)])
+        for row in rows:
+            task = row['id']
+            self.assertEqual(menu_choice(row['key']), NAMES[task])
+            self.assertEqual((ROOT / row['prompt']).read_text('utf8').splitlines()[0],
+                             f"# {task} {row['name']}")
+            fields = schema_for(task)['properties']
+            if row['family'] == 'retrofit':
+                self.assertIn('plan', fields)
+                self.assertEqual([fields['forecast'][key] for key in ('minItems','maxItems')], [6,6])
+            elif row['family'] == 'repair':
+                self.assertIn('diagnosis', fields)
+            else:
+                self.assertIn('commission', fields['op']['enum'])
+        self.assertEqual(menu_choice("V4"), 'shift-dispatch-v4-rebook')
+
     def test_docs_and_images(self):
         for path, text in generated().items():
             self.assertEqual(path.read_text("utf8"), text, str(path))
@@ -79,7 +98,7 @@ class CatalogTests(unittest.TestCase):
                                                   env=dict(os.environ, PYTHONUTF8="1")))
         self.assertEqual([r["id"] for r in rows], ["SF-018", "SF-019", "SF-020"])
         lines = subprocess.check_output([*cmd, "--format", "tsv"]).splitlines()
-        self.assertEqual(len(lines), 37)
+        self.assertEqual(len(lines), 43)
         self.assertTrue(all(len(line.split(b"\t")) == 4 for line in lines))
 
 
@@ -141,8 +160,8 @@ class ScoringTests(unittest.TestCase):
         self.write("result.json", dict(task_id="SF-014", submitted=False))
         item = dict(task="SF-014", folder=".")
         result = report(self.write("round.json", [item]))
-        self.assertEqual(len(result["tasks"]), 37)
-        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 33, "unsubmitted": 1})
+        self.assertEqual(len(result["tasks"]), 43)
+        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 39, "unsubmitted": 1})
         self.assertIsNone(result["summary"]["main"]["strict_rate"])
         for invalid in ([item, item], [dict(task="SF-002", folder=".")]):
             with self.assertRaises(ValueError):

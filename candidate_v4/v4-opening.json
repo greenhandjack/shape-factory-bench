@@ -1,0 +1,11 @@
+[
+  {"op":"draft","plan":"AE"},
+  {"op":"install","plan":"BE"},
+  {"op":"send","load":"LEFT"},
+  {"op":"send","load":"LEFT"},
+  {"op":"send","load":"BOTH"},
+  {"op":"route","lane":"RIGHT","dock":"WEST"},
+  {"op":"send","load":"RIGHT"},
+  {"op":"send","load":"LEFT"},
+  {"op":"send","load":"LEFT"}
+]

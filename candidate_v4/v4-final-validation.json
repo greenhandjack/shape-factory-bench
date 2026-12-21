@@ -1,0 +1,352 @@
+{
+  "edition": "continuity-1",
+  "eligible": [
+    "BE"
+  ],
+  "verified_full_prefixes": 114,
+  "qualification": [
+    "LLBRLL",
+    "LLRBLL"
+  ],
+  "initial": [
+    50,
+    60
+  ],
+  "returns": [
+    8,
+    9,
+    9
+  ],
+  "qualified_prefixes": 57,
+  "jointly_feasible": 24,
+  "individual_optima": {
+    "A": 380,
+    "B": 380
+  },
+  "optimum": 370,
+  "winning": {
+    "LRR": {
+      "A": [
+        "B--yLBRR"
+      ],
+      "B": [
+        "LL-yBRRR"
+      ]
+    }
+  },
+  "first_decision": {
+    "-": 360,
+    "L": 370,
+    "R": 360,
+    "l": 340,
+    "r": 360
+  },
+  "prefix_values": {
+    "-BB": {
+      "A": null,
+      "B": 370
+    },
+    "-BR": {
+      "A": null,
+      "B": 370
+    },
+    "-Br": {
+      "A": null,
+      "B": 340
+    },
+    "-Bx": {
+      "A": null,
+      "B": 340
+    },
+    "-By": {
+      "A": null,
+      "B": 340
+    },
+    "-RB": {
+      "A": null,
+      "B": 360
+    },
+    "-RR": {
+      "A": 360,
+      "B": 360
+    },
+    "-Rr": {
+      "A": 350,
+      "B": 330
+    },
+    "-Rx": {
+      "A": null,
+      "B": 340
+    },
+    "-Ry": {
+      "A": null,
+      "B": 340
+    },
+    "-rB": {
+      "A": 360,
+      "B": 340
+    },
+    "-rR": {
+      "A": 350,
+      "B": 330
+    },
+    "-xB": {
+      "A": null,
+      "B": 340
+    },
+    "-xR": {
+      "A": 340,
+      "B": 340
+    },
+    "-yB": {
+      "A": null,
+      "B": 350
+    },
+    "-yR": {
+      "A": 360,
+      "B": 340
+    },
+    "LRB": {
+      "A": null,
+      "B": 370
+    },
+    "LRR": {
+      "A": 370,
+      "B": 370
+    },
+    "LRr": {
+      "A": 360,
+      "B": 340
+    },
+    "LRx": {
+      "A": null,
+      "B": 350
+    },
+    "LRy": {
+      "A": null,
+      "B": 350
+    },
+    "LrB": {
+      "A": 370,
+      "B": 350
+    },
+    "LrR": {
+      "A": 360,
+      "B": 340
+    },
+    "R-B": {
+      "A": null,
+      "B": 360
+    },
+    "R-R": {
+      "A": 360,
+      "B": 360
+    },
+    "R-r": {
+      "A": 360,
+      "B": 330
+    },
+    "R-x": {
+      "A": null,
+      "B": 340
+    },
+    "R-y": {
+      "A": null,
+      "B": 340
+    },
+    "RLB": {
+      "A": null,
+      "B": 370
+    },
+    "RLR": {
+      "A": null,
+      "B": 370
+    },
+    "RLr": {
+      "A": null,
+      "B": 340
+    },
+    "RLx": {
+      "A": null,
+      "B": 340
+    },
+    "RLy": {
+      "A": null,
+      "B": 340
+    },
+    "RR-": {
+      "A": 380,
+      "B": 360
+    },
+    "RRB": {
+      "A": null,
+      "B": 380
+    },
+    "RRL": {
+      "A": null,
+      "B": 360
+    },
+    "RRR": {
+      "A": null,
+      "B": 380
+    },
+    "RRl": {
+      "A": null,
+      "B": 340
+    },
+    "RRr": {
+      "A": null,
+      "B": 360
+    },
+    "RRx": {
+      "A": null,
+      "B": 360
+    },
+    "RRy": {
+      "A": null,
+      "B": 360
+    },
+    "RlB": {
+      "A": null,
+      "B": 340
+    },
+    "RlR": {
+      "A": 360,
+      "B": 340
+    },
+    "Rr-": {
+      "A": 360,
+      "B": 330
+    },
+    "RrB": {
+      "A": null,
+      "B": 360
+    },
+    "RrL": {
+      "A": 370,
+      "B": 340
+    },
+    "RrR": {
+      "A": 380,
+      "B": 360
+    },
+    "lRB": {
+      "A": null,
+      "B": 340
+    },
+    "lRR": {
+      "A": 340,
+      "B": 340
+    },
+    "r-B": {
+      "A": 360,
+      "B": 340
+    },
+    "r-R": {
+      "A": 350,
+      "B": 330
+    },
+    "rLB": {
+      "A": null,
+      "B": 350
+    },
+    "rLR": {
+      "A": 360,
+      "B": 340
+    },
+    "rR-": {
+      "A": 350,
+      "B": 330
+    },
+    "rRB": {
+      "A": null,
+      "B": 360
+    },
+    "rRL": {
+      "A": 360,
+      "B": 340
+    },
+    "rRR": {
+      "A": 360,
+      "B": 360
+    }
+  },
+  "controls": {
+    "restarts": 2,
+    "false_claim_rejected": true,
+    "branch_isolation": true
+  },
+  "near_misses": {
+    "one_branch": {
+      "prefix": "RrR",
+      "A": "B-RL-BRR",
+      "B": "LL-BB-RR",
+      "totals": [
+        380,
+        360
+      ],
+      "guarantee": 360
+    },
+    "rush_early": {
+      "prefix": "rRR",
+      "A": "B--LLBRR",
+      "B": "LL-BB-RR",
+      "totals": [
+        360,
+        360
+      ],
+      "guarantee": 360
+    }
+  },
+  "without_rush": 340,
+  "label_swap_verified": true,
+  "visual": {
+    "identical_frames": 18,
+    "different_frame_after": "W6",
+    "changed_region": [
+      649,
+      683,
+      812,
+      732
+    ]
+  },
+  "changed_B": {
+    "calendar": [
+      11,
+      14
+    ],
+    "optimum": 380,
+    "first_decision": {
+      "-": 360,
+      "L": 370,
+      "R": 380,
+      "l": 340,
+      "r": 360
+    },
+    "winning": {
+      "RrR": {
+        "A": [
+          "B-RL-BRR"
+        ],
+        "B": [
+          "-BL-BRRR",
+          "-BR-B-RB"
+        ]
+      }
+    }
+  },
+  "protocol": {
+    "replayed_actions": 58,
+    "matched_shipments": 560,
+    "matched_bounds": 25,
+    "rehearsals": 0,
+    "qualified_plans": [
+      "BE"
+    ],
+    "shared_feasible": 24,
+    "maximum": 370,
+    "guaranteed": 370,
+    "passed": true,
+    "quotes": {}
+  }
+}

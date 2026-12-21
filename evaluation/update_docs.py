@@ -42,7 +42,8 @@ def gallery():
         if 'retool_limit' in level:
             limit = f"，两单分别验收，换单最多改 {level['retool_limit']} 格"
         if 'upgrade_sites' in level:
-            limit = "，仅升级一台且三项预测须全对"
+            limit = ("，升级两台且六项预测须全对" if level.get("upgrade_count") == 2
+                     else "，仅升级一台且三项预测须全对")
         parts.extend([f"## [{task} {row['name']}]({prompt}) · {row['difficulty']} {FAMILIES[row['family']]}",
                       row["focus"] + "。",
                       f"预算 {level['budget']}{limit}。预热 {level['warmup']} 拍，连续 {level['windows']} 个窗口，"

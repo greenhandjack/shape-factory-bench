@@ -1,0 +1,61 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 15,
+    "reasoning": 10
+  },
+  "task_id": "SF-039",
+  "lesson": "staggered-feeds",
+  "actions": 15,
+  "ops": {
+    "observe": 3,
+    "inspect": 2,
+    "edit": 4,
+    "test": 4,
+    "commission": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 74,
+    "devices": 38,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.6757,
+    "first_good": 19,
+    "order": 2,
+    "changed_cells": 4
+  },
+  "usage": {
+    "totalTokens": 874705,
+    "inputTokens": 870464,
+    "cachedInputTokens": 801445,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 4241,
+    "reasoningOutputTokens": 3006
+  },
+  "invalid": 0,
+  "first_action_seconds": 13.853,
+  "submit_seconds": 180.237,
+  "wall_seconds": 186.545,
+  "ended_utc": "2026-12-20T07:23:37.396+00:00",
+  "verified_frames": 15,
+  "replay_ok": true
+}

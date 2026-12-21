@@ -6,8 +6,13 @@ from evaluation.suite import BY_ID, FAMILIES, NAMES, select
 from task_catalog import ROOT,TASKS,LAYER_TASKS,REPAIR_TASKS,ORIGINAL,lesson_name,rules_for,task_id
 
 
+DISPATCH = 'shift-dispatch-v4-rebook'
+
+
 def menu_choice(text):
     text = text.strip()
+    if text.upper() == 'V4' or text.lower() == DISPATCH or text == BY_ID[DISPATCH]['name']:
+        return DISPATCH
     for task, name in NAMES.items():
         row = BY_ID[task]
         if (text.upper() in (row["key"], task, task[3:], str(int(task[3:])))
@@ -23,6 +28,7 @@ def menu():
         print(f"\n{label}（{len(rows)} 题）")
         for row in rows:
             print(f"  [{row['key']}] {row['id']}  {row['difficulty']}  {FAMILIES[row['family']]}  {row['name']}")
+    print(f"\n独立调度候选\n  [V4] {BY_ID[DISPATCH]['name']}")
     while True:
         try:
             text = input("\n选题（例如 A、14、SF-014；回车退出）：")
@@ -86,10 +92,14 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--port',type=int,default=0);parser.add_argument('--no-browser',action='store_true')
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument('--menu', action='store_true', help='Choose from the evaluation catalog')
-    selection.add_argument('--level',type=lesson_name,choices=TASKS,metavar='ID_OR_NAME',default=os.environ.get('FACTORY_LESSON') or ORIGINAL)
+    selection.add_argument('--level',type=lesson_name,choices=[*TASKS,DISPATCH],metavar='ID_OR_NAME',default=os.environ.get('FACTORY_LESSON') or ORIGINAL)
     args=parser.parse_args()
     if args.menu:
         args.level = menu()
+    if args.level == DISPATCH:
+        from candidate_v4.console import serve
+        serve(args.port,not args.no_browser)
+        raise SystemExit(0)
     os.environ['FACTORY_LESSON']='' if args.level==ORIGINAL else args.level
     from engine import LEVEL
     from session import Session

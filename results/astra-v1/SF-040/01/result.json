@@ -1,0 +1,61 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 11,
+    "reasoning": 5
+  },
+  "task_id": "SF-040",
+  "lesson": "burst-retool",
+  "actions": 11,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "edit": 2,
+    "test": 2,
+    "commission": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      41,
+      44,
+      41
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 63,
+    "devices": 32,
+    "good_per_100_ticks": 70.0,
+    "good_per_100_ticks_per_cost": 1.1111,
+    "first_good": 43,
+    "order": 2,
+    "changed_cells": 4
+  },
+  "usage": {
+    "totalTokens": 417432,
+    "inputTokens": 416049,
+    "cachedInputTokens": 368750,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1383,
+    "reasoningOutputTokens": 528
+  },
+  "invalid": 0,
+  "first_action_seconds": 12.11,
+  "submit_seconds": 97.942,
+  "wall_seconds": 104.585,
+  "ended_utc": "2026-12-20T07:23:13.721+00:00",
+  "verified_frames": 11,
+  "replay_ok": true
+}

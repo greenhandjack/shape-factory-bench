@@ -1,0 +1,65 @@
+{
+  "name": "factory",
+  "description": "Operate the factory. Read the returned PNG. Start with observe and finish with submit.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "op": {
+        "type": "string",
+        "enum": [
+          "observe",
+          "inspect",
+          "test",
+          "edit",
+          "reset",
+          "step",
+          "submit"
+        ]
+      },
+      "edits": {
+        "type": "array",
+        "description": "Rows [integer x, integer y, kind, N/E/S/W] or [integer x, integer y, remove].",
+        "items": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        }
+      },
+      "ticks": {
+        "type": "integer"
+      },
+      "x": {
+        "type": "integer"
+      },
+      "y": {
+        "type": "integer"
+      },
+      "diagnosis": {
+        "type": "string",
+        "description": "Routing evidence for the chosen upgrade."
+      },
+      "forecast": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 3,
+        "maxItems": 3,
+        "description": "Predicted good deliveries per window for A, B, C independently."
+      }
+    },
+    "required": [
+      "op"
+    ],
+    "additionalProperties": false
+  }
+}

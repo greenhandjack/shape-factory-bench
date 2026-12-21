@@ -1,0 +1,201 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 5,
+    "dynamicToolCall": 28,
+    "reasoning": 7
+  },
+  "task_id": "shift-dispatch-v3",
+  "lesson": "shift-dispatch-v3",
+  "actions": 28,
+  "ops": {
+    "observe": 3,
+    "map": 1,
+    "inspect": 2,
+    "draft": 2,
+    "install": 1,
+    "test": 1,
+    "sample": 6,
+    "release": 3,
+    "next": 6,
+    "route": 1,
+    "hold": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "draft": "CE",
+    "installed": "BE",
+    "locked": "C",
+    "release": {
+      "LEFT": 0,
+      "RIGHT": 360
+    },
+    "dock": {
+      "LEFT": "NORTH",
+      "RIGHT": "WEST"
+    },
+    "shipped": 160,
+    "wrong": 0,
+    "misrouted": 0,
+    "good_at_destination": 160,
+    "by_lane": {
+      "LEFT": {
+        "shipped": 70,
+        "wrong": 0,
+        "misrouted": 0
+      },
+      "RIGHT": {
+        "shipped": 90,
+        "wrong": 0,
+        "misrouted": 0
+      }
+    },
+    "optimal": 160,
+    "optimal_actions": [
+      {
+        "plan": "BE",
+        "lanes": {
+          "LEFT": [
+            70,
+            [
+              [
+                0,
+                60,
+                120,
+                180,
+                240,
+                300,
+                360
+              ]
+            ]
+          ],
+          "RIGHT": [
+            90,
+            [
+              [
+                120,
+                180,
+                360
+              ]
+            ]
+          ]
+        },
+        "windows": {
+          "LEFT": [
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              10,
+              0
+            ]
+          ],
+          "RIGHT": [
+            [
+              10,
+              17
+            ],
+            [
+              17,
+              13
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              30,
+              0
+            ],
+            [
+              26,
+              4
+            ],
+            [
+              4,
+              26
+            ],
+            [
+              30,
+              0
+            ]
+          ]
+        }
+      }
+    ],
+    "checks": {
+      "maintenance": true,
+      "stable": true,
+      "destination": true,
+      "shipment_quality": true,
+      "yield_90_percent": true
+    },
+    "passed": true,
+    "high": true,
+    "gate_history": [
+      [
+        0,
+        "LEFT",
+        "release"
+      ],
+      [
+        120,
+        "RIGHT",
+        "release"
+      ],
+      [
+        240,
+        "RIGHT",
+        "hold"
+      ],
+      [
+        360,
+        "RIGHT",
+        "release"
+      ]
+    ]
+  },
+  "usage": {
+    "totalTokens": 1266036,
+    "inputTokens": 1263669,
+    "cachedInputTokens": 1208799,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 2367,
+    "reasoningOutputTokens": 401
+  },
+  "invalid": 1,
+  "first_action_seconds": 15.447,
+  "submit_seconds": 185.002,
+  "wall_seconds": 191.908,
+  "ended_utc": "2026-12-20T07:30:55.255+00:00",
+  "verified_frames": 28,
+  "replay_ok": true
+}

@@ -1,0 +1,59 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 9,
+    "reasoning": 4
+  },
+  "task_id": "SF-020",
+  "lesson": "four-storey-rate-audit",
+  "actions": 9,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "test": 2,
+    "edit": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 171,
+    "devices": 63,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.2924,
+    "first_good": 27,
+    "changed_cells": 5
+  },
+  "usage": {
+    "totalTokens": 319850,
+    "inputTokens": 318583,
+    "cachedInputTokens": 279736,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1267,
+    "reasoningOutputTokens": 450
+  },
+  "invalid": 0,
+  "first_action_seconds": 11.111,
+  "submit_seconds": 66.492,
+  "wall_seconds": 73.804,
+  "ended_utc": "2026-12-20T07:30:44.518+00:00",
+  "verified_frames": 9,
+  "replay_ok": true
+}

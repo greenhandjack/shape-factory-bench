@@ -1,0 +1,129 @@
+{
+  "file": "v4-rebook",
+  "review": [
+    "LLBRLL",
+    "LLRBLL"
+  ],
+  "prefix_count": 57,
+  "feasible_prefixes": 24,
+  "joint_value": 370,
+  "single_value": {
+    "A": 380,
+    "B": 380
+  },
+  "first_decision": {
+    "-": 360,
+    "L": 370,
+    "R": 360,
+    "l": 340,
+    "r": 360
+  },
+  "revised_decision": {
+    "-": 360,
+    "L": 370,
+    "R": 380,
+    "l": 340,
+    "r": 360
+  },
+  "quotes": {
+    "LOCAL": {
+      "optimal": 370,
+      "least_changes": 3,
+      "winners": [
+        [
+          "LRR",
+          "B--yLBRR",
+          "-B-rBRRR"
+        ]
+      ],
+      "legal_pairs": 214,
+      "peak_prices": {
+        "3": 1
+      }
+    },
+    "FULL": {
+      "optimal": 380,
+      "least_changes": 9,
+      "winners": [
+        [
+          "RrR",
+          "B-RL-BRR",
+          "-BL-BRRR"
+        ]
+      ],
+      "legal_pairs": 632441,
+      "peak_prices": {
+        "11": 1,
+        "9": 1
+      }
+    }
+  },
+  "independent_quote_comparisons": 52,
+  "controls": {
+    "rejected_operations": 11,
+    "unsubmitted_rejected": true,
+    "voucher_shared": true,
+    "reverted_change_free": true,
+    "overload_detected": true,
+    "same_volume_higher_cost": {
+      "feasible": true,
+      "valid": true,
+      "guaranteed": 380,
+      "optimal": 380,
+      "changes": 11,
+      "least_changes": 9,
+      "shortfall": 0,
+      "excess_changes": 2,
+      "confirmed": {
+        "A": {
+          "LEFT": 80,
+          "RIGHT": 300
+        },
+        "B": {
+          "LEFT": 80,
+          "RIGHT": 300
+        }
+      },
+      "passed": false
+    }
+  },
+  "reveal": {
+    "same_before": 56,
+    "first_visible": "B17",
+    "same_notice": true,
+    "image_a": "1fc12175d2a2df4b76158ee01eb9319efa0c489653c409ef3b5ba9afc667ba95",
+    "image_b": "2ed051ba74b768b021e67cdca898608d1ab96582a1b27d8743ff35d8900ae2e9"
+  },
+  "actions_with_every_sample": 72,
+  "protocol": {
+    "replayed_actions": 72,
+    "matched_shipments": 560,
+    "matched_bounds": 25,
+    "rehearsals": 0,
+    "qualified_plans": [
+      "BE"
+    ],
+    "shared_feasible": 24,
+    "maximum": 370,
+    "guaranteed": 370,
+    "passed": true,
+    "quotes": {
+      "LOCAL": {
+        "legal_pairs": 214,
+        "maximum": 370,
+        "minimum_changes": 3,
+        "guaranteed": 370,
+        "changes": 3,
+        "passed": true
+      },
+      "FULL": {
+        "legal_pairs": 632441,
+        "maximum": 380,
+        "minimum_changes": 9,
+        "guaranteed": 380,
+        "changes": 9,
+        "passed": true
+      }
+    }
+  }
+}

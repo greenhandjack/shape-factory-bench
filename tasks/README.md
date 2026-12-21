@@ -217,3 +217,51 @@
 预算 63，两单分别验收，换单最多改 4 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 39 件合格品。`python play.py --level SF-040`
 
 [![SF-040 初始画面](burst-retool/initial.png)](burst-retool/initial.png)
+
+## [SF-041 交接单核对](handover-claims/task.md) · L3 维修
+
+核对六条相互关联的交接记录，在四格限制内恢复三层产线并解释依据。
+
+预算 100，最多改 4 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 30 件合格品。`python play.py --level SF-041`
+
+[![SF-041 初始画面](handover-claims/initial.png)](handover-claims/initial.png)
+
+## [SF-042 六站双升](six-site-upgrade/task.md) · L3 技改
+
+判断断续供料与串联涂装对单站和双站改造的影响。
+
+预算 91，升级两台且六项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 46 件合格品。`python play.py --level SF-042`
+
+[![SF-042 初始画面](six-site-upgrade/initial.png)](six-site-upgrade/initial.png)
+
+## [SF-043 星方双升](dual-fuse-upgrade/task.md) · L3 技改
+
+在三条拼合线上选择两台设备，兼顾总产量与各窗口的最低交付。
+
+预算 104，升级两台且六项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 36 件合格品。`python play.py --level SF-043`
+
+[![SF-043 初始画面](dual-fuse-upgrade/initial.png)](dual-fuse-upgrade/initial.png)
+
+## [SF-044 抢道双升](contention-upgrade/task.md) · L3 技改
+
+结合汇流优先级推算竞争支路的单站和双站产量。
+
+预算 100，升级两台且六项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 29 件合格品。`python play.py --level SF-044`
+
+[![SF-044 初始画面](contention-upgrade/initial.png)](contention-upgrade/initial.png)
+
+## [SF-045 叠层双升](bilayer-upgrade/task.md) · L3 技改
+
+跟踪多级抢道对双层成品节奏的影响，提交分情形预报。
+
+预算 120，升级两台且六项预测须全对。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 40 件合格品。`python play.py --level SF-045`
+
+[![SF-045 初始画面](bilayer-upgrade/initial.png)](bilayer-upgrade/initial.png)
+
+## [SF-046 双单换形](twin-order-retool/task.md) · L4 调度
+
+先建成三层产线，再在三格限制内完成第二单的换形与换色。
+
+预算 84，两单分别验收，换单最多改 3 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 16 件合格品。`python play.py --level SF-046`
+
+[![SF-046 初始画面](twin-order-retool/initial.png)](twin-order-retool/initial.png)

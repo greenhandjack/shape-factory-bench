@@ -1,0 +1,274 @@
+{
+  "summary": {
+    "main": {
+      "failure_types": {
+        "forecast_mismatch": 1
+      },
+      "total": 6,
+      "scored": 5,
+      "counts": {
+        "pending_review": 1,
+        "failed": 1,
+        "passed": 4
+      },
+      "strict_rate": null
+    },
+    "calibration": {
+      "failure_types": {},
+      "total": 0,
+      "scored": 0,
+      "counts": {},
+      "strict_rate": null
+    }
+  },
+  "tasks": [
+    {
+      "task": "SF-041",
+      "name": "交接单核对",
+      "role": "main",
+      "status": "pending_review",
+      "submitted": true,
+      "actions": 13,
+      "seconds": 124.392,
+      "model": "gpt-6-astra",
+      "agent": "codex-cli 0.179.0-alpha.5.1",
+      "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 30,
+        "changed_cells": 4,
+        "limit": 4
+      },
+      "strict_pass": null,
+      "good": 90,
+      "wrong": 0,
+      "budget": 100,
+      "cost": 99,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.5051,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 4,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-042",
+      "name": "六站双升",
+      "role": "main",
+      "status": "failed",
+      "submitted": true,
+      "actions": 8,
+      "seconds": 165.162,
+      "model": "gpt-6-astra",
+      "agent": "codex-cli 0.179.0-alpha.5.1",
+      "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+      "rules_verified": true,
+      "failure_types": [
+        "forecast_mismatch"
+      ],
+      "evidence": {
+        "good": [
+          58,
+          49,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 46,
+        "forecast": [
+          118,
+          0,
+          117,
+          0,
+          167,
+          0
+        ],
+        "expected": [
+          119,
+          0,
+          117,
+          0,
+          167,
+          0
+        ],
+        "missed_items": [
+          1
+        ]
+      },
+      "strict_pass": false,
+      "optimal_install": true,
+      "forecast_hits": 5,
+      "forecast_items": 6,
+      "forecast_accuracy": 0.8333333333333334
+    },
+    {
+      "task": "SF-043",
+      "name": "星方双升",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 11,
+      "seconds": 171.522,
+      "model": "gpt-6-astra",
+      "agent": "codex-cli 0.179.0-alpha.5.1",
+      "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          44,
+          41,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 36
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 6,
+      "forecast_items": 6,
+      "forecast_accuracy": 1.0
+    },
+    {
+      "task": "SF-044",
+      "name": "抢道双升",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 10,
+      "seconds": 179.951,
+      "model": "gpt-6-astra",
+      "agent": "codex-cli 0.179.0-alpha.5.1",
+      "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          29,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 29
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 6,
+      "forecast_items": 6,
+      "forecast_accuracy": 1.0
+    },
+    {
+      "task": "SF-045",
+      "name": "叠层双升",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 127.316,
+      "model": "gpt-6-astra",
+      "agent": "codex-cli 0.179.0-alpha.5.1",
+      "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          40,
+          44,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 40
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 6,
+      "forecast_items": 6,
+      "forecast_accuracy": 1.0
+    },
+    {
+      "task": "SF-046",
+      "name": "双单换形",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 9,
+      "seconds": 99.244,
+      "model": "gpt-6-astra",
+      "agent": "codex-cli 0.179.0-alpha.5.1",
+      "config_sha256": "3f70283c724eb7f65c2f80077b6192044aaf9adb2425b66800363cc7221eccb8",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          20,
+          19,
+          21
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 16,
+        "changed_cells": 3,
+        "limit": 3
+      },
+      "order": 2,
+      "changed_cells": 3,
+      "strict_pass": true,
+      "good": 60,
+      "wrong": 0,
+      "budget": 84,
+      "cost": 81,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        20,
+        19,
+        21
+      ],
+      "worst_window_good": 19,
+      "good_per_100_ticks_per_cost": 0.4115,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3
+    }
+  ]
+}
