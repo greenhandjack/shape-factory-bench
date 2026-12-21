@@ -46,6 +46,9 @@ class Factory:
     def __init__(self,layout=None, *, commissioned=None):
         self.commissioned = commissioned
         self.target = LEVEL['next_target'] if commissioned is not None else LEVEL['target']
+        self.targets = (list(LEVEL['window_targets'])
+                        if 'window_targets' in LEVEL and commissioned is None
+                        else [self.target] * LEVEL['windows'])
         self.supply = {(x,y): ranges for x,y,ranges in LEVEL.get('supply_windows', [])}
         self.layout=dict(SAVED_LAYOUT if layout is None else layout)
         self.sources={(x,y):(direction,part) for x,y,direction,part in LEVEL['sources']}
@@ -208,6 +211,13 @@ class Factory:
         sample = run.deliveries[-1] if run.deliveries and run.deliveries[-1][0] > LEVEL['warmup'] else None
         return score, sample
 
+    def target_for_tick(self, tick):
+        if len(self.targets) == 1:
+            return self.targets[0]
+        warm, span = LEVEL['warmup'], LEVEL['window']
+        index = 0 if tick <= warm else (tick - warm - 1) // span
+        return self.targets[min(index, len(self.targets) - 1)]
+
     def cold_run(self):
         """Return the score and its exact simulation for host-side product audits."""
         run=Factory(self.layout, commissioned=self.commissioned)
@@ -217,12 +227,12 @@ class Factory:
         for t,part in run.deliveries:
             if t>warm:
                 bucket=(t-warm-1)//span
-                (good if part==self.target else wrong)[bucket]+=1
+                (good if part==run.targets[bucket] else wrong)[bucket]+=1
         rate=sum(good)/(span*count)
         score = dict(passed=min(good)>=LEVEL['minimum'] and not any(wrong),correct=good,wrong=wrong,
                     cost=self.cost,devices=len(self.layout),good_per_100_ticks=round(rate*100,3),
                     good_per_100_ticks_per_cost=round(rate*100/self.cost,4) if self.cost else 0,
-                    first_good=next((t for t,p in run.deliveries if p==self.target),None))
+                    first_good=next((t for t,p in run.deliveries if p==run.target_for_tick(t)),None))
         if 'max_changed_cells' in LEVEL:
             score['changed_cells'] = self.changed_cells()
             score['passed'] = score['passed'] and score['changed_cells'] <= LEVEL['max_changed_cells']

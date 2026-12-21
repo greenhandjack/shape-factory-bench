@@ -265,3 +265,51 @@
 预算 84，两单分别验收，换单最多改 3 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 16 件合格品。`python play.py --level SF-046`
 
 [![SF-046 初始画面](twin-order-retool/initial.png)](twin-order-retool/initial.png)
+
+## [SF-047 窗口轮单](window-rotation/task.md) · L3 构建
+
+跟随三个计分窗的轮换目标，为重排分时供料的两条支路配置裁切、转向与涂装。
+
+预算 44。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 20 件合格品。`python play.py --level SF-047`
+
+[![SF-047 初始画面](window-rotation/initial.png)](window-rotation/initial.png)
+
+## [SF-048 汇流共线](merge-share/task.md) · L3 构建
+
+让三条周期限供的同料源从不同方向汇入同一台高速涂装机。
+
+预算 26。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-048`
+
+[![SF-048 初始画面](merge-share/initial.png)](merge-share/initial.png)
+
+## [SF-049 时窗交接](handover-timed/task.md) · L3 维修
+
+利用交替供料窗与逐窗记录，诊断缺裁切与慢涂装两处缺陷，两格内修复。
+
+预算 42，最多改 2 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-049`
+
+[![SF-049 初始画面](handover-timed/initial.png)](handover-timed/initial.png)
+
+## [SF-050 双色拼合](two-tone-fusion/task.md) · L3 构建
+
+两路半片分别裁切转向染色，再在融合机拼合整件。
+
+预算 54。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-050`
+
+[![SF-050 初始画面](two-tone-fusion/initial.png)](two-tone-fusion/initial.png)
+
+## [SF-051 蓄流配对](buffered-pairing/task.md) · L3 构建
+
+在交替供料窗下用两条带缓冲的支路为融合机持续配对互补星形象限。
+
+预算 34。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-051`
+
+[![SF-051 初始画面](buffered-pairing/initial.png)](buffered-pairing/initial.png)
+
+## [SF-052 叠后单涂](stack-then-paint/task.md) · L2 构建
+
+先叠层再用一台高速涂装机整体染色，利用涂装作用于整件所有层。
+
+预算 36。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-052`
+
+[![SF-052 初始画面](stack-then-paint/initial.png)](stack-then-paint/initial.png)

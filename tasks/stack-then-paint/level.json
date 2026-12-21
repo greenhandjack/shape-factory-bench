@@ -1,0 +1,43 @@
+{
+  "width": 13,
+  "height": 9,
+  "hub": [
+    11,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      1,
+      "E",
+      "SuSuSuSu"
+    ],
+    [
+      1,
+      7,
+      "E",
+      "CuCuCuCu"
+    ]
+  ],
+  "target": "CyCyCyCy:SySySySy",
+  "budget": 36,
+  "rocks": [
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      5,
+      5
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "max_actions": 100
+}

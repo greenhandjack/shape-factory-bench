@@ -20,10 +20,10 @@ class CatalogTests(unittest.TestCase):
     def test_active_suite(self):
         validate_catalog()
         rows = select()
-        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 40})
-        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 8, "L3": 26, "L4": 6})
+        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 46})
+        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 9, "L3": 31, "L4": 6})
         self.assertEqual(Counter(r["family"] for r in rows),
-                         {"basic": 3, "construction": 17, "repair": 9, "retrofit": 11, "dispatch": 3})
+                         {"basic": 3, "construction": 22, "repair": 10, "retrofit": 11, "dispatch": 3})
         self.assertEqual({r["id"] for r in select("diagnostic")}, {"SF-002", "SF-004", "SF-005"})
         self.assertEqual([r["id"] for r in select("candidate")], ["shift-dispatch-v4-rebook"])
 
@@ -56,6 +56,19 @@ class CatalogTests(unittest.TestCase):
                     self.assertGreaterEqual(preview.width, 780)
                 if row["family"] == "repair":
                     self.assertEqual(len(read(prompt.with_name("validation.json"))["diagnosis_rubric"]["items"]), 4)
+
+    def test_pr5_membership_and_previews(self):
+        rows = select("main", source_pr=5)
+        self.assertEqual([row["id"] for row in rows], [f"SF-{n:03}" for n in range(47, 53)])
+        for row in rows:
+            self.assertEqual(row["batch"], "extension")
+            self.assertNotIn("source_id", row)
+            prompt = ROOT / row["prompt"]
+            self.assertEqual(prompt.read_text("utf8").splitlines()[0], f"# {row['id']} {row['name']}")
+            with Image.open(ROOT / row["preview"]) as preview:
+                self.assertGreaterEqual(preview.width, 780)
+            if row["family"] == "repair":
+                self.assertEqual(len(read(prompt.with_name("validation.json"))["diagnosis_rubric"]["items"]), 4)
 
     def test_menu_keys_and_aliases(self):
         for task, name in NAMES.items():
@@ -98,7 +111,7 @@ class CatalogTests(unittest.TestCase):
                                                   env=dict(os.environ, PYTHONUTF8="1")))
         self.assertEqual([r["id"] for r in rows], ["SF-018", "SF-019", "SF-020"])
         lines = subprocess.check_output([*cmd, "--format", "tsv"]).splitlines()
-        self.assertEqual(len(lines), 43)
+        self.assertEqual(len(lines), 49)
         self.assertTrue(all(len(line.split(b"\t")) == 4 for line in lines))
 
 
@@ -160,8 +173,8 @@ class ScoringTests(unittest.TestCase):
         self.write("result.json", dict(task_id="SF-014", submitted=False))
         item = dict(task="SF-014", folder=".")
         result = report(self.write("round.json", [item]))
-        self.assertEqual(len(result["tasks"]), 43)
-        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 39, "unsubmitted": 1})
+        self.assertEqual(len(result["tasks"]), 49)
+        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 45, "unsubmitted": 1})
         self.assertIsNone(result["summary"]["main"]["strict_rate"])
         for invalid in ([item, item], [dict(task="SF-002", folder=".")]):
             with self.assertRaises(ValueError):

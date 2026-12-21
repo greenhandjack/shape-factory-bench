@@ -93,6 +93,14 @@ def device_guide(img):
     return panel
 
 
+def window_index(f, tick):
+    if len(f.targets) <= 1:
+        return None
+    warm, span = LEVEL['warmup'], LEVEL['window']
+    index = 0 if tick <= warm else (tick - warm - 1) // span
+    return min(index, len(f.targets) - 1)
+
+
 def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     width=OX+CELL*LEVEL['width']+20
     # The status strip, stage counter and last delivery need space even on narrow maps.
@@ -102,30 +110,39 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     d=ImageDraw.Draw(img);target=f.target
     advanced=LESSON in LAYER_TASKS
     expanded = advanced and layer_view
+    windowed = len(f.targets) > 1
     label(d,(16,10),'ORDER' if advanced else f'BASIC  {LESSON}' if LESSON else 'SPLIT CROWN',23)
-    if advanced:
+    if windowed:
+        label(d,(16,45),f'{len(f.targets)} windows',16,MUTED)
+        for i,tg in enumerate(f.targets):
+            x=150+i*118
+            icon(d,x,45,tg,24)
+            label(d,(x,78),f'W{i+1}',12,MUTED,'mm')
+    elif advanced:
         layers=target.split(':')
         label(d,(16,45),f'{len(layers)} layers',16,MUTED)
         for i,layer in enumerate(layers,1):
             x=83+i*64
             icon(d,x,45,layer,24)
             label(d,(x,78),f'L{i}',12,MUTED,'mm')
-        for i,(symbol,name) in enumerate([('u','RAW'),('w','WHITE'),('c','CYAN'),('y','YELLOW'),('r','RED'),('b','BLUE')]):
-            x=18+i*90
-            d.rectangle((x,89,x+10,99),fill=COLORS[symbol])
-            label(d,(x+15,87),name,10,MUTED)
     elif ':' in target:
         label(d,(16,47),'ORDER   bottom  +  top',14,MUTED)
         bot,top=target.split(':');icon(d,252,45,bot,21);icon(d,318,45,top,21)
         label(d,(252,74),'BASE',10,MUTED,'mm');label(d,(318,74),'TOP',10,MUTED,'mm')
     else:
         label(d,(16,47),'ORDER   single layer',14,MUTED)
+    if advanced:
+        for i,(symbol,name) in enumerate([('u','RAW'),('w','WHITE'),('c','CYAN'),('y','YELLOW'),('r','RED'),('b','BLUE')]):
+            x=18+i*90
+            d.rectangle((x,89,x+10,99),fill=COLORS[symbol])
+            label(d,(x+15,87),name,10,MUTED)
     target_x=425 if advanced else 392
     info_x=490 if advanced else 470
-    icon(d,target_x,45,target,25);label(d,(target_x,74),'DELIVER',10,MUTED,'mm')
+    if not windowed:
+        icon(d,target_x,45,target,25);label(d,(target_x,74),'DELIVER',10,MUTED,'mm')
     tick_label = 'LIVE TICK' if expanded else 'TICK'
     label(d,(info_x,15),f'{tick_label}  {f.tick:04d}',18);label(d,(info_x,43),f'BUILD  {f.cost} / {LEVEL["budget"]}',16,MUTED)
-    good=sum(part==target for _,part in f.deliveries)
+    good=sum(part==(f.target_for_tick(t) if windowed else target) for t,part in f.deliveries)
     label(d,(info_x,68),f'GOOD {good}   WRONG {len(f.deliveries)-good}',13,MUTED)
     if 'next_target' in LEVEL:
         old=f.commissioned
@@ -166,7 +183,12 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     if expanded and focus == f.hub and 'upgrade_sites' not in LEVEL:
         l=OX+CELL*focus[0];t=OY+CELL*focus[1]
         d.rectangle((l,t,l+CELL-1,t+CELL-1),outline='#ffd166',width=3)
-        img=layer_panel(img,target,f.deliveries[-1] if f.deliveries else None,'HUB / LIVE')
+        last=f.deliveries[-1] if f.deliveries else None
+        if windowed:
+            wi=window_index(f,last[0]) if last else 0
+            img=layer_panel(img,f.targets[wi],last,f'HUB / LIVE / W{wi+1}')
+        else:
+            img=layer_panel(img,target,last,'HUB / LIVE')
     elif focus is not None or report is not None:
         panel=Image.new('RGB',(width,img.height+112),BG);panel.paste(img);py=img.height;img=panel
         d=ImageDraw.Draw(img)
@@ -181,7 +203,10 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
                 samples=[(f'FEED / {period} ticks' if period else 'FEED',f.sources[pos][1])]
             if pos==f.hub:samples=[('LAST',f.deliveries[-1][1] if f.deliveries else None)]
             if advanced and pos==f.hub and 'upgrade_sites' not in LEVEL:
-                samples += [(f'GOAL L{i}',layer) for i,layer in enumerate(target.split(':'),1)]
+                if windowed:
+                    samples += [(f'W{i+1} GOAL',tg) for i,tg in enumerate(f.targets)]
+                else:
+                    samples += [(f'GOAL L{i}',layer) for i,layer in enumerate(target.split(':'),1)]
             for i,(name,item) in enumerate(samples):
                 xx=200+i*105 if advanced and pos==f.hub else 220+i*135
                 label(d,(xx,py+13),name,12,MUTED,'mm')
@@ -206,9 +231,21 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
             if 'forecast_hits' in report:
                 label(d,(250,py+6),f"Upgrade: {'PASS' if report['upgrade_passed'] else 'FAIL'}    Forecasts: {report['forecast_hits']} / {len(report['forecast'])}",16)
             if expanded:
-                img=layer_panel(img,target,sample,'COLD TEST / SCORED WINDOWS')
+                if windowed:
+                    if sample:
+                        wi=window_index(f,sample[0])
+                        img=layer_panel(img,f.targets[wi],sample,f'COLD TEST / SCORED WINDOWS / W{wi+1}')
+                    else:
+                        img=layer_panel(img,f.targets[0],sample,'COLD TEST / SCORED WINDOWS / W1')
+                else:
+                    img=layer_panel(img,target,sample,'COLD TEST / SCORED WINDOWS')
     elif expanded and f.deliveries:
-        img=layer_panel(img,target,f.deliveries[-1],'HUB / LIVE')
+        last=f.deliveries[-1]
+        if windowed:
+            wi=window_index(f,last[0])
+            img=layer_panel(img,f.targets[wi],last,f'HUB / LIVE / W{wi+1}')
+        else:
+            img=layer_panel(img,target,last,'HUB / LIVE')
     elif expanded and not f.layout:
         img=device_guide(img)
     b=io.BytesIO();img.save(b,'PNG');return b.getvalue()

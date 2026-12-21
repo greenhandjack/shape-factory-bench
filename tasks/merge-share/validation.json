@@ -1,0 +1,487 @@
+{
+  "cases": [
+    {
+      "name": "shared-three-feeders",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              2,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "belt",
+              "S"
+            ],
+            [
+              4,
+              3,
+              "belt",
+              "S"
+            ],
+            [
+              2,
+              6,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              6,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              6,
+              "belt",
+              "N"
+            ],
+            [
+              4,
+              5,
+              "belt",
+              "N"
+            ],
+            [
+              4,
+              4,
+              "blue_fast",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 24
+      }
+    },
+    {
+      "name": "shared-two-feeders",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              2,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              2,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              2,
+              "belt",
+              "S"
+            ],
+            [
+              4,
+              3,
+              "belt",
+              "S"
+            ],
+            [
+              4,
+              4,
+              "blue_fast",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 20
+      }
+    },
+    {
+      "name": "solo-fast-line",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "blue_fast",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          20,
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 16
+      }
+    },
+    {
+      "name": "two-separate-slow",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "blue",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              2,
+              2,
+              "blue",
+              "N"
+            ],
+            [
+              2,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              1,
+              "belt",
+              "E"
+            ],
+            [
+              9,
+              1,
+              "belt",
+              "S"
+            ],
+            [
+              9,
+              2,
+              "belt",
+              "S"
+            ],
+            [
+              9,
+              3,
+              "belt",
+              "S"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          20,
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "cost": 24
+      }
+    },
+    {
+      "name": "raw-no-paint",
+      "requests": [
+        {
+          "op": "edit",
+          "edits": [
+            [
+              2,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              3,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              4,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              5,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              6,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              7,
+              4,
+              "belt",
+              "E"
+            ],
+            [
+              8,
+              4,
+              "belt",
+              "E"
+            ]
+          ]
+        },
+        {
+          "op": "submit"
+        }
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [
+          0,
+          0,
+          0
+        ],
+        "wrong": [
+          20,
+          20,
+          20
+        ],
+        "cost": 7
+      }
+    }
+  ]
+}

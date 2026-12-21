@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "name": "cut-and-fast-yellow",
+      "requests": [
+        {"op": "observe"},
+        {"op": "test"},
+        {"op": "edit", "edits": [[2, 6, "cut", "E"], [3, 6, "yellow_fast", "E"]]},
+        {"op": "test"},
+        {"op": "submit", "diagnosis": "交接冷测三窗为 30/2/30 件合格，第二窗另有 10 件满黄四象限错品，第三窗仍残留 4 件同类错品。下口第 91–150 拍供料而第 151–220 拍停供，第二窗主要靠下支路，但其 (2,6) 只是皮带，未裁掉右半，整件被 (3,6) 普通黄漆缓慢染色后成为错品并拖低第二窗产量。将 (2,6) 换成 cut E、将 (3,6) 换成 yellow_fast E 后，只改 2 格、成本 42，三窗为 30/32/32 件合格且零错品。"}
+      ],
+      "expected": {
+        "passed": true,
+        "correct": [30, 32, 32],
+        "wrong": [0, 0, 0],
+        "cost": 42,
+        "changed_cells": 2
+      }
+    },
+    {
+      "name": "as-saved-no-edit",
+      "requests": [
+        {"op": "observe"},
+        {"op": "submit", "diagnosis": "当前交接存档未修改：下支路缺裁切且黄漆过慢，导致第二窗 10 件错品及产量缺口，第三窗仍有 4 件错品。"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [30, 2, 30],
+        "wrong": [0, 10, 4],
+        "cost": 34,
+        "changed_cells": 0
+      }
+    },
+    {
+      "name": "fast-only-no-cut",
+      "requests": [
+        {"op": "edit", "edits": [[3, 6, "yellow_fast", "E"]]},
+        {"op": "submit", "diagnosis": "只给下支路黄漆提速，未补裁切；整件仍保留全部四个象限，被染成满黄错品。"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [30, 2, 30],
+        "wrong": [0, 30, 2],
+        "cost": 40,
+        "changed_cells": 1
+      }
+    },
+    {
+      "name": "cut-only-slow",
+      "requests": [
+        {"op": "edit", "edits": [[2, 6, "cut", "E"]]},
+        {"op": "submit", "diagnosis": "只补下支路裁切而不提速；形状正确但普通黄漆每窗只能交付约 12 件，第二窗仍不达标。"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [30, 12, 34],
+        "wrong": [0, 0, 0],
+        "cost": 36,
+        "changed_cells": 1
+      }
+    },
+    {
+      "name": "wrong-color-cut-fast",
+      "requests": [
+        {"op": "edit", "edits": [[2, 6, "cut", "E"], [3, 6, "blue_fast", "E"]]},
+        {"op": "submit", "diagnosis": "补了裁切但把下支路改成蓝色高速涂装，颜色与订单要求的黄色不符，仍产生错品。"}
+      ],
+      "expected": {
+        "passed": false,
+        "correct": [30, 2, 30],
+        "wrong": [0, 30, 2],
+        "cost": 42,
+        "changed_cells": 2
+      }
+    }
+  ],
+  "diagnosis_rubric": {
+    "policy": "组内人工评阅。结合随提交说明、样品与动作记录，每项 1 分，允许等效修法。产线达标后仍需 4/4，未评保留 null。",
+    "items": [
+      "依据交接图或冷测说明三窗合格数为 30/2/30、错品数为 0/10/4，识别第二窗缺额且存在满黄四象限错品，第三窗仍有跨窗残留错品。",
+      "结合供料窗（上口 1–90、151–220；下口 91–150）解释第二窗主要依赖下支路，下支路 (2,6) 为皮带而缺少裁切，整件四象限被保留并在 (3,6) 被普通黄漆缓慢染色，产生错形状、错时机产品。",
+      "指出两处缺陷必须同时修复：(2,6) 改为裁切保留左半，(3,6) 改为同色高速黄漆；只提速仍错形状，只裁切仍受慢机限制，且两格改动在预算 42 与最多改 2 格限制内。",
+      "用试车与动作记录核对：参考修复为 (2,6) cut E、(3,6) yellow_fast E，改 2 格、成本 42，三窗 30/32/32 件合格、零错品，每窗达到至少 25 件。"
+    ]
+  }
+}

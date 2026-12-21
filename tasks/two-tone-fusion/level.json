@@ -1,0 +1,43 @@
+{
+  "width": 13,
+  "height": 9,
+  "hub": [
+    12,
+    4
+  ],
+  "sources": [
+    [
+      1,
+      2,
+      "E",
+      "RuSuCuRu"
+    ],
+    [
+      1,
+      8,
+      "E",
+      "RuSuCuRu"
+    ]
+  ],
+  "target": "RbRrRrRb",
+  "budget": 54,
+  "rocks": [
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      4
+    ]
+  ],
+  "warmup": 40,
+  "window": 60,
+  "windows": 3,
+  "minimum": 25,
+  "max_actions": 100
+}
