@@ -110,7 +110,8 @@ def frame(f,focus=None,report=None,sample=None,*,layer_view=True):
     d=ImageDraw.Draw(img);target=f.target
     advanced=LESSON in LAYER_TASKS
     expanded = advanced and layer_view
-    windowed = len(f.targets) > 1
+    # Ordinary orders repeat one target internally but still need layer previews.
+    windowed = 'window_targets' in LEVEL and f.commissioned is None
     label(d,(16,10),'ORDER' if advanced else f'BASIC  {LESSON}' if LESSON else 'SPLIT CROWN',23)
     if windowed:
         label(d,(16,45),f'{len(f.targets)} windows',16,MUTED)
