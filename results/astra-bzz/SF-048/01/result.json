@@ -1,0 +1,57 @@
+{
+  "agent": "codex-cli 0.179.0",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 6,
+    "reasoning": 3
+  },
+  "task_id": "SF-048",
+  "lesson": "merge-share",
+  "actions": 6,
+  "ops": {
+    "observe": 3,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 20,
+    "devices": 11,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 2.5,
+    "first_good": 9
+  },
+  "usage": {
+    "totalTokens": 212117,
+    "inputTokens": 211407,
+    "cachedInputTokens": 171109,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 710,
+    "reasoningOutputTokens": 235
+  },
+  "invalid": 0,
+  "first_action_seconds": 22.708,
+  "submit_seconds": 78.579,
+  "wall_seconds": 95.141,
+  "ended_utc": "2026-12-22T07:49:52.061+00:00",
+  "verified_frames": 6,
+  "replay_ok": true
+}

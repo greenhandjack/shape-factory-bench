@@ -1,16 +1,16 @@
 # 运行与复盘
 
-[原始测试协议](protocol-v1.md)保留首批冻结题单。12 月 21 日的[增补批次](../results/astra-xsq/REPORT.md)沿用同一协议，以 `3612ba6` 的关卡和工具定义加入 SF-041 至 046。两批配置、逐步图像摘要与结果分开归档。[完整索引](../results/README.md)按题号汇总。以下命令均在仓库根目录运行，使用 Python 3.14、Pillow 12.2.0，输出目录与代码分离。每种配置使用一个新目录。仅将工厂工具和公开任务输入交给模型。
+[原始测试协议](protocol-v1.md)保留首批冻结题单。12 月 21 日的[增补批次](../results/astra-xsq/REPORT.md)沿用同一协议，以 `3612ba6` 的关卡和工具定义加入 SF-041 至 046。12 月 22 日的[第三批](../results/astra-bzz/REPORT.md)使用 `1a5c7b4` 的题面和渲染器补测 SF-047 至 052。三批配置、逐步图像摘要与结果分开归档。[完整索引](../results/README.md)按题号汇总。以下命令均在仓库根目录运行，使用 Python 3.14、Pillow 12.2.0，输出目录与代码分离。每种配置使用一个新目录。仅将工厂工具和公开任务输入交给模型。
 
 ## Codex
 
-本次模型为 `gpt-6-astra`，Codex CLI 0.179.0-alpha.5.1，High，官方账户登录。独立临时配置沿用本机 CLI 登录，不读取既有工作目录、历史或仓库指令。模型服务可联网，受测模型没有网页、终端或外部文件工具。若要发起新一轮真实调用，使用新目录。
+三批均为 `gpt-6-astra`、High，使用官方账户登录。前两批使用 Codex CLI 0.179.0-alpha.5.1，第三批使用 0.179.0。独立临时配置沿用本机 CLI 登录，不读取既有工作目录、历史或仓库指令。模型服务可联网，受测模型没有网页、终端或外部文件工具。若要发起新一轮真实调用，使用新目录。
 
 ```powershell
 python -X utf8 -B text_batch.py ../factory_results/new-run --model gpt-6-astra --jobs 4 --group all
 ```
 
-`--group numbered` 只跑 SF-001 至 SF-040，`--group candidates` 只跑两个调度版本。仅跑新增六题时，将上述分组改为 `--group xsq`。单题可用 `python -X utf8 -B text_codex.py SF-039 ../factory_results/single/SF-039/01 --model gpt-6-astra --parallel 1`。批次同一路径续跑时跳过已经提交、主动结束或用尽预算的有效会话。运行前确认没有旧队列同时写入这一目录。
+当前 `--group numbered` 跑所有 52 道编号题，`--group candidates` 只跑两个独立调度版本。`--group xsq` 只跑 SF-041 至 046，`--group bzz` 只跑 SF-047 至 052。单题可用 `python -X utf8 -B text_codex.py SF-039 ../factory_results/single/SF-039/01 --model gpt-6-astra --parallel 1`。批次同一路径续跑时跳过已经提交、主动结束或用尽预算的有效会话。运行前确认没有旧队列同时写入这一目录。
 
 ## 其他多模态 Agent
 
@@ -27,7 +27,7 @@ python -X utf8 -B text_mcp.py serve SF-039 --folder ../factory_results/other/SF-
 
 ## 离线核对
 
-只读核验已发布的任一题可直接运行 `python -X utf8 -B text_session.py SF-042 results/astra-xsq/SF-042/01`。若需整批重建报告，先将 `results/astra-v1` 或 `results/astra-xsq` 复制到仓库外，再操作该副本。增补批次不运行 `audit_shifts.py`。
+只读核验已发布的任一题可直接运行 `python -X utf8 -B text_session.py SF-042 results/astra-xsq/SF-042/01`。全量只读复判用 `python -X utf8 -B evaluation/check_results.py --replay`。若需整批重建报告，先将 `results/astra-v1`、`results/astra-xsq` 或 `results/astra-bzz` 中的目标目录复制到仓库外，再操作该副本。仅首批运行 `audit_shifts.py`。
 
 以下离线命令依次执行单题重放、维修单格回退、双票调度独立验收、整轮复判、证据完整性检查和回归测试。整轮复核需等测试完成后再运行。跨机器若只有图片摘要不同，先核对操作系统、字体、Python 与 Pillow，再检查截图对应的数值和状态。结果写入相应运行目录。
 

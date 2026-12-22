@@ -14,7 +14,7 @@
 | ID | 目录 | 菜单键 | 名称 | 难度 | 类型 | 校验（正例/反例） | 预算 | 每窗达标线 | 备注 |
 |---|---|---|---|---|---|---|---|---|---|
 | SF-047 | `window-rotation` | `Z13` | 窗口轮单 | L3 | construction | 1 / 3 | 44 | ≥20 | `window_targets` 三窗轮换 `Rb----Rb`、`RyRyCySy`、`Rb----Rb`；错窗即错品，富余不能跨窗抵扣 |
-| SF-048 | `merge-share` | `Z14` | 汇流共线 | L3 | construction | 2 / 3 | 26 | ≥25 | 三源均每 3 拍限供且同料；预算迫使三路从不同方向汇入同一台 `blue_fast` |
+| SF-048 | `merge-share` | `Z14` | 汇流共线 | L3 | construction | 2 / 3 | 26 | ≥25 | 三源均每 3 拍限供且同料；两路或三路共用一台 `blue_fast` 均可达标 |
 | SF-049 | `handover-timed` | `Z15` | 时窗交接 | L3 | repair | 1 / 4 | 42 | ≥25 | 第 80 拍存档；限改 2 格；交替供料窗下同时修复缺裁切与慢黄漆，附 4 项人工评阅细则 |
 | SF-050 | `two-tone-fusion` | `Z16` | 双色拼合 | L3 | construction | 1 / 4 | 54 | ≥25 | 两路相同原料 `RuSuCuRu` 各经裁切、转向、染色后 `fuse` 成 `RbRrRrRb` |
 | SF-051 | `buffered-pairing` | `Z17` | 蓄流配对 | L3 | construction | 1 / 6 | 34 | ≥25 | 两口交替限供互补星形象限；两条带缓冲支路配对后共享一台 `yellow_fast`；`turn` 会旋转象限 |
@@ -32,7 +32,7 @@
 ### SF-048 汇流共线（L3 构建，多源共口）
 
 - 场景：13×9，HUB `(9,4)`，障碍 `(6,2) (6,6) (7,3) (7,5)`；三口 `(1,2)`、`(1,4)`、`(1,6)` 均每 3 拍供 `CuCuCuCu`，目标 `CbCbCbCb`，预算 26。
-- 参考方案：三路绕障由西、北、南不同方向接入同一台位于 `(4,4)` 的 `blue_fast`（朝东），三窗 `[30,30,30]`、成本 24。单输入设备可从非反向四侧任一侧进料，三路同拍到达按坐标仲裁但同料同目标，不产生错品。
+- 参考方案：三路绕障由西、北、南不同方向接入同一台位于 `(4,4)` 的 `blue_fast`（朝东），三窗 `[30,30,30]`、成本 24。单输入设备可从后方或两侧进料，三路同拍到达按坐标仲裁但同料同目标，不产生错品。
 - 反例：`solo-fast-line`（单快线受供料周期限制，`[20,20,20]`、成本 16 失败）；`two-separate-slow`（两台慢蓝各 10 件，`[20,20,20]`、成本 24）；`raw-no-paint`（未染色，全错品）。正例 `shared-two-feeders`（成本 20）说明两口汇入同一快线即可达标，第三口可闲置。
 - 与 SF-024 的区别：SF-024 是固定两条独立支路配额；本题是三条周期限供源共享一台单输入快漆，必须理解“单机可从任一侧多点进料”及预算排除多台快线。
 
@@ -80,6 +80,6 @@
 ## 验收记录
 
 - `python -X utf8 evaluation/verify_suite.py`：默认清单 **49/49** 通过；新增六题为 8 组参考方案与 23 组反例，全部符合预期。
-- `python -X utf8 -m unittest discover -v`：**29 项**测试通过（含 `test_pr5_membership_and_previews`）。
+- `python -X utf8 -m unittest discover -v`：**30 项**测试通过（含 `test_pr5_membership_and_previews`）。
 - `python -X utf8 evaluation/update_docs.py --check`：README 题表与 `tasks/README.md` 图览一致（新增 6 题后共 39 条新增题图览）。
 - 重新生成 `evaluation/offline-results.json`（`verified=49, total=49`）与六张 `initial.png`。

@@ -1,0 +1,65 @@
+{
+  "tasks_verified": 6,
+  "total_actions": 51,
+  "invalid": 0,
+  "max_parallel": 4,
+  "distinct_threads": 6,
+  "usage": {
+    "totalTokens": 1782689,
+    "inputTokens": 1775841,
+    "cachedInputTokens": 1526484,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 6848,
+    "reasoningOutputTokens": 2318
+  },
+  "attempts": {
+    "SF-047": {
+      "actions": 10,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 4,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-048": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 3,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-049": {
+      "actions": 12,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 4,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-050": {
+      "actions": 8,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 4,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-051": {
+      "actions": 8,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 3,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-052": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 3,
+      "final_reply": true,
+      "usage_reported": true
+    }
+  }
+}

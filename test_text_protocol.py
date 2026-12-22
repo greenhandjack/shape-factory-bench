@@ -59,6 +59,22 @@ class TraceTests(unittest.TestCase):
         a=[json.loads(s) for s in (p/'actions.jsonl').read_text('utf8').splitlines()]
         self.assertTrue(next(r['host']['commission_check']['passed'] for r in a if r['request']['op']=='commission'))
 
+    def test_rotating_order_live_and_cold_agree(self):
+        data=json.loads(Path('tasks/window-rotation/validation.json').read_text('utf8'))
+        reference=next(c for c in data['cases'] if c['name']=='reference-rotation')
+        edit,submit=reference['requests']
+        steps=[dict(op='step',ticks=t) for t in (40,60,60,60)]
+        p,result=self.exercise('SF-047',[edit,*steps,dict(op='test'),submit,dict(op='reset')])
+        log=[json.loads(line)['host'] for line in (p/'actions.jsonl').read_text('utf8').splitlines()]
+        self.assertEqual([s['tick'] for s in log[1:5]], [40,100,160,220])
+        for field in ('good','wrong'):
+            counter='live_'+field
+            by_window=[b[counter]-a[counter] for a,b in zip(log[1:4],log[2:5])]
+            key='correct' if field=='good' else 'wrong'
+            self.assertEqual(by_window,reference['expected'][key])
+            self.assertEqual(by_window,log[5]['cold'][key])
+            self.assertEqual(by_window,result['score'][key])
+
 
 if __name__=='__main__':
     unittest.main()

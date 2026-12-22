@@ -10,6 +10,12 @@
 
 ## 更新日志
 
+### 2026-12-22 · 完成 SF-047 至 SF-052 的 Astra 补测
+
+- [PR #5](https://github.com/greenhandjack/shape-factory-bench/pull/5) 的六题均通过机器验收，其中 [SF-049 时窗交接](results/astra-bzz/REPAIRS.md) 待人工评阅诊断。新增 51 次工具调用，首次有效提交均已重放。[六题逐题结果](results/astra-bzz/REPORT.md)
+- [Astra 汇总](results/README.md)覆盖 52 道编号题和两版独立调度。主测机器通过 **45/46**，已确认严格通过 35 题，维修说明待评 10 题。三批 CLI 版本和结果分别留存。
+- SF-047 按交付时点显示并核对各窗目标，固定订单保留分层图与成品图。运行 `python -X utf8 -B evaluation/check_results.py --replay` 可复判全部 54 个会话。
+
 ### 2026-12-21 · 合入六道扩展题，默认题单达到 49 题
 
 - 新增 SF-047 窗口轮单、SF-048 汇流共线、SF-049 时窗交接、SF-050 双色拼合、SF-051 蓄流配对、SF-052 叠后单涂，快捷键为 `Z13` 至 `Z18`。其中 SF-047 引入分窗轮换目标、分时供料与逐窗判定；SF-049 为限改两格的交替供料维修题；SF-051 为交替供料下的融合配对构建题。
@@ -148,8 +154,8 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-045 | [叠层双升](tasks/bilayer-upgrade/task.md) | L3 · 技改 | 跟踪多级抢道对双层成品节奏的影响，提交分情形预报 | [查看](tasks/bilayer-upgrade/initial.png) | `Z11` |
 | SF-046 | [双单换形](tasks/twin-order-retool/task.md) | L4 · 调度 | 先建成三层产线，再在三格限制内完成第二单的换形与换色 | [查看](tasks/twin-order-retool/initial.png) | `Z12` |
 | SF-047 | [窗口轮单](tasks/window-rotation/task.md) | L3 · 构建 | 跟随三个计分窗的轮换目标，为重排分时供料的两条支路配置裁切、转向与涂装 | [查看](tasks/window-rotation/initial.png) | `Z13` |
-| SF-048 | [汇流共线](tasks/merge-share/task.md) | L3 · 构建 | 让三条周期限供的同料源从不同方向汇入同一台高速涂装机 | [查看](tasks/merge-share/initial.png) | `Z14` |
-| SF-049 | [时窗交接](tasks/handover-timed/task.md) | L3 · 维修 | 利用交替供料窗与逐窗记录，诊断缺裁切与慢涂装两处缺陷，两格内修复 | [查看](tasks/handover-timed/initial.png) | `Z15` |
+| SF-048 | [汇流共线](tasks/merge-share/task.md) | L3 · 构建 | 在三条周期限供的同料源中安排支路汇流，兼顾涂装成本和交付节拍 | [查看](tasks/merge-share/initial.png) | `Z14` |
+| SF-049 | [时窗交接](tasks/handover-timed/task.md) | L3 · 维修 | 核对交替供料时段与逐窗记录，在两格内排除错品并恢复产量 | [查看](tasks/handover-timed/initial.png) | `Z15` |
 | SF-050 | [双色拼合](tasks/two-tone-fusion/task.md) | L3 · 构建 | 两路半片分别裁切转向染色，再在融合机拼合整件 | [查看](tasks/two-tone-fusion/initial.png) | `Z16` |
 | SF-051 | [蓄流配对](tasks/buffered-pairing/task.md) | L3 · 构建 | 在交替供料窗下用两条带缓冲的支路为融合机持续配对互补星形象限 | [查看](tasks/buffered-pairing/initial.png) | `Z17` |
 | SF-052 | [叠后单涂](tasks/stack-then-paint/task.md) | L2 · 构建 | 先叠层再用一台高速涂装机整体染色，利用涂装作用于整件所有层 | [查看](tasks/stack-then-paint/initial.png) | `Z18` |

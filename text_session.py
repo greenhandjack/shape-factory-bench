@@ -14,11 +14,19 @@ import PIL
 from task_catalog import ROOT, TASK_NAMES, rules_for, load_level
 from mcode_factory_mcp import schema_for
 
-SUITE = '3612ba6f415461e0dc8eceee46fce8ccad97e3e7'
+SUITE = '1a5c7b436f7b384f9a537a69badf2bb4ed4e494a'
+XSQ_SUITE = '3612ba6f415461e0dc8eceee46fce8ccad97e3e7'
 ORIGINAL_SUITE = '54687d5353e998b84ddb9136e60d34681f1df4a7'
-# The original runner predates this replay branch and the pair-tool schema fix.
-# Pin both recorded source hashes. Tool, rules, map and every frame must still match.
+# Archived source pins for both pre-rotation releases. Still check every actual
+# tool schema, rule, level, frame, receipt, simulator state and final score.
+XSQ_HOST = {
+    'text_session.py': '2f1152b1288779d2dd4839e6997235bd7e8d8a770906ed00eb5d9622e816302e',
+    'engine.py': '015379c686e6d41c5197f8b0d576f34eadefb6d494aafe203bf9b03e000902e3',
+    'render.py': 'a321bda9fc4068fd6447d9d26747778a53e0735b0c9e7871eedaf50b5ae890f8',
+    'evaluation/scorecard.py': '58ad2f231cdf6abcca288071eb2f86b64a5b438607e013730b4b002d53820662',
+}
 ORIGINAL_HOST = {
+    **XSQ_HOST,
     'text_session.py': '4ecf97a0718ae944821807c41dbbedb0120ff20a8af2c193bdb065577d465345',
     'mcode_factory_mcp.py': 'e92249904e0b5af203680083416486f19c37014aafbdc05d06e7f10183feb948',
 }
@@ -92,7 +100,7 @@ class LineGame:
         row = dict(s.actions[-1])
         delta = [list(p)+list(f.layout.get(p,('remove',))) for p in sorted(old.keys()|f.layout.keys())
                  if old.get(p) != f.layout.get(p)]
-        good = sum(p == f.target for _,p in f.deliveries)
+        good = sum(p == f.target_for_tick(t) for t,p in f.deliveries)
         state = dict(tick=f.tick,order=2 if f.commissioned is not None else 1,
                      cost=f.cost,live_good=good,live_wrong=len(f.deliveries)-good,delta=delta)
         if f.commissioned is not None:
@@ -208,6 +216,9 @@ def verify(task,folder):
             task not in TASK_NAMES or int(task[3:]) <= 40):
         expected['suite_version'] = ORIGINAL_SUITE
         expected['host_sha256'].update(ORIGINAL_HOST)
+    elif config['suite_version'] == XSQ_SUITE and task in TASK_NAMES and 41 <= int(task[3:]) <= 46:
+        expected['suite_version'] = XSQ_SUITE
+        expected['host_sha256'].update(XSQ_HOST)
     for k,v in expected.items():
         if k!='runtime' and config[k]!=v:
             raise ValueError('Configuration differs: '+k)

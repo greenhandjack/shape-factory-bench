@@ -122,7 +122,9 @@ def explain(task,folder):
         reply=log.act(req,render_image=False)
         g=log.game
         assert reply['message']==r['result']
-        if r['seq']==1 or g.target!=before:
+        if r['seq']==1 and len(set(g.targets))>1:
+            notes.extend(f'W{i} 目标  '+shape(t) for i,t in enumerate(g.targets,1))
+        elif r['seq']==1 or g.target!=before:
             notes.append('当前目标  '+shape(g.target))
         if req.get('op') in ('observe','inspect','step') and g.deliveries:
             notes.append('现场末件 第 '+str(g.deliveries[-1][0])+' 拍  '+shape(g.deliveries[-1][1]))
