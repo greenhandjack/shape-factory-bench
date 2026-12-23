@@ -1,0 +1,44 @@
+[
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "stop",
+    "error": null,
+    "text": [
+      "已完成并通过验收 ✅\n\n方案：\n- 在 `(5,5)` 放置一台 **fuse** 设备，出口朝 **E**（向右送入 HUB `(6,5)`）\n- 它正好满足双输入要求：\n  - 正后方 W = `(4,5)`，固定供料口送来的白色左半件\n  - 左手方 N = `(5,4)`，红色右半件\n- 两半无重叠象限，拼成一个整圆：左白、右红，与订单一致\n\n验收结果：\n- COLD TEST **PASS**\n- Good/window **[18,18]**，Wrong/window **[0,0]**\n- 100 ticks 良品 **1000**，造价 **5/6**"
+    ]
+  }
+]

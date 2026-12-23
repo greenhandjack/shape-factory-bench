@@ -1,0 +1,69 @@
+[
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "stop",
+    "error": null,
+    "text": [
+      "完成。布局已提交。\n\n**方案**\n- 订单 DELIVER：竖排 2 格（原色）。\n- IN(8,5) 的原料是 2×2 满方块，需切掉右半边。\n- 在 **(7,5)** 放置 **cut**，出口朝 **N**，直接送入 **(7,4) 的 HUB**。\n\n**验收结果**\n- COLD TEST：PASS\n- Good/window：[18, 18]，Wrong/window：[0, 0]\n- 建造花费：3 / 6\n\n单台 cut 同时完成「切半 + 转运入 HUB」，稳定连续交付。"
+    ]
+  }
+]

@@ -1,0 +1,13 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png"}
+{"request": {"op": "inspect", "x": 4, "y": 4}, "result": "OK", "frame": "frame-001.png"}
+{"request": {"op": "edit", "edits": [[5, 4, "belt", "S"]]}, "result": "OK", "frame": "frame-002.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-003.png"}
+{"request": {"op": "inspect", "x": 5, "y": 4}, "result": "OK", "frame": "frame-004.png"}
+{"request": {"op": "reset"}, "result": "OK", "frame": "frame-005.png"}
+{"request": {"op": "edit", "edits": [[5, 4, "belt", "S"]]}, "result": "OK", "frame": "frame-006.png"}
+{"request": {"op": "step", "ticks": 3}, "result": "OK", "frame": "frame-007.png"}
+{"request": {"op": "inspect", "x": 5, "y": 4}, "result": "OK", "frame": "frame-008.png"}
+{"request": {"op": "inspect", "x": 4, "y": 4}, "result": "OK", "frame": "frame-009.png"}
+{"request": {"op": "edit", "edits": [[5, 4, "remove"], [5, 4, "turn", "S"]]}, "result": "OK", "frame": "frame-010.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-011.png"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-012.png"}

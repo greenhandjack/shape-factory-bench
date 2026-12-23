@@ -1,0 +1,74 @@
+[
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "stop",
+    "error": null,
+    "text": [
+      "完成。\n\n- 在 **(5,4)** 放置一台 **turn（CW，出口朝 S）**，位于 IN 出口与 HUB 之间。\n- IN(4,4) 向东送料 → 转向机顺时针旋转 90° → 向南送入 HUB(5,5)。\n- 冷启动验收 **PASS**：每窗 18/18 合格，错品 0，造价 2/6。\n\n已提交。"
+    ]
+  }
+]

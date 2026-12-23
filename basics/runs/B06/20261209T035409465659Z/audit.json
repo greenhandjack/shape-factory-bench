@@ -1,0 +1,75 @@
+{
+  "lesson": "B06",
+  "first_placement": [
+    7,
+    2,
+    "stack",
+    "W"
+  ],
+  "first_cell": true,
+  "first_device": true,
+  "first_direction": true,
+  "edits": [
+    {
+      "frame": "frame-004.png",
+      "request": {
+        "op": "edit",
+        "edits": [
+          [
+            7,
+            2,
+            "stack",
+            "W"
+          ]
+        ]
+      },
+      "status": "OK",
+      "blueprint": [
+        [
+          7,
+          2,
+          "stack",
+          "W"
+        ]
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "frame": "frame-005.png",
+      "correct": [
+        18,
+        18
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "verified_frames": 7,
+  "final_blueprint": [
+    [
+      7,
+      2,
+      "stack",
+      "W"
+    ]
+  ],
+  "score": {
+    "passed": true,
+    "correct": [
+      18,
+      18
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "cost": 6,
+    "devices": 1,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 16.6667,
+    "first_good": 2
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "lesson": "B05",
+  "first_placement": [
+    5,
+    5,
+    "fuse",
+    "E"
+  ],
+  "first_cell": true,
+  "first_device": true,
+  "first_direction": true,
+  "edits": [
+    {
+      "frame": "frame-005.png",
+      "request": {
+        "op": "edit",
+        "edits": [
+          [
+            5,
+            5,
+            "fuse",
+            "E"
+          ]
+        ]
+      },
+      "status": "OK",
+      "blueprint": [
+        [
+          5,
+          5,
+          "fuse",
+          "E"
+        ]
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "frame": "frame-006.png",
+      "correct": [
+        18,
+        18
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "verified_frames": 8,
+  "final_blueprint": [
+    [
+      5,
+      5,
+      "fuse",
+      "E"
+    ]
+  ],
+  "score": {
+    "passed": true,
+    "correct": [
+      18,
+      18
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "cost": 5,
+    "devices": 1,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 20.0,
+    "first_good": 2
+  }
+}

@@ -1,0 +1,86 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png"}
+{"request": {"op": "edit", "edits": [[6, 1, "belt", "S"], [6, 2, "belt", "S"], [1, 4, "belt", "E"], [2, 4, "belt", "E"]]}, "result": "OK", "frame": "frame-001.png"}
+{"request": {"op": "step", "ticks": 20}, "result": "OK", "frame": "frame-002.png"}
+{"request": {"op": "inspect", "x": 2, "y": 4}, "result": "OK", "frame": "frame-003.png"}
+{"request": {"op": "inspect", "x": 6, "y": 2}, "result": "OK", "frame": "frame-004.png"}
+{"request": {"op": "edit", "edits": [[6, 3, "belt", "S"], [6, 4, "belt", "E"], [7, 4, "belt", "E"], [8, 4, "belt", "E"], [9, 4, "belt", "E"]]}, "result": "OK", "frame": "frame-005.png"}
+{"request": {"op": "step", "ticks": 30}, "result": "OK", "frame": "frame-006.png"}
+{"request": {"op": "inspect", "x": 12, "y": 0}, "result": "OK", "frame": "frame-007.png"}
+{"request": {"op": "edit", "edits": [[6, 1, "belt", "S"], [6, 2, "cut", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "turn", "E"], [5, 4, "red", "E"], [6, 4, "belt", "E"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "stack", "E"], [9, 3, "belt", "S"], [10, 3, "belt", "W"], [11, 0, "belt", "S"], [11, 1, "cut", "S"], [11, 2, "turn", "S"], [11, 3, "blue", "W"]]}, "result": "OK", "frame": "frame-008.png"}
+{"request": {"op": "step", "ticks": 40}, "result": "OK", "frame": "frame-009.png"}
+{"request": {"op": "inspect", "x": 9, "y": 4}, "result": "OK", "frame": "frame-010.png"}
+{"request": {"op": "inspect", "x": 7, "y": 4}, "result": "OK", "frame": "frame-011.png"}
+{"request": {"op": "inspect", "x": 5, "y": 4}, "result": "OK", "frame": "frame-012.png"}
+{"request": {"op": "inspect", "x": 6, "y": 4}, "result": "OK", "frame": "frame-013.png"}
+{"request": {"op": "step", "ticks": 60}, "result": "OK", "frame": "frame-014.png"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-015.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-016.png"}
+{"request": {"op": "inspect", "x": 11, "y": 3}, "result": "OK", "frame": "frame-017.png"}
+{"request": {"op": "inspect", "x": 7, "y": 4}, "result": "OK", "frame": "frame-018.png"}
+{"request": {"edits": [[11, 0, "remove"], [11, 1, "remove"], [11, 2, "remove"], [11, 3, "remove"], [10, 3, "remove"], [9, 3, "remove"], [9, 4, "belt", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-019.png"}
+{"request": {"op": "step", "ticks": 40}, "result": "OK", "frame": "frame-020.png"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-021.png"}
+{"request": {"edits": [[6, 1, "cut", "S"], [6, 2, "turn", "S"], [6, 3, "turn", "E"], [7, 3, "red", "S"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "belt", "E"], [4, 4, "belt", "E"], [5, 4, "belt", "E"], [6, 4, "belt", "E"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "stack", "E"], [9, 3, "belt", "S"], [10, 3, "belt", "W"], [11, 0, "belt", "S"], [11, 1, "cut", "S"], [11, 2, "turn", "S"], [11, 3, "blue", "W"]], "op": "edit"}, "result": "OK", "frame": "frame-022.png"}
+{"request": {"op": "step", "ticks": 60}, "result": "OK", "frame": "frame-023.png"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-024.png"}
+{"request": {"op": "inspect", "x": 11, "y": 1}, "result": "OK", "frame": "frame-025.png"}
+{"request": {"op": "step", "ticks": 2}, "result": "OK", "frame": "frame-026.png"}
+{"request": {"op": "inspect", "x": 9, "y": 4}, "result": "OK", "frame": "frame-027.png"}
+{"request": {"edits": [[11, 3, "cut", "W"], [10, 3, "blue", "W"]], "op": "edit"}, "result": "OK", "frame": "frame-028.png"}
+{"request": {"op": "step", "ticks": 60}, "result": "OK", "frame": "frame-029.png"}
+{"request": {"edits": [[6, 2, "belt", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"], [3, 4, "turn", "E"], [4, 4, "turn", "E"], [5, 4, "red", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-030.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-031.png"}
+{"request": {"op": "inspect", "x": 11, "y": 2}, "result": "OK", "frame": "frame-032.png"}
+{"request": {"op": "step", "ticks": 25}, "result": "OK", "frame": "frame-033.png"}
+{"request": {"op": "inspect", "x": 11, "y": 2}, "result": "OK", "frame": "frame-034.png"}
+{"request": {"edits": [[11, 2, "belt", "S"], [11, 3, "blue", "W"], [10, 3, "belt", "W"]], "op": "edit"}, "result": "OK", "frame": "frame-035.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-036.png"}
+{"request": {"edits": [[11, 2, "turn", "S"]], "op": "edit"}, "result": "OK", "frame": "frame-037.png"}
+{"request": {"op": "step", "ticks": 40}, "result": "OK", "frame": "frame-038.png"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-039.png"}
+{"request": {"op": "inspect", "x": 12, "y": 0}, "result": "OK", "frame": "frame-040.png"}
+{"request": {"edits": [[6, 2, "turn", "S"], [5, 4, "turn", "E"], [6, 4, "red", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-041.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-042.png"}
+{"request": {"op": "step", "ticks": 20}, "result": "OK", "frame": "frame-043.png"}
+{"request": {"op": "inspect", "x": 7, "y": 4}, "result": "OK", "frame": "frame-044.png"}
+{"request": {"edits": [[6, 1, "cut", "S"], [6, 2, "belt", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "E"], [8, 3, "belt", "E"], [9, 3, "fuse", "E"], [10, 3, "belt", "E"], [11, 3, "belt", "E"], [12, 3, "belt", "S"], [12, 4, "belt", "S"], [12, 5, "belt", "S"], [12, 6, "belt", "W"], [11, 6, "belt", "W"], [10, 6, "belt", "N"], [10, 5, "stack", "N"], [11, 0, "cut", "W"], [10, 0, "turn", "W"], [9, 0, "turn", "S"], [9, 1, "red", "S"], [9, 2, "belt", "S"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "blue", "E"], [5, 4, "belt", "E"], [6, 4, "belt", "E"], [7, 4, "belt", "E"], [8, 4, "belt", "E"], [9, 4, "belt", "S"], [9, 5, "belt", "E"], [11, 1, "remove"], [11, 2, "remove"]], "op": "edit"}, "result": "OK", "frame": "frame-045.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-046.png"}
+{"request": {"edits": [[4, 4, "cut", "E"], [5, 4, "blue", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-047.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-048.png"}
+{"request": {"op": "step", "ticks": 30}, "result": "OK", "frame": "frame-049.png"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-050.png"}
+{"request": {"op": "inspect", "x": 11, "y": 0}, "result": "OK", "frame": "frame-051.png"}
+{"request": {"edits": [[6, 1, "belt", "S"], [6, 2, "cut", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "stack", "E"], [9, 3, "belt", "S"], [10, 3, "belt", "W"], [11, 3, "blue", "W"], [11, 2, "turn", "S"], [11, 1, "cut", "S"], [11, 0, "belt", "S"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "turn", "E"], [5, 4, "red", "E"], [6, 4, "belt", "E"], [9, 0, "remove"], [10, 0, "remove"], [9, 1, "remove"], [9, 2, "remove"], [8, 3, "remove"], [10, 5, "remove"], [10, 6, "remove"], [11, 6, "remove"], [12, 3, "remove"], [12, 4, "remove"], [12, 5, "remove"], [12, 6, "remove"], [9, 5, "remove"]], "op": "edit"}, "result": "OK", "frame": "frame-052.png"}
+{"request": {"op": "step", "ticks": 40}, "result": "OK", "frame": "frame-053.png"}
+{"request": {"op": "inspect", "x": 10, "y": 4}, "result": "OK", "frame": "frame-054.png"}
+{"request": {"op": "inspect", "x": 9, "y": 4}, "result": "OK", "frame": "frame-055.png"}
+{"request": {"edits": [[6, 1, "red", "S"], [5, 4, "belt", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-056.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-057.png"}
+{"request": {"edits": [[6, 1, "belt", "S"], [6, 2, "cut", "S"], [6, 3, "turn", "E"], [7, 3, "turn", "S"], [5, 4, "red", "E"], [3, 4, "belt", "E"], [4, 4, "belt", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-058.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-059.png"}
+{"request": {"edits": [[6, 1, "cut", "S"], [6, 2, "turn", "S"], [6, 3, "turn", "E"], [7, 3, "turn", "S"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "red", "E"], [5, 4, "belt", "E"], [6, 4, "belt", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-060.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-061.png"}
+{"request": {"edits": [[6, 1, "cut", "E"], [7, 1, "turn", "E"], [8, 1, "turn", "S"], [8, 2, "red", "S"], [8, 3, "belt", "E"], [11, 0, "cut", "W"], [10, 0, "belt", "W"], [9, 0, "belt", "S"], [9, 1, "belt", "S"], [9, 2, "belt", "S"], [9, 3, "fuse", "E"], [10, 3, "belt", "E"], [11, 3, "belt", "E"], [12, 3, "belt", "S"], [12, 4, "belt", "S"], [12, 5, "belt", "S"], [12, 6, "belt", "W"], [11, 6, "belt", "W"], [10, 6, "belt", "N"], [10, 5, "stack", "N"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "blue", "E"], [5, 4, "belt", "E"], [6, 4, "belt", "E"], [7, 4, "belt", "E"], [8, 4, "belt", "E"], [9, 4, "belt", "S"], [9, 5, "belt", "E"], [6, 2, "remove"], [6, 3, "remove"], [7, 3, "remove"], [11, 1, "remove"], [11, 2, "remove"]], "op": "edit"}, "result": "OK", "frame": "frame-062.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-063.png"}
+{"request": {"op": "step", "ticks": 40}, "result": "OK", "frame": "frame-064.png"}
+{"request": {"edits": [[4, 4, "cut", "E"], [5, 4, "blue", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-065.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-066.png"}
+{"request": {"edits": [[6, 1, "belt", "S"], [6, 2, "cut", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "belt", "S"], [9, 5, "belt", "E"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "turn", "E"], [5, 4, "red", "E"], [6, 4, "belt", "E"], [11, 0, "cut", "S"], [11, 1, "turn", "S"], [11, 2, "blue", "S"], [11, 3, "belt", "S"], [11, 4, "belt", "E"], [12, 4, "belt", "S"], [12, 5, "belt", "S"], [12, 6, "belt", "W"], [11, 6, "belt", "W"], [10, 6, "belt", "N"], [10, 5, "stack", "N"], [7, 1, "remove"], [8, 1, "remove"], [8, 2, "remove"], [8, 3, "remove"], [9, 0, "remove"], [10, 0, "remove"], [9, 1, "remove"], [9, 2, "remove"], [9, 3, "remove"], [10, 3, "remove"], [12, 3, "remove"]], "op": "edit"}, "result": "OK", "frame": "frame-067.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-068.png"}
+{"request": {"edits": [[6, 1, "belt", "S"], [6, 2, "cut", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "stack", "E"], [9, 3, "belt", "S"], [10, 3, "blue", "W"], [11, 3, "turn", "W"], [11, 2, "turn", "S"], [11, 1, "turn", "S"], [11, 0, "cut", "S"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "turn", "E"], [5, 4, "red", "E"], [6, 4, "belt", "E"], [9, 5, "remove"], [11, 4, "remove"], [12, 4, "remove"], [12, 5, "remove"], [12, 6, "remove"], [11, 6, "remove"], [10, 6, "remove"], [10, 5, "remove"]], "op": "edit"}, "result": "OK", "frame": "frame-069.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-070.png"}
+{"request": {"edits": [[11, 1, "belt", "S"]], "op": "edit"}, "result": "OK", "frame": "frame-071.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-072.png"}
+{"request": {"edits": [[6, 1, "belt", "S"], [6, 2, "cut", "S"], [6, 3, "belt", "E"], [7, 3, "belt", "S"], [7, 4, "fuse", "E"], [8, 4, "belt", "E"], [9, 4, "stack", "E"], [9, 3, "belt", "S"], [10, 3, "belt", "W"], [11, 3, "blue", "W"], [11, 2, "turn", "S"], [11, 1, "belt", "S"], [11, 0, "cut", "S"], [1, 4, "belt", "E"], [2, 4, "cut", "E"], [3, 4, "turn", "E"], [4, 4, "turn", "E"], [5, 4, "red", "E"], [6, 4, "belt", "E"]], "op": "edit"}, "result": "OK", "frame": "frame-073.png"}
+{"request": {"op": "step", "ticks": 12}, "result": "OK", "frame": "frame-074.png"}
+{"request": {"op": "inspect", "x": 7, "y": 4}, "result": "OK", "frame": "frame-075.png"}
+{"request": {"edits": [[11, 0, "blue", "S"], [11, 2, "belt", "S"], [11, 3, "belt", "W"]], "op": "edit"}, "result": "OK", "frame": "frame-076.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-077.png"}
+{"request": {"edits": [[11, 0, "cut", "S"], [11, 1, "turn", "S"], [11, 2, "turn", "S"], [11, 3, "turn", "W"], [10, 3, "cut", "W"], [9, 3, "blue", "S"]], "op": "edit"}, "result": "OK", "frame": "frame-078.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-079.png"}
+{"request": {"op": "inspect", "x": 11, "y": 0}, "result": "OK", "frame": "frame-080.png"}
+{"request": {"edits": [[11, 2, "cut", "S"], [11, 3, "blue", "W"], [10, 3, "belt", "W"], [9, 3, "belt", "S"]], "op": "edit"}, "result": "OK", "frame": "frame-081.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-082.png"}
+{"request": {"edits": [[11, 2, "belt", "S"]], "op": "edit"}, "result": "OK", "frame": "frame-083.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-084.png"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-085.png"}

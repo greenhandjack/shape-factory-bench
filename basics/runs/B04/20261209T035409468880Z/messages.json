@@ -1,0 +1,34 @@
+[
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "toolUse",
+    "error": null,
+    "text": []
+  },
+  {
+    "stop": "stop",
+    "error": null,
+    "text": [
+      "完成并提交。\n\n- 订单：单层 2×2 蓝色成品；原料为 2×2 白色原件。\n- 布局：在 `(8,2)` 放置 1 台 **blue** 染色机，出口朝 **W**。\n- 原理：IN 在 `(8,3)`，原料向上送入 `(8,2)`；染色后向左送入 `(7,2)` 的 HUB。\n- 冷启动验收：**PASS**，每窗 `[3,3]` 件合格、错品 `[0,0]`；造价 4/6。\n\n最终布局已提交。"
+    ]
+  }
+]

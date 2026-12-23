@@ -1,0 +1,8 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png"}
+{"request": {"op": "inspect", "x": 5, "y": 4}, "result": "OK", "frame": "frame-001.png"}
+{"request": {"op": "inspect", "x": 4, "y": 5}, "result": "OK", "frame": "frame-002.png"}
+{"request": {"op": "step", "ticks": 4}, "result": "OK", "frame": "frame-003.png"}
+{"request": {"op": "step", "ticks": 8}, "result": "OK", "frame": "frame-004.png"}
+{"request": {"op": "edit", "edits": [[5, 5, "fuse", "E"]]}, "result": "OK", "frame": "frame-005.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-006.png"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-007.png"}

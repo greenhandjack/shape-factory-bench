@@ -1,0 +1,137 @@
+{
+  "lesson": "B03",
+  "first_placement": [
+    5,
+    4,
+    "belt",
+    "S"
+  ],
+  "first_cell": true,
+  "first_device": false,
+  "first_direction": true,
+  "edits": [
+    {
+      "frame": "frame-002.png",
+      "request": {
+        "op": "edit",
+        "edits": [
+          [
+            5,
+            4,
+            "belt",
+            "S"
+          ]
+        ]
+      },
+      "status": "OK",
+      "blueprint": [
+        [
+          5,
+          4,
+          "belt",
+          "S"
+        ]
+      ]
+    },
+    {
+      "frame": "frame-006.png",
+      "request": {
+        "op": "edit",
+        "edits": [
+          [
+            5,
+            4,
+            "belt",
+            "S"
+          ]
+        ]
+      },
+      "status": "OK",
+      "blueprint": [
+        [
+          5,
+          4,
+          "belt",
+          "S"
+        ]
+      ]
+    },
+    {
+      "frame": "frame-010.png",
+      "request": {
+        "op": "edit",
+        "edits": [
+          [
+            5,
+            4,
+            "remove"
+          ],
+          [
+            5,
+            4,
+            "turn",
+            "S"
+          ]
+        ]
+      },
+      "status": "OK",
+      "blueprint": [
+        [
+          5,
+          4,
+          "turn",
+          "S"
+        ]
+      ]
+    }
+  ],
+  "tests": [
+    {
+      "frame": "frame-003.png",
+      "correct": [
+        0,
+        0
+      ],
+      "wrong": [
+        18,
+        18
+      ]
+    },
+    {
+      "frame": "frame-011.png",
+      "correct": [
+        18,
+        18
+      ],
+      "wrong": [
+        0,
+        0
+      ]
+    }
+  ],
+  "verified_frames": 13,
+  "final_blueprint": [
+    [
+      5,
+      4,
+      "turn",
+      "S"
+    ]
+  ],
+  "score": {
+    "passed": true,
+    "correct": [
+      18,
+      18
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "cost": 2,
+    "devices": 1,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 50.0,
+    "first_good": 2
+  }
+}

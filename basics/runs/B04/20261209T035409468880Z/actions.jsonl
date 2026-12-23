@@ -1,0 +1,5 @@
+{"request": {"op": "observe"}, "result": "OK", "frame": "frame-000.png"}
+{"request": {"op": "inspect", "x": 8, "y": 3}, "result": "OK", "frame": "frame-001.png"}
+{"request": {"op": "edit", "edits": [[8, 2, "blue", "W"]]}, "result": "OK", "frame": "frame-002.png"}
+{"request": {"op": "test"}, "result": "OK", "frame": "frame-003.png"}
+{"request": {"op": "submit"}, "result": "OK", "frame": "frame-004.png"}
