@@ -1,0 +1,64 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 49,
+    "reasoning": 43,
+    "dynamicToolCall": 59
+  },
+  "api_calls": 49,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-007",
+  "lesson": "split-crown-01",
+  "actions": 59,
+  "ops": {
+    "observe": 2,
+    "inspect": 20,
+    "edit": 15,
+    "step": 6,
+    "reset": 3,
+    "test": 12,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 57,
+    "devices": 18,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.8772,
+    "first_good": 11
+  },
+  "usage": {
+    "inputTokens": 4065394,
+    "outputTokens": 142487,
+    "totalTokens": 4207881,
+    "cachedInputTokens": 3898432,
+    "reasoningOutputTokens": 137064
+  },
+  "invalid": 0,
+  "first_action_seconds": 0.74,
+  "submit_seconds": 992.304,
+  "wall_seconds": 995.829,
+  "ended_utc": "2026-12-22T09:38:57.722+00:00",
+  "verified_frames": 59,
+  "replay_ok": true
+}

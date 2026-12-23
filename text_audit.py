@@ -1,5 +1,6 @@
 """Offline release checks for a Codex batch. Write a digest over the text evidence."""
 from collections import Counter
+import argparse
 from pathlib import Path
 from datetime import datetime
 import json
@@ -7,9 +8,10 @@ import re
 import sys
 from text_batch import eligible,read
 from text_session import ROOT,rows,sha,save,VERSION
+from evaluation.scorecard import SCORING_POLICY
 
 
-def audit(root):
+def audit(root,adapter='text_codex.py'):
     digest={}
     for p in sorted(root.rglob('*')):
         if not p.is_file() or p.name in ('checksums.txt','audit.json'):
@@ -30,11 +32,19 @@ def audit(root):
         if not folder:
             raise ValueError('No eligible run for '+task)
         assert rec['path']==folder.relative_to(root).as_posix()
+        if rec.get('scoring_policy')==SCORING_POLICY:
+            expected=bool(rec['submitted'] and rec['machine_pass'])
+            assert rec['automatic_pass']==expected and not rec['diagnosis_review_required']
+            assert rec['decision']==('unsubmitted' if not rec['submitted'] else ('pass' if expected else 'failed'))
         cfg=read(folder/'config.json')
         res=read(folder/'result.json')
         ev=rows(folder/'events.jsonl')
         ac=rows(folder/'actions.jsonl')
-        assert cfg['protocol_version']==VERSION and cfg['adapter_sha256']==sha((ROOT/'text_codex.py').read_bytes())
+        assert cfg['protocol_version']==VERSION and cfg['adapter_sha256']==sha((ROOT/adapter).read_bytes())
+        if adapter=='text_deepseek.py':
+            from text_deepseek import TARGET
+            assert cfg['model']==res['model']==TARGET and res['returned_models']==[TARGET]
+            assert not cfg['settings']['filesystem_tools'] and not cfg['settings']['web_tools']
         assert cfg['registered_dynamic_tools']==['factory'] and cfg['prior_turns']==0
         assert cfg['empty_workdir'] and cfg['ephemeral'] and cfg['isolation_verified'] and res['isolation_verified']
         assert not cfg['local_instruction_sources'] and not cfg['environments']
@@ -72,7 +82,7 @@ def audit(root):
         for r in official['tasks']:
             if r['task'] in attempts:
                 assert byid[r['task']]['decision']==labels.get(r['status'],r['status'])
-    result=dict(tasks_verified=len(threads),total_actions=sum(a['actions'] for a in attempts.values()),
+    result=dict(scoring_policy=cards[0].get('scoring_policy','legacy-frozen'),tasks_verified=len(threads),total_actions=sum(a['actions'] for a in attempts.values()),
                 invalid=sum(a['rejected'] for a in attempts.values()),max_parallel=peak,
                 distinct_threads=len(threads),usage=total,attempts=attempts)
     (root/'audit.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n','utf8',newline='\n')
@@ -82,4 +92,8 @@ def audit(root):
 
 
 if __name__=='__main__':
-    audit(Path(sys.argv[1]).resolve())
+    parser=argparse.ArgumentParser()
+    parser.add_argument('folder',type=Path)
+    parser.add_argument('--adapter',choices=['text_codex.py','text_deepseek.py'],default='text_codex.py')
+    args=parser.parse_args()
+    audit(args.folder.resolve(),args.adapter)

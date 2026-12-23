@@ -9,16 +9,22 @@ import sys
 import threading
 import time
 from text_session import SUITE, VERSION, ROOT, now, save, append
-from evaluation.suite import BY_ID, NAMES
+from evaluation.suite import BY_ID, NAMES, select
 
 PLAN=[f"SF-{i:03d}" for i in (39, 8, 10, 3, 40, 9, 13, 35, 38, 14, 18, 37, 15, 19, 16, 20,
                              17, 30, 27, 28, 24, 25, 26, 29, 36, 32, 33, 34, 31, 7, 11, 12,
                              21, 22, 23, 6, 2, 4, 5, 1)]
 XSQ = [f"SF-{i:03d}" for i in range(41,47)]
-BZZ = [t for t in NAMES if BY_ID[t].get("source_pr") == 5]
 PLAN += XSQ + sorted(set(NAMES) - set(PLAN) - set(XSQ))
 assert len(PLAN)==len(NAMES) and set(PLAN)==set(NAMES)
 CANDIDATES=['shift-dispatch-v4-rebook','shift-dispatch-v3']
+
+
+def group_tasks(group):
+    groups = {'active': [r['id'] for r in select()], 'numbered': PLAN,
+              'candidates': CANDIDATES, 'historical': CANDIDATES,
+              'xsq': XSQ, 'all': list(dict.fromkeys(CANDIDATES + PLAN))}
+    return list(groups[group])
 
 
 def read(p):
@@ -42,16 +48,15 @@ def main():
     parser.add_argument('out',type=Path)
     parser.add_argument('--jobs',type=int,default=4,choices=range(1,5))
     parser.add_argument('--model',default='gpt-6-astra')
-    groups={'numbered':PLAN, 'candidates':CANDIDATES, 'xsq':XSQ, 'bzz':BZZ, 'all':CANDIDATES+PLAN}
-    parser.add_argument('--group',choices=groups,default='all')
+    parser.add_argument('--group',choices=['active','numbered','candidates','historical','xsq','all'],default='active')
     parser.add_argument('--drain',action='store_true',help='Wait for active trials in a paused queue while filling free slots.')
     args=parser.parse_args()
     root=args.out.resolve()
     root.mkdir(parents=True,exist_ok=True)
-    tasks=groups[args.group]
+    tasks=group_tasks(args.group)
     cli=subprocess.check_output(['codex','--version'],encoding='utf8',stderr=subprocess.DEVNULL).strip()
     manifest=dict(protocol=VERSION,suite=SUITE,model=args.model,effort='high',jobs=args.jobs,
-                  cli=cli, tasks={t:BY_ID[t]['role'] if t in NAMES else 'candidate' for t in tasks})
+                  cli=cli, tasks={t:BY_ID[t]['role'] for t in tasks})
     if (root/'plan.json').exists():
         assert read(root/'plan.json')==manifest
     else:

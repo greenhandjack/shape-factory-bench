@@ -1,0 +1,70 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 8,
+    "reasoning": 4
+  },
+  "task_id": "SF-026",
+  "lesson": "coupled-upgrade",
+  "actions": 8,
+  "ops": {
+    "observe": 4,
+    "inspect": 2,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 36,
+    "devices": 16,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 1.3889,
+    "first_good": 5,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      20,
+      20,
+      30
+    ],
+    "expected": [
+      20,
+      20,
+      30
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "totalTokens": 455816,
+    "inputTokens": 454600,
+    "cachedInputTokens": 385219,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1216,
+    "reasoningOutputTokens": 173
+  },
+  "invalid": 0,
+  "first_action_seconds": 15.642,
+  "submit_seconds": 67.135,
+  "wall_seconds": 70.901,
+  "ended_utc": "2026-12-20T07:34:43.999+00:00",
+  "verified_frames": 8,
+  "replay_ok": true
+}

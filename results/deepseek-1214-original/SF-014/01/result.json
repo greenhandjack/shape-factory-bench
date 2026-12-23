@@ -1,0 +1,42 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "Model ended without a valid submission",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 6,
+    "reasoning": 6,
+    "dynamicToolCall": 14
+  },
+  "api_calls": 6,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-014",
+  "lesson": "crossed-four-storey",
+  "actions": 14,
+  "ops": {
+    "observe": 1,
+    "inspect": 13
+  },
+  "submitted": false,
+  "score": null,
+  "usage": {
+    "inputTokens": 94213,
+    "outputTokens": 94457,
+    "totalTokens": 188670,
+    "cachedInputTokens": 82368,
+    "reasoningOutputTokens": 93594
+  },
+  "invalid": 0,
+  "first_action_seconds": 0.726,
+  "submit_seconds": null,
+  "wall_seconds": 596.299,
+  "ended_utc": "2026-12-22T09:46:56.893+00:00",
+  "verified_frames": 14,
+  "replay_ok": true
+}

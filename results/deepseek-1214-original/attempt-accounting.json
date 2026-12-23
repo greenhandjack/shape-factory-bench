@@ -1,0 +1,1262 @@
+{
+  "attempts": [
+    {
+      "task": "SF-001",
+      "path": "SF-001/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 14604,
+        "outputTokens": 930,
+        "totalTokens": 15534,
+        "cachedInputTokens": 9280,
+        "reasoningOutputTokens": 562
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-003",
+      "path": "SF-003/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 5,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 19296,
+        "outputTokens": 4257,
+        "totalTokens": 23553,
+        "cachedInputTokens": 9792,
+        "reasoningOutputTokens": 3877
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-006",
+      "path": "SF-006/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 41867,
+        "outputTokens": 7263,
+        "totalTokens": 49130,
+        "cachedInputTokens": 26240,
+        "reasoningOutputTokens": 6799
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-007",
+      "path": "SF-007/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 59,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 4065394,
+        "outputTokens": 142487,
+        "totalTokens": 4207881,
+        "cachedInputTokens": 3898432,
+        "reasoningOutputTokens": 137064
+      },
+      "api_responses": 49,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 48,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-008",
+      "path": "SF-008/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 100,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 5782380,
+        "outputTokens": 120796,
+        "totalTokens": 5903176,
+        "cachedInputTokens": 5524992,
+        "reasoningOutputTokens": 113680
+      },
+      "api_responses": 69,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 68,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-009",
+      "path": "SF-009/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 30,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 662893,
+        "outputTokens": 141354,
+        "totalTokens": 804247,
+        "cachedInputTokens": 576000,
+        "reasoningOutputTokens": 139430
+      },
+      "api_responses": 16,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 15,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-010",
+      "path": "SF-010/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 67,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 860848,
+        "outputTokens": 53135,
+        "totalTokens": 913983,
+        "cachedInputTokens": 683968,
+        "reasoningOutputTokens": 48557
+      },
+      "api_responses": 21,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 20,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-011",
+      "path": "SF-011/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 31,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 264496,
+        "outputTokens": 46825,
+        "totalTokens": 311321,
+        "cachedInputTokens": 179904,
+        "reasoningOutputTokens": 44571
+      },
+      "api_responses": 12,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 11,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-012",
+      "path": "SF-012/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 18,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 179572,
+        "outputTokens": 71641,
+        "totalTokens": 251213,
+        "cachedInputTokens": 101376,
+        "reasoningOutputTokens": 69782
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-013",
+      "path": "SF-013/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 40,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 1183976,
+        "outputTokens": 144695,
+        "totalTokens": 1328671,
+        "cachedInputTokens": 1016896,
+        "reasoningOutputTokens": 141619
+      },
+      "api_responses": 21,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 20,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-014",
+      "path": "SF-014/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 14,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 94213,
+        "outputTokens": 94457,
+        "totalTokens": 188670,
+        "cachedInputTokens": 82368,
+        "reasoningOutputTokens": 93594
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-015",
+      "path": "SF-015/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 80,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 3689945,
+        "outputTokens": 176906,
+        "totalTokens": 3866851,
+        "cachedInputTokens": 3482944,
+        "reasoningOutputTokens": 171096
+      },
+      "api_responses": 60,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 59,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-016",
+      "path": "SF-016/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 12,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 333915,
+        "outputTokens": 78808,
+        "totalTokens": 412723,
+        "cachedInputTokens": 233024,
+        "reasoningOutputTokens": 76881
+      },
+      "api_responses": 9,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 8,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-017",
+      "path": "SF-017/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 48,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 3309139,
+        "outputTokens": 149838,
+        "totalTokens": 3458977,
+        "cachedInputTokens": 3047680,
+        "reasoningOutputTokens": 145139
+      },
+      "api_responses": 45,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 44,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-018",
+      "path": "SF-018/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 38,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 425476,
+        "outputTokens": 29466,
+        "totalTokens": 454942,
+        "cachedInputTokens": 326656,
+        "reasoningOutputTokens": 26698
+      },
+      "api_responses": 16,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 15,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-019",
+      "path": "SF-019/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 58,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 656564,
+        "outputTokens": 40569,
+        "totalTokens": 697133,
+        "cachedInputTokens": 484608,
+        "reasoningOutputTokens": 36680
+      },
+      "api_responses": 17,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 16,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-020",
+      "path": "SF-020/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 56,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 632944,
+        "outputTokens": 44585,
+        "totalTokens": 677529,
+        "cachedInputTokens": 468096,
+        "reasoningOutputTokens": 40623
+      },
+      "api_responses": 15,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 14,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-021",
+      "path": "SF-021/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 34122,
+        "outputTokens": 4746,
+        "totalTokens": 38868,
+        "cachedInputTokens": 17408,
+        "reasoningOutputTokens": 3993
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-022",
+      "path": "SF-022/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 15,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 87150,
+        "outputTokens": 21036,
+        "totalTokens": 108186,
+        "cachedInputTokens": 70720,
+        "reasoningOutputTokens": 20039
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-023",
+      "path": "SF-023/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 32628,
+        "outputTokens": 28589,
+        "totalTokens": 61217,
+        "cachedInputTokens": 14016,
+        "reasoningOutputTokens": 28009
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-024",
+      "path": "SF-024/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 9,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 65216,
+        "outputTokens": 10937,
+        "totalTokens": 76153,
+        "cachedInputTokens": 37248,
+        "reasoningOutputTokens": 10253
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-025",
+      "path": "SF-025/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 12,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 57351,
+        "outputTokens": 10608,
+        "totalTokens": 67959,
+        "cachedInputTokens": 26624,
+        "reasoningOutputTokens": 9487
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-026",
+      "path": "SF-026/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 12,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 74466,
+        "outputTokens": 24512,
+        "totalTokens": 98978,
+        "cachedInputTokens": 56832,
+        "reasoningOutputTokens": 22944
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-027",
+      "path": "SF-027/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 22,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 423660,
+        "outputTokens": 26625,
+        "totalTokens": 450285,
+        "cachedInputTokens": 359360,
+        "reasoningOutputTokens": 25141
+      },
+      "api_responses": 21,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 20,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-028",
+      "path": "SF-028/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 11,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 144121,
+        "outputTokens": 17153,
+        "totalTokens": 161274,
+        "cachedInputTokens": 106176,
+        "reasoningOutputTokens": 16358
+      },
+      "api_responses": 10,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 9,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-029",
+      "path": "SF-029/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 56,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 1856003,
+        "outputTokens": 76787,
+        "totalTokens": 1932790,
+        "cachedInputTokens": 1692800,
+        "reasoningOutputTokens": 73199
+      },
+      "api_responses": 52,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 51,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-030",
+      "path": "SF-030/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 100,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 10656034,
+        "outputTokens": 182662,
+        "totalTokens": 10838696,
+        "cachedInputTokens": 10327872,
+        "reasoningOutputTokens": 174398
+      },
+      "api_responses": 99,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 98,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-031",
+      "path": "SF-031/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 12,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 47948,
+        "outputTokens": 22006,
+        "totalTokens": 69954,
+        "cachedInputTokens": 24128,
+        "reasoningOutputTokens": 20884
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-032",
+      "path": "SF-032/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 13,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 147215,
+        "outputTokens": 15308,
+        "totalTokens": 162523,
+        "cachedInputTokens": 133824,
+        "reasoningOutputTokens": 14488
+      },
+      "api_responses": 13,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 12,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-033",
+      "path": "SF-033/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 11,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 75732,
+        "outputTokens": 7353,
+        "totalTokens": 83085,
+        "cachedInputTokens": 52032,
+        "reasoningOutputTokens": 6137
+      },
+      "api_responses": 10,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 9,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-034",
+      "path": "SF-034/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 11,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 50018,
+        "outputTokens": 4244,
+        "totalTokens": 54262,
+        "cachedInputTokens": 30272,
+        "reasoningOutputTokens": 3138
+      },
+      "api_responses": 9,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 8,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-035",
+      "path": "SF-035/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 23,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 205817,
+        "outputTokens": 18281,
+        "totalTokens": 224098,
+        "cachedInputTokens": 148416,
+        "reasoningOutputTokens": 16157
+      },
+      "api_responses": 11,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 10,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-036",
+      "path": "SF-036/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 25972,
+        "outputTokens": 23801,
+        "totalTokens": 49773,
+        "cachedInputTokens": 16960,
+        "reasoningOutputTokens": 22796
+      },
+      "api_responses": 4,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 3,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-037",
+      "path": "SF-037/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 11,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 39862,
+        "outputTokens": 78824,
+        "totalTokens": 118686,
+        "cachedInputTokens": 31744,
+        "reasoningOutputTokens": 78185
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-038",
+      "path": "SF-038/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 39,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 1913714,
+        "outputTokens": 112878,
+        "totalTokens": 2026592,
+        "cachedInputTokens": 1763968,
+        "reasoningOutputTokens": 109792
+      },
+      "api_responses": 25,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 24,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-039",
+      "path": "SF-039/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 16,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 268720,
+        "outputTokens": 107359,
+        "totalTokens": 376079,
+        "cachedInputTokens": 209216,
+        "reasoningOutputTokens": 106036
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-040",
+      "path": "SF-040/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 25,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 1747970,
+        "outputTokens": 141626,
+        "totalTokens": 1889596,
+        "cachedInputTokens": 1545728,
+        "reasoningOutputTokens": 139346
+      },
+      "api_responses": 21,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 20,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-041",
+      "path": "SF-041/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 20,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 488749,
+        "outputTokens": 61386,
+        "totalTokens": 550135,
+        "cachedInputTokens": 381440,
+        "reasoningOutputTokens": 59165
+      },
+      "api_responses": 12,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 11,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-042",
+      "path": "SF-042/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 15,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 87401,
+        "outputTokens": 91482,
+        "totalTokens": 178883,
+        "cachedInputTokens": 67840,
+        "reasoningOutputTokens": 90608
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-043",
+      "path": "SF-043/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 20,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 969734,
+        "outputTokens": 100301,
+        "totalTokens": 1070035,
+        "cachedInputTokens": 860160,
+        "reasoningOutputTokens": 98633
+      },
+      "api_responses": 21,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 20,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-044",
+      "path": "SF-044/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 10,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 24156,
+        "outputTokens": 76517,
+        "totalTokens": 100673,
+        "cachedInputTokens": 17664,
+        "reasoningOutputTokens": 75960
+      },
+      "api_responses": 3,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 2,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-045",
+      "path": "SF-045/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 12,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 237265,
+        "outputTokens": 147968,
+        "totalTokens": 385233,
+        "cachedInputTokens": 229248,
+        "reasoningOutputTokens": 147258
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-046",
+      "path": "SF-046/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 268467,
+        "outputTokens": 47919,
+        "totalTokens": 316386,
+        "cachedInputTokens": 203776,
+        "reasoningOutputTokens": 47206
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-047",
+      "path": "SF-047/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 22,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 463449,
+        "outputTokens": 31043,
+        "totalTokens": 494492,
+        "cachedInputTokens": 393536,
+        "reasoningOutputTokens": 29173
+      },
+      "api_responses": 23,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 22,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-048",
+      "path": "SF-048/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 9,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 77210,
+        "outputTokens": 17791,
+        "totalTokens": 95001,
+        "cachedInputTokens": 44928,
+        "reasoningOutputTokens": 16909
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-049",
+      "path": "SF-049/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 13,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 75307,
+        "outputTokens": 12827,
+        "totalTokens": 88134,
+        "cachedInputTokens": 56064,
+        "reasoningOutputTokens": 11242
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-050",
+      "path": "SF-050/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 10,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 109896,
+        "outputTokens": 15934,
+        "totalTokens": 125830,
+        "cachedInputTokens": 80320,
+        "reasoningOutputTokens": 14685
+      },
+      "api_responses": 9,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 8,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-051",
+      "path": "SF-051/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 45,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 1395514,
+        "outputTokens": 51331,
+        "totalTokens": 1446845,
+        "cachedInputTokens": 1260224,
+        "reasoningOutputTokens": 48028
+      },
+      "api_responses": 33,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 32,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-052",
+      "path": "SF-052/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 22,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 287197,
+        "outputTokens": 21151,
+        "totalTokens": 308348,
+        "cachedInputTokens": 243712,
+        "reasoningOutputTokens": 19062
+      },
+      "api_responses": 16,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 15,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "shift-dispatch-v4-rebook",
+      "path": "shift-dispatch-v4-rebook/01",
+      "selected": true,
+      "client": "FactoryReason API/1.1",
+      "status": "completed",
+      "reason": "",
+      "actions": 69,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 5630751,
+        "outputTokens": 156654,
+        "totalTokens": 5787405,
+        "cachedInputTokens": 5352320,
+        "reasoningOutputTokens": 151929
+      },
+      "api_responses": 62,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 61,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    }
+  ],
+  "reported_usage_all_attempts": {
+    "inputTokens": 50286337,
+    "outputTokens": 3115651,
+    "totalTokens": 53401988,
+    "cachedInputTokens": 46008832,
+    "reasoningOutputTokens": 3007290
+  },
+  "usage_limit": "Completed response usage only. Failed, in-flight or server-unreported requests may incur additional unknown usage. Token totals are not monetary cost."
+}

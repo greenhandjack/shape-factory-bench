@@ -1,0 +1,59 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 3,
+    "dynamicToolCall": 9,
+    "reasoning": 3
+  },
+  "task_id": "SF-034",
+  "lesson": "single-paint-boost",
+  "actions": 9,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "test": 2,
+    "edit": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 15,
+    "devices": 4,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 3.3333,
+    "first_good": 6,
+    "changed_cells": 1
+  },
+  "usage": {
+    "totalTokens": 298807,
+    "inputTokens": 297735,
+    "cachedInputTokens": 263988,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1072,
+    "reasoningOutputTokens": 85
+  },
+  "invalid": 0,
+  "first_action_seconds": 20.608,
+  "submit_seconds": 79.112,
+  "wall_seconds": 83.035,
+  "ended_utc": "2026-12-20T07:36:25.947+00:00",
+  "verified_frames": 9,
+  "replay_ok": true
+}

@@ -1,0 +1,91 @@
+{
+  "name": "factory",
+  "description": "Operate the dispatch shift. Start with observe. State and samples appear in the PNG. Read dispatched notices.",
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "op": {
+        "type": "string",
+        "enum": [
+          "observe",
+          "map",
+          "inspect",
+          "scan",
+          "test",
+          "sample",
+          "bulletins",
+          "draft",
+          "install",
+          "route",
+          "send",
+          "submit",
+          "restart",
+          "preview",
+          "revise"
+        ]
+      },
+      "plan": {
+        "type": "string"
+      },
+      "x": {
+        "type": "integer"
+      },
+      "y": {
+        "type": "integer"
+      },
+      "dock": {
+        "type": "string",
+        "enum": [
+          "NORTH",
+          "EAST",
+          "WEST",
+          "SOUTH"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      },
+      "lane": {
+        "type": "string",
+        "enum": [
+          "LEFT",
+          "RIGHT"
+        ]
+      },
+      "load": {
+        "type": "string",
+        "enum": [
+          "NONE",
+          "LEFT",
+          "RIGHT",
+          "BOTH"
+        ],
+        "description": "Required for send and revise. One window only."
+      },
+      "rush": {
+        "type": "string",
+        "enum": [
+          "LEFT",
+          "RIGHT"
+        ],
+        "description": "Omit unless authorized by a signed notice."
+      },
+      "slot": {
+        "type": "string",
+        "description": "For send copy NEXT. For revise use the row identifier in the quote."
+      },
+      "quote": {
+        "type": "string",
+        "enum": [
+          "LOCAL",
+          "FULL"
+        ],
+        "description": "For preview and revise only."
+      }
+    },
+    "required": [
+      "op"
+    ],
+    "additionalProperties": false
+  }
+}

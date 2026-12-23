@@ -1,0 +1,76 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 13,
+    "reasoning": 13
+  },
+  "task_id": "SF-013",
+  "lesson": "overflow-contract",
+  "actions": 13,
+  "ops": {
+    "observe": 4,
+    "test": 1,
+    "inspect": 7,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 226,
+    "devices": 158,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 0.295,
+    "first_good": 46,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      60,
+      45,
+      60,
+      0,
+      120,
+      0
+    ],
+    "expected": [
+      60,
+      45,
+      60,
+      0,
+      120,
+      0
+    ],
+    "forecast_hits": 6
+  },
+  "usage": {
+    "totalTokens": 666250,
+    "inputTokens": 661245,
+    "cachedInputTokens": 606921,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 5005,
+    "reasoningOutputTokens": 2119
+  },
+  "invalid": 0,
+  "first_action_seconds": 11.466,
+  "submit_seconds": 190.706,
+  "wall_seconds": 197.824,
+  "ended_utc": "2026-12-20T07:25:43.596+00:00",
+  "verified_frames": 13,
+  "replay_ok": true
+}

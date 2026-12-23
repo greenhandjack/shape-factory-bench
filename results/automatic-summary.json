@@ -1,0 +1,149 @@
+{
+  "scoring_policy": "automatic-contract-v1",
+  "new_model_calls": 0,
+  "deepseek": {
+    "total": 50,
+    "passed": 37,
+    "decisions": {
+      "pass": 37,
+      "failed": 5,
+      "unsubmitted": 8
+    }
+  },
+  "astra_current_coverage": {
+    "total": 44,
+    "passed": 43
+  },
+  "common": {
+    "total": 44,
+    "deepseek_passed": 31,
+    "astra_passed": 43
+  },
+  "batches": {
+    "astra-v1-auto": {
+      "scoring_policy": "automatic-contract-v1",
+      "tasks": 42,
+      "automatic_pass": 42,
+      "changed": [
+        {
+          "task": "SF-010",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-018",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-019",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-020",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-025",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-033",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-034",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-035",
+          "before": "pending",
+          "after": "pass"
+        }
+      ],
+      "original_files_unchanged": true,
+      "raw_files_verified": 299,
+      "new_model_calls": 0
+    },
+    "astra-xsq-auto": {
+      "scoring_policy": "automatic-contract-v1",
+      "tasks": 6,
+      "automatic_pass": 5,
+      "changed": [
+        {
+          "task": "SF-041",
+          "before": "pending",
+          "after": "pass"
+        }
+      ],
+      "original_files_unchanged": true,
+      "raw_files_verified": 42,
+      "new_model_calls": 0
+    },
+    "deepseek-1214-auto": {
+      "scoring_policy": "automatic-contract-v1",
+      "tasks": 50,
+      "automatic_pass": 37,
+      "changed": [
+        {
+          "task": "SF-010",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-018",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-019",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-020",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-025",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-033",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-034",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-035",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-041",
+          "before": "pending",
+          "after": "pass"
+        },
+        {
+          "task": "SF-049",
+          "before": "pending",
+          "after": "pass"
+        }
+      ],
+      "original_files_unchanged": true,
+      "raw_files_verified": 353,
+      "new_model_calls": 0
+    }
+  }
+}

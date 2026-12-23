@@ -1,0 +1,55 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 7,
+    "reasoning": 3
+  },
+  "task_id": "SF-003",
+  "lesson": "B03",
+  "actions": 7,
+  "ops": {
+    "observe": 4,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      18,
+      18
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "cost": 2,
+    "devices": 1,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 50.0,
+    "first_good": 2
+  },
+  "usage": {
+    "totalTokens": 172296,
+    "inputTokens": 171766,
+    "cachedInputTokens": 150285,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 530,
+    "reasoningOutputTokens": 116
+  },
+  "invalid": 0,
+  "first_action_seconds": 11.987,
+  "submit_seconds": 48.987,
+  "wall_seconds": 53.028,
+  "ended_utc": "2026-12-20T07:21:27.668+00:00",
+  "verified_frames": 7,
+  "replay_ok": true
+}

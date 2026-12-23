@@ -15,6 +15,7 @@ NAMES = read(ROOT / "task_ids.json")
 BY_ID = {row["id"]: row for row in CATALOG}
 FAMILIES = {"basic": "基础", "construction": "构建", "repair": "维修", "retrofit": "技改", "dispatch": "调度"}
 ACTIVE = ("calibration", "main")
+INDEPENDENT = {r["id"] for r in CATALOG if r.get("backend") == "dispatch"}
 
 
 def select(role="active", *, family=None, difficulty=None, source_pr=None):
@@ -31,7 +32,7 @@ def validate_catalog():
     if {k for k in BY_ID if k.startswith("SF-")} != set(NAMES):
         raise ValueError("SF catalog and task_ids.json disagree")
     keys = set()
-    for task in NAMES:
+    for task in set(NAMES) | INDEPENDENT:
         row = BY_ID[task]
         key = row["key"]
         if not re.fullmatch(r"[1-9]|[A-Z][0-9]*", key) or key in keys:

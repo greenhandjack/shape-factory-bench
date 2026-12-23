@@ -41,10 +41,17 @@ class ShiftGame:
     def closed(self):
         return self.g.closed
 
-    def act(self,req):
+    def act(self,req, *, render_image=True):
         g=self.g
         self.calls+=1
-        msg,img=self.driver.invoke(g,req)
+        if render_image:
+            msg,img=self.driver.invoke(g,req)
+        else:
+            try:
+                msg=g.act(req)
+            except ValueError as error:
+                msg=str(error)
+            img=None
         left=self.cap-self.calls
         receipt=msg+f" | 剩余 {left} 次"+(" | 已结班" if g.closed else "")
         state=dict(tick=g.elapsed,notices=len(g.notices))

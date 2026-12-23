@@ -1,0 +1,1 @@
+{"attempts": 50, "selected": 50, "reported_usage": {"inputTokens": 50286337, "outputTokens": 3115651, "totalTokens": 53401988, "cachedInputTokens": 46008832, "reasoningOutputTokens": 3007290}}

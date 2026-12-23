@@ -1,0 +1,78 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 5,
+    "dynamicToolCall": 10,
+    "reasoning": 12
+  },
+  "task_id": "SF-044",
+  "lesson": "contention-upgrade",
+  "actions": 10,
+  "ops": {
+    "observe": 3,
+    "test": 2,
+    "inspect": 2,
+    "reset": 1,
+    "step": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      29,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 100,
+    "devices": 56,
+    "good_per_100_ticks": 49.444,
+    "good_per_100_ticks_per_cost": 0.4944,
+    "first_good": 26,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      86,
+      0,
+      81,
+      0,
+      89,
+      0
+    ],
+    "expected": [
+      86,
+      0,
+      81,
+      0,
+      89,
+      0
+    ],
+    "forecast_hits": 6
+  },
+  "usage": {
+    "totalTokens": 530405,
+    "inputTokens": 526168,
+    "cachedInputTokens": 473988,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 4237,
+    "reasoningOutputTokens": 1873
+  },
+  "invalid": 0,
+  "first_action_seconds": 20.87,
+  "submit_seconds": 173.974,
+  "wall_seconds": 179.951,
+  "ended_utc": "2026-12-21T09:11:11.613+00:00",
+  "verified_frames": 10,
+  "replay_ok": true
+}

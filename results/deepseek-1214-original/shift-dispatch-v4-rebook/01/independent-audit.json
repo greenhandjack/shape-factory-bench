@@ -1,0 +1,31 @@
+{
+  "replayed_actions": 69,
+  "matched_shipments": 570,
+  "matched_bounds": 25,
+  "rehearsals": 1,
+  "qualified_plans": [
+    "BE"
+  ],
+  "shared_feasible": 24,
+  "maximum": 370,
+  "guaranteed": 360,
+  "passed": false,
+  "quotes": {
+    "LOCAL": {
+      "legal_pairs": 381,
+      "maximum": 360,
+      "minimum_changes": 4,
+      "guaranteed": 360,
+      "changes": 4,
+      "passed": true
+    },
+    "FULL": {
+      "legal_pairs": 632441,
+      "maximum": 380,
+      "minimum_changes": 8,
+      "guaranteed": 360,
+      "changes": 4,
+      "passed": false
+    }
+  }
+}

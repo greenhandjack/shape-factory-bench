@@ -1,0 +1,1 @@
+{"machine_pass": 37, "strict_pass": 27, "pending": 10, "failure_tags": {"wrong_product": 2, "unsubmitted": 8, "forecast_mismatch": 2, "dispatch_contract": 1, "below_guarantee": 1}, "termination": {"submitted_contract_failed": 5, "provider_length_unsubmitted": 8}}

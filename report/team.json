@@ -1,0 +1,38 @@
+{
+  "group": "2",
+  "project_title": "面向多智能体的产线规划、诊断与优化评测",
+  "project_id": "FactoryReason",
+  "members": [
+    {
+      "name": "周思澄",
+      "student_id": "231880118",
+      "contribution": "参与后续题目设计及回归测试；负责DeepSeek 4.1基线跑测与记录整理。"
+    },
+    {
+      "name": "刘旭",
+      "student_id": "231880116",
+      "contribution": "负责项目初步框架搭建、初期评测框架与基础题目；负责Astra基线跑测。"
+    },
+    {
+      "name": "刘东俊",
+      "student_id": "241880340",
+      "contribution": "负责部分后续扩展题目的设计、实现及回归测试。"
+    },
+    {
+      "name": "卞兆洲",
+      "student_id": "231880234",
+      "contribution": "负责部分后续扩展题目的设计、实现及回归测试。"
+    },
+    {
+      "name": "肖思奇",
+      "student_id": "241880615",
+      "contribution": "负责部分后续扩展题目的设计、实现及回归测试。"
+    },
+    {
+      "name": "周丁杰",
+      "student_id": "231880182",
+      "contribution": "负责部分后续扩展题目的设计、实现及回归测试。"
+    }
+  ],
+  "contribution_basis": "依据小组提供的分工整理，不另行分配未确认的题号、题数或贡献比例。"
+}

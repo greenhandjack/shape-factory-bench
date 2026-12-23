@@ -1,0 +1,51 @@
+{
+  "task": "SF-033",
+  "submitted": true,
+  "actions": 11,
+  "seconds": 57.15,
+  "model": "deepseek-v4.1-flash-1214",
+  "agent": "FactoryReason API/1.1",
+  "config_sha256": "8bb9b422e0f1998d9360fd0acb1222e8b0202a32328bbf7c776c59a07e28046e",
+  "rules_verified": true,
+  "failure_types": [],
+  "evidence": {
+    "good": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "minimum": 35,
+    "changed_cells": 1,
+    "limit": 2
+  },
+  "strict_pass": true,
+  "good": 120,
+  "wrong": 0,
+  "budget": 19,
+  "cost": 19,
+  "quality": 1.0,
+  "structure": 1.0,
+  "no_product": false,
+  "good_by_window": [
+    40,
+    40,
+    40
+  ],
+  "worst_window_good": 40,
+  "good_per_100_ticks_per_cost": 3.5088,
+  "window_success": 1.0,
+  "windows_meeting_contract": 3,
+  "windows": 3,
+  "plant_pass": true,
+  "changed_cells": 1,
+  "diagnosis_hits": null,
+  "scoring_policy": "automatic-contract-v1",
+  "automatic_pass": true,
+  "diagnosis_review_required": false,
+  "diagnosis_scored": false
+}

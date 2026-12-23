@@ -5,7 +5,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from evaluation.suite import FAMILIES, select, validate_catalog
+from evaluation.suite import FAMILIES, INDEPENDENT, select, validate_catalog
 from task_catalog import load_level
 
 BEGIN = "<!-- suite:start -->"
@@ -30,8 +30,14 @@ def directory():
 def gallery():
     parts = ["# 新增主测题 · 图览",
              "[返回完整题单](../README.md) · 点击题名打开题面，点击图片查看原图。所有窗口均要求零错品。"
-             "维修题从交接存档开始，还需提交有观察依据的诊断说明。"]
+             "维修题从交接存档开始，说明可选、不计分；正式提交并满足客观合同即自动通过。"]
     for row in select("main"):
+        if row['id'] in INDEPENDENT:
+            parts.extend([f"## [{row['id']} {row['name']}](../{row['prompt']}) · {row['difficulty']} 调度",
+                          row['focus'] + '。17 个发运窗口、4 辆车、最多 100 次操作；初始排班、LOCAL 和 FULL 报价均须达标。',
+                          f"`python play.py --level {row['id']}`，菜单快捷键 `{row['key']}`。",
+                          f"[![独立调度初始画面](../{row['preview']})](../{row['preview']})"])
+            continue
         if not row['prompt'].startswith('tasks/'):
             continue
         task = row["id"]

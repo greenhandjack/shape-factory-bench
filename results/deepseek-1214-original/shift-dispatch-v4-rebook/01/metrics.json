@@ -1,0 +1,64 @@
+{
+  "task": "shift-dispatch-v4-rebook",
+  "submitted": true,
+  "actions": 69,
+  "seconds": 951.86,
+  "model": "deepseek-v4.1-flash-1214",
+  "agent": "FactoryReason API/1.1",
+  "config_sha256": "8bb9b422e0f1998d9360fd0acb1222e8b0202a32328bbf7c776c59a07e28046e",
+  "rules_verified": true,
+  "strict_pass": false,
+  "failure_types": [
+    "dispatch_contract",
+    "below_guarantee"
+  ],
+  "evidence": {
+    "initial_pass": false,
+    "guaranteed": 360,
+    "optimal": 370,
+    "quotes": {
+      "LOCAL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 360,
+        "optimal": 360,
+        "changes": 4,
+        "least_changes": 4,
+        "shortfall": 0,
+        "excess_changes": 0,
+        "confirmed": {
+          "A": {
+            "LEFT": 80,
+            "RIGHT": 300
+          },
+          "B": {
+            "LEFT": 90,
+            "RIGHT": 270
+          }
+        },
+        "passed": true
+      },
+      "FULL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 360,
+        "optimal": 380,
+        "changes": 4,
+        "least_changes": 8,
+        "shortfall": 20,
+        "excess_changes": null,
+        "confirmed": {
+          "A": {
+            "LEFT": 80,
+            "RIGHT": 300
+          },
+          "B": {
+            "LEFT": 90,
+            "RIGHT": 270
+          }
+        },
+        "passed": false
+      }
+    }
+  }
+}

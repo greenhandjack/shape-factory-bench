@@ -20,12 +20,14 @@ class CatalogTests(unittest.TestCase):
     def test_active_suite(self):
         validate_catalog()
         rows = select()
-        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 46})
-        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 9, "L3": 31, "L4": 6})
+        self.assertEqual(Counter(r["role"] for r in rows), {"calibration": 3, "main": 47})
+        self.assertEqual(Counter(r["difficulty"] for r in rows), {"L1": 3, "L2": 9, "L3": 31, "L4": 7})
         self.assertEqual(Counter(r["family"] for r in rows),
-                         {"basic": 3, "construction": 22, "repair": 10, "retrofit": 11, "dispatch": 3})
+                         {"basic": 3, "construction": 22, "repair": 10, "retrofit": 11, "dispatch": 4})
         self.assertEqual({r["id"] for r in select("diagnostic")}, {"SF-002", "SF-004", "SF-005"})
-        self.assertEqual([r["id"] for r in select("candidate")], ["shift-dispatch-v4-rebook"])
+        self.assertEqual(select("candidate"), [])
+        self.assertIn('shift-dispatch-v4-rebook', {r['id'] for r in rows})
+        self.assertNotIn('shift-dispatch-v3', {r['id'] for r in rows})
 
     def test_all_authored_tasks_are_main(self):
         rows = select("main", source_pr=1)
@@ -111,8 +113,28 @@ class CatalogTests(unittest.TestCase):
                                                   env=dict(os.environ, PYTHONUTF8="1")))
         self.assertEqual([r["id"] for r in rows], ["SF-018", "SF-019", "SF-020"])
         lines = subprocess.check_output([*cmd, "--format", "tsv"]).splitlines()
-        self.assertEqual(len(lines), 49)
+        self.assertEqual(len(lines), 50)
         self.assertTrue(all(len(line.split(b"\t")) == 4 for line in lines))
+
+    def test_default_batch_has_exactly_the_active_suite(self):
+        from text_batch import group_tasks
+        active = group_tasks('active')
+        self.assertEqual(len(active), 50)
+        self.assertEqual(set(active), {r['id'] for r in select()})
+        self.assertEqual(active.count('shift-dispatch-v4-rebook'), 1)
+        self.assertNotIn('shift-dispatch-v3', active)
+        self.assertEqual(len(group_tasks('all')), len(set(group_tasks('all'))))
+
+    def test_promoted_task_is_missing_until_measured(self):
+        with TemporaryDirectory() as directory:
+            manifest = Path(directory) / 'attempts.json'
+            manifest.write_text('[]', 'utf8')
+            result = report(manifest)
+        self.assertEqual(len(result['tasks']), 50)
+        self.assertEqual(result['summary']['main']['total'], 47)
+        task = next(r for r in result['tasks'] if r['task'] == 'shift-dispatch-v4-rebook')
+        self.assertEqual(task['status'], 'missing')
+        self.assertIsNone(result['summary']['main']['strict_rate'])
 
 
 class ScoringTests(unittest.TestCase):
@@ -133,7 +155,7 @@ class ScoringTests(unittest.TestCase):
     def test_historical_numbers_require_matching_lesson(self):
         for old, current in zip(("SF-011", "SF-012", "SF-013"), ("SF-021", "SF-022", "SF-023")):
             self.write("result.json", dict(task_id=old, lesson=NAMES[current], submitted=False))
-            self.assertIsNone(measure(current, self.folder)["strict_pass"])
+            self.assertFalse(measure(current, self.folder)["strict_pass"])
             with self.assertRaises(ValueError):
                 measure(old, self.folder)
             self.write("result.json", dict(task_id=old, submitted=False))
@@ -151,7 +173,7 @@ class ScoringTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "correct differs"):
             measure("SF-007", self.folder)
 
-    def test_repair_requires_human_review(self):
+    def test_repair_uses_automatic_contract_regardless_of_legacy_rating(self):
         refs = read(ROOT / "tasks/handover-after-trimming/validation.json")["references"]
         path = self.write("blueprint.json", next(iter(refs.values()))["blueprint"])
         cmd = [sys.executable, "-B", str(ROOT / "judge.py"), "--level", "SF-018", str(path)]
@@ -162,10 +184,13 @@ class ScoringTests(unittest.TestCase):
         removed = [[x,y,"remove"] for x,y,*_ in load_level("SF-018")["saved_layout"]
                    if [x,y] not in [r[:2] for r in layout]]
         self.log(dict(op="edit", edits=removed+layout), dict(op="submit", diagnosis="Reviewed"))
-        for rating, expected in [(None, None), (3, False), (4, True)]:
+        for rating in (None,0,3,4):
             row = measure("SF-018", self.folder, rating)
             self.assertTrue(row["plant_pass"])
-            self.assertIs(row["strict_pass"], expected)
+            self.assertTrue(row['strict_pass'])
+            self.assertTrue(row['automatic_pass'])
+            self.assertFalse(row['diagnosis_review_required'])
+            self.assertFalse(row['diagnosis_scored'])
         with self.assertRaises(ValueError):
             measure("SF-018", self.folder, 5)
 
@@ -173,8 +198,8 @@ class ScoringTests(unittest.TestCase):
         self.write("result.json", dict(task_id="SF-014", submitted=False))
         item = dict(task="SF-014", folder=".")
         result = report(self.write("round.json", [item]))
-        self.assertEqual(len(result["tasks"]), 49)
-        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 45, "unsubmitted": 1})
+        self.assertEqual(len(result["tasks"]), 50)
+        self.assertEqual(result["summary"]["main"]["counts"], {"missing": 46, "unsubmitted": 1})
         self.assertIsNone(result["summary"]["main"]["strict_rate"])
         for invalid in ([item, item], [dict(task="SF-002", folder=".")]):
             with self.assertRaises(ValueError):
@@ -261,15 +286,15 @@ class ScoringTests(unittest.TestCase):
         self.assertTrue(row["strict_pass"])
         self.assertEqual((row["order"], row["changed_cells"], row["structure"]), (2,2,1))
 
-    def test_narrow_repair_map_and_manual_review(self):
+    def test_narrow_repair_map_and_automatic_review(self):
         fixture = read(ROOT/"tasks/single-paint-boost/validation.json")["cases"][0]
         self.mcp("SF-034", fixture["requests"])
         with Image.open(self.folder/"frame-000.png") as frame:
             self.assertGreaterEqual(frame.width, 780)
-        pending = measure("SF-034", self.folder)
-        self.assertTrue(pending["plant_pass"])
-        self.assertIsNone(pending["strict_pass"])
-        self.assertFalse(measure("SF-034", self.folder, 3)["strict_pass"])
+        result = measure("SF-034", self.folder)
+        self.assertTrue(result["plant_pass"])
+        self.assertTrue(result["strict_pass"])
+        self.assertTrue(measure("SF-034", self.folder, 3)["strict_pass"])
         self.assertTrue(measure("SF-034", self.folder, 4)["strict_pass"])
 
     def test_mcp_dispatch_checks_each_window(self):
@@ -287,3 +312,24 @@ class ScoringTests(unittest.TestCase):
         self.assertEqual(trial["status"], "failed")
         self.assertEqual(trial["evidence"]["missed_items"], [1,2,5,6])
         self.assertEqual(result["summary"]["main"]["failure_types"]["forecast_mismatch"], 1)
+
+    def test_independent_dispatch_replay_rejects_forged_score_and_receipt(self):
+        import shutil
+        task = 'shift-dispatch-v4-rebook'
+        shutil.copytree(ROOT / BY_ID[task]['reference'], self.folder, dirs_exist_ok=True)
+        row = measure(task, self.folder)
+        self.assertTrue(row['strict_pass'])
+        self.assertEqual(row['evidence']['quotes']['FULL']['least_changes'], 9)
+        result = read(self.folder / 'result.json')
+        result['score']['quotes']['FULL']['least_changes'] = 8
+        self.write('result.json', result)
+        with self.assertRaisesRegex(ValueError, 'score differs'):
+            measure(task, self.folder)
+        result['score']['quotes']['FULL']['least_changes'] = 9
+        self.write('result.json', result)
+        log = self.folder / 'actions.jsonl'
+        records = [json.loads(s) for s in log.read_text('utf8').splitlines()]
+        records[0]['result'] = 'forged receipt'
+        log.write_text(''.join(json.dumps(r) + '\n' for r in records), 'utf8')
+        with self.assertRaisesRegex(ValueError, 'action 1 differs: result'):
+            measure(task, self.folder)

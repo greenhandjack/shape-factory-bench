@@ -81,7 +81,7 @@ def rules_for(name, layer_view=True):
             if name in REPAIR_TASKS:
                 rules = rules.replace("根据画面订单，从空地图建造一条持续生产的流水线。", "根据画面订单，修复当前存档中的流水线。")
                 rules = rules.replace("reset 清空布局", "reset 重载初始交接存档与现场状态")
-                rules = rules.replace("submit 锁定当前布局", "submit(diagnosis) 提交非空维修说明并锁定当前布局")
+                rules = rules.replace("submit 锁定当前布局", "submit 锁定当前布局；可选 diagnosis 仅留作分析记录，不影响自动判分")
         if layer_view:
             rules += "\n" + (ROOT/"advanced/feedback.md").read_text("utf8")
         return rules

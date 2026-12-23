@@ -1,63 +1,39 @@
-# FactoryReason · 图形工厂多模态 Agent 测评
+# 面向多智能体的产线规划、诊断与优化评测
 
 *FactoryReason: Benchmarking Multimodal Agents on Production Line Planning, Diagnosis, and Optimization*
 
-《智能推理》作业三 · Shape Factory Bench
+第2组 · 《智能推理》作业三 · FactoryReason
 
-**编号题 52 道，默认测评 49 / 50 道**。默认题单包括 46 道主测和 3 道基础校准。另有 3 道专项诊断，独立调度候选「双票连续供货班」各版合计 1 道。计入候选后为 **50 / 50 道**。
+[成员与分工报告](GROUP_MEMBERS.md) · [交付索引](DELIVERY.md) · [统一自动评分](evaluation/automatic-scoring.md) · [提交检查](SUBMISSION_CHECKLIST.md)
 
-[最新 Astra 跑测结果](results/README.md) · [逐题数据](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增 39 题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
+**默认正式测评 50 / 50 道：47 道主测 + 3 道基础校准。** 原独立调度候选「双票连续供货班 · 联检改期」已正式纳入主测，保留标识 `shift-dispatch-v4-rebook` 和快捷键 `V4`。52 道 SF 编号题中另有 3 道专项诊断，不计入默认题单；调度历史版本不重复计数。
+
+[统一自动评分与历史跑测结果](results/README.md) · [逐题数据](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## 更新日志
 
-### 2026-12-22 · 完成 SF-047 至 SF-052 的 Astra 补测
+### 2026-12-22 · 统一自动评分与资料整理 · factoryreason-50-v1.2
 
-- [PR #5](https://github.com/greenhandjack/shape-factory-bench/pull/5) 的六题均通过机器验收，其中 [SF-049 时窗交接](results/astra-bzz/REPAIRS.md) 待人工评阅诊断。新增 51 次工具调用，首次有效提交均已重放。[六题逐题结果](results/astra-bzz/REPORT.md)
-- [Astra 汇总](results/README.md)覆盖 52 道编号题和两版独立调度。主测机器通过 **45/46**，已确认严格通过 35 题，维修说明待评 10 题。三批 CLI 版本和结果分别留存。
-- SF-047 按交付时点显示并核对各窗目标，固定订单保留分层图与成品图。运行 `python -X utf8 -B evaluation/check_results.py --replay` 可复判全部 54 个会话。
+- 全50题统一按正式提交和模拟器客观合同自动验收；诊断说明可选且不计分。
+- DeepSeek 1214为37/50（74%）：5题提交未达标，8题length未交卷；维修10/10已计入总数。
+- Astra覆盖当前44题、通过43题；共同44题DeepSeek为31/44。新增6题尚无Astra实测。
+- 原始记录冻结保留；评分政策变更的离线复判另存，未重新调用模型。
+- 已补第2组成员、分工报告、当前案例与整理说明；今日进度单独发送，正式PDF总报告后续编写。
 
-### 2026-12-21 · 合入六道扩展题，默认题单达到 49 题
-
-- 新增 SF-047 窗口轮单、SF-048 汇流共线、SF-049 时窗交接、SF-050 双色拼合、SF-051 蓄流配对、SF-052 叠后单涂，快捷键为 `Z13` 至 `Z18`。其中 SF-047 引入分窗轮换目标、分时供料与逐窗判定；SF-049 为限改两格的交替供料维修题；SF-051 为交替供料下的融合配对构建题。
-- [49 道默认题离线验收](evaluation/offline-results.json)全部通过，新增六题的 8 组参考方案与 23 组反例符合预期。
-- [新增 6 题设计、区分度与验收依据（含解答）](tasks/EXTENSION_SF-047-052.md)。
-
-### 2026-12-21 · 六题进入主测，公布 Astra 全题记录
-
-- 合入 [XSQ 分支提交](https://github.com/greenhandjack/shape-factory-bench/commit/3612ba6f415461e0dc8eceee46fce8ccad97e3e7)。SF-041 核对交接单，SF-042 至 045 在六个工位中选择两个升级并预测三种配置，SF-046 在两笔订单之间限改三格。快捷键为 `Z7` 至 `Z12`。
-- [43 道默认题离线验收](evaluation/offline-results.json)全部通过，新增 16 组正例与 59 组反例符合预期。[设计与验收依据（含解答）](tasks/EXTENSION_SF-041-046.md)
-- [Astra 跑测与逐题轨迹](results/README.md)覆盖全部 46 道编号题及两版独立调度。新增六题机器验收通过 5 题，主测合计 **39/40**，其中 9 份维修诊断待人工评阅。[SF-042](results/astra-xsq/SF-042/01/trace.txt) 选对两台设备，单升 A 的预报少计一件。
-- [联检改期版](candidate_v4/README.md)可用菜单键 `V4` 或 `python play.py --level shift-dispatch-v4-rebook` 试玩。
-
-### 2026-12-19 · 新增十二题，主测扩至 34 题
-
-- 合并 [PR #3](https://github.com/greenhandjack/shape-factory-bench/pull/3) 和 [PR #4](https://github.com/greenhandjack/shape-factory-bench/pull/4)。两批各 6 题，分别使用 SF-029 至 SF-034 和 SF-035 至 SF-040。[逐题难度、验收结果与原编号](evaluation/pr3-pr4-review.md)
-- 从单点提速到多工位争料，再到两次订单间的限格改线。可用 `python play.py --level SF-039` 试玩错峰接驳，或输入 `Z6` 体验脉冲调机。小地图完整显示预算、改动格数和换单阶段。
-- [默认 37 题离线验收](evaluation/offline-results.json)全部通过。新增题的 17 组参考方案和 64 组反例均符合模拟器预期。维修说明另行人工核对，Agent 基线单独统计。
-
-### 2026-12-16 · 新增五题，主测扩至 22 题
-
-- 合并 Shira293 的 [PR #2](https://github.com/greenhandjack/shape-factory-bench/pull/2)，新增 [SF-024 至 SF-028](#分窗供料与临时换单)。SF-014 至 SF-023 十题从候选转入主测，已有题号保持不变。
-- 新增按窗口切换供料、首单交付后换单两种机制。运行 `python play.py --menu` 选题，或用 `python play.py --level SF-028` 体验临时换单。
-- 默认 25 题均通过[离线验收](evaluation/offline-results.json)。五道新题的 5 份参考方案全部通过，14 个反例全部按预期未通过。模型基线结果另行统计。
-
-### 2026-12-15 · 题库进度与长期规划测试
-
-- 接入 Shira293 的 [PR #1](https://github.com/greenhandjack/shape-factory-bench/pull/1) 中的 7 道构建题和 3 道维修题，统一编号为 [SF-014 至 SF-023](evaluation/pr1-review.md)。完成 10 个参考解、71 个反例和 10 条基线轨迹的核验。当日共准备 21 题，含 10 道常规题与 11 道候选。
-- [双票连续供货班](dispatch/README.md)使用独立调度接口。第四版早期试验引入 4 辆共享周转车、14 个发运窗口和临时联检。Qoder + Qwen4-Max 在独立接班测试中交付 310 件，距该版最优值 320 件差 10 件。各版共占一道题。
+[历史更新记录](HISTORY.md) · [分工报告](report/TEAM_CONTRIBUTIONS.md) · [交付索引](DELIVERY.md)
 
 ## 评测目标
 
 **研究问题：智能体能否从图形订单推断加工步骤，并在试车结果偏离预期时找到原因、修正方案？**
 
-例如，SF-007 的一条历史产线每个计分窗口都交付了 10 件产品，但合格件数始终为 0：蓝色顶层多了一个象限。仅检查设备是否运转、产品是否送达，就会漏掉这个错误。[查看该次运行记录](runs/20261209T032241573500Z/REPORT.md)
+例如，SF-007 的一条历史产线每个计分窗口都交付了 10 件产品，但合格件数始终为 0：蓝色顶层多了一个象限。仅检查设备是否运转、产品是否送达，就会漏掉这个错误。[查看该次运行记录](history/README.md#legacy-pilots)
 
 FactoryReason 以图形工厂为模拟环境。智能体根据截图和工具回执操作设备，评测端用模拟器重放提交方案，核对连续多个时间窗口的交付结果。
 
 | 目标能力 | 智能体需要作出的判断 | 如何验证 |
 | --- | --- | --- |
 | 产线规划 | 从目标图形反推切割、旋转和叠层顺序，并在预算内完成布线 | 核对成品结构、分窗合格件数、错品数和成本 |
-| 故障诊断 | 根据试车现象定位故障，区分导致停线和导致错品的原因 | 核对修复后的产量与改动格数，结合操作轨迹复核维修说明 |
+| 故障诊断 | 根据试车现象定位故障，区分导致停线和导致错品的原因 | 自动核对修复后的产量与改动格数；轨迹与可选说明用于原因分析 |
 | 产线优化 | 预测设备升级对下游的影响，比较不同方案 | 将选择与产量预测同模拟器枚举结果对照 |
 | 动态适应 | 预判供料切换，或在首单完成后根据新订单局部改线 | 分窗核对交付，重放两次验收并比较布局差异 |
 
@@ -97,7 +73,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 ## 题目目录
 
-默认 49 题覆盖 **基础 3、构建 22、维修 10、技改 11、调度 3**。设计难度分布为 **L1 3、L2 9、L3 31、L4 6**。主测成绩只汇总 46 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
+默认 50 题覆盖 **基础 3、构建 22、维修 10、技改 11、调度 4**。设计难度分布为 **L1 3、L2 9、L3 31、L4 7**。主测成绩只汇总 47 道主测，校准结果单列。点击题名查看题面或共用规则，配合初始画面读取订单；试玩时可打开「关卡与设备说明」查看本题完整规则。
 
 <!-- suite:start -->
 
@@ -109,7 +85,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-003 | [四分之一圆旋转](basics/rules.md) | L1 · 基础 | 把左上四分之一蓝圆旋转到右上 | [查看](basics/validation/B03/initial.png) | `3` |
 | SF-006 | [双层堆叠](basics/rules.md) | L1 · 基础 | 以蓝圆打底，在右上叠一块红色方块 | [查看](basics/validation/B06/initial.png) | `6` |
 
-### 主测 · 46 题
+### 主测 · 47 题
 
 | 编号 | 题名与规则 | 难度 · 题型 | 任务 | 初始画面 | 快捷键 |
 | --- | --- | --- | --- | --- | --- |
@@ -154,11 +130,12 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 | SF-045 | [叠层双升](tasks/bilayer-upgrade/task.md) | L3 · 技改 | 跟踪多级抢道对双层成品节奏的影响，提交分情形预报 | [查看](tasks/bilayer-upgrade/initial.png) | `Z11` |
 | SF-046 | [双单换形](tasks/twin-order-retool/task.md) | L4 · 调度 | 先建成三层产线，再在三格限制内完成第二单的换形与换色 | [查看](tasks/twin-order-retool/initial.png) | `Z12` |
 | SF-047 | [窗口轮单](tasks/window-rotation/task.md) | L3 · 构建 | 跟随三个计分窗的轮换目标，为重排分时供料的两条支路配置裁切、转向与涂装 | [查看](tasks/window-rotation/initial.png) | `Z13` |
-| SF-048 | [汇流共线](tasks/merge-share/task.md) | L3 · 构建 | 在三条周期限供的同料源中安排支路汇流，兼顾涂装成本和交付节拍 | [查看](tasks/merge-share/initial.png) | `Z14` |
-| SF-049 | [时窗交接](tasks/handover-timed/task.md) | L3 · 维修 | 核对交替供料时段与逐窗记录，在两格内排除错品并恢复产量 | [查看](tasks/handover-timed/initial.png) | `Z15` |
+| SF-048 | [汇流共线](tasks/merge-share/task.md) | L3 · 构建 | 让三条周期限供的同料源从不同方向汇入同一台高速涂装机 | [查看](tasks/merge-share/initial.png) | `Z14` |
+| SF-049 | [时窗交接](tasks/handover-timed/task.md) | L3 · 维修 | 利用交替供料窗与逐窗记录，诊断缺裁切与慢涂装两处缺陷，两格内修复 | [查看](tasks/handover-timed/initial.png) | `Z15` |
 | SF-050 | [双色拼合](tasks/two-tone-fusion/task.md) | L3 · 构建 | 两路半片分别裁切转向染色，再在融合机拼合整件 | [查看](tasks/two-tone-fusion/initial.png) | `Z16` |
 | SF-051 | [蓄流配对](tasks/buffered-pairing/task.md) | L3 · 构建 | 在交替供料窗下用两条带缓冲的支路为融合机持续配对互补星形象限 | [查看](tasks/buffered-pairing/initial.png) | `Z17` |
 | SF-052 | [叠后单涂](tasks/stack-then-paint/task.md) | L2 · 构建 | 先叠层再用一台高速涂装机整体染色，利用涂装作用于整件所有层 | [查看](tasks/stack-then-paint/initial.png) | `Z18` |
+| shift-dispatch-v4-rebook | [双票连续供货班 · 联检改期](candidate_v4/v4-rebook-order.md) | L4 · 调度 | 统筹四辆周转车和两种通知分支，先保供最优，再以最少改签完成两份报价 | [查看](candidate_v4/initial.png) | `V4` |
 
 ### 专项诊断（不计入默认测评） · 3 题
 
@@ -170,7 +147,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 <!-- suite:end -->
 
-**为什么有 52 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收；SF-047 至 SF-052 为扩展批次使用新编号。换班调度使用独立接口，v1 至 v3 保留为历史版本，联检改期版为 L4 候选，均不计入默认测评。
+**为什么有 52 个 SF 编号？** SF-002、004、005 保留作专项排查，原编号不回收；SF-047 至 SF-052 为扩展批次使用新编号。换班调度使用独立接口，联检改期版为正式 L4 主测（快捷键 V4），与 49 道默认 SF 题合计 50 题；v1 至 v3 保留为历史版本，不再额外计数。
 
 **旧日志如何对应？** 主线 SF-011、012、013 仍是三道技改。原出题分支的 SF-011 狭道绕行、SF-012 底部取样、SF-013 紧预算下的涂装节拍分别对应 **SF-021、022、023**；SF-014 至 020 不变。[PR #4 的六题](evaluation/pr3-pr4-review.md)由 SF-029 至 SF-034 依次改为 SF-035 至 SF-040。复判时使用现编号，旧日志必须同时匹配来源编号与英文关卡名。[编号映射](task_ids.json) · [新增题验收及历史记录](evaluation/pr1-review.md)
 
@@ -178,7 +155,7 @@ Windows 也可双击 [play.cmd](play.cmd)。例如输入 `A`、`14` 或 `SF-014`
 
 - **题目索引**：[task_ids.json](task_ids.json) 将固定编号映射到关卡名；[evaluation/catalog.json](evaluation/catalog.json) 记录题名、用途、难度和任务族。复判使用当前统一编号。
 - **输入与验收**：新增题位于 `tasks/<关卡名>/`，其中 `task.md` 是公开题面，`level.json` 是模拟器配置，`validation.json` 是宿主端验收数据。原有题目的配置与规则见下文。参测智能体只接收公开规则、截图和工具回执，不应读取参考解或历史轨迹。
-- **结果与证据**：对照[评分说明](evaluation/guide.md)分别报告产线是否达标、诊断说明是否通过复核以及技改预测是否准确。维修说明尚未评阅时，不能仅凭产线达标判定整题通过。
+- **结果与证据**：对照[评分说明](evaluation/guide.md)所有题按客观合同自动判分，保留产线、技改预测和调度明细。维修说明仅作可选分析材料，不阻塞通过与否。
 
 ### 离线验收与成绩复判
 
@@ -188,14 +165,14 @@ python evaluation/scorecard.py list --source-pr 1
 python evaluation/scorecard.py list --source-pr 2
 python evaluation/scorecard.py list --source-pr 5
 python evaluation/scorecard.py list --family repair --difficulty L3
-python evaluation/scorecard.py measure SF-013 qoder_runs/SF-013/20261210T140556896131Z
+python evaluation/scorecard.py measure SF-013 results/deepseek-1214-original/SF-013/01
 python evaluation/scorecard.py report evaluation/example.json
 ```
 
 - `verify_suite.py` 按默认清单逐题启动独立模拟器，检查参考布局、维修存档或技改组合。加 `--json` 可导出报告，任一题异常时退出码非零。**这是出题方验收，不是模型通过率。** [本版逐题验收结果](evaluation/offline-results.json) · `python evaluation/verify_pr1.py` 只查原 PR 的 10 题，覆盖 10 份参考解与 71 个反例。
-- `list` 默认带中文题名，`--role main` 只列 46 道主测，`--role all` 还包括专项诊断、候选及开发题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
-- `measure` 从初始状态重放完整动作，核对提交、回执、动作数、分窗结果和成本；保存过蓝图的还要核对布局。单独提交蓝图不算正式成绩。维修题产线达标但说明未评时，`strict_pass` 为 `null`；仅在完成人工评阅后传入 `--diagnosis 0` 至 `--diagnosis 4`，4 项全中且产线达标才通过。
-- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 49 题，包括缺测、未提交和诊断待评**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
+- `list` 默认带中文题名，`--role main` 只列 47 道主测，`--role all` 还包括专项诊断及开发历史题。`--format json` 输出含题面和预览路径的目录，`--format tsv` 保留旧版四列。
+- `measure` 从初始状态重放完整动作，核对提交、回执、动作数、分窗结果和成本；保存过蓝图的还要核对布局。单独提交蓝图不算正式成绩。维修题满足客观约束即通过，`automatic_pass` 与兼容字段 `strict_pass` 一致；不需要 `--diagnosis` 人工分数。
+- `report` 按[示例清单](evaluation/example.json)复判同一配置的一轮记录，**逐题列出全部 50 题，包括缺测和未提交**。示例只含一条历史记录。主测与校准分开统计，各组全部判定后才给出该组通过率。
 - 维护题库时更新 [测评清单](evaluation/catalog.json) 后执行 `python evaluation/update_docs.py` 同步题表和图览；`python evaluation/update_docs.py --check` 只检查。回归测试：`python -m unittest discover -v`。
 
 ## 推理失败类型分析
@@ -210,7 +187,7 @@ SF-013 可用 `python play.py --level SF-013` 或 Windows 菜单 Q 启动。[公
 
 **年度技改**可在 Windows 菜单按 I 或 O，或运行 `python play.py --level SF-011`、`python play.py --level SF-012`。两道题共用[公开题面](upgrades/task.md)。出题方可运行 `python upgrades/verify.py` 重算[配对验收记录](upgrades/validation.json)。
 
-**夜班交接（SF-010）**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 通过游戏截图观察现场，须在 100 次游戏操作内提交产线和书面诊断。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
+**夜班交接（SF-010）**可在 Windows 启动菜单按 R，或运行 `python play.py --level SF-010`。参测 Agent 通过游戏截图观察现场，须在 100 次游戏操作内提交产线；诊断文字可选。[公开题面](repairs/shift-change/task.md) · [出题方验收说明](repairs/shift-change/validation.md)
 
 在仓库根目录运行 `python repairs/shift-change/verify.py` 可离线验证夜班交接。要复判一份完整布局，可运行 `python judge.py --level SF-010 repairs/shift-change/save.json`。输出包含 `task_id`、是否通过、各窗口合格件数和错品数，此处的原始交接存档应判为未通过。
 
@@ -239,16 +216,14 @@ python play.py
 
 ## 历史基线与执行证据
 
-以下记录覆盖早期的六道基础题和一道综合题。
+当前完整基线、逐题结果和原始实验入口见[统一结果页](results/README.md)。原Astra与DeepSeek正式记录保持原样，新评分报告使用独立目录。
 
-Pi 1.8.0 搭配 DeepSeek Flash（high），每题独立运行一次。基础题首次完整摆放通过 **4/6**，修改并提交后通过 **6/6**。综合题建成了稳定产线，三个窗口均为 0 件正确品、10 件错品；最终产品的蓝色顶层多出一个象限。[基础题逐帧回放索引](basics/README.md) · [综合题轨迹和错误分析](runs/20261209T032241573500Z/REPORT.md)
-
-每个运行目录含动作记录、实际返回的 PNG、提交布局及结果。下载仓库后可用浏览器打开对应的 `replay.html` 逐帧回放。在 GitHub 网页中也可直接打开 PNG 和动作记录。以下命令运行模拟器测试、枚举一道基础题，以及从已保存的综合题动作重算得分，均可离线执行。
+早期Pi、Qoder与Codex试跑保留了有价值的反例和逐帧证据，已集中到[历史试跑归档](history/README.md)，不并入当前50题成绩。旧版本更新记录见[HISTORY.md](HISTORY.md)。
 
 ```sh
 python -m unittest discover -v
 python basics.py check B02
-python judge.py runs/20261209T032241573500Z/actions.jsonl
+python evaluation/scorecard.py measure SF-013 results/deepseek-1214-original/SF-013/01
 ```
 
 ## 接入 Agent

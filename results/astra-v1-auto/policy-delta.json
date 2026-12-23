@@ -1,0 +1,50 @@
+{
+  "scoring_policy": "automatic-contract-v1",
+  "tasks": 42,
+  "automatic_pass": 42,
+  "changed": [
+    {
+      "task": "SF-010",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-018",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-019",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-020",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-025",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-033",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-034",
+      "before": "pending",
+      "after": "pass"
+    },
+    {
+      "task": "SF-035",
+      "before": "pending",
+      "after": "pass"
+    }
+  ],
+  "original_files_unchanged": true,
+  "raw_files_verified": 299,
+  "new_model_calls": 0
+}

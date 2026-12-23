@@ -1,6 +1,6 @@
 # 新增主测题 · 图览
 
-[返回完整题单](../README.md) · 点击题名打开题面，点击图片查看原图。所有窗口均要求零错品。维修题从交接存档开始，还需提交有观察依据的诊断说明。
+[返回完整题单](../README.md) · 点击题名打开题面，点击图片查看原图。所有窗口均要求零错品。维修题从交接存档开始，说明可选、不计分；正式提交并满足客观合同即自动通过。
 
 ## [SF-014 四层交错订单](crossed-four-storey/task.md) · L3 构建
 
@@ -276,7 +276,7 @@
 
 ## [SF-048 汇流共线](merge-share/task.md) · L3 构建
 
-在三条周期限供的同料源中安排支路汇流，兼顾涂装成本和交付节拍。
+让三条周期限供的同料源从不同方向汇入同一台高速涂装机。
 
 预算 26。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-048`
 
@@ -284,7 +284,7 @@
 
 ## [SF-049 时窗交接](handover-timed/task.md) · L3 维修
 
-核对交替供料时段与逐窗记录，在两格内排除错品并恢复产量。
+利用交替供料窗与逐窗记录，诊断缺裁切与慢涂装两处缺陷，两格内修复。
 
 预算 42，最多改 2 格。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-049`
 
@@ -313,3 +313,11 @@
 预算 36。预热 40 拍，连续 3 个窗口，每窗 60 拍、至少 25 件合格品。`python play.py --level SF-052`
 
 [![SF-052 初始画面](stack-then-paint/initial.png)](stack-then-paint/initial.png)
+
+## [shift-dispatch-v4-rebook 双票连续供货班 · 联检改期](../candidate_v4/v4-rebook-order.md) · L4 调度
+
+统筹四辆周转车和两种通知分支，先保供最优，再以最少改签完成两份报价。17 个发运窗口、4 辆车、最多 100 次操作；初始排班、LOCAL 和 FULL 报价均须达标。
+
+`python play.py --level shift-dispatch-v4-rebook`，菜单快捷键 `V4`。
+
+[![独立调度初始画面](../candidate_v4/initial.png)](../candidate_v4/initial.png)

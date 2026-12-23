@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 5,
+    "dynamicToolCall": 21,
+    "reasoning": 16
+  },
+  "task_id": "SF-009",
+  "lesson": "shapez-24",
+  "actions": 21,
+  "ops": {
+    "observe": 4,
+    "inspect": 2,
+    "edit": 11,
+    "test": 3,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 128,
+    "devices": 41,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.3906,
+    "first_good": 23
+  },
+  "usage": {
+    "totalTokens": 1051395,
+    "inputTokens": 1043063,
+    "cachedInputTokens": 989084,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 8332,
+    "reasoningOutputTokens": 4233
+  },
+  "invalid": 5,
+  "first_action_seconds": 16.251,
+  "submit_seconds": 302.584,
+  "wall_seconds": 305.553,
+  "ended_utc": "2026-12-20T07:26:57.603+00:00",
+  "verified_frames": 21,
+  "replay_ok": true
+}

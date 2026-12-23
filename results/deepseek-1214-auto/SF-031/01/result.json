@@ -1,0 +1,74 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 6,
+    "reasoning": 6,
+    "dynamicToolCall": 12
+  },
+  "api_calls": 6,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-031",
+  "lesson": "three-lane-paint-upgrade",
+  "actions": 12,
+  "ops": {
+    "observe": 1,
+    "inspect": 8,
+    "step": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      50,
+      50,
+      50
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 27,
+    "devices": 10,
+    "good_per_100_ticks": 83.333,
+    "good_per_100_ticks_per_cost": 3.0864,
+    "first_good": 8,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      50,
+      40,
+      30
+    ],
+    "expected": [
+      50,
+      40,
+      30
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "inputTokens": 47948,
+    "outputTokens": 22006,
+    "totalTokens": 69954,
+    "cachedInputTokens": 24128,
+    "reasoningOutputTokens": 20884
+  },
+  "invalid": 0,
+  "first_action_seconds": 0.694,
+  "submit_seconds": 137.304,
+  "wall_seconds": 140.648,
+  "ended_utc": "2026-12-22T10:06:53.149+00:00",
+  "verified_frames": 12,
+  "replay_ok": true
+}

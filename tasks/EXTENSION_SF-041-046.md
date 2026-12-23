@@ -84,4 +84,4 @@
 
 ## 复核
 
-运行 `python evaluation/verify_suite.py` 可复核六题共 16 组正例、59 组反例及其余默认题。[分支验收记录](EXTENSION_SF-041-046_verify.txt)保留了合入前的测试范围。[最新离线结果](../evaluation/offline-results.json)按主线题单生成。SF-041 另有[四项人工复核标准](REPAIR_ANSWER_KEYS.md)。模型测试记录见[结果页](../results/README.md)。
+运行 `python evaluation/verify_suite.py` 可复核六题共 16 组正例、59 组反例及其余默认题。[分支验收记录](EXTENSION_SF-041-046_verify.txt)保留了合入前的测试范围。[最新离线结果](../evaluation/offline-results.json)按主线题单生成。SF-041 另有[四项分析参考](REPAIR_ANSWER_KEYS.md)。模型测试记录见[结果页](../results/README.md)。

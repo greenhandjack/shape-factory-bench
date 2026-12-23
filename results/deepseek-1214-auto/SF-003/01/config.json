@@ -1,0 +1,68 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "agent_version": "1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "model_version": "deepseek-v4.1-flash-1214",
+  "request_model": "deepseek-v4.1-flash",
+  "provider": "leihuo/openai-chat-completions",
+  "reasoning": "high",
+  "temperature": "provider_default",
+  "max_tokens": "provider_default",
+  "parallel_limit": 4,
+  "ephemeral": true,
+  "empty_workdir": true,
+  "prior_turns": 0,
+  "local_instruction_sources": [],
+  "environments": [],
+  "registered_dynamic_tools": [
+    "factory"
+  ],
+  "isolation_verified": true,
+  "thread_id": "api-67ccf7f0f98b40a8a437eb4bea972740",
+  "adapter_sha256": "ac04fe4aa3c6c3396c69981d6f3d4ca850da8cf8ae0eb9c51d3e05668a9ebe08",
+  "visual_feedback": "native_png_after_tool_receipt",
+  "settings": {
+    "system_prompt": "Use only the factory tool to complete the task. Read the original tool images. Submit when finished.",
+    "thinking": {
+      "type": "enabled"
+    },
+    "reasoning_effort": "high",
+    "model_visible_workdir": null,
+    "filesystem_tools": false,
+    "web_tools": false,
+    "other_agents": false,
+    "http_timeout": "remaining_turn_budget",
+    "absolute_turn_deadline": true,
+    "image_persistence": false,
+    "hidden_reasoning_persistence": false,
+    "history": "one-task-only"
+  },
+  "protocol_version": "factory-text-1.0",
+  "suite_version": "factoryreason-50-v1.1",
+  "timeout_seconds": 1800,
+  "operation_cap": 100,
+  "action_limit": null,
+  "rules_sha256": "77db197c5e6a0be82c6f23db0c3e05e62dd7e07cec9228a7345bdb4a65e9299d",
+  "input_sha256": "3617b9d4d1bec68cc916a6a4dc004dbe9494bc6395a2408d51247ec829546318",
+  "tool_sha256": "b035e391e424f7953bdd259c6b73f1fd123bdc98dd081f540bb4c38e832cb3d1",
+  "level_sha256": "17dd97bf864ec326318a8377e4ae3504f78df51f50e7a6fbd33e933366da3122",
+  "host_sha256": {
+    "text_session.py": "b0864ffa787ca1d8e9541071b558f4eaa79daff214551c8edf18187f0d316279",
+    "engine.py": "f1920382d5986ddc9a7724dabbe5c28fae68b21c7cf38056c100ad94abf20119",
+    "session.py": "a7578e7030dc15fa395435587a537fe0e3550f9fad2fbb1a9b8f1f23a26109ce",
+    "render.py": "94543d000b62e1be519f30f74f6c0eec504440d2bc0639528ed7e9e956afad82",
+    "task_catalog.py": "7ef549ed22f92a7c57cff060e5ca8ffef9e0629fcbd9da39c373fd74ac67642e",
+    "mcode_factory_mcp.py": "0e1ffb3bd1a3ade18aa2e979b0bc963fb9d3460ce3862492801acadcfcea709a",
+    "evaluation/scorecard.py": "b29ed2c93c954101395cd3eed9014938d1ce2d0183b1575713239c9fe19df932",
+    "evaluation/independent_dispatch.py": "9c15c3fec70a8830317af7825a3933d4be601d33ed34e3c3fe9b47a6db2ac6a0",
+    "evaluation/archive_replay.py": "8ea77dedbd945e19142f49cfb4d30fcc54545653e2f013006860737f4619657f",
+    "evaluation/protocol-v1.md": "6903fd3070508947dcce452d6d6da3b7d0fc3f8bfad826e7131018454265ceef"
+  },
+  "runtime": {
+    "python": "3.14.6",
+    "pillow": "12.2.0",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "task_id": "SF-003",
+  "created_utc": "2026-12-22T09:22:21.871+00:00"
+}

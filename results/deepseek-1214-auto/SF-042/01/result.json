@@ -1,0 +1,44 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "Model ended without a valid submission",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 6,
+    "reasoning": 6,
+    "dynamicToolCall": 15
+  },
+  "api_calls": 6,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-042",
+  "lesson": "six-site-upgrade",
+  "actions": 15,
+  "ops": {
+    "observe": 1,
+    "inspect": 12,
+    "test": 1,
+    "step": 1
+  },
+  "submitted": false,
+  "score": null,
+  "usage": {
+    "inputTokens": 87401,
+    "outputTokens": 91482,
+    "totalTokens": 178883,
+    "cachedInputTokens": 67840,
+    "reasoningOutputTokens": 90608
+  },
+  "invalid": 0,
+  "first_action_seconds": 1.409,
+  "submit_seconds": null,
+  "wall_seconds": 640.336,
+  "ended_utc": "2026-12-22T10:36:26.771+00:00",
+  "verified_frames": 15,
+  "replay_ok": true
+}

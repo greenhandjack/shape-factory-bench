@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 11,
+    "reasoning": 7
+  },
+  "task_id": "SF-016",
+  "lesson": "diagonal-lattice",
+  "actions": 11,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "edit": 3,
+    "test": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 121,
+    "devices": 47,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.4132,
+    "first_good": 27
+  },
+  "usage": {
+    "totalTokens": 807171,
+    "inputTokens": 802498,
+    "cachedInputTokens": 712075,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 4673,
+    "reasoningOutputTokens": 2709
+  },
+  "invalid": 1,
+  "first_action_seconds": 15.74,
+  "submit_seconds": 148.514,
+  "wall_seconds": 152.09,
+  "ended_utc": "2026-12-20T07:31:03.412+00:00",
+  "verified_frames": 11,
+  "replay_ok": true
+}

@@ -1,0 +1,32 @@
+{
+  "target_model": "deepseek-v4.1-flash-1214",
+  "request_model": "deepseek-v4.1-flash",
+  "returned_model": "deepseek-v4.1-flash-1214",
+  "actual_model_verified": true,
+  "native_png_verified": true,
+  "tool_call_verified": true,
+  "probe": {
+    "type": "four-digit image read plus factory_probe",
+    "observed_digits_matched": true,
+    "usage": {
+      "prompt_tokens": 502,
+      "completion_tokens": 63,
+      "total_tokens": 565,
+      "cached_tokens": 0,
+      "image_tokens": 186,
+      "reasoning_tokens": 22
+    }
+  },
+  "initial_direct_dated_id_probe": {
+    "http_status": 503,
+    "reason": "No available channel for the dated request identifier"
+  },
+  "storage": {
+    "images": "RAM only; persisted SHA-256",
+    "hidden_reasoning": "RAM only for thinking-mode continuation; not persisted",
+    "credentials": "not persisted"
+  },
+  "probe_scope": "Native-image gateway preflight before initial round; same provider, model and tool protocol reused in client1.1",
+  "client": "FactoryReason API/1.1",
+  "transport": "absolute remaining task deadline; socket timeout equals remaining task budget"
+}

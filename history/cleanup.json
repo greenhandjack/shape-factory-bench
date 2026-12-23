@@ -1,0 +1,35 @@
+{
+  "mode": "release_only_no_local_deletion",
+  "archived_roots": [
+    "basics/runs",
+    "runs",
+    "qoder_runs",
+    "codex_runs"
+  ],
+  "archived_files": 257,
+  "archived_original_bytes": 6251826,
+  "archive": "history/legacy-pilots.zip",
+  "archive_sha256": "2c37f14f87b9847840433f68dee5b8fbbba6fe87f06b8cd53ada6aa007533928",
+  "originals_retained_locally": true,
+  "omit_files": [
+    "report/reference-check.json",
+    "report/DAILY_PROGRESS_2026-12-22.md",
+    "evaluation/replay-snapshots/ds4.1flash1214-20261222T090230Z-source.zip"
+  ],
+  "redirected_documents": [
+    "basics/README.md",
+    "evaluation/failure-analysis.md",
+    "README.md",
+    "upgrades/overflow-study.md"
+  ],
+  "reason": "Preserve historical evidence losslessly; omit unused PDF lookup scratch metadata.",
+  "separate_daily_report": "Explicit user preference: deliver outside the project ZIP.",
+  "retained_live_legacy_roots": [
+    "qoder_runs/SF-013/20261210T140556896131Z"
+  ],
+  "retention_reason": "The original evaluation/example.json is also a regression fixture. Keep its exact source evidence directly usable.",
+  "omit_roots": [
+    "results/deepseek-1214-interrupted-client10"
+  ],
+  "interrupted_run_retention": "User requested removal from delivery. Full run and its source ZIP remain unchanged locally; valid 50-task batch remains included."
+}

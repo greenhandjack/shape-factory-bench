@@ -10,6 +10,10 @@ from text_batch import eligible,read
 
 
 def simulate(task,folder):
+    from evaluation.archive_replay import HISTORICAL_SUITES,run_archived
+    config=read(folder/'config.json') if (folder/'config.json').exists() else {}
+    if config.get('suite_version') in HISTORICAL_SUITES:
+        return json.loads(run_archived(config['suite_version'],'review_repairs.py',[folder.resolve(),task]))
     os.environ['FACTORY_LESSON']=task
     from session import Session
     from engine import Factory,SAVED_LAYOUT
@@ -45,12 +49,12 @@ def perwindow(c):
 
 def packet(root):
     data={}
-    text=['# 维修说明核对表','','每题列出 Agent 在 submit 中提交的原文、实际试车和独立的单格回退结果。'
+    text=['# 维修自动验收与回退分析','','每题列出 Agent 在 submit 中提交的可选说明、实际试车和独立的单格回退结果。'
         '每次回退均从最终布局开始，仅把指定格子恢复到交接状态，其余格子不动，然后重新冷启动。'
         '回退试验由评测端事后执行，不能视作 Agent 现场做过的实验。三窗数据相同时只列单窗件数。','',
         '核对时参考 [SF-010 细则](../../repairs/shift-change/validation.md)与'
         '[其余维修题依据](../../tasks/REPAIR_ANSWER_KEYS.md)。允许效果相同的替代布局。'
-        '产线合格后，四项说明均获认可才严格通过。此文件不写入人工分数。','']
+        '通过与否完全由模拟器客观合同决定。说明与单格回退仅作分析材料，不设置人工分数或待评门槛。','']
     for meta in select('active',family='repair'):
         task=meta['id']
         f=eligible(root,task)
@@ -62,7 +66,7 @@ def packet(root):
         text.extend([f"## [{task} {meta['name']}]({f.relative_to(root).as_posix()}/trace.txt)",'',
             f"交接冷测每窗 {perwindow(d['baseline'])}。最终每窗 {perwindow(d['final'])}，"
             f"改动 {len(d['single_reversions'])} 格，成本 {d['final']['cost']}。",'',
-            '### 提交说明','',*['> '+line for line in a[-1]['request']['diagnosis'].splitlines()],'',
+            '### 可选分析说明','',*['> '+line for line in str(a[-1]['request'].get('diagnosis') or '未附说明；不影响自动判分。').splitlines()],'',
             '### 当次操作证据',''])
         for r in a:
             op=r['request']['op']

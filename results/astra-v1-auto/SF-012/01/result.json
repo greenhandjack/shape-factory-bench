@@ -1,0 +1,70 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 12,
+    "reasoning": 6
+  },
+  "task_id": "SF-012",
+  "lesson": "junction-onyx",
+  "actions": 12,
+  "ops": {
+    "observe": 4,
+    "inspect": 6,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 192,
+    "devices": 148,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 0.3472,
+    "first_good": 46,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      40,
+      20,
+      20
+    ],
+    "expected": [
+      40,
+      20,
+      20
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "totalTokens": 442929,
+    "inputTokens": 441308,
+    "cachedInputTokens": 400222,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1621,
+    "reasoningOutputTokens": 339
+  },
+  "invalid": 0,
+  "first_action_seconds": 14.1,
+  "submit_seconds": 98.345,
+  "wall_seconds": 104.446,
+  "ended_utc": "2026-12-20T07:38:26.195+00:00",
+  "verified_frames": 12,
+  "replay_ok": true
+}

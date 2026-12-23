@@ -1,0 +1,5 @@
+{
+  "strict_pass": true,
+  "automatic_pass": true,
+  "scoring_policy": "automatic-contract-v1"
+}

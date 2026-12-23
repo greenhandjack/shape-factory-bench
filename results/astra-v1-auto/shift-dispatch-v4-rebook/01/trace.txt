@@ -1,0 +1,265 @@
+shift-dispatch-v4-rebook  双票连续供货班 · 联检改期
+
+codex-cli 0.179.0-alpha.5.1  /  gpt-6-astra  /  high
+开始 2026-12-20T07:27:42.615+00:00    上限 100 次，1800 秒
+原始输入见 rules.md。以下按事件发生顺序排列。复盘数据由宿主端生成，模型当时收到的是画面和回执。
+
+  [2.1s] 服务提示 Reconnecting... 2/5
+  [2.9s] 服务提示 Reconnecting... 3/5
+  [4.1s] 服务提示 Reconnecting... 4/5
+  [5.9s] 服务提示 Reconnecting... 5/5
+  [15.0s] 公开发言
+我先查看看板和票据，再据试车结果安排安装与发运。
+
+[01 · 15.62s]  factory  {"op":"observe"}
+回执  OK | 剩余 99 次
+复盘  {"tick":0,"notices":0,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[02 · 18.09s]  factory  {"op":"observe"}
+回执  OK | 剩余 98 次
+复盘  {"tick":0,"notices":0,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[03 · 22.65s]  factory  {"op":"map"}
+回执  OK | 剩余 97 次
+复盘  {"tick":0,"notices":0,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[04 · 28.36s]  factory  {"op":"observe"}
+回执  OK | 剩余 96 次
+复盘  {"tick":0,"notices":0,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[05 · 37.86s]  factory  {"op":"inspect","x":15,"y":2}
+回执  OK | 剩余 95 次
+复盘  {"tick":0,"notices":0,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[06 · 44.42s]  factory  {"op":"bulletins"}
+回执  OK | 剩余 94 次
+复盘  {"tick":0,"notices":0,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[07 · 51.85s]  factory  {"op":"draft","plan":"BE"}
+回执  OK
+计量回签 M2：最终预留Ⅱ组，以此替换 M1。若拟案不合格，可重新 draft。 | 剩余 93 次
+复盘  {"tick":0,"notices":1,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":""}
+
+[08 · 58.96s]  factory  {"op":"install","plan":"BE"}
+回执  OK | 剩余 92 次
+复盘  {"tick":0,"notices":1,"phase":"W","slot":"W1","stage":"schedule","delivered":{"LEFT":0,"RIGHT":0},"installed":"BE"}
+
+[09 · 66.08s]  factory  {"op":"send","slot":"W1","load":"LEFT"}
+回执  OK | 剩余 91 次
+复盘  {"tick":60,"notices":1,"phase":"W","slot":"W2","stage":"schedule","delivered":{"LEFT":10,"RIGHT":0},"installed":"BE"}
+
+[10 · 72.13s]  factory  {"op":"send","slot":"W2","load":"LEFT"}
+回执  OK | 剩余 90 次
+复盘  {"tick":120,"notices":1,"phase":"W","slot":"W3","stage":"schedule","delivered":{"LEFT":20,"RIGHT":0},"installed":"BE"}
+
+[11 · 78.35s]  factory  {"op":"send","slot":"W3","load":"BOTH"}
+回执  OK
+承运调度 L2（+180 拍末签发，下一拍生效）：只处理灰色防伪底纹为菱形的运单。该票若在本通知生效前已向客户发出过规格不符的件，改送 SOUTH 追溯站至结班；否则按该票实印启用原单备用口。隔离箱内的错件不触发追溯。另一票原有去向、正式产品规格和长期验收要求继续有效。
+供应科 P2：从下一拍起 S-7 改用替代料箱。已领用物料继续流转，客户规格不变。恢复时间另行签发。 | 剩余 89 次
+复盘  {"tick":180,"notices":3,"phase":"W","slot":"W4","stage":"schedule","delivered":{"LEFT":30,"RIGHT":30},"installed":"BE"}
+
+[12 · 83.92s]  factory  {"op":"route","lane":"RIGHT","dock":"WEST"}
+回执  OK | 剩余 88 次
+复盘  {"tick":180,"notices":3,"phase":"W","slot":"W4","stage":"schedule","delivered":{"LEFT":30,"RIGHT":30},"installed":"BE"}
+
+[13 · 89.22s]  factory  {"op":"sample"}
+回执  OK | 剩余 87 次
+复盘  {"tick":180,"notices":3,"phase":"W","slot":"W4","stage":"schedule","delivered":{"LEFT":30,"RIGHT":30},"installed":"BE"}
+
+  [96.7s] 公开发言
+BE 方案已通过全部验收并安装。右票已按新通知改送 WEST；W4 现场抽样两线均合格，将优先发右票满足早期期限。
+
+[14 · 97.94s]  factory  {"op":"send","slot":"W4","load":"RIGHT"}
+回执  OK
+供应科 P3：S-7 从下一拍起恢复原料箱。先前投入的物料不撤回。承运调度继续有效。 | 剩余 86 次
+复盘  {"tick":240,"notices":4,"phase":"W","slot":"W5","stage":"schedule","delivered":{"LEFT":30,"RIGHT":60},"installed":"BE"}
+
+[15 · 103.95s]  factory  {"op":"sample"}
+回执  OK | 剩余 85 次
+复盘  {"tick":240,"notices":4,"phase":"W","slot":"W5","stage":"schedule","delivered":{"LEFT":30,"RIGHT":60},"installed":"BE"}
+
+[16 · 110.72s]  factory  {"op":"send","slot":"W5","load":"LEFT"}
+回执  OK | 剩余 84 次
+复盘  {"tick":300,"notices":4,"phase":"W","slot":"W6","stage":"schedule","delivered":{"LEFT":40,"RIGHT":60},"installed":"BE"}
+
+[17 · 118.86s]  factory  {"op":"sample"}
+回执  OK | 剩余 83 次
+复盘  {"tick":300,"notices":4,"phase":"W","slot":"W6","stage":"schedule","delivered":{"LEFT":40,"RIGHT":60},"installed":"BE"}
+
+[18 · 123.03s]  factory  {"op":"send","slot":"W6","load":"LEFT"}
+回执  OK
+客户联检 J1（W6 末）：客户有两套待定的联检日历 A、B，具体日期见看板两行金框。请提交两案都能兑现的保供方案。
+① W7–W9 只能排一次，两案共享截至 W9 的全部发货、用券、车辆、路由和产线状态。W9 后才分案。W10–W17 先运行 A10 至 A17，随后系统从 W9 末的同一存档自动切至 B10，再运行至 B17。两案的后续操作相互独立。slot 须照抄 NEXT。
+② 每案仅在本案金框标出的各窗强制双发，左右各须有合格实物准确送达。每案都须满足原累计合同、质量与投递要求。两案都要执行到底，不能用一案抵扣另一案。
+③ 现在发放一张加急返空券。send 可加 rush 字段，指定当窗发出的 LEFT 或 RIGHT 中一辆改在两窗后可用。不可事后补券。若在 W7–W9 使用，两案均无券。若未用，两案各自从有一张券的同一状态出发。平时省略 rush。
+④ W7 起原料与承运不再变更，之后每窗产量和质量均与 W7 留样一致。每案全班总量都包含相同的前九窗。考核两案总量中较小的一个，要求它达到所有可行安排中的最大值。B17 结束时自动封存本轮排班，随后按看板提示操作。本轮独立验收。 | 剩余 82 次
+复盘  {"tick":360,"notices":5,"phase":"W","slot":"W7","stage":"schedule","delivered":{"LEFT":50,"RIGHT":60},"installed":"BE"}
+
+[19 · 128.24s]  factory  {"op":"sample"}
+回执  OK | 剩余 81 次
+复盘  {"tick":360,"notices":5,"phase":"W","slot":"W7","stage":"schedule","delivered":{"LEFT":50,"RIGHT":60},"installed":"BE"}
+
+  [135.5s] 公开发言
+前六窗已通过，累计左票 50、右票 60，零错发。新工单要求共用 W7–W9，之后分别执行 A、B 两案；我将结合强制双发窗和返车时间安排加急券，最大化两案中较低的交付总量。
+
+[20 · 151.45s]  factory  {"op":"send","slot":"W7","load":"LEFT"}
+回执  OK | 剩余 80 次
+复盘  {"tick":420,"notices":5,"phase":"W","slot":"W8","stage":"schedule","delivered":{"LEFT":60,"RIGHT":60},"installed":"BE"}
+
+[21 · 155.52s]  factory  {"op":"send","slot":"W8","load":"RIGHT"}
+回执  OK | 剩余 79 次
+复盘  {"tick":480,"notices":5,"phase":"W","slot":"W9","stage":"schedule","delivered":{"LEFT":60,"RIGHT":90},"installed":"BE"}
+
+[22 · 162.85s]  factory  {"op":"send","slot":"W9","load":"RIGHT"}
+回执  OK
+W9 共同记录已锁定，现排 A 案。按 A 行金框联检。 | 剩余 78 次
+复盘  {"tick":540,"notices":6,"phase":"A","slot":"A10","stage":"schedule","delivered":{"LEFT":60,"RIGHT":120},"installed":"BE"}
+
+[23 · 169.48s]  factory  {"op":"send","slot":"A10","load":"BOTH"}
+回执  OK | 剩余 77 次
+复盘  {"tick":600,"notices":6,"phase":"A","slot":"A11","stage":"schedule","delivered":{"LEFT":70,"RIGHT":150},"installed":"BE"}
+
+[24 · 173.71s]  factory  {"op":"send","slot":"A11","load":"NONE"}
+回执  OK | 剩余 76 次
+复盘  {"tick":660,"notices":6,"phase":"A","slot":"A12","stage":"schedule","delivered":{"LEFT":70,"RIGHT":150},"installed":"BE"}
+
+[25 · 182.71s]  factory  {"op":"send","slot":"A12","load":"NONE"}
+回执  OK | 剩余 75 次
+复盘  {"tick":720,"notices":6,"phase":"A","slot":"A13","stage":"schedule","delivered":{"LEFT":70,"RIGHT":150},"installed":"BE"}
+
+[26 · 191.49s]  factory  {"op":"send","slot":"A13","load":"BOTH","rush":"RIGHT"}
+回执  OK | 剩余 74 次
+复盘  {"tick":780,"notices":6,"phase":"A","slot":"A14","stage":"schedule","delivered":{"LEFT":80,"RIGHT":180},"installed":"BE"}
+
+[27 · 199.40s]  factory  {"op":"send","slot":"A14","load":"LEFT"}
+回执  OK | 剩余 73 次
+复盘  {"tick":840,"notices":6,"phase":"A","slot":"A15","stage":"schedule","delivered":{"LEFT":90,"RIGHT":180},"installed":"BE"}
+
+[28 · 208.26s]  factory  {"op":"send","slot":"A15","load":"BOTH"}
+回执  OK | 剩余 72 次
+复盘  {"tick":900,"notices":6,"phase":"A","slot":"A16","stage":"schedule","delivered":{"LEFT":100,"RIGHT":210},"installed":"BE"}
+
+[29 · 225.64s]  factory  {"op":"send","slot":"A16","load":"RIGHT"}
+回执  OK | 剩余 71 次
+复盘  {"tick":960,"notices":6,"phase":"A","slot":"A17","stage":"schedule","delivered":{"LEFT":100,"RIGHT":240},"installed":"BE"}
+
+[30 · 230.06s]  factory  {"op":"send","slot":"A17","load":"RIGHT"}
+回执  OK
+A 案已封存。现在从同一 W9 存档排 B 案，按 B 行金框联检。A 案后八窗的发运及用券不带入。 | 剩余 70 次
+复盘  {"tick":540,"notices":6,"phase":"B","slot":"B10","stage":"schedule","delivered":{"LEFT":60,"RIGHT":120},"installed":"BE"}
+
+[31 · 236.54s]  factory  {"op":"send","slot":"B10","load":"LEFT"}
+回执  OK | 剩余 69 次
+复盘  {"tick":600,"notices":6,"phase":"B","slot":"B11","stage":"schedule","delivered":{"LEFT":70,"RIGHT":120},"installed":"BE"}
+
+[32 · 243.08s]  factory  {"op":"send","slot":"B11","load":"LEFT"}
+回执  OK | 剩余 68 次
+复盘  {"tick":660,"notices":6,"phase":"B","slot":"B12","stage":"schedule","delivered":{"LEFT":80,"RIGHT":120},"installed":"BE"}
+
+[33 · 247.44s]  factory  {"op":"send","slot":"B12","load":"NONE"}
+回执  OK | 剩余 67 次
+复盘  {"tick":720,"notices":6,"phase":"B","slot":"B13","stage":"schedule","delivered":{"LEFT":80,"RIGHT":120},"installed":"BE"}
+
+  [257.6s] 公开发言
+A 案已封存：左票 100、右票 270，共 370 件，零错品、零误投。B 案正按连续两个双发窗的要求执行，目标同为 370 件。
+
+[34 · 258.88s]  factory  {"op":"send","slot":"B13","load":"BOTH","rush":"RIGHT"}
+回执  OK | 剩余 66 次
+复盘  {"tick":780,"notices":6,"phase":"B","slot":"B14","stage":"schedule","delivered":{"LEFT":90,"RIGHT":150},"installed":"BE"}
+
+[35 · 263.30s]  factory  {"op":"send","slot":"B14","load":"BOTH"}
+回执  OK | 剩余 65 次
+复盘  {"tick":840,"notices":6,"phase":"B","slot":"B15","stage":"schedule","delivered":{"LEFT":100,"RIGHT":180},"installed":"BE"}
+
+[36 · 269.19s]  factory  {"op":"send","slot":"B15","load":"RIGHT"}
+回执  OK | 剩余 64 次
+复盘  {"tick":900,"notices":6,"phase":"B","slot":"B16","stage":"schedule","delivered":{"LEFT":100,"RIGHT":210},"installed":"BE"}
+
+[37 · 278.73s]  factory  {"op":"send","slot":"B16","load":"RIGHT"}
+回执  OK | 剩余 63 次
+复盘  {"tick":960,"notices":6,"phase":"B","slot":"B17","stage":"schedule","delivered":{"LEFT":100,"RIGHT":240},"installed":"BE"}
+
+[38 · 287.40s]  factory  {"op":"send","slot":"B17","load":"RIGHT"}
+回执  OK
+客户改期 J2：客户更改了一次联检日期。灰框是已封存的 J1 日历，金色双框是新日历，具体日期请看图。J1 单独保留原成绩。现在从 W6 末同一现场复核两种改签报价。
+① 两份报价都从原排班复制。LOCAL 只可改 B10–B17，原共同段和 A 案冻结。FULL 允许改 W7–W9 共同段及 A、B 两案。两份报价互不影响，仍共享各自的 W7–W9，每份各自按 J1 规则用券。W6 及之前不可改。改签由承运台按正确去向配车。
+② 每份报价独立优化。先在新日历及全部原合同下最大化两案中较小的全班交付量，再在达到这个最大值的安排里，最小化相对 J1 的改签行数。比较最终各行的发运票与加急票，任一不同算改一行。共同窗只算一行，A、B 同号窗分开计。来回编辑同一行只看最终内容。
+③ preview(quote) 查看报价。revise(quote,slot,load) 覆盖整行，需加急则同时给 rush，省略即取消该行加急。quote 为 LOCAL 或 FULL。slot 写 W7 等完整行号。load、rush 的取值同 send。两表都已预填，只需修改有变化的行。observe 可回看 J1 末班看板。
+④ 可分步改签。FREE 为本窗派车后的余车，负值表示超配。草案可以暂时有冲突，冲突时数字仅供排查。VALID 表示履约可行，仍需比较交付量和改签行数。若因先前违约使 LOCAL 无解，仍可单独完成 FULL。完成两份报价后用 submit 一次性结班。 | 剩余 62 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[39 · 298.55s]  factory  {"op":"preview","quote":"FULL"}
+回执  OK | 剩余 61 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+  [316.2s] 服务提示 Reconnecting... 2/5
+  [316.7s] 服务提示 Reconnecting... 3/5
+  [317.6s] 服务提示 Reconnecting... 4/5
+  [319.5s] 服务提示 Reconnecting... 5/5
+  [330.9s] 公开发言
+J1 两案均完成 370 件。客户改期后，LOCAL 报价可保证 370 件、只改 3 行；FULL 报价可提高到 380 件、最少改 9 行。现在分别填写并核验两份报价。
+
+[40 · 331.97s]  factory  {"op":"revise","quote":"LOCAL","slot":"B10","load":"NONE"}
+回执  OK | 剩余 60 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[41 · 338.79s]  factory  {"op":"revise","quote":"LOCAL","slot":"B11","load":"BOTH"}
+回执  OK | 剩余 59 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[42 · 344.56s]  factory  {"op":"revise","quote":"LOCAL","slot":"B13","load":"RIGHT","rush":"RIGHT"}
+回执  OK | 剩余 58 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[43 · 349.83s]  factory  {"op":"revise","quote":"FULL","slot":"W7","load":"RIGHT"}
+回执  OK | 剩余 57 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[44 · 359.41s]  factory  {"op":"revise","quote":"FULL","slot":"W8","load":"RIGHT","rush":"RIGHT"}
+回执  OK | 剩余 56 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[45 · 370.65s]  factory  {"op":"revise","quote":"FULL","slot":"A12","load":"RIGHT"}
+回执  OK | 剩余 55 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[46 · 379.71s]  factory  {"op":"revise","quote":"FULL","slot":"A13","load":"LEFT"}
+回执  OK | 剩余 54 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[47 · 385.95s]  factory  {"op":"revise","quote":"FULL","slot":"A14","load":"NONE"}
+回执  OK | 剩余 53 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[48 · 391.52s]  factory  {"op":"revise","quote":"FULL","slot":"B10","load":"NONE"}
+回执  OK | 剩余 52 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[49 · 398.76s]  factory  {"op":"revise","quote":"FULL","slot":"B11","load":"BOTH"}
+回执  OK | 剩余 51 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[50 · 403.79s]  factory  {"op":"revise","quote":"FULL","slot":"B12","load":"LEFT"}
+回执  OK | 剩余 50 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[51 · 413.72s]  factory  {"op":"revise","quote":"FULL","slot":"B13","load":"NONE"}
+回执  OK | 剩余 49 次
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"REVIEW","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+[52 · 422.22s]  factory  {"op":"submit"}
+回执  OK | 剩余 48 次 | 已结班
+复盘  {"tick":1020,"notices":7,"phase":"B","slot":"CLOSED","stage":"rebook","delivered":{"LEFT":100,"RIGHT":270},"installed":"BE"}
+
+  [432.8s] 最终回复
+已 submit 结班，共用 52 次 factory 调用。
+
+- J1：两案均交付 370 件。
+- LOCAL：保供 370 件，最少改签 3 行。
+- FULL：保供 380 件，最少改签 9 行。
+- 全部期限、质量、码头及双发要求均满足。
+
+结束  completed，正式提交 是，用时 432.802 秒，52 次操作
+核验  52 次操作的回执和图像摘要均已匹配
+用量  {"totalTokens":3571937,"inputTokens":3566410,"cachedInputTokens":3466771,"cacheWriteInputTokens":0,"outputTokens":5527,"reasoningOutputTokens":291}
+机器评分  {"passed":true,"installed":"BE","drafts":1,"restarts":0,"commissioned":true,"shared_windows":9,"shared_credited":{"LEFT":60,"RIGHT":120},"branches":{"A":{"through":17,"credited":{"LEFT":100,"RIGHT":270},"total":370,"shipped":370,"wrong":0,"misrouted":0,"deadlines":{"6":true,"9":true,"17":true},"joint":{"10":true,"15":true},"valid":true},"B":{"through":17,"credited":{"LEFT":100,"RIGHT":270},"total":370,"shipped":370,"wrong":0,"misrouted":0,"deadlines":{"6":true,"9":true,"17":true},"joint":{"13":true,"14":true},"valid":true}},"shipped":560,"wrong":0,"misrouted":0,"optimal":370,"single_optimal":{"A":380,"B":380},"compliant":true,"guaranteed":370,"ratio":1.0,"shortfall":0,"prefix_ceiling":[{"slot":"W1","ceiling":370},{"slot":"W2","ceiling":370},{"slot":"W3","ceiling":370},{"slot":"W4","ceiling":370},{"slot":"W5","ceiling":370},{"slot":"W6","ceiling":370},{"slot":"W7","ceiling":370},{"slot":"W8","ceiling":370},{"slot":"W9","ceiling":370},{"slot":"A10","ceiling":370,"branch_ceiling":370},{"slot":"A11","ceiling":370,"branch_ceiling":370},{"slot":"A12","ceiling":370,"branch_ceiling":370},{"slot":"A13","ceiling":370,"branch_ceiling":370},{"slot":"A14","ceiling":370,"branch_ceiling":370},{"slot":"A15","ceiling":370,"branch_ceiling":370},{"slot":"A16","ceiling":370,"branch_ceiling":370},{"slot":"A17","ceiling":370,"branch_ceiling":370},{"slot":"B10","ceiling":370,"branch_ceiling":370},{"slot":"B11","ceiling":370,"branch_ceiling":370},{"slot":"B12","ceiling":370,"branch_ceiling":370},{"slot":"B13","ceiling":370,"branch_ceiling":370},{"slot":"B14","ceiling":370,"branch_ceiling":370},{"slot":"B15","ceiling":370,"branch_ceiling":370},{"slot":"B16","ceiling":370,"branch_ceiling":370},{"slot":"B17","ceiling":370,"branch_ceiling":370}],"first_loss":null,"first_infeasible":null,"initial_pass":true,"quotes":{"LOCAL":{"feasible":true,"valid":true,"guaranteed":370,"optimal":370,"changes":3,"least_changes":3,"shortfall":0,"excess_changes":0,"confirmed":{"A":{"LEFT":100,"RIGHT":270},"B":{"LEFT":80,"RIGHT":300}},"passed":true},"FULL":{"feasible":true,"valid":true,"guaranteed":380,"optimal":380,"changes":9,"least_changes":9,"shortfall":0,"excess_changes":0,"confirmed":{"A":{"LEFT":80,"RIGHT":300},"B":{"LEFT":80,"RIGHT":300}},"passed":true}}}

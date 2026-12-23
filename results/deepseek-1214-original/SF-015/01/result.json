@@ -1,0 +1,46 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "Model ended without a valid submission",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 60,
+    "reasoning": 56,
+    "dynamicToolCall": 80
+  },
+  "api_calls": 60,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-015",
+  "lesson": "coaxial-three-storey",
+  "actions": 80,
+  "ops": {
+    "observe": 1,
+    "inspect": 42,
+    "step": 18,
+    "edit": 14,
+    "reset": 4,
+    "test": 1
+  },
+  "submitted": false,
+  "score": null,
+  "usage": {
+    "inputTokens": 3689945,
+    "outputTokens": 176906,
+    "totalTokens": 3866851,
+    "cachedInputTokens": 3482944,
+    "reasoningOutputTokens": 171096
+  },
+  "invalid": 0,
+  "first_action_seconds": 0.734,
+  "submit_seconds": null,
+  "wall_seconds": 1164.137,
+  "ended_utc": "2026-12-22T09:58:30.352+00:00",
+  "verified_frames": 80,
+  "replay_ok": true
+}

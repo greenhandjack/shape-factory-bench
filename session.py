@@ -62,8 +62,6 @@ class Session:
             elif op=='submit':
                 if 'next_target' in LEVEL and self.game.commissioned is None:
                     notice='Commission the first order before submitting'
-                elif 'saved_layout' in LEVEL and not (isinstance(req.get('diagnosis'),str) and req['diagnosis'].strip()):
-                    notice='Submission requires a written diagnosis'
                 elif 'upgrade_sites' in LEVEL:
                     forecast = req.get('forecast')
                     size = 2*(LEVEL['upgrade_count']+1) if 'upgrade_count' in LEVEL else len(LEVEL['upgrade_sites'])

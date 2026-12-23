@@ -5,7 +5,7 @@
 <figure><img id="board" alt="带坐标、设备和订单的工厂地图"><figcaption>选好设备与出口方向后点击格子放置；查看模式可放大格内零件。编辑会从空流水线重新开始试车。</figcaption></figure>
 <section><h2>建造</h2><label>设备<select id="kind"></select></label><label>出口方向<select id="facing"><option>E</option><option>S</option><option>W</option><option>N</option></select></label>
 <div class="group"><h2>试车</h2><button data-n="1">走 1 拍</button><button data-n="10">走 10 拍</button><button data-n="60">走 60 拍</button><button id="test">冷启动验收</button><button id="commission" hidden>交付首单，接收变更</button><button id="finish" hidden>提交并锁定产线</button></div>
-<div class="group" id="repair" hidden><label>故障诊断<textarea id="diagnosis" rows="5" placeholder="记录定位依据、改动和验证结果"></textarea></label><button id="submit">提交产线和诊断</button></div>
+<div class="group" id="repair" hidden><label>诊断备注（选填，不影响判分）<textarea id="diagnosis" rows="5" placeholder="可记录定位依据、改动和验证结果"></textarea></label><button id="submit">提交并自动验收</button></div>
 <div class="group" id="upgrade" hidden><button id="overview">查看全图</button><label>升级位置<select id="site"></select></label><label id="otherAsset" hidden>第二台设备<select id="secondSite"></select></label><label><span id="forecastLabel">每窗产量预测（A、B、C）</span><input id="forecast" placeholder="三个整数，用逗号分隔"></label><label>接线和选择依据<textarea id="basis" rows="4"></textarea></label><button id="approve">签发升级并验收</button></div>
 <div class="group"><button id="new">新开一局</button><p id="msg" aria-live="polite"></p></div></section></div></main>
 <script>
@@ -35,7 +35,7 @@ if(settings.sites){
   $('#overview').onclick=()=>act({op:'observe'});
   $('#approve').onclick=()=>{
     const values=$('#forecast').value.trim().split(/[\s,，]+/),diagnosis=$('#basis').value.trim();
-    if(values.length!==(multi?6:3)||values.some(v=>!/^\d+$/.test(v))||!diagnosis){$('#msg').textContent='请填写所有非负整数预测和选择依据。';return}
+    if(values.length!==(multi?6:3)||values.some(v=>!/^\d+$/.test(v))){$('#msg').textContent='请填写所有非负整数预测。';return}
     if(multi){
       const picks=[$('#site'),$('#secondSite')].map(s=>letters[s.selectedIndex]).sort();
       if(picks[0]===picks[1]){$('#msg').textContent='请选择两台不同的设备。';return}
@@ -48,7 +48,7 @@ if(settings.sites){
 }
 if(settings.repair){
   $('#repair').hidden=false;
-  $('#submit').onclick=()=>{const diagnosis=$('#diagnosis').value.trim();if(diagnosis)act({op:'submit',diagnosis});else $('#msg').textContent='请先填写故障诊断。'};
+  $('#submit').onclick=()=>{const diagnosis=$('#diagnosis').value.trim();act(diagnosis?{op:'submit',diagnosis}:{op:'submit'});};
 }
 if(!settings.repair && !settings.sites){
   $('#finish').hidden=false;
@@ -83,7 +83,7 @@ async function act(payload){
     if(x.exhausted)message='操作次数已用完，本局未提交。可点击“新开一局”重新开始。';
     if(x.final){
       const s=x.final;
-      const result=settings.repair && s.passed?'产线达标，诊断待人工评阅':(s.passed?'通过':'未通过');
+      const result=s.passed?'通过':'未通过';
       message=`已提交：${result}。各窗合格 ${s.correct.join('/')}，错品 ${s.wrong.join('/')}，成本 ${s.cost}。`;
       if(settings.sites)message+=` 预测命中 ${s.forecast_hits}/${s.expected.length}。`;
     }

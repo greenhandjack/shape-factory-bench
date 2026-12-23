@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 11,
+    "reasoning": 6
+  },
+  "task_id": "SF-017",
+  "lesson": "two-gate-assembly",
+  "actions": 11,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "edit": 3,
+    "test": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 103,
+    "devices": 42,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.4854,
+    "first_good": 27
+  },
+  "usage": {
+    "totalTokens": 421945,
+    "inputTokens": 418949,
+    "cachedInputTokens": 376278,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 2996,
+    "reasoningOutputTokens": 1548
+  },
+  "invalid": 1,
+  "first_action_seconds": 12.628,
+  "submit_seconds": 118.725,
+  "wall_seconds": 129.342,
+  "ended_utc": "2026-12-20T07:33:00.015+00:00",
+  "verified_frames": 11,
+  "replay_ok": true
+}

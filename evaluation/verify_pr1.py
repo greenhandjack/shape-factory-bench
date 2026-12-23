@@ -41,7 +41,7 @@ def verify(row, archive):
         compare(Factory(), data["initial_expected"], False)
         blank = Session()
         blank.act({"op":"submit"})
-        check(not blank.closed, "accepted empty diagnosis")
+        check(blank.closed and not blank.final_score()['passed'], "blank note must not bypass the broken plant contract")
     for item in refs.values():
         game = Factory.from_blueprint(item["blueprint"])
         compare(game, item["expected"], True)

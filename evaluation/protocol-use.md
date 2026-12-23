@@ -1,16 +1,20 @@
 # 运行与复盘
 
-[原始测试协议](protocol-v1.md)保留首批冻结题单。12 月 21 日的[增补批次](../results/astra-xsq/REPORT.md)沿用同一协议，以 `3612ba6` 的关卡和工具定义加入 SF-041 至 046。12 月 22 日的[第三批](../results/astra-bzz/REPORT.md)使用 `1a5c7b4` 的题面和渲染器补测 SF-047 至 052。三批配置、逐步图像摘要与结果分开归档。[完整索引](../results/README.md)按题号汇总。以下命令均在仓库根目录运行，使用 Python 3.14、Pillow 12.2.0，输出目录与代码分离。每种配置使用一个新目录。仅将工厂工具和公开任务输入交给模型。
+[原始测试协议](protocol-v1.md)保留首批冻结题单。12 月 21 日的[增补批次](../results/astra-xsq/REPORT.md)沿用同一协议，以 `3612ba6` 的关卡和工具定义加入 SF-041 至 046。两批配置、逐步图像摘要与结果分开归档。[完整索引](../results/README.md)按题号汇总。以下命令均在仓库根目录运行，使用 Python 3.14、Pillow 12.2.0，输出目录与代码分离。每种配置使用一个新目录。仅将工厂工具和公开任务输入交给模型。
+
+## 当前默认 50 题
+
+当前版本 `factoryreason-50-v1.2` 默认覆盖 47 道主测和 3 道校准，包含已转正的 `shift-dispatch-v4-rebook`，历史 V3 不计入默认题单。以下运行命令使用新目录；已有 Astra 两批的冻结题单与归档不改写。
 
 ## Codex
 
-三批均为 `gpt-6-astra`、High，使用官方账户登录。前两批使用 Codex CLI 0.179.0-alpha.5.1，第三批使用 0.179.0。独立临时配置沿用本机 CLI 登录，不读取既有工作目录、历史或仓库指令。模型服务可联网，受测模型没有网页、终端或外部文件工具。若要发起新一轮真实调用，使用新目录。
+本次模型为 `gpt-6-astra`，Codex CLI 0.179.0-alpha.5.1，High，官方账户登录。独立临时配置沿用本机 CLI 登录，不读取既有工作目录、历史或仓库指令。模型服务可联网，受测模型没有网页、终端或外部文件工具。若要发起新一轮真实调用，使用新目录。
 
 ```powershell
-python -X utf8 -B text_batch.py ../factory_results/new-run --model gpt-6-astra --jobs 4 --group all
+python -X utf8 -B text_batch.py ../factory_results/new-run --model gpt-6-astra --jobs 4 --group active
 ```
 
-当前 `--group numbered` 跑所有 52 道编号题，`--group candidates` 只跑两个独立调度版本。`--group xsq` 只跑 SF-041 至 046，`--group bzz` 只跑 SF-047 至 052。单题可用 `python -X utf8 -B text_codex.py SF-039 ../factory_results/single/SF-039/01 --model gpt-6-astra --parallel 1`。批次同一路径续跑时跳过已经提交、主动结束或用尽预算的有效会话。运行前确认没有旧队列同时写入这一目录。
+`--group active` 为正式默认 50 题；`--group numbered` 为全部 52 道 SF 编号题（含 3 道诊断，不含独立调度）。`--group historical` 单列两个调度版本作对照，兼容旧名 `--group candidates`；`--group all` 包含编号题与两版调度，标识去重。仅跑新增六题时，将上述分组改为 `--group xsq`。单题可用 `python -X utf8 -B text_codex.py SF-039 ../factory_results/single/SF-039/01 --model gpt-6-astra --parallel 1`。批次同一路径续跑时跳过已经提交、主动结束或用尽预算的有效会话。运行前确认没有旧队列同时写入这一目录。
 
 ## 其他多模态 Agent
 
@@ -27,7 +31,9 @@ python -X utf8 -B text_mcp.py serve SF-039 --folder ../factory_results/other/SF-
 
 ## 离线核对
 
-只读核验已发布的任一题可直接运行 `python -X utf8 -B text_session.py SF-042 results/astra-xsq/SF-042/01`。全量只读复判用 `python -X utf8 -B evaluation/check_results.py --replay`。若需整批重建报告，先将 `results/astra-v1`、`results/astra-xsq` 或 `results/astra-bzz` 中的目标目录复制到仓库外，再操作该副本。仅首批运行 `audit_shifts.py`。
+历史 Astra 两批及修复前的 `factoryreason-50-v1` 记录由 `text_session.py` 自动选用[已固定摘要的历史源码快照](replay-snapshots/README.md)，在临时目录逐动作复核，结束后清理；重放无需联网。Astra 同时恢复当时 Pillow 内嵌 Aileron 的字体回退条件。当前实验不使用这些旧代码或历史字体设置。源码快照、题面、工具、图片摘要或最终状态不符时仍报错，不能通过改写记录消除不一致。
+
+只读核验已发布的任一题可直接运行 `python -X utf8 -B text_session.py SF-042 results/astra-xsq/SF-042/01`。若需整批重建报告，先将 `results/astra-v1` 或 `results/astra-xsq` 复制到仓库外，再操作该副本。增补批次不运行 `audit_shifts.py`。
 
 以下离线命令依次执行单题重放、维修单格回退、双票调度独立验收、整轮复判、证据完整性检查和回归测试。整轮复核需等测试完成后再运行。跨机器若只有图片摘要不同，先核对操作系统、字体、Python 与 Pillow，再检查截图对应的数值和状态。结果写入相应运行目录。
 
@@ -54,7 +60,7 @@ python -X utf8 -B -m unittest discover
 
 ## 指标口径
 
-- `machine_pass` 要求已经提交且机器合同通过。维修说明未评记 `pending`。审核后另复制 `active.json`，在维修题条目填入经组员确认的 `diagnosis` 整数，运行 `python evaluation/scorecard.py report 复核清单路径`。原始清单和自动报告保持不变。
+- 所有题按 `automatic-contract-v1` 评分：正式提交且客观合同通过即通过。`automatic_pass`、兼容字段 `strict_pass` 和 `machine_pass` 一致；诊断说明可选、不计分。历史记录在独立副本重新评分，原始轨迹、评分和报告保持不变。
 - `edits` 是 edit 请求数，`edit_rows` 是请求涉及的操作行数，包含被拒的批次。实际生效的格子变化见动作文件中的 `host.delta`。换单和维修用 `changed` 报告最终差异。
 - `first_test` 指第一次有效冷启动试车是否达标。技改的试车只测原线。换单题的 `first_order` 为首单正式验收，`good` 和 `wrong` 为最终验收。调度班次使用自己的发运合同。
 - `elapsed` 为发题至会话结束时间，`to_submit` 为发题至有效提交时间，均为秒。并行运行的耗时不能相加当作批次历时。`tool_ms` 仅为宿主处理工具的时间。

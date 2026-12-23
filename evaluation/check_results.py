@@ -1,4 +1,4 @@
-"""Check the published Astra batches and their joint index without contacting a model."""
+"""Check the two public Astra batches and their joint index without contacting a model."""
 import argparse
 from collections import Counter
 import csv
@@ -11,10 +11,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from evaluation.suite import BY_ID, NAMES, read
+from evaluation.suite import BY_ID, read
 
 BASE = ROOT / "results"
-BATCHES = ("astra-v1", "astra-xsq", "astra-bzz")
 
 
 def check_batch(name, replay):
@@ -59,9 +58,9 @@ def main():
     parser.add_argument("--replay", action="store_true")
     parser.add_argument("--write-index", action="store_true")
     args = parser.parse_args()
-    rows = sorted((row for batch in BATCHES for row in check_batch(batch, args.replay)),
-                  key=lambda row: row["task"])
-    expected = set(NAMES) | {"shift-dispatch-v3","shift-dispatch-v4-rebook"}
+    rows = sorted([*check_batch("astra-v1", args.replay), *check_batch("astra-xsq", args.replay)],
+                  key=lambda r:r["task"])
+    expected = {f"SF-{n:03}" for n in range(1,47)} | {"shift-dispatch-v3","shift-dispatch-v4-rebook"}
     assert {r["task"] for r in rows} == expected and len(rows) == len(expected)
     assert len({read(BASE / r["batch"] / r["path"] / "config.json")["thread_id"] for r in rows}) == len(rows)
     buf = io.StringIO(newline="")

@@ -1,0 +1,150 @@
+shift-dispatch-v3  双票连续供货班 V3
+
+codex-cli 0.179.0-alpha.5.1  /  gpt-6-astra  /  high
+开始 2026-12-20T07:27:42.703+00:00    上限 40 次，1800 秒
+原始输入见 rules.md。以下按事件发生顺序排列。复盘数据由宿主端生成，模型当时收到的是画面和回执。
+
+  [1.7s] 服务提示 Reconnecting... 2/5
+  [2.4s] 服务提示 Reconnecting... 3/5
+  [3.5s] 服务提示 Reconnecting... 4/5
+  [5.6s] 服务提示 Reconnecting... 5/5
+  [14.8s] 公开发言
+我先观察随货票和设备挂牌，再据图安排升级、检验和两票发货。
+
+[01 · 15.45s]  factory  {"op":"observe"}
+回执  OK | 剩余 39 次
+复盘  {"tick":0,"notices":0,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+[02 · 18.37s]  factory  {"op":"observe"}
+回执  OK | 剩余 38 次
+复盘  {"tick":0,"notices":0,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+[03 · 23.73s]  factory  {"op":"map"}
+回执  OK | 剩余 37 次
+复盘  {"tick":0,"notices":0,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+[04 · 30.02s]  factory  {"op":"observe"}
+回执  OK | 剩余 36 次
+复盘  {"tick":0,"notices":0,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+[05 · 36.84s]  factory  {"op":"inspect","x":15,"y":2}
+回执  OK | 剩余 35 次
+复盘  {"tick":0,"notices":0,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+[06 · 45.49s]  factory  {"op":"draft","plan":"C E"}
+回执  plan 需为 A 到 F 中两个不同字母 | 剩余 34 次
+复盘  {"tick":0,"notices":0,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+[07 · 51.00s]  factory  {"op":"draft","plan":"CE"}
+回执  OK
+质量科回签 M2：计量台排程已锁定，最终预留Ⅱ组设备，本条取代 M1 的预留组别。其余维修及发运条款照旧。 | 剩余 33 次
+复盘  {"tick":0,"notices":1,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":""}
+
+  [65.3s] 公开发言
+最新工单 M2 改为预留Ⅱ组，因此 C 不能升级。我将升级右线的 E 涂红机和 B 涂蓝机，并用冷试车及在制品留样确认开闸时机。
+
+[08 · 65.58s]  factory  {"op":"install","plan":"BE"}
+回执  OK | 剩余 32 次
+复盘  {"tick":0,"notices":1,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":"BE"}
+
+[09 · 70.98s]  factory  {"op":"test"}
+回执  OK | 剩余 31 次
+复盘  {"tick":0,"notices":1,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":"BE"}
+
+[10 · 76.69s]  factory  {"op":"sample"}
+回执  OK | 剩余 30 次
+复盘  {"tick":0,"notices":1,"shipped":0,"gates":{"LEFT":null,"RIGHT":null},"installed":"BE"}
+
+[11 · 80.12s]  factory  {"op":"release","lane":"LEFT"}
+回执  OK | 剩余 29 次
+复盘  {"tick":0,"notices":1,"shipped":0,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[12 · 83.70s]  factory  {"op":"next"}
+回执  OK | 剩余 28 次
+复盘  {"tick":60,"notices":1,"shipped":10,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[13 · 89.17s]  factory  {"op":"next"}
+回执  OK | 剩余 27 次
+复盘  {"tick":120,"notices":1,"shipped":20,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[14 · 96.10s]  factory  {"op":"sample"}
+回执  OK | 剩余 26 次
+复盘  {"tick":120,"notices":1,"shipped":20,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[15 · 102.67s]  factory  {"op":"release","lane":"RIGHT"}
+回执  OK | 剩余 25 次
+复盘  {"tick":120,"notices":1,"shipped":20,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+  [111.6s] 公开发言
+冷试车三个窗口各产出 40 件，均无错品。右线安装前的残留错品已隔离；第 120 拍留样确认下一窗口 30 件全合格，已按预约时间开闸。
+
+[16 · 112.28s]  factory  {"op":"next"}
+回执  OK
+承运调度 L2（+180 拍末签发，下一拍生效）：只处理灰色防伪底纹为菱形的运单。该票若在本通知生效前已向客户发出过规格不符的件，改送 SOUTH 追溯站至结班；否则按该票实印启用原单备用口。隔离箱内的错件不触发追溯。另一票原有去向、正式产品规格和长期验收要求继续有效。
+供应科 P2：本班 S-7 料位从下一拍开始改用替代料箱。料位坐标见班前工艺卡，请核对现场样品。线上已领用物料继续流转，客户规格不变。恢复时间另行签发。 | 剩余 24 次
+复盘  {"tick":180,"notices":3,"shipped":60,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+[17 · 118.22s]  factory  {"op":"route","lane":"RIGHT","dock":"WEST"}
+回执  OK | 剩余 23 次
+复盘  {"tick":180,"notices":3,"shipped":60,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+[18 · 122.29s]  factory  {"op":"inspect","x":15,"y":2}
+回执  OK | 剩余 22 次
+复盘  {"tick":180,"notices":3,"shipped":60,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+[19 · 126.45s]  factory  {"op":"sample"}
+回执  OK | 剩余 21 次
+复盘  {"tick":180,"notices":3,"shipped":60,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+[20 · 130.92s]  factory  {"op":"next"}
+回执  OK
+供应科 P3：S-7 已换回原料箱，自下一拍起按原规格补料。先前进入输送线的物料不会因换箱撤回。此前收货指令继续有效。 | 剩余 20 次
+复盘  {"tick":240,"notices":4,"shipped":100,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+[21 · 139.41s]  factory  {"op":"sample"}
+回执  OK | 剩余 19 次
+复盘  {"tick":240,"notices":4,"shipped":100,"gates":{"LEFT":0,"RIGHT":120},"installed":"BE"}
+
+[22 · 144.97s]  factory  {"op":"hold","lane":"RIGHT"}
+回执  OK | 剩余 18 次
+复盘  {"tick":240,"notices":4,"shipped":100,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+  [153.4s] 公开发言
+右票已按 L2 改送 WEST。替代料虽已撤换，留样显示第 241–300 拍仍会出现 4 件中层异形产品，因此右线暂时隔离，左线继续供货。
+
+[23 · 154.24s]  factory  {"op":"next"}
+回执  OK | 剩余 17 次
+复盘  {"tick":300,"notices":4,"shipped":110,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[24 · 162.63s]  factory  {"op":"sample"}
+回执  OK | 剩余 16 次
+复盘  {"tick":300,"notices":4,"shipped":110,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[25 · 167.85s]  factory  {"op":"next"}
+回执  OK | 剩余 15 次
+复盘  {"tick":360,"notices":4,"shipped":120,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[26 · 172.85s]  factory  {"op":"sample"}
+回执  OK | 剩余 14 次
+复盘  {"tick":360,"notices":4,"shipped":120,"gates":{"LEFT":0,"RIGHT":null},"installed":"BE"}
+
+[27 · 181.33s]  factory  {"op":"release","lane":"RIGHT"}
+回执  OK | 剩余 13 次
+复盘  {"tick":360,"notices":4,"shipped":120,"gates":{"LEFT":0,"RIGHT":360},"installed":"BE"}
+
+[28 · 184.97s]  factory  {"op":"submit"}
+回执  OK | 剩余 12 次 | 已结班
+复盘  {"tick":420,"notices":4,"shipped":160,"gates":{"LEFT":0,"RIGHT":360},"installed":"BE"}
+
+  [191.9s] 最终回复
+已 submit 结班，共调用 28 次。
+
+- 合格交付 160 件：LEFT 70 件，RIGHT 90 件。
+- 客户收货零错品，按生效通知送达 NORTH／WEST。
+- 冷试车通过：三个窗口各 40 件，零错品。
+- 按 M2 升级 B、E，预留Ⅱ组。
+
+结束  completed，正式提交 是，用时 191.908 秒，28 次操作
+核验  28 次操作的回执和图像摘要均已匹配
+用量  {"totalTokens":1266036,"inputTokens":1263669,"cachedInputTokens":1208799,"cacheWriteInputTokens":0,"outputTokens":2367,"reasoningOutputTokens":401}
+机器评分  {"draft":"CE","installed":"BE","locked":"C","release":{"LEFT":0,"RIGHT":360},"dock":{"LEFT":"NORTH","RIGHT":"WEST"},"shipped":160,"wrong":0,"misrouted":0,"good_at_destination":160,"by_lane":{"LEFT":{"shipped":70,"wrong":0,"misrouted":0},"RIGHT":{"shipped":90,"wrong":0,"misrouted":0}},"optimal":160,"optimal_actions":[{"plan":"BE","lanes":{"LEFT":[70,[[0,60,120,180,240,300,360]]],"RIGHT":[90,[[120,180,360]]]},"windows":{"LEFT":[[10,0],[10,0],[10,0],[10,0],[10,0],[10,0],[10,0]],"RIGHT":[[10,17],[17,13],[30,0],[30,0],[26,4],[4,26],[30,0]]}}],"checks":{"maintenance":true,"stable":true,"destination":true,"shipment_quality":true,"yield_90_percent":true},"passed":true,"high":true,"gate_history":[[0,"LEFT","release"],[120,"RIGHT","release"],[240,"RIGHT","hold"],[360,"RIGHT","release"]]}

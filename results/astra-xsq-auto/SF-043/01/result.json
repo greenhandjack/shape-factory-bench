@@ -1,0 +1,77 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 5,
+    "dynamicToolCall": 11,
+    "reasoning": 11
+  },
+  "task_id": "SF-043",
+  "lesson": "dual-fuse-upgrade",
+  "actions": 11,
+  "ops": {
+    "observe": 3,
+    "test": 1,
+    "inspect": 3,
+    "step": 3,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      44,
+      41,
+      43
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 104,
+    "devices": 59,
+    "good_per_100_ticks": 71.111,
+    "good_per_100_ticks_per_cost": 0.6838,
+    "first_good": 18,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      85,
+      0,
+      84,
+      0,
+      128,
+      0
+    ],
+    "expected": [
+      85,
+      0,
+      84,
+      0,
+      128,
+      0
+    ],
+    "forecast_hits": 6
+  },
+  "usage": {
+    "totalTokens": 435575,
+    "inputTokens": 430860,
+    "cachedInputTokens": 385423,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 4715,
+    "reasoningOutputTokens": 2183
+  },
+  "invalid": 0,
+  "first_action_seconds": 20.003,
+  "submit_seconds": 163.196,
+  "wall_seconds": 171.522,
+  "ended_utc": "2026-12-21T09:11:03.193+00:00",
+  "verified_frames": 11,
+  "replay_ok": true
+}

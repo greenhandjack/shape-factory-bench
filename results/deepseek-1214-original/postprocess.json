@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-22T11:07:25.281819+00:00",
+  "steps": [
+    {
+      "script": "review_repairs.py",
+      "exit_code": 0,
+      "log": "offline-review_repairs.txt"
+    },
+    {
+      "script": "audit_shifts.py",
+      "exit_code": 0,
+      "log": "offline-audit_shifts.txt"
+    },
+    {
+      "script": "text_report.py",
+      "exit_code": 0,
+      "log": "offline-text_report.txt"
+    },
+    {
+      "script": "ds_comparison.py",
+      "exit_code": 0,
+      "log": "offline-ds_comparison.txt"
+    },
+    {
+      "script": "ds_delivery_support.py",
+      "exit_code": 0,
+      "log": "offline-ds_delivery_support.txt"
+    },
+    {
+      "script": "ds_findings.py",
+      "exit_code": 0,
+      "log": "offline-ds_findings.txt"
+    }
+  ],
+  "complete": true
+}

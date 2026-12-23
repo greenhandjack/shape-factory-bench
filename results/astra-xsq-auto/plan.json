@@ -1,0 +1,16 @@
+{
+  "protocol": "factory-text-1.0",
+  "suite": "3612ba6f415461e0dc8eceee46fce8ccad97e3e7",
+  "model": "gpt-6-astra",
+  "effort": "high",
+  "jobs": 4,
+  "cli": "codex-cli 0.179.0-alpha.5.1",
+  "tasks": {
+    "SF-041": "main",
+    "SF-042": "main",
+    "SF-043": "main",
+    "SF-044": "main",
+    "SF-045": "main",
+    "SF-046": "main"
+  }
+}

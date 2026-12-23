@@ -1,0 +1,81 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 21,
+    "reasoning": 21,
+    "dynamicToolCall": 20
+  },
+  "api_calls": 21,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-043",
+  "lesson": "dual-fuse-upgrade",
+  "actions": 20,
+  "ops": {
+    "observe": 1,
+    "step": 10,
+    "inspect": 6,
+    "reset": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": false,
+    "correct": [
+      44,
+      41,
+      43
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 104,
+    "devices": 59,
+    "good_per_100_ticks": 71.111,
+    "good_per_100_ticks_per_cost": 0.6838,
+    "first_good": 18,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      85,
+      0,
+      84,
+      0,
+      129,
+      0
+    ],
+    "expected": [
+      85,
+      0,
+      84,
+      0,
+      128,
+      0
+    ],
+    "forecast_hits": 5
+  },
+  "usage": {
+    "inputTokens": 969734,
+    "outputTokens": 100301,
+    "totalTokens": 1070035,
+    "cachedInputTokens": 860160,
+    "reasoningOutputTokens": 98633
+  },
+  "invalid": 0,
+  "first_action_seconds": 1.339,
+  "submit_seconds": 726.233,
+  "wall_seconds": 730.923,
+  "ended_utc": "2026-12-22T10:40:51.610+00:00",
+  "verified_frames": 20,
+  "replay_ok": true
+}

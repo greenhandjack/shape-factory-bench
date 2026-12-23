@@ -1,0 +1,59 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 12,
+    "reasoning": 3
+  },
+  "task_id": "SF-033",
+  "lesson": "bottleneck-boost",
+  "actions": 12,
+  "ops": {
+    "observe": 4,
+    "inspect": 2,
+    "test": 3,
+    "edit": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 19,
+    "devices": 7,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 3.5088,
+    "first_good": 6,
+    "changed_cells": 1
+  },
+  "usage": {
+    "totalTokens": 434539,
+    "inputTokens": 433208,
+    "cachedInputTokens": 388617,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1331,
+    "reasoningOutputTokens": 59
+  },
+  "invalid": 0,
+  "first_action_seconds": 14.484,
+  "submit_seconds": 97.776,
+  "wall_seconds": 103.283,
+  "ended_utc": "2026-12-20T07:36:39.917+00:00",
+  "verified_frames": 12,
+  "replay_ok": true
+}

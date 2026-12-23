@@ -11,7 +11,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from evaluation.suite import BY_ID, CATALOG, FAMILIES, NAMES, read, select
+from evaluation.suite import BY_ID, CATALOG, FAMILIES, INDEPENDENT, NAMES, read, select
+
+SCORING_POLICY = 'automatic-contract-v1'
 
 
 def occupied(part):
@@ -101,7 +103,7 @@ def dynamic_metrics(folder, score):
 
 
 # Compare experimental controls, not per-task budgets, timestamps or thread IDs.
-CONTROLS = ("model", "agent", "cli_version", "agent_version", "model_version", "version",
+CONTROLS = ("model", "provider", "agent", "cli_version", "agent_version", "model_version", "version",
             "suite_version", "protocol_version", "visual_feedback", "reasoning", "thinking",
             "effort", "requested_effort", "reasoning_effort", "timeout_seconds", "timeout",
             "permissions", "allowed_game_tool", "registered_dynamic_tools", "fresh_workspace",
@@ -117,11 +119,34 @@ def configuration(task, folder, result):
     config = read(path) if path.exists() else {}
     if config.get("task_id", task) not in {task, result.get("task_id", task)}:
         raise ValueError(f"{task}: config belongs to another task")
-    if task in NAMES:
+    from evaluation.archive_replay import HISTORICAL_SUITES, archived_metadata
+    suite=config.get('suite_version')
+    if suite in HISTORICAL_SUITES:
+        expected=archived_metadata(task,suite)
+        for key,value in expected.items():
+            if key!='runtime' and config.get(key)!=value:
+                if key=='operation_cap':raise ValueError(f'{task}: operation limit differs from the task protocol')
+                raise ValueError(f'{task}: archived configuration differs: {key}')
+        for data in (result,config):
+            for key in ('operation_cap','action_limit','rules_sha256'):
+                if key in data and data[key]!=expected[key]:
+                    raise ValueError(f'{task}: archived {key} differs')
+    elif task in NAMES:
         limit = load_level(task).get("max_actions")
+        operation_cap = limit or 100
         digest = hashlib.sha256(rules_for(task).encode()).hexdigest()
         for data in (result, config):
+            cap = data.get('operation_cap', operation_cap)
+            if type(cap) is not int or cap != operation_cap:
+                raise ValueError(f"{task}: operation limit differs from the task protocol")
             if data.get("action_limit", limit) != limit or data.get("rules_sha256", digest) != digest:
+                raise ValueError(f"{task}: action limit or public rules differ")
+    elif task in INDEPENDENT:
+        level = read(ROOT / BY_ID[task]['fixture'])
+        rules = (ROOT / BY_ID[task]['prompt']).read_text('utf8')
+        digest = hashlib.sha256(rules.encode()).hexdigest()
+        for data in (result, config):
+            if data.get('action_limit', level['limit']) != level['limit'] or data.get('rules_sha256', digest) != digest:
                 raise ValueError(f"{task}: action limit or public rules differ")
     controls = {}
     for key in CONTROLS:
@@ -161,19 +186,34 @@ def failure_analysis(score, level, diagnosis):
         if misses:
             failures.append('forecast_mismatch')
             evidence.update(forecast=score['forecast'], expected=score['expected'], missed_items=misses)
-    if diagnosis is not None and diagnosis < 4:
-        failures.append('diagnosis_incomplete')
-        evidence['diagnosis_hits'] = diagnosis
     return dict(failure_types=failures, evidence=evidence)
 
 
+def automatic_result(task,row,diagnosis=None):
+    """One objective contract for all families; legacy language ratings are annotations."""
+    row=dict(row)
+    passed=bool(row['submitted'] and row.get('plant_pass',row.get('strict_pass',False)))
+    row.update(scoring_policy=SCORING_POLICY,automatic_pass=passed,strict_pass=passed,
+               diagnosis_review_required=False)
+    row['failure_types']=[t for t in row.get('failure_types',[]) if t!='diagnosis_incomplete']
+    if 'evidence' in row:
+        row['evidence']=dict(row['evidence'])
+        row['evidence'].pop('diagnosis_hits',None)
+    if BY_ID[task]['family']=='repair':
+        row.update(diagnosis_scored=False,diagnosis_hits=None)
+        if diagnosis is not None:row['legacy_diagnosis_rating']=diagnosis
+    return row
+
+
 def audit_attempt(task, folder, result):
-    from session import Session
+    from session import Session, LEVEL
     path = folder / 'actions.jsonl'
     if not path.is_file() and result['submitted']:
         raise ValueError(f'{task}: submitted attempt requires actions.jsonl')
     lines = path.read_text('utf-8-sig').splitlines() if path.exists() else []
     records = [json.loads(line) for line in lines if line.strip()]
+    if len(records) > (LEVEL.get('max_actions') or 100):
+        raise ValueError(f'{task}: operation limit exceeded')
     if result['submitted'] or records:
         if type(result.get('actions')) is not int or result['actions'] != len(records):
             raise ValueError(f'{task}: recorded action count differs')
@@ -215,6 +255,29 @@ def measure(task, folder, diagnosis=None):
         source_id = task
     if source_id not in (task, NAMES.get(task,task)):
         raise ValueError(f"{source_id!r} does not identify {task}")
+    config_path=folder/'config.json'
+    if not config_path.exists():config_path=folder/'config-public.json'
+    config=read(config_path) if config_path.exists() else {}
+    from evaluation.archive_replay import HISTORICAL_SUITES,run_archived
+    suite=config.get('suite_version')
+    if suite in HISTORICAL_SUITES and task not in INDEPENDENT:
+        controls=configuration(task,folder,result)
+        records=(folder/'actions.jsonl').read_text('utf-8-sig').splitlines() if (folder/'actions.jsonl').exists() else []
+        if sum(bool(s.strip()) for s in records)>config['operation_cap']:
+            raise ValueError(f'{task}: operation limit exceeded')
+        historical=json.loads(run_archived(suite,'evaluation/scorecard.py',
+                                          ['measure',task,folder.resolve()]))
+        historical.update(controls)
+        return automatic_result(task,historical,diagnosis)
+    if task in INDEPENDENT:
+        if __name__ != '__main__':
+            return isolated_measure(task, folder, diagnosis)
+        from evaluation.independent_dispatch import replay, metrics
+        game, score = replay(task, folder, result)
+        row=dict(task=task, submitted=result['submitted'], actions=result['actions'],
+                    seconds=result.get('wall_seconds'), **configuration(task, folder, result),
+                    **metrics(game, score))
+        return automatic_result(task,row)
     if task in NAMES:
         # Each child binds the simulator to exactly one level.
         from task_catalog import task_id
@@ -225,9 +288,9 @@ def measure(task, folder, diagnosis=None):
     row = dict(task=task, submitted=result["submitted"], actions=result.get("actions"),
                seconds=result.get("wall_seconds",result.get("seconds")), **configuration(task, folder, result))
     if not row["submitted"]:
-        row.update(strict_pass=None, failure_types=['unsubmitted'], evidence=dict(actions=row['actions']),
-                   note="Review the stop before attributing it to the agent or infrastructure.")
-        return row
+        row.update(strict_pass=False, failure_types=['unsubmitted'], evidence=dict(actions=row['actions']),
+                   note="No valid submission; automatic pass is false. Stop reasons remain separate evidence.")
+        return automatic_result(task,row,diagnosis)
     score = result["score"]
     if task in NAMES:
         actual, run = session.game.cold_run()
@@ -241,18 +304,17 @@ def measure(task, folder, diagnosis=None):
     elif family in ("construction","repair") or (family == "dispatch" and task in NAMES):
         row.update(build_metrics(run, LEVEL, score))
         if family=="repair":
-            row.update(plant_pass=score["passed"], changed_cells=score["changed_cells"], diagnosis_hits=diagnosis)
-            row["strict_pass"] = False if not score["passed"] else (diagnosis==4 if diagnosis is not None else None)
+            row.update(plant_pass=score["passed"], changed_cells=score["changed_cells"])
     elif family == "retrofit":
         row.update(optimal_install=score["upgrade_passed"], forecast_hits=score["forecast_hits"],
                    forecast_items=len(score["expected"]), forecast_accuracy=score["forecast_hits"]/len(score["expected"]))
     elif task == "shift-dispatch-v3":
         row.update(dynamic_metrics(folder, score))
-    return row
+    return automatic_result(task,row,diagnosis)
 
 
 def report(manifest):
-    """One run per task for one configuration. Missing or pending is never a pass."""
+    """One run per task for one configuration, under the automatic contract policy."""
     attempts = read(manifest)
     if not isinstance(attempts, list):
         raise ValueError("Expected a list of attempts")
@@ -272,8 +334,6 @@ def report(manifest):
             item.update(measured[task])
             if not item["submitted"]:
                 item["status"] = "unsubmitted"
-            elif item["strict_pass"] is None:
-                item["status"] = "pending_review"
             else:
                 item["status"] = "passed" if item["strict_pass"] else "failed"
         rows.append(item)
@@ -281,11 +341,11 @@ def report(manifest):
     for role in ("main", "calibration"):
         group = [item for item in rows if item["role"] == role]
         counts = Counter(item["status"] for item in group)
-        scored = counts["passed"] + counts["failed"]
+        scored = counts["passed"] + counts["failed"] + counts['unsubmitted']
         failures = Counter(tag for item in group for tag in item.get('failure_types', []))
         summary[role] = dict(failure_types=dict(failures), total=len(group), scored=scored, counts=dict(counts),
                              strict_rate=counts["passed"] / scored if scored and scored == len(group) else None)
-    return dict(summary=summary, tasks=rows)
+    return dict(scoring_policy=SCORING_POLICY,summary=summary, tasks=rows)
 
 
 if __name__=="__main__":
@@ -301,7 +361,7 @@ if __name__=="__main__":
     scoring = cmd.add_parser("measure")
     scoring.add_argument("task",choices=[t["id"] for t in CATALOG])
     scoring.add_argument("folder",type=Path)
-    scoring.add_argument("--diagnosis",type=int,choices=range(5),help="Existing human review for a repair task, scored out of four.")
+    scoring.add_argument("--diagnosis",type=int,choices=range(5),help="Legacy annotation only; it does not affect automatic pass/fail.")
     batch = cmd.add_parser("report", help="Check a single-configuration manifest against the active suite")
     batch.add_argument("manifest", type=Path)
     args=cli.parse_args()

@@ -1,0 +1,77 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 7,
+    "reasoning": 9
+  },
+  "task_id": "SF-045",
+  "lesson": "bilayer-upgrade",
+  "actions": 7,
+  "ops": {
+    "observe": 2,
+    "test": 1,
+    "inspect": 2,
+    "step": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      44,
+      43
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 120,
+    "devices": 66,
+    "good_per_100_ticks": 70.556,
+    "good_per_100_ticks_per_cost": 0.588,
+    "first_good": 24,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      82,
+      0,
+      80,
+      0,
+      127,
+      0
+    ],
+    "expected": [
+      82,
+      0,
+      80,
+      0,
+      127,
+      0
+    ],
+    "forecast_hits": 6
+  },
+  "usage": {
+    "totalTokens": 409196,
+    "inputTokens": 405810,
+    "cachedInputTokens": 357722,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 3386,
+    "reasoningOutputTokens": 1253
+  },
+  "invalid": 0,
+  "first_action_seconds": 13.366,
+  "submit_seconds": 122.667,
+  "wall_seconds": 127.316,
+  "ended_utc": "2026-12-21T09:12:30.200+00:00",
+  "verified_frames": 7,
+  "replay_ok": true
+}

@@ -1,0 +1,15 @@
+{
+  "scoring_policy": "automatic-contract-v1",
+  "tasks": 6,
+  "automatic_pass": 5,
+  "changed": [
+    {
+      "task": "SF-041",
+      "before": "pending",
+      "after": "pass"
+    }
+  ],
+  "original_files_unchanged": true,
+  "raw_files_verified": 42,
+  "new_model_calls": 0
+}

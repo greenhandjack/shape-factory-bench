@@ -1,0 +1,111 @@
+{
+  "records": [
+    {
+      "task": "SF-009",
+      "path": "SF-009/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 94340,
+        "outputTokens": 65536,
+        "totalTokens": 159876,
+        "cachedInputTokens": 90624,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-014",
+      "path": "SF-014/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 39853,
+        "outputTokens": 65536,
+        "totalTokens": 105389,
+        "cachedInputTokens": 38912,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-015",
+      "path": "SF-015/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 153662,
+        "outputTokens": 65536,
+        "totalTokens": 219198,
+        "cachedInputTokens": 153088,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-037",
+      "path": "SF-037/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 19199,
+        "outputTokens": 65536,
+        "totalTokens": 84735,
+        "cachedInputTokens": 18432,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-039",
+      "path": "SF-039/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 54840,
+        "outputTokens": 65536,
+        "totalTokens": 120376,
+        "cachedInputTokens": 52352,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-042",
+      "path": "SF-042/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 33808,
+        "outputTokens": 65536,
+        "totalTokens": 99344,
+        "cachedInputTokens": 22080,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-044",
+      "path": "SF-044/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 17739,
+        "outputTokens": 65536,
+        "totalTokens": 83275,
+        "cachedInputTokens": 14336,
+        "reasoningOutputTokens": 65536
+      }
+    },
+    {
+      "task": "SF-045",
+      "path": "SF-045/01",
+      "submitted": false,
+      "last_finish_reason": "length",
+      "last_response_usage": {
+        "inputTokens": 89909,
+        "outputTokens": 65536,
+        "totalTokens": 155445,
+        "cachedInputTokens": 88576,
+        "reasoningOutputTokens": 65536
+      }
+    }
+  ],
+  "observed_output_tokens": 65536,
+  "scope": "Service-reported usage only, not hidden reasoning content",
+  "server_config": "Default max_tokens; server configuration not disclosed"
+}

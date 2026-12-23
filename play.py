@@ -24,11 +24,10 @@ def menu_choice(text):
 def menu():
     print("FactoryReason · 输入快捷键、题号或题名，按回车启动")
     for role, label in [("calibration", "基础校准"), ("main", "主测"), ("diagnostic", "专项诊断 · 不计入默认测评")]:
-        rows = [r for r in select(role) if r["id"] in NAMES]
+        rows = select(role)
         print(f"\n{label}（{len(rows)} 题）")
         for row in rows:
             print(f"  [{row['key']}] {row['id']}  {row['difficulty']}  {FAMILIES[row['family']]}  {row['name']}")
-    print(f"\n独立调度候选\n  [V4] {BY_ID[DISPATCH]['name']}")
     while True:
         try:
             text = input("\n选题（例如 A、14、SF-014；回车退出）：")

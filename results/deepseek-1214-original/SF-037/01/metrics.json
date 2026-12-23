@@ -1,0 +1,18 @@
+{
+  "task": "SF-037",
+  "submitted": false,
+  "actions": 11,
+  "seconds": 489.703,
+  "model": "deepseek-v4.1-flash-1214",
+  "agent": "FactoryReason API/1.1",
+  "config_sha256": "8bb9b422e0f1998d9360fd0acb1222e8b0202a32328bbf7c776c59a07e28046e",
+  "rules_verified": true,
+  "strict_pass": null,
+  "failure_types": [
+    "unsubmitted"
+  ],
+  "evidence": {
+    "actions": 11
+  },
+  "note": "Review the stop before attributing it to the agent or infrastructure."
+}

@@ -1,0 +1,29 @@
+{
+  "task": "SF-036",
+  "submitted": true,
+  "actions": 6,
+  "seconds": 153.528,
+  "model": "deepseek-v4.1-flash-1214",
+  "agent": "FactoryReason API/1.1",
+  "config_sha256": "8bb9b422e0f1998d9360fd0acb1222e8b0202a32328bbf7c776c59a07e28046e",
+  "rules_verified": true,
+  "failure_types": [],
+  "evidence": {
+    "good": [
+      50,
+      50,
+      50
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "minimum": 44
+  },
+  "strict_pass": true,
+  "optimal_install": true,
+  "forecast_hits": 3,
+  "forecast_items": 3,
+  "forecast_accuracy": 1.0
+}

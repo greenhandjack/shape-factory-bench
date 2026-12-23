@@ -1,0 +1,64 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 8,
+    "reasoning": 7,
+    "dynamicToolCall": 7
+  },
+  "api_calls": 8,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-046",
+  "lesson": "twin-order-retool",
+  "actions": 7,
+  "ops": {
+    "observe": 1,
+    "edit": 2,
+    "test": 2,
+    "commission": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      20,
+      19,
+      21
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 80,
+    "devices": 30,
+    "good_per_100_ticks": 33.333,
+    "good_per_100_ticks_per_cost": 0.4167,
+    "first_good": 18,
+    "order": 2,
+    "changed_cells": 3
+  },
+  "usage": {
+    "inputTokens": 268467,
+    "outputTokens": 47919,
+    "totalTokens": 316386,
+    "cachedInputTokens": 203776,
+    "reasoningOutputTokens": 47206
+  },
+  "invalid": 0,
+  "first_action_seconds": 0.942,
+  "submit_seconds": 323.266,
+  "wall_seconds": 324.095,
+  "ended_utc": "2026-12-22T10:41:32.618+00:00",
+  "verified_frames": 7,
+  "replay_ok": true
+}

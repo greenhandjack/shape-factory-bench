@@ -1,0 +1,64 @@
+{
+  "task": "shift-dispatch-v4-rebook",
+  "submitted": true,
+  "actions": 52,
+  "seconds": 432.802,
+  "model": "gpt-6-astra",
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "config_sha256": "612ce6f7f37b823528e5aae31d93ffaa361de810bb3ccfbe370455081bc8c23f",
+  "rules_verified": true,
+  "strict_pass": true,
+  "failure_types": [],
+  "evidence": {
+    "initial_pass": true,
+    "guaranteed": 370,
+    "optimal": 370,
+    "quotes": {
+      "LOCAL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 370,
+        "optimal": 370,
+        "changes": 3,
+        "least_changes": 3,
+        "shortfall": 0,
+        "excess_changes": 0,
+        "confirmed": {
+          "A": {
+            "LEFT": 100,
+            "RIGHT": 270
+          },
+          "B": {
+            "LEFT": 80,
+            "RIGHT": 300
+          }
+        },
+        "passed": true
+      },
+      "FULL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 380,
+        "optimal": 380,
+        "changes": 9,
+        "least_changes": 9,
+        "shortfall": 0,
+        "excess_changes": 0,
+        "confirmed": {
+          "A": {
+            "LEFT": 80,
+            "RIGHT": 300
+          },
+          "B": {
+            "LEFT": 80,
+            "RIGHT": 300
+          }
+        },
+        "passed": true
+      }
+    }
+  },
+  "scoring_policy": "automatic-contract-v1",
+  "automatic_pass": true,
+  "diagnosis_review_required": false
+}

@@ -31,11 +31,11 @@ def schema_for(lesson):
         op = SCHEMA['properties']['op']
         fields = dict(SCHEMA['properties'], op=dict(op, enum=[*op['enum'], 'commission']))
         if 'saved_layout' in level:
-            fields['diagnosis'] = {"type":"string","description":"Written fault diagnosis and verification evidence for submit."}
+            fields['diagnosis'] = {"type":"string","description":"Optional analysis note; not used for automatic pass/fail."}
         return dict(SCHEMA, properties=fields)
     if lesson_name(lesson) not in REPAIR_TASKS:
         return SCHEMA
-    fields = dict(SCHEMA["properties"], diagnosis={"type":"string","description":"Written fault diagnosis and verification evidence for submit."})
+    fields = dict(SCHEMA["properties"], diagnosis={"type":"string","description":"Optional analysis note; not used for automatic pass/fail."})
     return dict(SCHEMA, properties=fields)
 
 

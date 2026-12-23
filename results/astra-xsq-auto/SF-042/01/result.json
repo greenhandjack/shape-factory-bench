@@ -1,0 +1,77 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 8,
+    "reasoning": 14
+  },
+  "task_id": "SF-042",
+  "lesson": "six-site-upgrade",
+  "actions": 8,
+  "ops": {
+    "observe": 2,
+    "test": 1,
+    "inspect": 2,
+    "step": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": false,
+    "correct": [
+      58,
+      49,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 91,
+    "devices": 54,
+    "good_per_100_ticks": 92.778,
+    "good_per_100_ticks_per_cost": 1.0195,
+    "first_good": 14,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      118,
+      0,
+      117,
+      0,
+      167,
+      0
+    ],
+    "expected": [
+      119,
+      0,
+      117,
+      0,
+      167,
+      0
+    ],
+    "forecast_hits": 5
+  },
+  "usage": {
+    "totalTokens": 361792,
+    "inputTokens": 356638,
+    "cachedInputTokens": 307801,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 5154,
+    "reasoningOutputTokens": 4093
+  },
+  "invalid": 0,
+  "first_action_seconds": 19.271,
+  "submit_seconds": 159.434,
+  "wall_seconds": 165.162,
+  "ended_utc": "2026-12-21T09:10:56.803+00:00",
+  "verified_frames": 8,
+  "replay_ok": true
+}

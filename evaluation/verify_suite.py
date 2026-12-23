@@ -8,7 +8,7 @@ import sys
 
 from scorecard import ROOT, NAMES, read, select
 from verify_pr1 import check, verify
-from evaluation.suite import BY_ID, validate_catalog
+from evaluation.suite import BY_ID, INDEPENDENT, validate_catalog
 from task_catalog import CURATED, EXTENSION, ORIGINAL, REPAIRS
 
 
@@ -59,6 +59,9 @@ def verify_extension(task, folder):
 
 def verify_task(row):
     task = row["id"]
+    if task in INDEPENDENT:
+        from evaluation.independent_dispatch import verify_reference
+        return verify_reference(task)
     name = NAMES[task]
     os.environ["FACTORY_LESSON"] = task
     if name in EXTENSION:

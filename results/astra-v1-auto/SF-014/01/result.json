@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0-alpha.5.1",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 5,
+    "dynamicToolCall": 14,
+    "reasoning": 10
+  },
+  "task_id": "SF-014",
+  "lesson": "crossed-four-storey",
+  "actions": 14,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "edit": 5,
+    "test": 3,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 155,
+    "devices": 48,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.3226,
+    "first_good": 27
+  },
+  "usage": {
+    "totalTokens": 594340,
+    "inputTokens": 589010,
+    "cachedInputTokens": 532873,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 5330,
+    "reasoningOutputTokens": 2574
+  },
+  "invalid": 2,
+  "first_action_seconds": 15.333,
+  "submit_seconds": 174.736,
+  "wall_seconds": 179.971,
+  "ended_utc": "2026-12-20T07:27:35.171+00:00",
+  "verified_frames": 14,
+  "replay_ok": true
+}

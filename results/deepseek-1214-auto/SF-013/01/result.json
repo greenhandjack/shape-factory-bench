@@ -1,0 +1,81 @@
+{
+  "agent": "FactoryReason API/1.1",
+  "model": "deepseek-v4.1-flash-1214",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 21,
+    "reasoning": 21,
+    "dynamicToolCall": 40
+  },
+  "api_calls": 21,
+  "returned_models": [
+    "deepseek-v4.1-flash-1214"
+  ],
+  "request_model": "deepseek-v4.1-flash",
+  "http_status": null,
+  "task_id": "SF-013",
+  "lesson": "overflow-contract",
+  "actions": 40,
+  "ops": {
+    "observe": 1,
+    "inspect": 33,
+    "test": 2,
+    "step": 3,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": false,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 226,
+    "devices": 158,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 0.295,
+    "first_good": 46,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      75,
+      30,
+      60,
+      0,
+      120,
+      0
+    ],
+    "expected": [
+      60,
+      45,
+      60,
+      0,
+      120,
+      0
+    ],
+    "forecast_hits": 4
+  },
+  "usage": {
+    "inputTokens": 1183976,
+    "outputTokens": 144695,
+    "totalTokens": 1328671,
+    "cachedInputTokens": 1016896,
+    "reasoningOutputTokens": 141619
+  },
+  "invalid": 0,
+  "first_action_seconds": 1.042,
+  "submit_seconds": 922.292,
+  "wall_seconds": 1061.706,
+  "ended_utc": "2026-12-22T09:53:59.963+00:00",
+  "verified_frames": 40,
+  "replay_ok": true
+}
