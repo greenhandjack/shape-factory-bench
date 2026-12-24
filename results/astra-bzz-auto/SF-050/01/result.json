@@ -1,0 +1,58 @@
+{
+  "agent": "codex-cli 0.179.0",
+  "model": "gpt-6-astra",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "userMessage": 1,
+    "agentMessage": 4,
+    "dynamicToolCall": 8,
+    "reasoning": 4
+  },
+  "task_id": "SF-050",
+  "lesson": "two-tone-fusion",
+  "actions": 8,
+  "ops": {
+    "observe": 4,
+    "inspect": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 53,
+    "devices": 25,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.9434,
+    "first_good": 16
+  },
+  "usage": {
+    "totalTokens": 263509,
+    "inputTokens": 262356,
+    "cachedInputTokens": 221059,
+    "cacheWriteInputTokens": 0,
+    "outputTokens": 1153,
+    "reasoningOutputTokens": 479
+  },
+  "invalid": 0,
+  "first_action_seconds": 22.367,
+  "submit_seconds": 96.707,
+  "wall_seconds": 103.868,
+  "ended_utc": "2026-12-22T07:50:01.222+00:00",
+  "verified_frames": 8,
+  "replay_ok": true
+}

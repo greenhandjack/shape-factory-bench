@@ -1,6 +1,8 @@
 * text=auto eol=lf
 *.cmd text eol=crlf
 *.png binary
+*.ttf binary
+*.zip binary
 # Frozen source bytes are part of the recorded host SHA-256 for the V4 run.
 candidate_v4/display.py -text whitespace=cr-at-eol
 evaluation/protocol-v1.md whitespace=-blank-at-eof

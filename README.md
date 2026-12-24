@@ -8,21 +8,31 @@
 
 **默认正式测评 50 / 50 道：47 道主测 + 3 道基础校准。** 原独立调度候选「双票连续供货班 · 联检改期」已正式纳入主测，保留标识 `shift-dispatch-v4-rebook` 和快捷键 `V4`。52 道 SF 编号题中另有 3 道专项诊断，不计入默认题单；调度历史版本不重复计数。
 
-[统一自动评分与历史跑测结果](results/README.md) · [逐题数据](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
+**正式 50 题自动通过率**　GPT-6 Astra **49/50（98%）**，DeepSeek V4.1 Flash 1214 **37/50（74%）**。两套配置均通过 3 道校准题，主测分别通过 46/47 和 34/47。
+
+[统一自动评分与历史跑测结果](results/README.md) · [50 题逐题对照](results/automatic-comparison.csv) · [全部会话](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## 更新日志
 
+### 2026-12-24 · 完成两套 Agent 的 50 题对照
+
+- 纳入 [SF-047 至 SF-052 的 Astra 自动评分](results/astra-bzz-auto/REPORT.md)，六题均通过。两套配置共同通过 37 题，仅 Astra 通过 12 题，均未通过 [SF-042](results/README.md)。
+- 按各批次的原始环境离线复核 104 个会话、1,928 次操作。原始证据与自动评分分开保存。[复核步骤](evaluation/protocol-use.md#离线核对)
+- SF-047 的两份历史题面略有差异，双方均通过。单列题面和规则摘要相同的 49 题时，Astra 通过 48 题，DeepSeek 通过 36 题。
+
+以下各条记录当时的题单与评分规则，当前统计见[统一结果页](results/README.md)。
+
 ### 2026-12-22 · DeepSeek 50 题跑测与修复整理 · factoryreason-50-v1.2
 
-- 完成 DeepSeek 1214 全 50 题跑测，自动评分 **37/50（74%）**：5 题提交未达标，8 题因 length 未交卷；维修 10/10。Astra 实测 44 题、通过 43 题。
+- 完成 DeepSeek 1214 全 50 题跑测，自动评分 **37/50（74%）**：5 题提交未达标，8 题因 length 未交卷；维修 10/10。
 - 修复操作额度未统一检查、配置指纹遗漏 provider、固定/轮换目标显示混淆、SF-047 按交付窗口计分及历史复放环境不一致等问题，并补充回归测试。
 - 全 50 题统一按客观合同自动评分，维修诊断文字改为可选；Astra 与 DeepSeek 原始轨迹冻结保留，旧评分口径的离线复判另存。
 
 ### 2026-12-22 · 完成 SF-047 至 SF-052 的 Astra 补测
 
 - [PR #5](https://github.com/greenhandjack/shape-factory-bench/pull/5) 的六题均通过机器验收，其中 [SF-049 时窗交接](results/astra-bzz/REPAIRS.md) 待人工评阅诊断。新增 51 次工具调用，首次有效提交均已重放。[六题逐题结果](results/astra-bzz/REPORT.md)
-- [Astra 汇总](results/README.md)覆盖 52 道编号题和两版独立调度。主测机器通过 **45/46**，已确认严格通过 35 题，维修说明待评 10 题。三批 CLI 版本和结果分别留存。
-- SF-047 按交付时点显示并核对各窗目标，固定订单保留分层图与成品图。运行 `python -X utf8 -B evaluation/check_results.py --replay` 可复判全部 54 个会话。
+- 当时的三批 Astra 记录覆盖 52 道编号题和两版独立调度。主测机器通过 **45/46**，已确认严格通过 35 题，维修说明待评 10 题。三批 CLI 版本和结果分别留存。
+- SF-047 按交付时点显示并核对各窗目标，固定订单保留分层图与成品图。三批 Astra 共 54 个会话。
 
 ### 2026-12-21 · 合入六道扩展题，默认题单达到 49 题
 
@@ -34,7 +44,7 @@
 
 - 合入 [XSQ 分支提交](https://github.com/greenhandjack/shape-factory-bench/commit/3612ba6f415461e0dc8eceee46fce8ccad97e3e7)。SF-041 核对交接单，SF-042 至 045 在六个工位中选择两个升级并预测三种配置，SF-046 在两笔订单之间限改三格。快捷键为 `Z7` 至 `Z12`。
 - [43 道默认题离线验收](evaluation/offline-results.json)全部通过，新增 16 组正例与 59 组反例符合预期。[设计与验收依据（含解答）](tasks/EXTENSION_SF-041-046.md)
-- [Astra 跑测与逐题轨迹](results/README.md)覆盖全部 46 道编号题及两版独立调度。新增六题机器验收通过 5 题，主测合计 **39/40**，其中 9 份维修诊断待人工评阅。[SF-042](results/astra-xsq/SF-042/01/trace.txt) 选对两台设备，单升 A 的预报少计一件。
+- [Astra 早期两批记录](results/README.astra-original.md)覆盖全部 46 道编号题及两版独立调度。新增六题机器验收通过 5 题，主测合计 **39/40**，其中 9 份维修诊断待人工评阅。[SF-042](results/astra-xsq/SF-042/01/trace.txt) 选对两台设备，单升 A 的预报少计一件。
 - [联检改期版](candidate_v4/README.md)可用菜单键 `V4` 或 `python play.py --level shift-dispatch-v4-rebook` 试玩。
 
 ### 2026-12-19 · 新增十二题，主测扩至 34 题

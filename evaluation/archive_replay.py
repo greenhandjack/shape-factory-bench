@@ -12,16 +12,20 @@ from zipfile import ZipFile
 
 
 SNAPSHOTS = {
+    'astra-20261222.zip': '3c560835bc577c23e54ea59a3d4e972fa94d4fc0593ca6aeeaef23d94df40f86',
     'astra-20261220-21.zip': 'db3de2aa73102b69d25296a21657bd18423e856171aa2575c2acc81338db51b8',
     'formal-50-v1.zip': 'bb8d9d5129cb6c2164ab2792be71323a16e3dc2ef0b8c970ffb5ee07d5ef9695',
     'formal-50-v1.1.zip': 'b9393d27f6954cb425dccc7849a18459ddd4ba98f0d8492d28053e098534c3ee',
 }
 HISTORICAL_SUITES = {
+    '1a5c7b436f7b384f9a537a69badf2bb4ed4e494a': 'astra-20261222.zip',
     '54687d5353e998b84ddb9136e60d34681f1df4a7': 'astra-20261220-21.zip',
     '3612ba6f415461e0dc8eceee46fce8ccad97e3e7': 'astra-20261220-21.zip',
     'factoryreason-50-v1': 'formal-50-v1.zip',
     'factoryreason-50-v1.1': 'formal-50-v1.1.zip',
 }
+DEEPSEEK_ADAPTER = 'ac04fe4aa3c6c3396c69981d6f3d4ca850da8cf8ae0eb9c51d3e05668a9ebe08'
+DEJAVU_SHA256 = '3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22'
 
 # The Astra frames used Pillow's embedded Aileron fallback, before DejaVu Sans
 # was installed on this machine. Reproduce that font lookup in this child only.
@@ -55,7 +59,7 @@ def frozen_source(suite):
         yield root, name
 
 
-def run_archived(suite, script, arguments, *, source=None):
+def run_archived(suite, script, arguments, *, source=None, use_dejavu=False):
     """Run a host-only query against the exact archived implementation."""
     with frozen_source(suite) as (root, name):
         target=(root/script).resolve()
@@ -66,8 +70,15 @@ def run_archived(suite, script, arguments, *, source=None):
                 raise ValueError('A historical query cannot overwrite archived source')
             target.write_text(source,'utf8')
         command = [sys.executable, '-B', '-X', 'utf8']
-        if name == 'astra-20261220-21.zip':
+        if name in ('astra-20261220-21.zip', 'astra-20261222.zip'):
             command += ['-c', PILLOW_DEFAULT_BOOTSTRAP]
+        elif use_dejavu:
+            # The original renderer opens this basename relative to its working directory.
+            font = Path(__file__).resolve().parent / 'replay-snapshots/DejaVuSans.ttf'
+            content = font.read_bytes()
+            if hashlib.sha256(content).hexdigest() != DEJAVU_SHA256:
+                raise ValueError('Historical font checksum differs')
+            (root / font.name).write_bytes(content)
         child = subprocess.run([*command, str(target), *map(str,arguments)],
                                cwd=root, capture_output=True, encoding='utf8',
                                env=dict(os.environ, PYTHONUTF8='1', PYTHONDONTWRITEBYTECODE='1'))
@@ -91,7 +102,10 @@ print(json.dumps(expected))
 
 
 def verify_archived(task, folder, suite):
-    output=run_archived(suite,'text_session.py',[task,Path(folder).resolve()])
+    folder=Path(folder).resolve()
+    use_dejavu = (suite == 'factoryreason-50-v1.1' and
+                  json.loads((folder / 'config.json').read_text('utf8')).get('adapter_sha256') == DEEPSEEK_ADAPTER)
+    output=run_archived(suite,'text_session.py',[task,folder],use_dejavu=use_dejavu)
     try:
         return int(output)
     except ValueError as error:

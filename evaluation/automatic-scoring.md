@@ -11,7 +11,7 @@
 
 维修诊断与技改说明保留为可选分析文字，不设置语义分数。维修不填说明也可提交；写了正确或错误的说明都不能替代产线客观验收。旧版`--diagnosis 0..4`仅为兼容注释，不影响结果，也不再生成`pending_review`。
 
-`automatic_pass`为最终布尔值，`strict_pass`保留为相同值的兼容字段。`passed`表示通过，`failed`表示已提交但合同未达标，`unsubmitted`表示未交卷且自动不通过；`missing`表示没有该题实测，不伪造失败记录。服务端length等停止原因另存证据，不能直接归因为答案错误。
+`automatic_pass`为最终布尔值，`strict_pass`保留为相同值的兼容字段。批次中的`pass`表示通过，`failed`表示已提交但合同未达标，`unsubmitted`表示未交卷且自动不通过；`missing`表示没有该题实测，不伪造失败记录。服务端length等停止原因另存证据，不能直接归因为答案错误。
 
 ## 原始实验与新评分口径
 
@@ -28,6 +28,7 @@
 ```sh
 python evaluation/regrade.py results/astra-v1 results/astra-v1-auto-new --adapter text_codex.py
 python evaluation/regrade.py results/astra-xsq results/astra-xsq-auto-new --adapter text_codex.py
+python evaluation/regrade.py results/astra-bzz results/astra-bzz-auto-new --adapter text_codex.py
 python evaluation/regrade.py results/deepseek-1214-original results/deepseek-1214-auto-new --adapter text_deepseek.py
 ```
 
@@ -35,9 +36,9 @@ python evaluation/regrade.py results/deepseek-1214-original results/deepseek-121
 
 ## 本次验证
 
-- 全量单元及回归测试50项通过。
+- 三批 Astra 和一批 DeepSeek 合计 104 个会话，1,928 次操作通过历史重放核对。
 - 全50题参考方案和反例的离线验收通过。
 - 10道维修题均检查不附说明的正确修复可以通过、坏产线不能被说明文字或旧人工分数放行。
 - 历史源码快照、原提交协议、回执防伪、额度上限、技改预测和独立调度校验保留。
 
-当前模型通过率仍为37/50（74%）。删除人工门槛消除的是“待评”状态，不会把这10道维修题在原有37道机器通过之外再加一次。
+[当前正式题单](../results/README.md)中，Astra 通过 49/50（98%），DeepSeek 通过 37/50（74%）。两套配置的 10 道维修题均已计入各自的通过总数。

@@ -23,7 +23,7 @@
 | --- | --- | --- |
 | 初步框架、初期评测框架与基础题目 | 刘旭 | 模拟器、会话接口、早期题目与评测框架 |
 | 后续题目及回归测试 | 周思澄、刘东俊、卞兆洲、肖思奇、周丁杰 | 扩展题面、关卡、参考方案、反例及回归材料 |
-| Astra基线跑测 | 刘旭 | [首批记录](../results/astra-v1/REPORT.md)、[增补记录](../results/astra-xsq/REPORT.md) |
+| Astra基线跑测 | 刘旭 | [首批记录](../results/astra-v1/REPORT.md)、[第二批](../results/astra-xsq/REPORT.md)、[第三批](../results/astra-bzz/REPORT.md) |
 | DeepSeek 4.1基线跑测与记录整理 | 周思澄 | [50题原始实验](../results/deepseek-1214-original/EXPERIMENT.md)、[当前自动评分报告](../results/deepseek-1214-auto/REPORT.md) |
 
 ## 记录口径

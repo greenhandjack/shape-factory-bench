@@ -1,20 +1,22 @@
 # 运行与复盘
 
-[原始测试协议](protocol-v1.md)保留首批冻结题单。12 月 21 日的[增补批次](../results/astra-xsq/REPORT.md)沿用同一协议，以 `3612ba6` 的关卡和工具定义加入 SF-041 至 046。两批配置、逐步图像摘要与结果分开归档。[完整索引](../results/README.md)按题号汇总。以下命令均在仓库根目录运行，使用 Python 3.14、Pillow 12.2.0，输出目录与代码分离。每种配置使用一个新目录。仅将工厂工具和公开任务输入交给模型。
+[原始测试协议](protocol-v1.md)保留 Astra 首批题单。第二批增加 [SF-041 至 SF-046](../results/astra-xsq/REPORT.md)，第三批增加 [SF-047 至 SF-052](../results/astra-bzz/REPORT.md)。三批 Astra 与一批 DeepSeek 的独立配置、公开输入、轨迹和图像摘要见[统一索引](../results/README.md)。
+
+以下命令在仓库根目录运行，使用 Python 3.14、Pillow 12.2.0。每种新配置使用独立的输出目录，仅向模型开放工厂工具和公开任务输入。
 
 ## 当前默认 50 题
 
-当前版本 `factoryreason-50-v1.2` 默认覆盖 47 道主测和 3 道校准，包含已转正的 `shift-dispatch-v4-rebook`，历史 V3 不计入默认题单。以下运行命令使用新目录；已有 Astra 两批的冻结题单与归档不改写。
+当前版本 `factoryreason-50-v1.2` 默认覆盖 47 道主测和 3 道校准，包含已转正的 `shift-dispatch-v4-rebook`，历史 V3 不计入默认题单。以下运行命令使用新目录；已有 Astra 三批的冻结题单与归档不改写。
 
 ## Codex
 
-本次模型为 `gpt-6-astra`，Codex CLI 0.179.0-alpha.5.1，High，官方账户登录。独立临时配置沿用本机 CLI 登录，不读取既有工作目录、历史或仓库指令。模型服务可联网，受测模型没有网页、终端或外部文件工具。若要发起新一轮真实调用，使用新目录。
+三批均使用 `gpt-6-astra` 和 High 推理档位。前两批使用 Codex CLI 0.179.0-alpha.5.1，第三批使用 0.179.0。独立临时配置沿用本机 CLI 登录，不读取既有工作目录、历史或仓库指令。模型服务可联网，受测模型没有网页、终端或外部文件工具。若要发起新一轮真实调用，使用新目录。
 
 ```powershell
 python -X utf8 -B text_batch.py ../factory_results/new-run --model gpt-6-astra --jobs 4 --group active
 ```
 
-`--group active` 为正式默认 50 题；`--group numbered` 为全部 52 道 SF 编号题（含 3 道诊断，不含独立调度）。`--group historical` 单列两个调度版本作对照，兼容旧名 `--group candidates`；`--group all` 包含编号题与两版调度，标识去重。仅跑新增六题时，将上述分组改为 `--group xsq`。单题可用 `python -X utf8 -B text_codex.py SF-039 ../factory_results/single/SF-039/01 --model gpt-6-astra --parallel 1`。批次同一路径续跑时跳过已经提交、主动结束或用尽预算的有效会话。运行前确认没有旧队列同时写入这一目录。
+`--group active` 为正式默认 50 题；`--group numbered` 为全部 52 道 SF 编号题（含 3 道诊断，不含独立调度）。`--group historical` 单列两个调度版本作对照，兼容旧名 `--group candidates`；`--group all` 包含编号题与两版调度，标识去重。`--group xsq` 选择 SF-041 至 SF-046，`--group bzz` 选择 SF-047 至 SF-052。单题可用 `python -X utf8 -B text_codex.py SF-039 ../factory_results/single/SF-039/01 --model gpt-6-astra --parallel 1`。批次同一路径续跑时跳过已经提交、主动结束或用尽预算的有效会话。运行前确认没有旧队列同时写入这一目录。
 
 ## 其他多模态 Agent
 
@@ -31,11 +33,23 @@ python -X utf8 -B text_mcp.py serve SF-039 --folder ../factory_results/other/SF-
 
 ## 离线核对
 
-历史 Astra 两批及修复前的 `factoryreason-50-v1` 记录由 `text_session.py` 自动选用[已固定摘要的历史源码快照](replay-snapshots/README.md)，在临时目录逐动作复核，结束后清理；重放无需联网。Astra 同时恢复当时 Pillow 内嵌 Aileron 的字体回退条件。当前实验不使用这些旧代码或历史字体设置。源码快照、题面、工具、图片摘要或最终状态不符时仍报错，不能通过改写记录消除不一致。
+以下命令只读，无需 API 密钥。第一条核对四批的原始证据、派生报告与汇总表，第二条另逐步重放全部 104 个会话。第三条独立检查当前 50 题的参考方案和反例。
 
-只读核验已发布的任一题可直接运行 `python -X utf8 -B text_session.py SF-042 results/astra-xsq/SF-042/01`。若需整批重建报告，先将 `results/astra-v1` 或 `results/astra-xsq` 复制到仓库外，再操作该副本。增补批次不运行 `audit_shifts.py`。
+```powershell
+python -X utf8 -B evaluation/check_results.py
+python -X utf8 -B evaluation/check_results.py --replay
+python -X utf8 -B evaluation/verify_suite.py
+```
 
-以下离线命令依次执行单题重放、维修单格回退、双票调度独立验收、整轮复判、证据完整性检查和回归测试。整轮复核需等测试完成后再运行。跨机器若只有图片摘要不同，先核对操作系统、字体、Python 与 Pillow，再检查截图对应的数值和状态。结果写入相应运行目录。
+DeepSeek 原批次的 checksums.txt 和派生目录的 regrade-origin.json 部分记录了 Git 入库前的 Windows 换行。校验器先按本地原字节核对，历史文本若为 LF 则再核对还原为 CRLF 后的摘要。原始与复判目录的核心证据仍须逐字节一致。根目录 RELEASE-MANIFEST.sha256 对应当前检出文件，使用 `python -B evaluation/release_manifest.py` 逐文件核对。
+
+历史会话自动选用[冻结源码和字体](replay-snapshots/README.md)，逐步核对公开输入、工具、回执、图像摘要和最终状态。Astra 使用 Pillow 内嵌 Aileron，DeepSeek 使用归档 DejaVu Sans。新实验不受历史设置影响。
+
+单题复核可运行 `python -X utf8 -B text_session.py SF-047 results/astra-bzz/SF-047/01`。重建批次请参照[离线重评分](automatic-scoring.md#离线重评分)写入新目录。增补批次无需运行 `audit_shifts.py`。
+
+`python -X utf8 -B evaluation/summarize_automatic.py --check` 只核对汇总。去掉 `--check` 可重建 results 下的结果页、结构化汇总及两张 CSV 表。`check_results.py --write-index` 在核验证据后调用同一汇总逻辑。
+
+以下命令以仓库外的 Astra 首批副本为例，展示单题重放、维修回退、调度独立验收及批次审核。结果写入副本。
 
 ```powershell
 python -X utf8 -B text_session.py SF-039 ../factory_results/astra-v1/SF-039/01

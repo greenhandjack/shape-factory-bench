@@ -15,7 +15,7 @@ from text_session import save
 
 DERIVED={'REPORT.md','summary.json','results.csv','official.json','active.json','audit.json','checksums.txt',
          'REPAIRS.md','repair-controls.json','REVIEW-NOTES.md','FINDINGS.md','COMPARISON.md','comparison.csv',
-         'postprocess.json','regression.json','REGRESSION.txt','attempt-accounting.json','ATTEMPTS.md'}
+         'postprocess.json','regression.json','REGRESSION.txt','attempt-accounting.json'}
 
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -69,13 +69,15 @@ def regrade(source,target,adapter,resume=False):
 
 未交卷自动不通过，length等结束原因单列，不将其等同答案算错。旧诊断人工分数不补填为4，也不影响主成绩。`strict_pass` 为 `automatic_pass` 的兼容字段，不再产生pending_review。
 ''','utf8')
-    commands=[['text_report.py',str(target),'--audit'],['review_repairs.py',str(target)]]
+    commands=[['review_repairs.py',str(target)],['text_report.py',str(target),'--audit']]
     if 'shift-dispatch-v4-rebook' in plan['tasks']:
         commands.append(['audit_shifts.py',str(target),'shift-dispatch-v4-rebook'])
     for command in commands:
         print(source.name+': '+command[0],flush=True)
-        child=subprocess.run([sys.executable,'-B',*command],cwd=ROOT,capture_output=True,encoding='utf8')
-        (target/('regrade-'+Path(command[0]).stem+'.txt')).write_text(child.stdout+child.stderr,'utf8')
+        child=subprocess.run([sys.executable,'-B','-X','utf8',*command],cwd=ROOT,capture_output=True,encoding='utf8')
+        output = (child.stdout + child.stderr).rstrip('\r\n')
+        (target/('regrade-'+Path(command[0]).stem+'.txt')).write_text(
+            output + '\n' if output else '', 'utf8', newline='\n')
         if child.returncode:raise RuntimeError(child.stderr[-3000:])
     cards=read(target/'summary.json')
     delta=[]
@@ -96,7 +98,19 @@ def regrade(source,target,adapter,resume=False):
     save(target/'policy-delta.json',dict(scoring_policy=SCORING_POLICY,tasks=len(cards),
         automatic_pass=sum(c['automatic_pass'] for c in cards),changed=delta,
         original_files_unchanged=True,raw_files_verified=len(raw),new_model_calls=0))
-    child=subprocess.run([sys.executable,'-B','text_audit.py',str(target),'--adapter',adapter],
+    # Match the repository LF convention before hashing derived text on Windows.
+    # Preserve every source file copied as evidence, including the original plan.
+    for path in target.rglob('*'):
+        key=path.relative_to(target).as_posix()
+        if not path.is_file() or (key in before and key not in DERIVED
+                and path.name not in {'metrics.json','trace.txt','independent-audit.json'}):
+            continue
+        if 'original-experiment' in path.parts:
+            continue
+        data=path.read_bytes()
+        if b'\r\n' in data:
+            path.write_bytes(data.replace(b'\r\n',b'\n'))
+    child=subprocess.run([sys.executable,'-B','-X','utf8','text_audit.py',str(target),'--adapter',adapter],
         cwd=ROOT,capture_output=True,encoding='utf8')
     if child.returncode:raise RuntimeError(child.stderr[-3000:])
     print(child.stdout.strip(),flush=True)

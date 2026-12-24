@@ -15,6 +15,7 @@ PLAN=[f"SF-{i:03d}" for i in (39, 8, 10, 3, 40, 9, 13, 35, 38, 14, 18, 37, 15, 1
                              17, 30, 27, 28, 24, 25, 26, 29, 36, 32, 33, 34, 31, 7, 11, 12,
                              21, 22, 23, 6, 2, 4, 5, 1)]
 XSQ = [f"SF-{i:03d}" for i in range(41,47)]
+BZZ = [task for task in NAMES if BY_ID[task].get('source_pr') == 5]
 PLAN += XSQ + sorted(set(NAMES) - set(PLAN) - set(XSQ))
 assert len(PLAN)==len(NAMES) and set(PLAN)==set(NAMES)
 CANDIDATES=['shift-dispatch-v4-rebook','shift-dispatch-v3']
@@ -23,7 +24,7 @@ CANDIDATES=['shift-dispatch-v4-rebook','shift-dispatch-v3']
 def group_tasks(group):
     groups = {'active': [r['id'] for r in select()], 'numbered': PLAN,
               'candidates': CANDIDATES, 'historical': CANDIDATES,
-              'xsq': XSQ, 'all': list(dict.fromkeys(CANDIDATES + PLAN))}
+              'xsq': XSQ, 'bzz': BZZ, 'all': list(dict.fromkeys(CANDIDATES + PLAN))}
     return list(groups[group])
 
 
@@ -48,7 +49,7 @@ def main():
     parser.add_argument('out',type=Path)
     parser.add_argument('--jobs',type=int,default=4,choices=range(1,5))
     parser.add_argument('--model',default='gpt-6-astra')
-    parser.add_argument('--group',choices=['active','numbered','candidates','historical','xsq','all'],default='active')
+    parser.add_argument('--group',choices=['active','numbered','candidates','historical','xsq','bzz','all'],default='active')
     parser.add_argument('--drain',action='store_true',help='Wait for active trials in a paused queue while filling free slots.')
     args=parser.parse_args()
     root=args.out.resolve()
