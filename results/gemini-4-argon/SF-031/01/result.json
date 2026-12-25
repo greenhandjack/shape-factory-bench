@@ -1,0 +1,77 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 12,
+    "reasoning": 0,
+    "dynamicToolCall": 11
+  },
+  "api_calls": 12,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-031",
+  "lesson": "three-lane-paint-upgrade",
+  "actions": 11,
+  "ops": {
+    "observe": 1,
+    "test": 1,
+    "inspect": 1,
+    "step": 6,
+    "reset": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      50,
+      50,
+      50
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 27,
+    "devices": 10,
+    "good_per_100_ticks": 83.333,
+    "good_per_100_ticks_per_cost": 3.0864,
+    "first_good": 8,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      50,
+      40,
+      30
+    ],
+    "expected": [
+      50,
+      40,
+      30
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "inputTokens": 128832,
+    "outputTokens": 6885,
+    "totalTokens": 135717,
+    "reasoningOutputTokens": 5811,
+    "providerCompletionTokens": 1074,
+    "cachedInputTokens": 81098
+  },
+  "invalid": 0,
+  "first_action_seconds": 11.32,
+  "submit_seconds": 176.878,
+  "wall_seconds": 191.18,
+  "ended_utc": "2026-12-25T08:56:55.642+00:00",
+  "verified_frames": 11,
+  "replay_ok": true
+}

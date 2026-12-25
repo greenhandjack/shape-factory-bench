@@ -1,0 +1,17 @@
+SF-040  脉冲调机
+
+FactoryReason Gemini API/1.0  /  gemini-4-argon  /  high
+开始 2026-12-25T09:02:33.424+00:00    上限 100 次，1800 秒
+原始输入见 rules.md。以下按事件发生顺序排列。复盘数据由宿主端生成，模型当时收到的是画面和回执。
+
+复盘图形按 L1 起由下至上排列。方括号依次为左上、右上、右下、左下。
+
+[01 · 5.84s]  factory  {"op":"observe"}
+回执  OK | 剩余操作 99/100
+复盘  第 1 单，第 0 拍，造价 0，现场合格 0，错品 0
+复盘核对  当前目标  L1 [红圆 白星 空 红圆]
+
+结束  completed，正式提交 否，用时 484.407 秒，1 次操作
+核验  1 次操作的回执和图像摘要均已匹配
+用量  {"inputTokens":4615,"outputTokens":32826,"totalTokens":37441,"reasoningOutputTokens":32809,"providerCompletionTokens":17}
+机器评分  null

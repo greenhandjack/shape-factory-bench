@@ -1,0 +1,62 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-050",
+  "lesson": "two-tone-fusion",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 46,
+    "devices": 18,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 1.087,
+    "first_good": 16
+  },
+  "usage": {
+    "inputTokens": 37565,
+    "outputTokens": 7125,
+    "totalTokens": 44690,
+    "reasoningOutputTokens": 6410,
+    "providerCompletionTokens": 715,
+    "cachedInputTokens": 11531
+  },
+  "invalid": 0,
+  "first_action_seconds": 4.483,
+  "submit_seconds": 127.338,
+  "wall_seconds": 139.204,
+  "ended_utc": "2026-12-25T09:26:44.925+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

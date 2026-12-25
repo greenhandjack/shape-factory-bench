@@ -1,0 +1,60 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-003",
+  "lesson": "B03",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      18,
+      18
+    ],
+    "wrong": [
+      0,
+      0
+    ],
+    "cost": 2,
+    "devices": 1,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 50.0,
+    "first_good": 2
+  },
+  "usage": {
+    "inputTokens": 17045,
+    "outputTokens": 609,
+    "totalTokens": 17654,
+    "reasoningOutputTokens": 453,
+    "providerCompletionTokens": 156,
+    "cachedInputTokens": 2484
+  },
+  "invalid": 0,
+  "first_action_seconds": 3.77,
+  "submit_seconds": 24.231,
+  "wall_seconds": 29.326,
+  "ended_utc": "2026-12-25T08:26:59.191+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

@@ -1,0 +1,82 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 17,
+    "reasoning": 0,
+    "dynamicToolCall": 16
+  },
+  "api_calls": 17,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-043",
+  "lesson": "dual-fuse-upgrade",
+  "actions": 16,
+  "ops": {
+    "observe": 1,
+    "test": 1,
+    "inspect": 7,
+    "step": 6,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      44,
+      41,
+      43
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 104,
+    "devices": 59,
+    "good_per_100_ticks": 71.111,
+    "good_per_100_ticks_per_cost": 0.6838,
+    "first_good": 18,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      85,
+      0,
+      84,
+      0,
+      128,
+      0
+    ],
+    "expected": [
+      85,
+      0,
+      84,
+      0,
+      128,
+      0
+    ],
+    "forecast_hits": 6
+  },
+  "usage": {
+    "inputTokens": 587328,
+    "outputTokens": 83873,
+    "totalTokens": 671201,
+    "reasoningOutputTokens": 82704,
+    "providerCompletionTokens": 1169,
+    "cachedInputTokens": 394498
+  },
+  "invalid": 0,
+  "first_action_seconds": 5.027,
+  "submit_seconds": 1334.462,
+  "wall_seconds": 1349.204,
+  "ended_utc": "2026-12-25T09:29:40.851+00:00",
+  "verified_frames": 16,
+  "replay_ok": true
+}

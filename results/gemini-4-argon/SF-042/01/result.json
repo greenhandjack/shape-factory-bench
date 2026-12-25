@@ -1,0 +1,82 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 11,
+    "reasoning": 0,
+    "dynamicToolCall": 10
+  },
+  "api_calls": 11,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-042",
+  "lesson": "six-site-upgrade",
+  "actions": 10,
+  "ops": {
+    "observe": 1,
+    "test": 1,
+    "step": 5,
+    "inspect": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": false,
+    "correct": [
+      58,
+      49,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 91,
+    "devices": 54,
+    "good_per_100_ticks": 92.778,
+    "good_per_100_ticks_per_cost": 1.0195,
+    "first_good": 14,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      118,
+      0,
+      117,
+      0,
+      167,
+      0
+    ],
+    "expected": [
+      119,
+      0,
+      117,
+      0,
+      167,
+      0
+    ],
+    "forecast_hits": 5
+  },
+  "usage": {
+    "inputTokens": 237869,
+    "outputTokens": 40283,
+    "totalTokens": 278152,
+    "reasoningOutputTokens": 39421,
+    "providerCompletionTokens": 862,
+    "cachedInputTokens": 128741
+  },
+  "invalid": 0,
+  "first_action_seconds": 5.769,
+  "submit_seconds": 809.022,
+  "wall_seconds": 821.818,
+  "ended_utc": "2026-12-25T09:19:14.492+00:00",
+  "verified_frames": 10,
+  "replay_ok": true
+}

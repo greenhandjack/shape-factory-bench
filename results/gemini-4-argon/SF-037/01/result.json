@@ -1,0 +1,75 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-037",
+  "lesson": "inlet-tiebreak",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "test": 1,
+    "inspect": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      52,
+      52,
+      52
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 54,
+    "devices": 21,
+    "good_per_100_ticks": 86.667,
+    "good_per_100_ticks_per_cost": 1.6049,
+    "first_good": 6,
+    "changed_cells": 1,
+    "upgrade_passed": true,
+    "forecast": [
+      52,
+      42,
+      32
+    ],
+    "expected": [
+      52,
+      42,
+      32
+    ],
+    "forecast_hits": 3
+  },
+  "usage": {
+    "inputTokens": 46987,
+    "outputTokens": 23431,
+    "totalTokens": 70418,
+    "reasoningOutputTokens": 22288,
+    "providerCompletionTokens": 1143,
+    "cachedInputTokens": 8339
+  },
+  "invalid": 0,
+  "first_action_seconds": 9.804,
+  "submit_seconds": 282.97,
+  "wall_seconds": 298.755,
+  "ended_utc": "2026-12-25T09:02:31.513+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

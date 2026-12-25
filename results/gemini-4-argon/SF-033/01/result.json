@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-033",
+  "lesson": "bottleneck-boost",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 19,
+    "devices": 7,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 3.5088,
+    "first_good": 6,
+    "changed_cells": 1
+  },
+  "usage": {
+    "inputTokens": 22684,
+    "outputTokens": 1783,
+    "totalTokens": 24467,
+    "reasoningOutputTokens": 1260,
+    "providerCompletionTokens": 523,
+    "cachedInputTokens": 6594
+  },
+  "invalid": 0,
+  "first_action_seconds": 5.332,
+  "submit_seconds": 36.546,
+  "wall_seconds": 45.85,
+  "ended_utc": "2026-12-25T08:56:54.895+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

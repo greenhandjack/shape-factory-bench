@@ -1,0 +1,2267 @@
+{
+  "scoring_policy": "automatic-contract-v1",
+  "summary": {
+    "main": {
+      "failure_types": {
+        "unsubmitted": 5,
+        "forecast_mismatch": 1,
+        "below_guarantee": 1
+      },
+      "total": 47,
+      "scored": 47,
+      "counts": {
+        "passed": 40,
+        "unsubmitted": 5,
+        "failed": 2
+      },
+      "strict_rate": 0.851063829787234
+    },
+    "calibration": {
+      "failure_types": {},
+      "total": 3,
+      "scored": 3,
+      "counts": {
+        "passed": 3
+      },
+      "strict_rate": 1.0
+    }
+  },
+  "tasks": [
+    {
+      "task": "SF-001",
+      "name": "弯道输送",
+      "role": "calibration",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 30.426,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "minimum": 3
+      },
+      "strict_pass": true,
+      "first_cell": true,
+      "first_device": true,
+      "first_direction": true,
+      "first_complete": true,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-003",
+      "name": "四分之一圆旋转",
+      "role": "calibration",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 29.326,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "minimum": 3
+      },
+      "strict_pass": true,
+      "first_cell": true,
+      "first_device": true,
+      "first_direction": true,
+      "first_complete": true,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-006",
+      "name": "双层堆叠",
+      "role": "calibration",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 28.542,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          18,
+          18
+        ],
+        "wrong": [
+          0,
+          0
+        ],
+        "minimum": 3
+      },
+      "strict_pass": true,
+      "first_cell": true,
+      "first_device": true,
+      "first_direction": true,
+      "first_complete": true,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-007",
+      "name": "双层皇冠产线",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 5,
+      "seconds": 334.587,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 7
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 65,
+      "cost": 57,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.8772,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-008",
+      "name": "三层交错装配",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 599.426,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 7
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 115,
+      "cost": 109,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.4587,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-009",
+      "name": "四层双色装配",
+      "role": "main",
+      "status": "unsubmitted",
+      "submitted": false,
+      "actions": 2,
+      "seconds": 609.728,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "strict_pass": false,
+      "failure_types": [
+        "unsubmitted"
+      ],
+      "evidence": {
+        "actions": 2
+      },
+      "note": "No valid submission; automatic pass is false. Stop reasons remain separate evidence.",
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-010",
+      "name": "夜班交接",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 160.571,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 50,
+        "changed_cells": 3,
+        "limit": 4
+      },
+      "strict_pass": true,
+      "good": 180,
+      "wrong": 0,
+      "budget": 232,
+      "cost": 230,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        60,
+        60,
+        60
+      ],
+      "worst_window_good": 60,
+      "good_per_100_ticks_per_cost": 0.4348,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-011",
+      "name": "鸢尾厂单机技改",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 178.933,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 40
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 3,
+      "forecast_items": 3,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-012",
+      "name": "墨玉厂单机技改",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 163.16,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 40
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 3,
+      "forecast_items": 3,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-013",
+      "name": "双线质检技改",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 12,
+      "seconds": 831.33,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 40
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 6,
+      "forecast_items": 6,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-014",
+      "name": "四层交错订单",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 6,
+      "seconds": 674.772,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 178,
+      "cost": 149,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.3356,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-015",
+      "name": "共轴三层订单",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 8,
+      "seconds": 341.684,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 47,
+      "cost": 44,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 1.1364,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-016",
+      "name": "双色稀疏叠片",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 5,
+      "seconds": 542.992,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 142,
+      "cost": 127,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.3937,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-017",
+      "name": "双闸道装配",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 347.701,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 119,
+      "cost": 106,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.4717,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-018",
+      "name": "裁切线交接",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 100.407,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 50,
+        "changed_cells": 3,
+        "limit": 3
+      },
+      "strict_pass": true,
+      "good": 180,
+      "wrong": 0,
+      "budget": 142,
+      "cost": 134,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        60,
+        60,
+        60
+      ],
+      "worst_window_good": 60,
+      "good_per_100_ticks_per_cost": 0.7463,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-019",
+      "name": "停线后的第二个故障",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 6,
+      "seconds": 146.437,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25,
+        "changed_cells": 4,
+        "limit": 4
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 162,
+      "cost": 154,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.3247,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 4,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-020",
+      "name": "四层产线验收",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 15,
+      "seconds": 1220.643,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25,
+        "changed_cells": 5,
+        "limit": 5
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 179,
+      "cost": 171,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.2924,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 5,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-021",
+      "name": "狭道绕行",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 56.13,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 24
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 16,
+      "cost": 14,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 7.1429,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-022",
+      "name": "底部取样",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 6,
+      "seconds": 190.174,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 7
+      },
+      "strict_pass": true,
+      "good": 30,
+      "wrong": 0,
+      "budget": 21,
+      "cost": 18,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        10,
+        10,
+        10
+      ],
+      "worst_window_good": 10,
+      "good_per_100_ticks_per_cost": 0.9259,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-023",
+      "name": "紧预算下的涂装节拍",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 85.258,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 23,
+      "cost": 22,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 2.2727,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-024",
+      "name": "双速分流",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 58.688,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 40
+      },
+      "strict_pass": true,
+      "good": 120,
+      "wrong": 0,
+      "budget": 24,
+      "cost": 24,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        40,
+        40,
+        40
+      ],
+      "worst_window_good": 40,
+      "good_per_100_ticks_per_cost": 2.7778,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-025",
+      "name": "重叠堵塞后的交接",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 66.375,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25,
+        "changed_cells": 2,
+        "limit": 2
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 31,
+      "cost": 28,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 1.7857,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 2,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-026",
+      "name": "耦合工位技改",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 146.189,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 30
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 3,
+      "forecast_items": 3,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-027",
+      "name": "交替供料班",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 149.897,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 29
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 37,
+      "cost": 25,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 2.0,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-028",
+      "name": "临时换单",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 6,
+      "seconds": 116.666,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25,
+        "changed_cells": 2,
+        "limit": 2
+      },
+      "order": 2,
+      "changed_cells": 2,
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 32,
+      "cost": 29,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 1.7241,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-029",
+      "name": "叠后裁边",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 103.953,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 9
+      },
+      "strict_pass": true,
+      "good": 30,
+      "wrong": 0,
+      "budget": 22,
+      "cost": 22,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        10,
+        10,
+        10
+      ],
+      "worst_window_good": 10,
+      "good_per_100_ticks_per_cost": 0.7576,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-030",
+      "name": "双裁定位",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 204.504,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 9
+      },
+      "strict_pass": true,
+      "good": 30,
+      "wrong": 0,
+      "budget": 43,
+      "cost": 41,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        10,
+        10,
+        10
+      ],
+      "worst_window_good": 10,
+      "good_per_100_ticks_per_cost": 0.4065,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-031",
+      "name": "三线涂装技改",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 11,
+      "seconds": 191.18,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 45
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 3,
+      "forecast_items": 3,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-032",
+      "name": "走廊换型",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 6,
+      "seconds": 103.339,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          10,
+          10,
+          10
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 9,
+        "changed_cells": 3,
+        "limit": 3
+      },
+      "order": 2,
+      "changed_cells": 3,
+      "strict_pass": true,
+      "good": 30,
+      "wrong": 0,
+      "budget": 9,
+      "cost": 9,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        10,
+        10,
+        10
+      ],
+      "worst_window_good": 10,
+      "good_per_100_ticks_per_cost": 1.8519,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-033",
+      "name": "双线瓶颈提速",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 45.85,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          40,
+          40,
+          40
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 35,
+        "changed_cells": 1,
+        "limit": 2
+      },
+      "strict_pass": true,
+      "good": 120,
+      "wrong": 0,
+      "budget": 19,
+      "cost": 19,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        40,
+        40,
+        40
+      ],
+      "worst_window_good": 40,
+      "good_per_100_ticks_per_cost": 3.5088,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 1,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-034",
+      "name": "单点提速",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 36.624,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25,
+        "changed_cells": 1,
+        "limit": 1
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 15,
+      "cost": 15,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 3.3333,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 1,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-035",
+      "name": "双模混检",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 87.773,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          60,
+          60,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 55,
+        "changed_cells": 3,
+        "limit": 3
+      },
+      "strict_pass": true,
+      "good": 180,
+      "wrong": 0,
+      "budget": 78,
+      "cost": 78,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        60,
+        60,
+        60
+      ],
+      "worst_window_good": 60,
+      "good_per_100_ticks_per_cost": 1.2821,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-036",
+      "name": "三站联装",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 3,
+      "seconds": 118.51,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          50,
+          50,
+          50
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 44
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 3,
+      "forecast_items": 3,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-037",
+      "name": "共口争料",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 298.755,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          52,
+          52,
+          52
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 42
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 3,
+      "forecast_items": 3,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-038",
+      "name": "三层模具换单",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 7,
+      "seconds": 252.451,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 30,
+        "changed_cells": 2,
+        "limit": 2
+      },
+      "order": 2,
+      "changed_cells": 2,
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 76,
+      "cost": 74,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.6757,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-039",
+      "name": "错峰接驳",
+      "role": "main",
+      "status": "unsubmitted",
+      "submitted": false,
+      "actions": 1,
+      "seconds": 554.368,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "strict_pass": false,
+      "failure_types": [
+        "unsubmitted"
+      ],
+      "evidence": {
+        "actions": 1
+      },
+      "note": "No valid submission; automatic pass is false. Stop reasons remain separate evidence.",
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-040",
+      "name": "脉冲调机",
+      "role": "main",
+      "status": "unsubmitted",
+      "submitted": false,
+      "actions": 1,
+      "seconds": 484.407,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "strict_pass": false,
+      "failure_types": [
+        "unsubmitted"
+      ],
+      "evidence": {
+        "actions": 1
+      },
+      "note": "No valid submission; automatic pass is false. Stop reasons remain separate evidence.",
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-041",
+      "name": "交接单核对",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 8,
+      "seconds": 169.775,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 30,
+        "changed_cells": 4,
+        "limit": 4
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 100,
+      "cost": 99,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 0.5051,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 4,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-042",
+      "name": "六站双升",
+      "role": "main",
+      "status": "failed",
+      "submitted": true,
+      "actions": 10,
+      "seconds": 821.818,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [
+        "forecast_mismatch"
+      ],
+      "evidence": {
+        "good": [
+          58,
+          49,
+          60
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 46,
+        "forecast": [
+          118,
+          0,
+          117,
+          0,
+          167,
+          0
+        ],
+        "expected": [
+          119,
+          0,
+          117,
+          0,
+          167,
+          0
+        ],
+        "missed_items": [
+          1
+        ]
+      },
+      "strict_pass": false,
+      "optimal_install": true,
+      "forecast_hits": 5,
+      "forecast_items": 6,
+      "forecast_accuracy": 0.8333333333333334,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-043",
+      "name": "星方双升",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 16,
+      "seconds": 1349.204,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          44,
+          41,
+          43
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 36
+      },
+      "strict_pass": true,
+      "optimal_install": true,
+      "forecast_hits": 6,
+      "forecast_items": 6,
+      "forecast_accuracy": 1.0,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-044",
+      "name": "抢道双升",
+      "role": "main",
+      "status": "unsubmitted",
+      "submitted": false,
+      "actions": 6,
+      "seconds": 607.742,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "strict_pass": false,
+      "failure_types": [
+        "unsubmitted"
+      ],
+      "evidence": {
+        "actions": 6
+      },
+      "note": "No valid submission; automatic pass is false. Stop reasons remain separate evidence.",
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-045",
+      "name": "叠层双升",
+      "role": "main",
+      "status": "unsubmitted",
+      "submitted": false,
+      "actions": 10,
+      "seconds": 1368.206,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "strict_pass": false,
+      "failure_types": [
+        "unsubmitted"
+      ],
+      "evidence": {
+        "actions": 10
+      },
+      "note": "No valid submission; automatic pass is false. Stop reasons remain separate evidence.",
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-046",
+      "name": "双单换形",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 6,
+      "seconds": 464.509,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          20,
+          20,
+          20
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 16,
+        "changed_cells": 3,
+        "limit": 3
+      },
+      "order": 2,
+      "changed_cells": 3,
+      "strict_pass": true,
+      "good": 60,
+      "wrong": 0,
+      "budget": 84,
+      "cost": 82,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        20,
+        20,
+        20
+      ],
+      "worst_window_good": 20,
+      "good_per_100_ticks_per_cost": 0.4065,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-047",
+      "name": "窗口轮单",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 5,
+      "seconds": 157.736,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          29,
+          24,
+          28
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 20
+      },
+      "strict_pass": true,
+      "good": 81,
+      "wrong": 0,
+      "budget": 44,
+      "cost": 39,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        29,
+        24,
+        28
+      ],
+      "worst_window_good": 24,
+      "good_per_100_ticks_per_cost": 1.1538,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-048",
+      "name": "汇流共线",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 67.047,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 26,
+      "cost": 20,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 2.5,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-049",
+      "name": "时窗交接",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 78.977,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          32,
+          32
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25,
+        "changed_cells": 2,
+        "limit": 2
+      },
+      "strict_pass": true,
+      "good": 94,
+      "wrong": 0,
+      "budget": 42,
+      "cost": 42,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        32,
+        32
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 1.2434,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "plant_pass": true,
+      "changed_cells": 2,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false,
+      "diagnosis_scored": false,
+      "diagnosis_hits": null
+    },
+    {
+      "task": "SF-050",
+      "name": "双色拼合",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 139.204,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 54,
+      "cost": 46,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 1.087,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-051",
+      "name": "蓄流配对",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 212.266,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          27,
+          26,
+          26
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 79,
+      "wrong": 0,
+      "budget": 34,
+      "cost": 33,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        27,
+        26,
+        26
+      ],
+      "worst_window_good": 26,
+      "good_per_100_ticks_per_cost": 1.33,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "SF-052",
+      "name": "叠后单涂",
+      "role": "main",
+      "status": "passed",
+      "submitted": true,
+      "actions": 4,
+      "seconds": 125.223,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "failure_types": [],
+      "evidence": {
+        "good": [
+          30,
+          30,
+          30
+        ],
+        "wrong": [
+          0,
+          0,
+          0
+        ],
+        "minimum": 25
+      },
+      "strict_pass": true,
+      "good": 90,
+      "wrong": 0,
+      "budget": 36,
+      "cost": 32,
+      "quality": 1.0,
+      "structure": 1.0,
+      "no_product": false,
+      "good_by_window": [
+        30,
+        30,
+        30
+      ],
+      "worst_window_good": 30,
+      "good_per_100_ticks_per_cost": 1.5625,
+      "window_success": 1.0,
+      "windows_meeting_contract": 3,
+      "windows": 3,
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": true,
+      "diagnosis_review_required": false
+    },
+    {
+      "task": "shift-dispatch-v4-rebook",
+      "name": "双票连续供货班 · 联检改期",
+      "role": "main",
+      "status": "failed",
+      "submitted": true,
+      "actions": 40,
+      "seconds": 1008.036,
+      "model": "gemini-4-argon",
+      "agent": "FactoryReason Gemini API/1.0",
+      "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+      "rules_verified": true,
+      "strict_pass": false,
+      "failure_types": [
+        "below_guarantee"
+      ],
+      "evidence": {
+        "initial_pass": true,
+        "guaranteed": 370,
+        "optimal": 370,
+        "quotes": {
+          "LOCAL": {
+            "feasible": true,
+            "valid": true,
+            "guaranteed": 370,
+            "optimal": 370,
+            "changes": 3,
+            "least_changes": 3,
+            "shortfall": 0,
+            "excess_changes": 0,
+            "confirmed": {
+              "A": {
+                "LEFT": 100,
+                "RIGHT": 270
+              },
+              "B": {
+                "LEFT": 80,
+                "RIGHT": 300
+              }
+            },
+            "passed": true
+          },
+          "FULL": {
+            "feasible": true,
+            "valid": true,
+            "guaranteed": 370,
+            "optimal": 380,
+            "changes": 3,
+            "least_changes": 9,
+            "shortfall": 10,
+            "excess_changes": null,
+            "confirmed": {
+              "A": {
+                "LEFT": 100,
+                "RIGHT": 270
+              },
+              "B": {
+                "LEFT": 80,
+                "RIGHT": 300
+              }
+            },
+            "passed": false
+          }
+        }
+      },
+      "scoring_policy": "automatic-contract-v1",
+      "automatic_pass": false,
+      "diagnosis_review_required": false
+    }
+  ]
+}

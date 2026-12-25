@@ -1,0 +1,1311 @@
+{
+  "attempts": [
+    {
+      "task": "SF-001",
+      "path": "SF-001/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 17169,
+        "outputTokens": 650,
+        "totalTokens": 17819,
+        "reasoningOutputTokens": 500,
+        "providerCompletionTokens": 150,
+        "cachedInputTokens": 2518
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-003",
+      "path": "SF-003/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 17045,
+        "outputTokens": 609,
+        "totalTokens": 17654,
+        "reasoningOutputTokens": 453,
+        "providerCompletionTokens": 156,
+        "cachedInputTokens": 2484
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-006",
+      "path": "SF-006/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 17250,
+        "outputTokens": 683,
+        "totalTokens": 17933,
+        "reasoningOutputTokens": 519,
+        "providerCompletionTokens": 164,
+        "cachedInputTokens": 2553
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-007",
+      "path": "SF-007/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 5,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 79865,
+        "outputTokens": 16640,
+        "totalTokens": 96505,
+        "reasoningOutputTokens": 15900,
+        "providerCompletionTokens": 740,
+        "cachedInputTokens": 33565
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-008",
+      "path": "SF-008/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 130462,
+        "outputTokens": 31643,
+        "totalTokens": 162105,
+        "reasoningOutputTokens": 30804,
+        "providerCompletionTokens": 839,
+        "cachedInputTokens": 48612
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-009",
+      "path": "SF-009/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 2,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 7877,
+        "outputTokens": 732,
+        "totalTokens": 41377,
+        "reasoningOutputTokens": 33457,
+        "providerCompletionTokens": 43,
+        "cachedInputTokens": 1327
+      },
+      "api_responses": 3,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 2,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-010",
+      "path": "SF-010/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 44900,
+        "outputTokens": 11331,
+        "totalTokens": 56231,
+        "reasoningOutputTokens": 9705,
+        "providerCompletionTokens": 1626,
+        "cachedInputTokens": 13405
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-011",
+      "path": "SF-011/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 79670,
+        "outputTokens": 10235,
+        "totalTokens": 89905,
+        "reasoningOutputTokens": 8674,
+        "providerCompletionTokens": 1561,
+        "cachedInputTokens": 41212
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-012",
+      "path": "SF-012/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 70274,
+        "outputTokens": 9204,
+        "totalTokens": 79478,
+        "reasoningOutputTokens": 7507,
+        "providerCompletionTokens": 1697,
+        "cachedInputTokens": 35535
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-013",
+      "path": "SF-013/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 12,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 293993,
+        "outputTokens": 51772,
+        "totalTokens": 345765,
+        "reasoningOutputTokens": 50303,
+        "providerCompletionTokens": 1469,
+        "cachedInputTokens": 177466
+      },
+      "api_responses": 13,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 12,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-014",
+      "path": "SF-014/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 106558,
+        "outputTokens": 25838,
+        "totalTokens": 132396,
+        "reasoningOutputTokens": 24702,
+        "providerCompletionTokens": 1136,
+        "cachedInputTokens": 40098
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-015",
+      "path": "SF-015/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 8,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 102118,
+        "outputTokens": 13850,
+        "totalTokens": 115968,
+        "reasoningOutputTokens": 12963,
+        "providerCompletionTokens": 887,
+        "cachedInputTokens": 43694
+      },
+      "api_responses": 9,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 8,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-016",
+      "path": "SF-016/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 5,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 90874,
+        "outputTokens": 24586,
+        "totalTokens": 115460,
+        "reasoningOutputTokens": 23167,
+        "providerCompletionTokens": 1419,
+        "cachedInputTokens": 28373
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-017",
+      "path": "SF-017/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 112191,
+        "outputTokens": 18923,
+        "totalTokens": 131114,
+        "reasoningOutputTokens": 17286,
+        "providerCompletionTokens": 1637,
+        "cachedInputTokens": 55251
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-018",
+      "path": "SF-018/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 34514,
+        "outputTokens": 5967,
+        "totalTokens": 40481,
+        "reasoningOutputTokens": 5265,
+        "providerCompletionTokens": 702,
+        "cachedInputTokens": 10460
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-019",
+      "path": "SF-019/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 63019,
+        "outputTokens": 8357,
+        "totalTokens": 71376,
+        "reasoningOutputTokens": 7440,
+        "providerCompletionTokens": 917,
+        "cachedInputTokens": 29112
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-020",
+      "path": "SF-020/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 15,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 831966,
+        "outputTokens": 62876,
+        "totalTokens": 894842,
+        "reasoningOutputTokens": 61589,
+        "providerCompletionTokens": 1287,
+        "cachedInputTokens": 664630
+      },
+      "api_responses": 16,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 15,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-021",
+      "path": "SF-021/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 22375,
+        "outputTokens": 1722,
+        "totalTokens": 24097,
+        "reasoningOutputTokens": 1275,
+        "providerCompletionTokens": 447,
+        "cachedInputTokens": 6467
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-022",
+      "path": "SF-022/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 57135,
+        "outputTokens": 7906,
+        "totalTokens": 65041,
+        "reasoningOutputTokens": 7308,
+        "providerCompletionTokens": 598,
+        "cachedInputTokens": 22267
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-023",
+      "path": "SF-023/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 31694,
+        "outputTokens": 5356,
+        "totalTokens": 37050,
+        "reasoningOutputTokens": 4705,
+        "providerCompletionTokens": 651,
+        "cachedInputTokens": 9437
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-024",
+      "path": "SF-024/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 23143,
+        "outputTokens": 2155,
+        "totalTokens": 25298,
+        "reasoningOutputTokens": 1599,
+        "providerCompletionTokens": 556,
+        "cachedInputTokens": 6731
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-025",
+      "path": "SF-025/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 23441,
+        "outputTokens": 2190,
+        "totalTokens": 25631,
+        "reasoningOutputTokens": 1743,
+        "providerCompletionTokens": 447,
+        "cachedInputTokens": 6865
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-026",
+      "path": "SF-026/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 62870,
+        "outputTokens": 5534,
+        "totalTokens": 68404,
+        "reasoningOutputTokens": 4570,
+        "providerCompletionTokens": 964,
+        "cachedInputTokens": 30861
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-027",
+      "path": "SF-027/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 59472,
+        "outputTokens": 5693,
+        "totalTokens": 65165,
+        "reasoningOutputTokens": 5084,
+        "providerCompletionTokens": 609,
+        "cachedInputTokens": 25733
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-028",
+      "path": "SF-028/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 50521,
+        "outputTokens": 3998,
+        "totalTokens": 54519,
+        "reasoningOutputTokens": 3359,
+        "providerCompletionTokens": 639,
+        "cachedInputTokens": 23584
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-029",
+      "path": "SF-029/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 29058,
+        "outputTokens": 4233,
+        "totalTokens": 33291,
+        "reasoningOutputTokens": 3777,
+        "providerCompletionTokens": 456,
+        "cachedInputTokens": 8668
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-030",
+      "path": "SF-030/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 69781,
+        "outputTokens": 9455,
+        "totalTokens": 79236,
+        "reasoningOutputTokens": 8729,
+        "providerCompletionTokens": 726,
+        "cachedInputTokens": 25000
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-031",
+      "path": "SF-031/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 11,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 128832,
+        "outputTokens": 6885,
+        "totalTokens": 135717,
+        "reasoningOutputTokens": 5811,
+        "providerCompletionTokens": 1074,
+        "cachedInputTokens": 81098
+      },
+      "api_responses": 12,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 11,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-032",
+      "path": "SF-032/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 48683,
+        "outputTokens": 3634,
+        "totalTokens": 52317,
+        "reasoningOutputTokens": 3279,
+        "providerCompletionTokens": 355,
+        "cachedInputTokens": 19707
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-033",
+      "path": "SF-033/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 22684,
+        "outputTokens": 1783,
+        "totalTokens": 24467,
+        "reasoningOutputTokens": 1260,
+        "providerCompletionTokens": 523,
+        "cachedInputTokens": 6594
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-034",
+      "path": "SF-034/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 20125,
+        "outputTokens": 844,
+        "totalTokens": 20969,
+        "reasoningOutputTokens": 487,
+        "providerCompletionTokens": 357,
+        "cachedInputTokens": 3092
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-035",
+      "path": "SF-035/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 28349,
+        "outputTokens": 5026,
+        "totalTokens": 33375,
+        "reasoningOutputTokens": 3523,
+        "providerCompletionTokens": 1503,
+        "cachedInputTokens": 8085
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-036",
+      "path": "SF-036/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 3,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 19793,
+        "outputTokens": 6828,
+        "totalTokens": 26621,
+        "reasoningOutputTokens": 6132,
+        "providerCompletionTokens": 696,
+        "cachedInputTokens": 1952
+      },
+      "api_responses": 4,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 3,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-037",
+      "path": "SF-037/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 46987,
+        "outputTokens": 23431,
+        "totalTokens": 70418,
+        "reasoningOutputTokens": 22288,
+        "providerCompletionTokens": 1143,
+        "cachedInputTokens": 8339
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-038",
+      "path": "SF-038/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 7,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 122397,
+        "outputTokens": 14456,
+        "totalTokens": 136853,
+        "reasoningOutputTokens": 13454,
+        "providerCompletionTokens": 1002,
+        "cachedInputTokens": 72781
+      },
+      "api_responses": 8,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 7,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-039",
+      "path": "SF-039/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 1,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 4705,
+        "outputTokens": 67,
+        "totalTokens": 37540,
+        "reasoningOutputTokens": 32818,
+        "providerCompletionTokens": 17
+      },
+      "api_responses": 2,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 1,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-040",
+      "path": "SF-040/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 1,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 4615,
+        "outputTokens": 58,
+        "totalTokens": 37441,
+        "reasoningOutputTokens": 32809,
+        "providerCompletionTokens": 17
+      },
+      "api_responses": 2,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 1,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-041",
+      "path": "SF-041/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 8,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 88413,
+        "outputTokens": 7212,
+        "totalTokens": 95625,
+        "reasoningOutputTokens": 4421,
+        "providerCompletionTokens": 2791,
+        "cachedInputTokens": 50473
+      },
+      "api_responses": 9,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 8,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-042",
+      "path": "SF-042/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 10,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 237869,
+        "outputTokens": 40283,
+        "totalTokens": 278152,
+        "reasoningOutputTokens": 39421,
+        "providerCompletionTokens": 862,
+        "cachedInputTokens": 128741
+      },
+      "api_responses": 11,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 10,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-043",
+      "path": "SF-043/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 16,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 587328,
+        "outputTokens": 83873,
+        "totalTokens": 671201,
+        "reasoningOutputTokens": 82704,
+        "providerCompletionTokens": 1169,
+        "cachedInputTokens": 394498
+      },
+      "api_responses": 17,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 16,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-044",
+      "path": "SF-044/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 6,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 49190,
+        "outputTokens": 1463,
+        "totalTokens": 83421,
+        "reasoningOutputTokens": 34105,
+        "providerCompletionTokens": 126,
+        "cachedInputTokens": 29641
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-045",
+      "path": "SF-045/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "Model ended without a valid submission",
+      "actions": 10,
+      "submitted": false,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 375229,
+        "outputTokens": 58533,
+        "totalTokens": 466530,
+        "reasoningOutputTokens": 91082,
+        "providerCompletionTokens": 219,
+        "cachedInputTokens": 299150
+      },
+      "api_responses": 11,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 10,
+        "length": 1
+      },
+      "last_api_finish_reason": "length"
+    },
+    {
+      "task": "SF-046",
+      "path": "SF-046/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 6,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 160496,
+        "outputTokens": 25812,
+        "totalTokens": 186308,
+        "reasoningOutputTokens": 24642,
+        "providerCompletionTokens": 1170,
+        "cachedInputTokens": 85796
+      },
+      "api_responses": 7,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 6,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-047",
+      "path": "SF-047/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 5,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 44840,
+        "outputTokens": 7220,
+        "totalTokens": 52060,
+        "reasoningOutputTokens": 6510,
+        "providerCompletionTokens": 710,
+        "cachedInputTokens": 15329
+      },
+      "api_responses": 6,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 5,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-048",
+      "path": "SF-048/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 26127,
+        "outputTokens": 3044,
+        "totalTokens": 29171,
+        "reasoningOutputTokens": 2647,
+        "providerCompletionTokens": 397,
+        "cachedInputTokens": 7730
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-049",
+      "path": "SF-049/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 27184,
+        "outputTokens": 3378,
+        "totalTokens": 30562,
+        "reasoningOutputTokens": 2902,
+        "providerCompletionTokens": 476,
+        "cachedInputTokens": 8080
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-050",
+      "path": "SF-050/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 37565,
+        "outputTokens": 7125,
+        "totalTokens": 44690,
+        "reasoningOutputTokens": 6410,
+        "providerCompletionTokens": 715,
+        "cachedInputTokens": 11531
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-051",
+      "path": "SF-051/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 52195,
+        "outputTokens": 12685,
+        "totalTokens": 64880,
+        "reasoningOutputTokens": 12104,
+        "providerCompletionTokens": 581,
+        "cachedInputTokens": 15933
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "SF-052",
+      "path": "SF-052/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 4,
+      "submitted": true,
+      "machine_pass": true,
+      "reported_usage": {
+        "inputTokens": 38445,
+        "outputTokens": 7341,
+        "totalTokens": 45786,
+        "reasoningOutputTokens": 6709,
+        "providerCompletionTokens": 632,
+        "cachedInputTokens": 11819
+      },
+      "api_responses": 5,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 4,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    },
+    {
+      "task": "shift-dispatch-v4-rebook",
+      "path": "shift-dispatch-v4-rebook/01",
+      "selected": true,
+      "client": "FactoryReason Gemini API/1.0",
+      "status": "completed",
+      "reason": "",
+      "actions": 40,
+      "submitted": true,
+      "machine_pass": false,
+      "reported_usage": {
+        "inputTokens": 1838150,
+        "outputTokens": 49354,
+        "totalTokens": 1887504,
+        "reasoningOutputTokens": 47284,
+        "providerCompletionTokens": 2070,
+        "cachedInputTokens": 1614324
+      },
+      "api_responses": 37,
+      "http_status": null,
+      "api_finish_reasons": {
+        "tool_calls": 36,
+        "stop": 1
+      },
+      "last_api_finish_reason": "stop"
+    }
+  ],
+  "reported_usage_all_attempts": {
+    "inputTokens": 6539436,
+    "outputTokens": 712473,
+    "totalTokens": 7415749,
+    "reasoningOutputTokens": 835185,
+    "providerCompletionTokens": 41128,
+    "cachedInputTokens": 4270601
+  },
+  "usage_limit": "Completed response usage only. Failed, in-flight or server-unreported requests may incur additional unknown usage. Token totals are not monetary cost."
+}

@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "tests": 4,
+  "reasoning_only_length_derived_output": 33500,
+  "original_output_retained": 732,
+  "original_total_retained": 41377,
+  "verdicts_unchanged": true,
+  "model_requests": 0
+}

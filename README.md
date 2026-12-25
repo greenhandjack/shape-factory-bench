@@ -12,6 +12,12 @@
 
 [统一自动评分与历史跑测结果](results/README.md) · [50 题逐题对照](results/automatic-comparison.csv) · [全部会话](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
+## Gemini 4 Argon · 2026-12-25
+
+基于本次最新版独立跑测正式50题，自动通过 **43/50（86%）**，已交未达标2题、未交卷5题。主测40/47，校准3/3。实际模型回执为google/gemini-4-argon，4并发、high请求、每题独立上下文，只开放factory。
+
+[Gemini完整报告](results/gemini-4-argon/REPORT.md) · [三模型逐题对照](results/gemini-4-argon/THREE-MODEL-COMPARISON.md) · [失败分析](results/gemini-4-argon/FINDINGS.md) · [全部尝试与用量](results/gemini-4-argon/ATTEMPTS.md)
+
 ## 更新日志
 
 ### 2026-12-24 · 完成两套 Agent 的 50 题对照

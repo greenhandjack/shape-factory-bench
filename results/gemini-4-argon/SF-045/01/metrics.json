@@ -1,0 +1,21 @@
+{
+  "task": "SF-045",
+  "submitted": false,
+  "actions": 10,
+  "seconds": 1368.206,
+  "model": "gemini-4-argon",
+  "agent": "FactoryReason Gemini API/1.0",
+  "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+  "rules_verified": true,
+  "strict_pass": false,
+  "failure_types": [
+    "unsubmitted"
+  ],
+  "evidence": {
+    "actions": 10
+  },
+  "note": "No valid submission; automatic pass is false. Stop reasons remain separate evidence.",
+  "scoring_policy": "automatic-contract-v1",
+  "automatic_pass": false,
+  "diagnosis_review_required": false
+}

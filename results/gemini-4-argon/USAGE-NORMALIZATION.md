@@ -1,0 +1,5 @@
+# Gemini用量对账
+
+用量说明：本报告和派生trace使用每响应provider_usage离线对账后的标准输出计数。Gemini的纯推理length响应可能省略completion_tokens，此时按total_tokens-prompt_tokens计算包含推理的输出；原始result.json与events.jsonl保持不变，原客户端累计字段与标准化结果的差异见usage-normalization.json。
+
+可见输出、推理输出、累计上下文与最终费用不是同一指标。未报告的可见输出分项不填造数字；供应商原始总数、推理分项和完整响应usage均保留。

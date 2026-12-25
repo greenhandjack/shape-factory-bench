@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-034",
+  "lesson": "single-paint-boost",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 15,
+    "devices": 4,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 3.3333,
+    "first_good": 6,
+    "changed_cells": 1
+  },
+  "usage": {
+    "inputTokens": 20125,
+    "outputTokens": 844,
+    "totalTokens": 20969,
+    "reasoningOutputTokens": 487,
+    "providerCompletionTokens": 357,
+    "cachedInputTokens": 3092
+  },
+  "invalid": 0,
+  "first_action_seconds": 4.401,
+  "submit_seconds": 28.074,
+  "wall_seconds": 36.624,
+  "ended_utc": "2026-12-25T08:57:31.557+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

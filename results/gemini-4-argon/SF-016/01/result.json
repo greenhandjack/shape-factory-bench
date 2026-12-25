@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 6,
+    "reasoning": 0,
+    "dynamicToolCall": 5
+  },
+  "api_calls": 6,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-016",
+  "lesson": "diagonal-lattice",
+  "actions": 5,
+  "ops": {
+    "observe": 1,
+    "inspect": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 127,
+    "devices": 53,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.3937,
+    "first_good": 27
+  },
+  "usage": {
+    "inputTokens": 90874,
+    "outputTokens": 24586,
+    "totalTokens": 115460,
+    "reasoningOutputTokens": 23167,
+    "providerCompletionTokens": 1419,
+    "cachedInputTokens": 28373
+  },
+  "invalid": 0,
+  "first_action_seconds": 5.049,
+  "submit_seconds": 529.765,
+  "wall_seconds": 542.992,
+  "ended_utc": "2026-12-25T08:46:13.989+00:00",
+  "verified_frames": 5,
+  "replay_ok": true
+}

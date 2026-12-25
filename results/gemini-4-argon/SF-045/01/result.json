@@ -1,0 +1,45 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "Model ended without a valid submission",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 11,
+    "reasoning": 0,
+    "dynamicToolCall": 10
+  },
+  "api_calls": 11,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-045",
+  "lesson": "bilayer-upgrade",
+  "actions": 10,
+  "ops": {
+    "observe": 1,
+    "test": 1,
+    "step": 4,
+    "inspect": 4
+  },
+  "submitted": false,
+  "score": null,
+  "usage": {
+    "inputTokens": 375229,
+    "outputTokens": 58533,
+    "totalTokens": 466530,
+    "reasoningOutputTokens": 91082,
+    "providerCompletionTokens": 219,
+    "cachedInputTokens": 299150
+  },
+  "invalid": 0,
+  "first_action_seconds": 5.935,
+  "submit_seconds": null,
+  "wall_seconds": 1368.206,
+  "ended_utc": "2026-12-25T09:33:27.016+00:00",
+  "verified_frames": 10,
+  "replay_ok": true
+}

@@ -1,0 +1,7 @@
+{"utc":"2026-12-25T08:58:58.462+00:00","seconds":0.0,"kind":"start"}
+{"utc":"2026-12-25T08:59:03.025+00:00","seconds":4.563,"kind":"api_response","sequence":1,"model":"google/gemini-4-argon","response_id":"UzAua4PxFeGQl7oPiM3PyAY","finish_reason":"tool_calls","provider_usage":{"completion_tokens":17,"completion_tokens_details":{"reasoning_tokens":50},"extra_properties":{"google":{"traffic_type":"ON_DEMAND"}},"prompt_tokens":1743,"total_tokens":1810}}
+{"utc":"2026-12-25T08:59:03.026+00:00","seconds":4.564,"kind":"usage","total":{"inputTokens":1743,"outputTokens":67,"totalTokens":1810,"reasoningOutputTokens":50,"providerCompletionTokens":17}}
+{"utc":"2026-12-25T08:59:03.253+00:00","seconds":4.791,"kind":"tool","seq":1,"op":"observe","call_id":"call_8284043382028226647"}
+{"utc":"2026-12-25T09:08:12.826+00:00","seconds":554.367,"kind":"api_response","sequence":2,"model":"google/gemini-4-argon","response_id":"WDAua73OCu6Il7oPg5LIqQg","finish_reason":"length","provider_usage":{"completion_tokens_details":{"reasoning_tokens":32768},"extra_properties":{"google":{"traffic_type":"ON_DEMAND"}},"prompt_tokens":2962,"total_tokens":35730}}
+{"utc":"2026-12-25T09:08:12.826+00:00","seconds":554.368,"kind":"usage","total":{"inputTokens":4705,"outputTokens":67,"totalTokens":37540,"reasoningOutputTokens":32818,"providerCompletionTokens":17}}
+{"utc":"2026-12-25T09:08:12.991+00:00","seconds":554.532,"kind":"end","status":"completed","submitted":false}

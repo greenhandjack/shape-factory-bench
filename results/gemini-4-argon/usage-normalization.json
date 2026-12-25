@@ -1,0 +1,1195 @@
+{
+  "purpose": "Derived usage reconciliation, no change to scores or original records",
+  "client_recorded_usage": {
+    "inputTokens": 6539436,
+    "outputTokens": 712473,
+    "totalTokens": 7415749,
+    "reasoningOutputTokens": 835185,
+    "providerCompletionTokens": 41128,
+    "cachedInputTokens": 4270601
+  },
+  "standardized_usage": {
+    "inputTokens": 6539436,
+    "outputTokens": 876313,
+    "totalTokens": 7415749,
+    "reasoningOutputTokens": 835185,
+    "providerCompletionTokens": 41128,
+    "cachedInputTokens": 4270601
+  },
+  "all_attempts_client_recorded_usage": {
+    "inputTokens": 6539436,
+    "outputTokens": 712473,
+    "totalTokens": 7415749,
+    "reasoningOutputTokens": 835185,
+    "providerCompletionTokens": 41128,
+    "cachedInputTokens": 4270601
+  },
+  "all_attempts_standardized_usage": {
+    "inputTokens": 6539436,
+    "outputTokens": 876313,
+    "totalTokens": 7415749,
+    "reasoningOutputTokens": 835185,
+    "providerCompletionTokens": 41128,
+    "cachedInputTokens": 4270601
+  },
+  "attempts": [
+    {
+      "path": "SF-001/01/result.json",
+      "task": "SF-001",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 17169,
+        "outputTokens": 650,
+        "totalTokens": 17819,
+        "reasoningOutputTokens": 500,
+        "providerCompletionTokens": 150,
+        "cachedInputTokens": 2518
+      },
+      "standardized_usage": {
+        "inputTokens": 17169,
+        "outputTokens": 650,
+        "totalTokens": 17819,
+        "reasoningOutputTokens": 500,
+        "providerCompletionTokens": 150,
+        "cachedInputTokens": 2518
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "1e69d7759816e7a843b34b1d24f2151d1058ba1de34f68866a9efb75f249c8ed"
+    },
+    {
+      "path": "SF-003/01/result.json",
+      "task": "SF-003",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 17045,
+        "outputTokens": 609,
+        "totalTokens": 17654,
+        "reasoningOutputTokens": 453,
+        "providerCompletionTokens": 156,
+        "cachedInputTokens": 2484
+      },
+      "standardized_usage": {
+        "inputTokens": 17045,
+        "outputTokens": 609,
+        "totalTokens": 17654,
+        "reasoningOutputTokens": 453,
+        "providerCompletionTokens": 156,
+        "cachedInputTokens": 2484
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "4e5becb44a6ad8521bd49601d165da5dbfb001bfdfc14cafc0d8fe93b75cb31e"
+    },
+    {
+      "path": "SF-006/01/result.json",
+      "task": "SF-006",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 17250,
+        "outputTokens": 683,
+        "totalTokens": 17933,
+        "reasoningOutputTokens": 519,
+        "providerCompletionTokens": 164,
+        "cachedInputTokens": 2553
+      },
+      "standardized_usage": {
+        "inputTokens": 17250,
+        "outputTokens": 683,
+        "totalTokens": 17933,
+        "reasoningOutputTokens": 519,
+        "providerCompletionTokens": 164,
+        "cachedInputTokens": 2553
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "c56763ca3bcba6e9e31b74a27e7173a9c02c16fa58006812d56641fc331e4327"
+    },
+    {
+      "path": "SF-007/01/result.json",
+      "task": "SF-007",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 79865,
+        "outputTokens": 16640,
+        "totalTokens": 96505,
+        "reasoningOutputTokens": 15900,
+        "providerCompletionTokens": 740,
+        "cachedInputTokens": 33565
+      },
+      "standardized_usage": {
+        "inputTokens": 79865,
+        "outputTokens": 16640,
+        "totalTokens": 96505,
+        "reasoningOutputTokens": 15900,
+        "providerCompletionTokens": 740,
+        "cachedInputTokens": 33565
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "ab52d62c8b9b7951c100cbbf64c767dc24a1d6b882e054e2365ad7e6ad8cdf48"
+    },
+    {
+      "path": "SF-008/01/result.json",
+      "task": "SF-008",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 130462,
+        "outputTokens": 31643,
+        "totalTokens": 162105,
+        "reasoningOutputTokens": 30804,
+        "providerCompletionTokens": 839,
+        "cachedInputTokens": 48612
+      },
+      "standardized_usage": {
+        "inputTokens": 130462,
+        "outputTokens": 31643,
+        "totalTokens": 162105,
+        "reasoningOutputTokens": 30804,
+        "providerCompletionTokens": 839,
+        "cachedInputTokens": 48612
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "4529b42d1b3ced98183ea0f16030221fef83761e4c958c0219e73cd2b789d347"
+    },
+    {
+      "path": "SF-009/01/result.json",
+      "task": "SF-009",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 7877,
+        "outputTokens": 732,
+        "totalTokens": 41377,
+        "reasoningOutputTokens": 33457,
+        "providerCompletionTokens": 43,
+        "cachedInputTokens": 1327
+      },
+      "standardized_usage": {
+        "inputTokens": 7877,
+        "outputTokens": 33500,
+        "totalTokens": 41377,
+        "reasoningOutputTokens": 33457,
+        "providerCompletionTokens": 43,
+        "cachedInputTokens": 1327
+      },
+      "responses_without_completion_tokens": [
+        3
+      ],
+      "original_result_sha256": "39560595de72f25e28ed21651dd0ad9ac2347170aac919215c410595b17ffc5c"
+    },
+    {
+      "path": "SF-010/01/result.json",
+      "task": "SF-010",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 44900,
+        "outputTokens": 11331,
+        "totalTokens": 56231,
+        "reasoningOutputTokens": 9705,
+        "providerCompletionTokens": 1626,
+        "cachedInputTokens": 13405
+      },
+      "standardized_usage": {
+        "inputTokens": 44900,
+        "outputTokens": 11331,
+        "totalTokens": 56231,
+        "reasoningOutputTokens": 9705,
+        "providerCompletionTokens": 1626,
+        "cachedInputTokens": 13405
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "1b0b8f7d76f0e62e9a3ecaf009e1b26a03c8c7c30c1f2165d81b225943266d08"
+    },
+    {
+      "path": "SF-011/01/result.json",
+      "task": "SF-011",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 79670,
+        "outputTokens": 10235,
+        "totalTokens": 89905,
+        "reasoningOutputTokens": 8674,
+        "providerCompletionTokens": 1561,
+        "cachedInputTokens": 41212
+      },
+      "standardized_usage": {
+        "inputTokens": 79670,
+        "outputTokens": 10235,
+        "totalTokens": 89905,
+        "reasoningOutputTokens": 8674,
+        "providerCompletionTokens": 1561,
+        "cachedInputTokens": 41212
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "3c423cfb44b9f6560940239e173ba36b9871e8167e095f8774ec394c7ba2bb8d"
+    },
+    {
+      "path": "SF-012/01/result.json",
+      "task": "SF-012",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 70274,
+        "outputTokens": 9204,
+        "totalTokens": 79478,
+        "reasoningOutputTokens": 7507,
+        "providerCompletionTokens": 1697,
+        "cachedInputTokens": 35535
+      },
+      "standardized_usage": {
+        "inputTokens": 70274,
+        "outputTokens": 9204,
+        "totalTokens": 79478,
+        "reasoningOutputTokens": 7507,
+        "providerCompletionTokens": 1697,
+        "cachedInputTokens": 35535
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "05d3a0759de163897258cae1ffbe44d056baf80ee10a9671d8c32dc40c4f212d"
+    },
+    {
+      "path": "SF-013/01/result.json",
+      "task": "SF-013",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 293993,
+        "outputTokens": 51772,
+        "totalTokens": 345765,
+        "reasoningOutputTokens": 50303,
+        "providerCompletionTokens": 1469,
+        "cachedInputTokens": 177466
+      },
+      "standardized_usage": {
+        "inputTokens": 293993,
+        "outputTokens": 51772,
+        "totalTokens": 345765,
+        "reasoningOutputTokens": 50303,
+        "providerCompletionTokens": 1469,
+        "cachedInputTokens": 177466
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "727e27ba2e1749dc1f6485e7bb63310451864d37907d434255dbcb56d39eae26"
+    },
+    {
+      "path": "SF-014/01/result.json",
+      "task": "SF-014",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 106558,
+        "outputTokens": 25838,
+        "totalTokens": 132396,
+        "reasoningOutputTokens": 24702,
+        "providerCompletionTokens": 1136,
+        "cachedInputTokens": 40098
+      },
+      "standardized_usage": {
+        "inputTokens": 106558,
+        "outputTokens": 25838,
+        "totalTokens": 132396,
+        "reasoningOutputTokens": 24702,
+        "providerCompletionTokens": 1136,
+        "cachedInputTokens": 40098
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "e7ef93ff2f1efaf2eb907bc910a20e79fcb3ce19136aabe9a6b09df8702ac3a4"
+    },
+    {
+      "path": "SF-015/01/result.json",
+      "task": "SF-015",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 102118,
+        "outputTokens": 13850,
+        "totalTokens": 115968,
+        "reasoningOutputTokens": 12963,
+        "providerCompletionTokens": 887,
+        "cachedInputTokens": 43694
+      },
+      "standardized_usage": {
+        "inputTokens": 102118,
+        "outputTokens": 13850,
+        "totalTokens": 115968,
+        "reasoningOutputTokens": 12963,
+        "providerCompletionTokens": 887,
+        "cachedInputTokens": 43694
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "4f3fcdae187107a79df2fbfb0bcd8efe0e6dd66d0de316a38611a603ffa7e6af"
+    },
+    {
+      "path": "SF-016/01/result.json",
+      "task": "SF-016",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 90874,
+        "outputTokens": 24586,
+        "totalTokens": 115460,
+        "reasoningOutputTokens": 23167,
+        "providerCompletionTokens": 1419,
+        "cachedInputTokens": 28373
+      },
+      "standardized_usage": {
+        "inputTokens": 90874,
+        "outputTokens": 24586,
+        "totalTokens": 115460,
+        "reasoningOutputTokens": 23167,
+        "providerCompletionTokens": 1419,
+        "cachedInputTokens": 28373
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "759e72a4f06b25a8dab4a5f04fc3ddb6726e256a62fd2dc633044a918c2d9bb6"
+    },
+    {
+      "path": "SF-017/01/result.json",
+      "task": "SF-017",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 112191,
+        "outputTokens": 18923,
+        "totalTokens": 131114,
+        "reasoningOutputTokens": 17286,
+        "providerCompletionTokens": 1637,
+        "cachedInputTokens": 55251
+      },
+      "standardized_usage": {
+        "inputTokens": 112191,
+        "outputTokens": 18923,
+        "totalTokens": 131114,
+        "reasoningOutputTokens": 17286,
+        "providerCompletionTokens": 1637,
+        "cachedInputTokens": 55251
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "a6fdf8f730bbb343c3e12fd86c34bf003b5a1dcad94882ebcc7427f7fe9e308d"
+    },
+    {
+      "path": "SF-018/01/result.json",
+      "task": "SF-018",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 34514,
+        "outputTokens": 5967,
+        "totalTokens": 40481,
+        "reasoningOutputTokens": 5265,
+        "providerCompletionTokens": 702,
+        "cachedInputTokens": 10460
+      },
+      "standardized_usage": {
+        "inputTokens": 34514,
+        "outputTokens": 5967,
+        "totalTokens": 40481,
+        "reasoningOutputTokens": 5265,
+        "providerCompletionTokens": 702,
+        "cachedInputTokens": 10460
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "3d9397094c93e3a8a081af5b7e0696e40f3aa6893e5289987c0049fe8335310d"
+    },
+    {
+      "path": "SF-019/01/result.json",
+      "task": "SF-019",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 63019,
+        "outputTokens": 8357,
+        "totalTokens": 71376,
+        "reasoningOutputTokens": 7440,
+        "providerCompletionTokens": 917,
+        "cachedInputTokens": 29112
+      },
+      "standardized_usage": {
+        "inputTokens": 63019,
+        "outputTokens": 8357,
+        "totalTokens": 71376,
+        "reasoningOutputTokens": 7440,
+        "providerCompletionTokens": 917,
+        "cachedInputTokens": 29112
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "6f06da0a704fe604faddd1a757ca18d0471187e960d37f1ef272426230632752"
+    },
+    {
+      "path": "SF-020/01/result.json",
+      "task": "SF-020",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 831966,
+        "outputTokens": 62876,
+        "totalTokens": 894842,
+        "reasoningOutputTokens": 61589,
+        "providerCompletionTokens": 1287,
+        "cachedInputTokens": 664630
+      },
+      "standardized_usage": {
+        "inputTokens": 831966,
+        "outputTokens": 62876,
+        "totalTokens": 894842,
+        "reasoningOutputTokens": 61589,
+        "providerCompletionTokens": 1287,
+        "cachedInputTokens": 664630
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "b8948678d2d5c986892b5e844f8c4108bf96a3960852d436cc64acbf6bc25f31"
+    },
+    {
+      "path": "SF-021/01/result.json",
+      "task": "SF-021",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 22375,
+        "outputTokens": 1722,
+        "totalTokens": 24097,
+        "reasoningOutputTokens": 1275,
+        "providerCompletionTokens": 447,
+        "cachedInputTokens": 6467
+      },
+      "standardized_usage": {
+        "inputTokens": 22375,
+        "outputTokens": 1722,
+        "totalTokens": 24097,
+        "reasoningOutputTokens": 1275,
+        "providerCompletionTokens": 447,
+        "cachedInputTokens": 6467
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "ca4f5f0844f4a3d764ab390b7fb1904efc563d127a74ff4f3394390f8d216fa4"
+    },
+    {
+      "path": "SF-022/01/result.json",
+      "task": "SF-022",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 57135,
+        "outputTokens": 7906,
+        "totalTokens": 65041,
+        "reasoningOutputTokens": 7308,
+        "providerCompletionTokens": 598,
+        "cachedInputTokens": 22267
+      },
+      "standardized_usage": {
+        "inputTokens": 57135,
+        "outputTokens": 7906,
+        "totalTokens": 65041,
+        "reasoningOutputTokens": 7308,
+        "providerCompletionTokens": 598,
+        "cachedInputTokens": 22267
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "82b355bc40e8885352b8b449f9bff55914b05fac6321b1b7b8cae429ec9ab780"
+    },
+    {
+      "path": "SF-023/01/result.json",
+      "task": "SF-023",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 31694,
+        "outputTokens": 5356,
+        "totalTokens": 37050,
+        "reasoningOutputTokens": 4705,
+        "providerCompletionTokens": 651,
+        "cachedInputTokens": 9437
+      },
+      "standardized_usage": {
+        "inputTokens": 31694,
+        "outputTokens": 5356,
+        "totalTokens": 37050,
+        "reasoningOutputTokens": 4705,
+        "providerCompletionTokens": 651,
+        "cachedInputTokens": 9437
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "b6cfbf11d18c91a4056ab1b0869da72f0a648f3cb03fc4f88d7e3f6001e492b3"
+    },
+    {
+      "path": "SF-024/01/result.json",
+      "task": "SF-024",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 23143,
+        "outputTokens": 2155,
+        "totalTokens": 25298,
+        "reasoningOutputTokens": 1599,
+        "providerCompletionTokens": 556,
+        "cachedInputTokens": 6731
+      },
+      "standardized_usage": {
+        "inputTokens": 23143,
+        "outputTokens": 2155,
+        "totalTokens": 25298,
+        "reasoningOutputTokens": 1599,
+        "providerCompletionTokens": 556,
+        "cachedInputTokens": 6731
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "094909dd2d67cce111a625d9330fc9df437a470e77e25a5f4277e1980f495af7"
+    },
+    {
+      "path": "SF-025/01/result.json",
+      "task": "SF-025",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 23441,
+        "outputTokens": 2190,
+        "totalTokens": 25631,
+        "reasoningOutputTokens": 1743,
+        "providerCompletionTokens": 447,
+        "cachedInputTokens": 6865
+      },
+      "standardized_usage": {
+        "inputTokens": 23441,
+        "outputTokens": 2190,
+        "totalTokens": 25631,
+        "reasoningOutputTokens": 1743,
+        "providerCompletionTokens": 447,
+        "cachedInputTokens": 6865
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "e2e213081c18197b41f89936179daa45ad69d2f0e69e55567a1494d43c6d2b44"
+    },
+    {
+      "path": "SF-026/01/result.json",
+      "task": "SF-026",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 62870,
+        "outputTokens": 5534,
+        "totalTokens": 68404,
+        "reasoningOutputTokens": 4570,
+        "providerCompletionTokens": 964,
+        "cachedInputTokens": 30861
+      },
+      "standardized_usage": {
+        "inputTokens": 62870,
+        "outputTokens": 5534,
+        "totalTokens": 68404,
+        "reasoningOutputTokens": 4570,
+        "providerCompletionTokens": 964,
+        "cachedInputTokens": 30861
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "17834b0acbc25867c583868b5dca4a53dc4ac11b524b0b342161f7dc36f0756f"
+    },
+    {
+      "path": "SF-027/01/result.json",
+      "task": "SF-027",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 59472,
+        "outputTokens": 5693,
+        "totalTokens": 65165,
+        "reasoningOutputTokens": 5084,
+        "providerCompletionTokens": 609,
+        "cachedInputTokens": 25733
+      },
+      "standardized_usage": {
+        "inputTokens": 59472,
+        "outputTokens": 5693,
+        "totalTokens": 65165,
+        "reasoningOutputTokens": 5084,
+        "providerCompletionTokens": 609,
+        "cachedInputTokens": 25733
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "f03fbdbbc3d8c3f5126d6fe6a4937514261ac2e04048a73c8e12ced2e7993929"
+    },
+    {
+      "path": "SF-028/01/result.json",
+      "task": "SF-028",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 50521,
+        "outputTokens": 3998,
+        "totalTokens": 54519,
+        "reasoningOutputTokens": 3359,
+        "providerCompletionTokens": 639,
+        "cachedInputTokens": 23584
+      },
+      "standardized_usage": {
+        "inputTokens": 50521,
+        "outputTokens": 3998,
+        "totalTokens": 54519,
+        "reasoningOutputTokens": 3359,
+        "providerCompletionTokens": 639,
+        "cachedInputTokens": 23584
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "f8d64277d7d8ecab55167706cbbec9fa6e9807e706d5a1c17bc9b31cad937ec6"
+    },
+    {
+      "path": "SF-029/01/result.json",
+      "task": "SF-029",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 29058,
+        "outputTokens": 4233,
+        "totalTokens": 33291,
+        "reasoningOutputTokens": 3777,
+        "providerCompletionTokens": 456,
+        "cachedInputTokens": 8668
+      },
+      "standardized_usage": {
+        "inputTokens": 29058,
+        "outputTokens": 4233,
+        "totalTokens": 33291,
+        "reasoningOutputTokens": 3777,
+        "providerCompletionTokens": 456,
+        "cachedInputTokens": 8668
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "0c69d8fd5ebc9fc0c926e2d7bdb8da55b6fd4fdf264106ffda5cd4117d5786ee"
+    },
+    {
+      "path": "SF-030/01/result.json",
+      "task": "SF-030",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 69781,
+        "outputTokens": 9455,
+        "totalTokens": 79236,
+        "reasoningOutputTokens": 8729,
+        "providerCompletionTokens": 726,
+        "cachedInputTokens": 25000
+      },
+      "standardized_usage": {
+        "inputTokens": 69781,
+        "outputTokens": 9455,
+        "totalTokens": 79236,
+        "reasoningOutputTokens": 8729,
+        "providerCompletionTokens": 726,
+        "cachedInputTokens": 25000
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "70565c408ce77d3edf4ce150d63f59766e50e563f04113929e11d3b53686992f"
+    },
+    {
+      "path": "SF-031/01/result.json",
+      "task": "SF-031",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 128832,
+        "outputTokens": 6885,
+        "totalTokens": 135717,
+        "reasoningOutputTokens": 5811,
+        "providerCompletionTokens": 1074,
+        "cachedInputTokens": 81098
+      },
+      "standardized_usage": {
+        "inputTokens": 128832,
+        "outputTokens": 6885,
+        "totalTokens": 135717,
+        "reasoningOutputTokens": 5811,
+        "providerCompletionTokens": 1074,
+        "cachedInputTokens": 81098
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "6eaea5be2121b2cb8e679cd0f339e160e4807062b6dc55514079ddb7ba99b0f0"
+    },
+    {
+      "path": "SF-032/01/result.json",
+      "task": "SF-032",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 48683,
+        "outputTokens": 3634,
+        "totalTokens": 52317,
+        "reasoningOutputTokens": 3279,
+        "providerCompletionTokens": 355,
+        "cachedInputTokens": 19707
+      },
+      "standardized_usage": {
+        "inputTokens": 48683,
+        "outputTokens": 3634,
+        "totalTokens": 52317,
+        "reasoningOutputTokens": 3279,
+        "providerCompletionTokens": 355,
+        "cachedInputTokens": 19707
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "0072e0809d7852f87fe86291c0411abb46ebd58f2c882a9c81f4e0c3e767fbb1"
+    },
+    {
+      "path": "SF-033/01/result.json",
+      "task": "SF-033",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 22684,
+        "outputTokens": 1783,
+        "totalTokens": 24467,
+        "reasoningOutputTokens": 1260,
+        "providerCompletionTokens": 523,
+        "cachedInputTokens": 6594
+      },
+      "standardized_usage": {
+        "inputTokens": 22684,
+        "outputTokens": 1783,
+        "totalTokens": 24467,
+        "reasoningOutputTokens": 1260,
+        "providerCompletionTokens": 523,
+        "cachedInputTokens": 6594
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "ba196e9298072d9d222bd6dc658a451b5114416249a2faca16c0e56b2b38c69a"
+    },
+    {
+      "path": "SF-034/01/result.json",
+      "task": "SF-034",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 20125,
+        "outputTokens": 844,
+        "totalTokens": 20969,
+        "reasoningOutputTokens": 487,
+        "providerCompletionTokens": 357,
+        "cachedInputTokens": 3092
+      },
+      "standardized_usage": {
+        "inputTokens": 20125,
+        "outputTokens": 844,
+        "totalTokens": 20969,
+        "reasoningOutputTokens": 487,
+        "providerCompletionTokens": 357,
+        "cachedInputTokens": 3092
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "aa2b11e6ad4d4563e8df9955ca8052fdee7dfe9d2f9bb9ac007e9a91910f9011"
+    },
+    {
+      "path": "SF-035/01/result.json",
+      "task": "SF-035",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 28349,
+        "outputTokens": 5026,
+        "totalTokens": 33375,
+        "reasoningOutputTokens": 3523,
+        "providerCompletionTokens": 1503,
+        "cachedInputTokens": 8085
+      },
+      "standardized_usage": {
+        "inputTokens": 28349,
+        "outputTokens": 5026,
+        "totalTokens": 33375,
+        "reasoningOutputTokens": 3523,
+        "providerCompletionTokens": 1503,
+        "cachedInputTokens": 8085
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "1a398181f7164d0c220de65a84c57c33d66e26d20448828dad812cc8cdc40f31"
+    },
+    {
+      "path": "SF-036/01/result.json",
+      "task": "SF-036",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 19793,
+        "outputTokens": 6828,
+        "totalTokens": 26621,
+        "reasoningOutputTokens": 6132,
+        "providerCompletionTokens": 696,
+        "cachedInputTokens": 1952
+      },
+      "standardized_usage": {
+        "inputTokens": 19793,
+        "outputTokens": 6828,
+        "totalTokens": 26621,
+        "reasoningOutputTokens": 6132,
+        "providerCompletionTokens": 696,
+        "cachedInputTokens": 1952
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "ac3c3d95d094a3dabb6195b2b37478d6fe5befc9fcaedbcfa1aaaad565f2c89c"
+    },
+    {
+      "path": "SF-037/01/result.json",
+      "task": "SF-037",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 46987,
+        "outputTokens": 23431,
+        "totalTokens": 70418,
+        "reasoningOutputTokens": 22288,
+        "providerCompletionTokens": 1143,
+        "cachedInputTokens": 8339
+      },
+      "standardized_usage": {
+        "inputTokens": 46987,
+        "outputTokens": 23431,
+        "totalTokens": 70418,
+        "reasoningOutputTokens": 22288,
+        "providerCompletionTokens": 1143,
+        "cachedInputTokens": 8339
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "dce8cef51a1957fba9ae746b5d2518ac37b25e72e90794492d930b320e01c700"
+    },
+    {
+      "path": "SF-038/01/result.json",
+      "task": "SF-038",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 122397,
+        "outputTokens": 14456,
+        "totalTokens": 136853,
+        "reasoningOutputTokens": 13454,
+        "providerCompletionTokens": 1002,
+        "cachedInputTokens": 72781
+      },
+      "standardized_usage": {
+        "inputTokens": 122397,
+        "outputTokens": 14456,
+        "totalTokens": 136853,
+        "reasoningOutputTokens": 13454,
+        "providerCompletionTokens": 1002,
+        "cachedInputTokens": 72781
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "5d55fea1ed24380a7e8bd121c22baeda03086a69da6ee28973db09822e0c5ed5"
+    },
+    {
+      "path": "SF-039/01/result.json",
+      "task": "SF-039",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 4705,
+        "outputTokens": 67,
+        "totalTokens": 37540,
+        "reasoningOutputTokens": 32818,
+        "providerCompletionTokens": 17
+      },
+      "standardized_usage": {
+        "inputTokens": 4705,
+        "outputTokens": 32835,
+        "totalTokens": 37540,
+        "reasoningOutputTokens": 32818,
+        "providerCompletionTokens": 17
+      },
+      "responses_without_completion_tokens": [
+        2
+      ],
+      "original_result_sha256": "da7e18fa09592cfe631b5258ffec7a06b22551e42dec6e5ebf2e3aa061bcdda4"
+    },
+    {
+      "path": "SF-040/01/result.json",
+      "task": "SF-040",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 4615,
+        "outputTokens": 58,
+        "totalTokens": 37441,
+        "reasoningOutputTokens": 32809,
+        "providerCompletionTokens": 17
+      },
+      "standardized_usage": {
+        "inputTokens": 4615,
+        "outputTokens": 32826,
+        "totalTokens": 37441,
+        "reasoningOutputTokens": 32809,
+        "providerCompletionTokens": 17
+      },
+      "responses_without_completion_tokens": [
+        2
+      ],
+      "original_result_sha256": "5f35e75dfc3ba1b86a45eab9595894856e5e89df5bdf05c3a9eef49bb57c70fd"
+    },
+    {
+      "path": "SF-041/01/result.json",
+      "task": "SF-041",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 88413,
+        "outputTokens": 7212,
+        "totalTokens": 95625,
+        "reasoningOutputTokens": 4421,
+        "providerCompletionTokens": 2791,
+        "cachedInputTokens": 50473
+      },
+      "standardized_usage": {
+        "inputTokens": 88413,
+        "outputTokens": 7212,
+        "totalTokens": 95625,
+        "reasoningOutputTokens": 4421,
+        "providerCompletionTokens": 2791,
+        "cachedInputTokens": 50473
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "90ae64bcb9d80d00e8e80923f84299a475db0d5200403f7be2456bb72cb60676"
+    },
+    {
+      "path": "SF-042/01/result.json",
+      "task": "SF-042",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 237869,
+        "outputTokens": 40283,
+        "totalTokens": 278152,
+        "reasoningOutputTokens": 39421,
+        "providerCompletionTokens": 862,
+        "cachedInputTokens": 128741
+      },
+      "standardized_usage": {
+        "inputTokens": 237869,
+        "outputTokens": 40283,
+        "totalTokens": 278152,
+        "reasoningOutputTokens": 39421,
+        "providerCompletionTokens": 862,
+        "cachedInputTokens": 128741
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "ac0e143e639eaa675ee00b4340f4ebefe05e23c3d371a2bfe550422c1a5fce1e"
+    },
+    {
+      "path": "SF-043/01/result.json",
+      "task": "SF-043",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 587328,
+        "outputTokens": 83873,
+        "totalTokens": 671201,
+        "reasoningOutputTokens": 82704,
+        "providerCompletionTokens": 1169,
+        "cachedInputTokens": 394498
+      },
+      "standardized_usage": {
+        "inputTokens": 587328,
+        "outputTokens": 83873,
+        "totalTokens": 671201,
+        "reasoningOutputTokens": 82704,
+        "providerCompletionTokens": 1169,
+        "cachedInputTokens": 394498
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "71a31dab222a83317ed61713ad111bba576eb9af0972218455e9ea41cb62eecd"
+    },
+    {
+      "path": "SF-044/01/result.json",
+      "task": "SF-044",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 49190,
+        "outputTokens": 1463,
+        "totalTokens": 83421,
+        "reasoningOutputTokens": 34105,
+        "providerCompletionTokens": 126,
+        "cachedInputTokens": 29641
+      },
+      "standardized_usage": {
+        "inputTokens": 49190,
+        "outputTokens": 34231,
+        "totalTokens": 83421,
+        "reasoningOutputTokens": 34105,
+        "providerCompletionTokens": 126,
+        "cachedInputTokens": 29641
+      },
+      "responses_without_completion_tokens": [
+        7
+      ],
+      "original_result_sha256": "a4304baf268c2b3e1b9700372944b9b63c1383b5fd653d4e7a04b0f24e974b26"
+    },
+    {
+      "path": "SF-045/01/result.json",
+      "task": "SF-045",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 375229,
+        "outputTokens": 58533,
+        "totalTokens": 466530,
+        "reasoningOutputTokens": 91082,
+        "providerCompletionTokens": 219,
+        "cachedInputTokens": 299150
+      },
+      "standardized_usage": {
+        "inputTokens": 375229,
+        "outputTokens": 91301,
+        "totalTokens": 466530,
+        "reasoningOutputTokens": 91082,
+        "providerCompletionTokens": 219,
+        "cachedInputTokens": 299150
+      },
+      "responses_without_completion_tokens": [
+        11
+      ],
+      "original_result_sha256": "10769ae50fb8619ee08550dedd8dece379cc0d762b9620fa5000326859cfd6af"
+    },
+    {
+      "path": "SF-046/01/result.json",
+      "task": "SF-046",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 160496,
+        "outputTokens": 25812,
+        "totalTokens": 186308,
+        "reasoningOutputTokens": 24642,
+        "providerCompletionTokens": 1170,
+        "cachedInputTokens": 85796
+      },
+      "standardized_usage": {
+        "inputTokens": 160496,
+        "outputTokens": 25812,
+        "totalTokens": 186308,
+        "reasoningOutputTokens": 24642,
+        "providerCompletionTokens": 1170,
+        "cachedInputTokens": 85796
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "c4c01609859d6f76c7431f3125b8fff60e595311845d9b3ce91de434c2a28109"
+    },
+    {
+      "path": "SF-047/01/result.json",
+      "task": "SF-047",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 44840,
+        "outputTokens": 7220,
+        "totalTokens": 52060,
+        "reasoningOutputTokens": 6510,
+        "providerCompletionTokens": 710,
+        "cachedInputTokens": 15329
+      },
+      "standardized_usage": {
+        "inputTokens": 44840,
+        "outputTokens": 7220,
+        "totalTokens": 52060,
+        "reasoningOutputTokens": 6510,
+        "providerCompletionTokens": 710,
+        "cachedInputTokens": 15329
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "87b8f672cc9f70547ac5f3d211fb31d1124c6467c01cf2aa218313e38880ab50"
+    },
+    {
+      "path": "SF-048/01/result.json",
+      "task": "SF-048",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 26127,
+        "outputTokens": 3044,
+        "totalTokens": 29171,
+        "reasoningOutputTokens": 2647,
+        "providerCompletionTokens": 397,
+        "cachedInputTokens": 7730
+      },
+      "standardized_usage": {
+        "inputTokens": 26127,
+        "outputTokens": 3044,
+        "totalTokens": 29171,
+        "reasoningOutputTokens": 2647,
+        "providerCompletionTokens": 397,
+        "cachedInputTokens": 7730
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "98efe892ed28492587be92a5545bc91cc171cf73d17b27afbdafbe868d9024b3"
+    },
+    {
+      "path": "SF-049/01/result.json",
+      "task": "SF-049",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 27184,
+        "outputTokens": 3378,
+        "totalTokens": 30562,
+        "reasoningOutputTokens": 2902,
+        "providerCompletionTokens": 476,
+        "cachedInputTokens": 8080
+      },
+      "standardized_usage": {
+        "inputTokens": 27184,
+        "outputTokens": 3378,
+        "totalTokens": 30562,
+        "reasoningOutputTokens": 2902,
+        "providerCompletionTokens": 476,
+        "cachedInputTokens": 8080
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "f5456b5a94c5263eaf76bf084664063da86daa31a46ed930ff7a7208b58d405b"
+    },
+    {
+      "path": "SF-050/01/result.json",
+      "task": "SF-050",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 37565,
+        "outputTokens": 7125,
+        "totalTokens": 44690,
+        "reasoningOutputTokens": 6410,
+        "providerCompletionTokens": 715,
+        "cachedInputTokens": 11531
+      },
+      "standardized_usage": {
+        "inputTokens": 37565,
+        "outputTokens": 7125,
+        "totalTokens": 44690,
+        "reasoningOutputTokens": 6410,
+        "providerCompletionTokens": 715,
+        "cachedInputTokens": 11531
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "95d786ed184c00e3a8498eae4931de5c8ea46e3695a5b5199f265d4034165454"
+    },
+    {
+      "path": "SF-051/01/result.json",
+      "task": "SF-051",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 52195,
+        "outputTokens": 12685,
+        "totalTokens": 64880,
+        "reasoningOutputTokens": 12104,
+        "providerCompletionTokens": 581,
+        "cachedInputTokens": 15933
+      },
+      "standardized_usage": {
+        "inputTokens": 52195,
+        "outputTokens": 12685,
+        "totalTokens": 64880,
+        "reasoningOutputTokens": 12104,
+        "providerCompletionTokens": 581,
+        "cachedInputTokens": 15933
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "ceb9e5270689226080aafad62a9abc60b0651a97384c7766336563b911fd8d26"
+    },
+    {
+      "path": "SF-052/01/result.json",
+      "task": "SF-052",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 38445,
+        "outputTokens": 7341,
+        "totalTokens": 45786,
+        "reasoningOutputTokens": 6709,
+        "providerCompletionTokens": 632,
+        "cachedInputTokens": 11819
+      },
+      "standardized_usage": {
+        "inputTokens": 38445,
+        "outputTokens": 7341,
+        "totalTokens": 45786,
+        "reasoningOutputTokens": 6709,
+        "providerCompletionTokens": 632,
+        "cachedInputTokens": 11819
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "008daef2c3d9d36ba56342464c992af8482845fab16a91078ab3f7c29345f3f9"
+    },
+    {
+      "path": "shift-dispatch-v4-rebook/01/result.json",
+      "task": "shift-dispatch-v4-rebook",
+      "selected": true,
+      "client_recorded_usage": {
+        "inputTokens": 1838150,
+        "outputTokens": 49354,
+        "totalTokens": 1887504,
+        "reasoningOutputTokens": 47284,
+        "providerCompletionTokens": 2070,
+        "cachedInputTokens": 1614324
+      },
+      "standardized_usage": {
+        "inputTokens": 1838150,
+        "outputTokens": 49354,
+        "totalTokens": 1887504,
+        "reasoningOutputTokens": 47284,
+        "providerCompletionTokens": 2070,
+        "cachedInputTokens": 1614324
+      },
+      "responses_without_completion_tokens": [],
+      "original_result_sha256": "4484fa7612ad60d2e1bb9e3ca66f5af1c50e95029b3fa2ba2bc2b56b880e3e9d"
+    }
+  ],
+  "normalizer_sha256": "326bea119193747aca4af48a5a38790943b7593c09416ed497705fef9bad1fcb",
+  "rule": "If completion_tokens is absent, provider total_tokens minus prompt_tokens gives inclusive output. Unknown visible completion count remains unknown."
+}

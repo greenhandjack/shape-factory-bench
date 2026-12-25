@@ -1,0 +1,9 @@
+test_request_uses_gemini_high_and_checks_actual_model (test_gemini_adapter.GeminiAdapterTests.test_request_uses_gemini_high_and_checks_actual_model) ... ok
+test_signed_continuation_stays_in_ram_and_records_replay (test_gemini_adapter.GeminiAdapterTests.test_signed_continuation_stays_in_ram_and_records_replay) ... ok
+test_usage_adds_separate_reasoning_once (test_gemini_adapter.GeminiAdapterTests.test_usage_adds_separate_reasoning_once) ... ok
+test_usage_does_not_double_count_inclusive_reasoning (test_gemini_adapter.GeminiAdapterTests.test_usage_does_not_double_count_inclusive_reasoning) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.933s
+
+OK

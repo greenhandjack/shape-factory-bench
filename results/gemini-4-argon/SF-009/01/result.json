@@ -1,0 +1,43 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "Model ended without a valid submission",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 3,
+    "reasoning": 0,
+    "dynamicToolCall": 2
+  },
+  "api_calls": 3,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-009",
+  "lesson": "shapez-24",
+  "actions": 2,
+  "ops": {
+    "observe": 1,
+    "inspect": 1
+  },
+  "submitted": false,
+  "score": null,
+  "usage": {
+    "inputTokens": 7877,
+    "outputTokens": 732,
+    "totalTokens": 41377,
+    "reasoningOutputTokens": 33457,
+    "providerCompletionTokens": 43,
+    "cachedInputTokens": 1327
+  },
+  "invalid": 0,
+  "first_action_seconds": 4.958,
+  "submit_seconds": null,
+  "wall_seconds": 609.728,
+  "ended_utc": "2026-12-25T08:37:09.957+00:00",
+  "verified_frames": 2,
+  "replay_ok": true
+}

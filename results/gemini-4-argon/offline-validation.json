@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "gemini-unit-validation",
+      "exit_code": 0,
+      "seconds": 113.613,
+      "log": "gemini-unit-validation.txt"
+    },
+    {
+      "check": "gemini-suite-validation",
+      "exit_code": 0,
+      "seconds": 61.496,
+      "log": "gemini-suite-validation.txt"
+    },
+    {
+      "check": "gemini-adapter-final-validation",
+      "exit_code": 0,
+      "tests": 4,
+      "log": "gemini-adapter-final-validation.txt"
+    }
+  ],
+  "new_model_calls": 0,
+  "simulator_and_tasks_unchanged": true,
+  "distinct_tests": "51 existing regressions plus 4 Gemini-specific tests"
+}

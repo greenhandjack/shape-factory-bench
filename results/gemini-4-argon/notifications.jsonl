@@ -1,0 +1,28 @@
+{"utc":"2026-12-25T08:26:39.477+00:00","success":true,"msg_id":"3307d297-d582-4fd8-ae0d-51eeb537407b","message":"FactoryReason 正式启动：gemini-4-argon，共 50 题（47 主测 + 3 校准），基于12月25日用户指定最新版，并发 4。原生图片和工具调用已核验；每题独立上下文，按原额度执行。"}
+{"utc":"2026-12-25T08:31:39.156+00:00","success":true,"msg_id":"108d2561-8015-470d-9744-07acf723b5e1","message":"Gemini 4 Argon 跑测心跳：有效完成 4/50，通过 4；当前累计 16 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T08:32:13.497+00:00","success":true,"msg_id":"01ba038f-94df-4182-9a61-62948f6b1434","message":"FactoryReason 进度：有效完成 5/50，机器验收通过 5，未通过 0；已记录 21 次操作。仍在继续。"}
+{"utc":"2026-12-25T08:36:47.558+00:00","success":true,"msg_id":"b152fe96-ad4c-4592-b5da-f08c29b91fbf","message":"Gemini 4 Argon 跑测心跳：有效完成 7/50，通过 7；当前累计 35 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T08:41:58.132+00:00","success":true,"msg_id":"cec8332e-f6ee-4505-9ce2-34c0c96812b7","message":"Gemini 4 Argon 跑测心跳：有效完成 9/50，通过 8；当前累计 44 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T08:42:52.477+00:00","success":true,"msg_id":"667b935c-40c0-4841-addc-bfb3ca26119f","message":"FactoryReason 进度：有效完成 10/50，机器验收通过 9，未通过 1；已记录 52 次操作。仍在继续。"}
+{"utc":"2026-12-25T08:47:06.392+00:00","success":true,"msg_id":"b9eab917-0db4-4c4a-8c80-01a27c95e310","message":"Gemini 4 Argon 跑测心跳：有效完成 13/50，通过 12；当前累计 75 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T08:48:42.617+00:00","success":true,"msg_id":"40731a07-046d-47fd-97de-c92f68ab44df","message":"FactoryReason 进度：有效完成 15/50，机器验收通过 14，未通过 1；已记录 86 次操作。仍在继续。"}
+{"utc":"2026-12-25T08:51:06.107+00:00","success":true,"msg_id":"6c003559-c42b-4b13-a5de-8c443c985d09","message":"FactoryReason 进度：有效完成 20/50，机器验收通过 19，未通过 1；已记录 108 次操作。仍在继续。"}
+{"utc":"2026-12-25T08:52:15.969+00:00","success":true,"msg_id":"24f07055-36cc-4fee-aa78-544c60f69db0","message":"Gemini 4 Argon 跑测心跳：有效完成 21/50，通过 20；当前累计 114 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T08:54:32.084+00:00","success":true,"msg_id":"0f1c29c5-7557-413f-bf4c-daed0a5a7d98","message":"FactoryReason 进度：有效完成 25/50，机器验收通过 24，未通过 1；已记录 138 次操作。仍在继续。"}
+{"utc":"2026-12-25T08:57:24.739+00:00","success":true,"msg_id":"e6a1ce42-cf7c-4c49-bc4f-35ec62060899","message":"Gemini 4 Argon 跑测心跳：有效完成 29/50，通过 28；当前累计 166 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T08:57:43.143+00:00","success":true,"msg_id":"73623abb-6dfe-439f-a63b-c4c3315b2f2a","message":"FactoryReason 进度：有效完成 30/50，机器验收通过 29，未通过 1；已记录 170 次操作。仍在继续。"}
+{"utc":"2026-12-25T09:02:33.662+00:00","success":true,"msg_id":"48d71b0c-1e4a-49ba-ae7c-c3932f4a4b6f","message":"Gemini 4 Argon 跑测心跳：有效完成 32/50，通过 31；当前累计 177 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:05:40.937+00:00","success":true,"msg_id":"499e79ab-ea4e-486f-9696-c36a5586433e","message":"FactoryReason 进度：有效完成 35/50，机器验收通过 34，未通过 1；已记录 196 次操作。仍在继续。"}
+{"utc":"2026-12-25T09:07:42.421+00:00","success":true,"msg_id":"202689ee-39bd-4bc3-b8da-76f779bd5fba","message":"Gemini 4 Argon 跑测心跳：有效完成 36/50，通过 35；当前累计 211 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:12:51.684+00:00","success":true,"msg_id":"aeb1d62c-2d38-4200-b2c8-a32955d93fa8","message":"Gemini 4 Argon 跑测心跳：有效完成 38/50，通过 35；当前累计 213 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:18:00.526+00:00","success":true,"msg_id":"dc40fa9d-5d29-4d9c-829e-9d8137b298ff","message":"Gemini 4 Argon 跑测心跳：有效完成 38/50，通过 35；当前累计 213 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:19:25.923+00:00","success":true,"msg_id":"abda1dca-12ce-49dc-8e31-059f73413d9b","message":"FactoryReason 进度：有效完成 40/50，机器验收通过 35，未通过 5；已记录 229 次操作。仍在继续。"}
+{"utc":"2026-12-25T09:23:10.681+00:00","success":true,"msg_id":"cc4ba3e6-8d54-4f81-9254-a25d9c607e82","message":"Gemini 4 Argon 跑测心跳：有效完成 41/50，通过 36；当前累计 234 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:26:54.809+00:00","success":true,"msg_id":"ff8b4ecd-26ae-4f06-b94b-45ec8f87abfe","message":"FactoryReason 进度：有效完成 45/50，机器验收通过 40，未通过 5；已记录 252 次操作。仍在继续。"}
+{"utc":"2026-12-25T09:28:18.658+00:00","success":true,"msg_id":"dd746dd0-5226-44d1-8cd5-7fa86d2a5f76","message":"Gemini 4 Argon 跑测心跳：有效完成 45/50，通过 40；当前累计 252 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:33:26.625+00:00","success":true,"msg_id":"d8006bc6-d734-4449-b326-9868724f038a","message":"Gemini 4 Argon 跑测心跳：有效完成 48/50，通过 43；当前累计 276 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:38:36.812+00:00","success":true,"msg_id":"e397e5d5-5a5d-4c93-bcb2-609b0e030398","message":"Gemini 4 Argon 跑测心跳：有效完成 49/50，通过 43；当前累计 286 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:43:44.587+00:00","success":true,"msg_id":"6ea6af76-24fa-4456-bc95-bf5a6bdc4a01","message":"Gemini 4 Argon 跑测心跳：有效完成 49/50，通过 43；当前累计 286 次操作，队列仍在运行。"}
+{"utc":"2026-12-25T09:46:03.248+00:00","success":true,"msg_id":"dcc0807e-7cff-4910-8cac-21468254e6ba","message":"FactoryReason 进度：有效完成 50/50，机器验收通过 43，未通过 7；已记录 326 次操作。仍在继续。"}
+{"utc":"2026-12-25T09:46:12.406+00:00","success":true,"msg_id":"49bfad20-6045-44a1-9e6b-1120e72c9231","message":"FactoryReason 队列结束：有效完成 50/50，机器验收通过 43，未通过 7。正在逐题复判、整理案例与完整压缩包。"}
+{"utc":"2026-12-25T09:50:03.460+00:00","success":true,"msg_id":"3c2cad5a-5929-426d-8c5a-7587980288f2","message":"Gemini 4 Argon全50题跑测及逐题复判完成：自动通过43/50，已交未达标2，未交卷5。正在核对压缩包并交付，DS/Astra历史记录未改写。"}

@@ -1,0 +1,62 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-024",
+  "lesson": "asymmetric-capacity",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 24,
+    "devices": 12,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 2.7778,
+    "first_good": 9
+  },
+  "usage": {
+    "inputTokens": 23143,
+    "outputTokens": 2155,
+    "totalTokens": 25298,
+    "reasoningOutputTokens": 1599,
+    "providerCompletionTokens": 556,
+    "cachedInputTokens": 6731
+  },
+  "invalid": 0,
+  "first_action_seconds": 4.673,
+  "submit_seconds": 50.636,
+  "wall_seconds": 58.688,
+  "ended_utc": "2026-12-25T08:49:48.138+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

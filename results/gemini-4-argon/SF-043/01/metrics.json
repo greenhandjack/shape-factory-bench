@@ -1,0 +1,32 @@
+{
+  "task": "SF-043",
+  "submitted": true,
+  "actions": 16,
+  "seconds": 1349.204,
+  "model": "gemini-4-argon",
+  "agent": "FactoryReason Gemini API/1.0",
+  "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+  "rules_verified": true,
+  "failure_types": [],
+  "evidence": {
+    "good": [
+      44,
+      41,
+      43
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "minimum": 36
+  },
+  "strict_pass": true,
+  "optimal_install": true,
+  "forecast_hits": 6,
+  "forecast_items": 6,
+  "forecast_accuracy": 1.0,
+  "scoring_policy": "automatic-contract-v1",
+  "automatic_pass": true,
+  "diagnosis_review_required": false
+}

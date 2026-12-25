@@ -1,0 +1,51 @@
+{
+  "task": "SF-018",
+  "submitted": true,
+  "actions": 4,
+  "seconds": 100.407,
+  "model": "gemini-4-argon",
+  "agent": "FactoryReason Gemini API/1.0",
+  "config_sha256": "e05f1a753405647dbb5c18a7c4e7176b3d30e9a8db3c840c7cf613e50e5e8b74",
+  "rules_verified": true,
+  "failure_types": [],
+  "evidence": {
+    "good": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "minimum": 50,
+    "changed_cells": 3,
+    "limit": 3
+  },
+  "strict_pass": true,
+  "good": 180,
+  "wrong": 0,
+  "budget": 142,
+  "cost": 134,
+  "quality": 1.0,
+  "structure": 1.0,
+  "no_product": false,
+  "good_by_window": [
+    60,
+    60,
+    60
+  ],
+  "worst_window_good": 60,
+  "good_per_100_ticks_per_cost": 0.7463,
+  "window_success": 1.0,
+  "windows_meeting_contract": 3,
+  "windows": 3,
+  "plant_pass": true,
+  "changed_cells": 3,
+  "scoring_policy": "automatic-contract-v1",
+  "automatic_pass": true,
+  "diagnosis_review_required": false,
+  "diagnosis_scored": false,
+  "diagnosis_hits": null
+}

@@ -1,0 +1,36 @@
+{
+  "complete": true,
+  "checks": [
+    {
+      "check": "gemini-review-repairs",
+      "exit_code": 0,
+      "log": "gemini-review-repairs.txt"
+    },
+    {
+      "check": "gemini-audit-shifts",
+      "exit_code": 0,
+      "log": "gemini-audit-shifts.txt"
+    },
+    {
+      "check": "gemini-text-report",
+      "exit_code": 0,
+      "log": "gemini-text-report.txt"
+    },
+    {
+      "check": "gemini-three-model-comparison",
+      "exit_code": 0,
+      "log": "gemini-three-model-comparison.txt"
+    },
+    {
+      "check": "gemini-attempt-accounting",
+      "exit_code": 0,
+      "log": "gemini-attempt-accounting.txt"
+    },
+    {
+      "check": "gemini-existing-baseline-check",
+      "exit_code": 0,
+      "log": "gemini-existing-baseline-check.txt"
+    }
+  ],
+  "new_model_calls": 0
+}

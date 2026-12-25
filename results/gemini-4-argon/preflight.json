@@ -1,0 +1,34 @@
+{
+  "model": "gemini-4-argon",
+  "purpose": "non-benchmark compatibility probe",
+  "generation_requests": 2,
+  "passed": true,
+  "image_sha256": "becd73970eecaeb436209bd7520bf4ec404252ca597d66dd23d3a79640b118b8",
+  "original_png_in_memory_only": true,
+  "hidden_reasoning_persisted": false,
+  "native_image_read": true,
+  "tool_call": true,
+  "first_model": "google/gemini-4-argon",
+  "first_finish_reason": "tool_calls",
+  "first_usage": {
+    "inputTokens": 1253,
+    "outputTokens": 150,
+    "totalTokens": 1403,
+    "reasoningOutputTokens": 122,
+    "providerCompletionTokens": 28
+  },
+  "continuation": true,
+  "second_model": "google/gemini-4-argon",
+  "second_finish_reason": "stop",
+  "second_usage": {
+    "inputTokens": 1369,
+    "outputTokens": 30,
+    "totalTokens": 1399,
+    "reasoningOutputTokens": 14,
+    "providerCompletionTokens": 16
+  },
+  "wall_seconds": 12.408,
+  "preliminary_identity_probe_requests": 1,
+  "preliminary_identity_probe_usage": "The first response used google/ namespace; response usage was not captured before client identity validation rejected it. One request was sent despite the old probe counter showing zero.",
+  "benchmark_task_requests_so_far": 0
+}

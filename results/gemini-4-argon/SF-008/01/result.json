@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 8,
+    "reasoning": 0,
+    "dynamicToolCall": 7
+  },
+  "api_calls": 8,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-008",
+  "lesson": "shapez-23",
+  "actions": 7,
+  "ops": {
+    "observe": 1,
+    "inspect": 3,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 109,
+    "devices": 30,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.4587,
+    "first_good": 19
+  },
+  "usage": {
+    "inputTokens": 130462,
+    "outputTokens": 31643,
+    "totalTokens": 162105,
+    "reasoningOutputTokens": 30804,
+    "providerCompletionTokens": 839,
+    "cachedInputTokens": 48612
+  },
+  "invalid": 0,
+  "first_action_seconds": 3.154,
+  "submit_seconds": 587.956,
+  "wall_seconds": 599.426,
+  "ended_utc": "2026-12-25T08:36:58.931+00:00",
+  "verified_frames": 7,
+  "replay_ok": true
+}

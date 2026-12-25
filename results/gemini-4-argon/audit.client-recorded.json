@@ -1,0 +1,418 @@
+{
+  "scoring_policy": "automatic-contract-v1",
+  "tasks_verified": 50,
+  "total_actions": 326,
+  "invalid": 0,
+  "max_parallel": 4,
+  "distinct_threads": 50,
+  "usage": {
+    "inputTokens": 6539436,
+    "outputTokens": 712473,
+    "totalTokens": 7415749,
+    "reasoningOutputTokens": 835185,
+    "providerCompletionTokens": 41128,
+    "cachedInputTokens": 4270601
+  },
+  "attempts": {
+    "SF-001": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-003": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-006": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-007": {
+      "actions": 5,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-008": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-009": {
+      "actions": 2,
+      "rejected": 0,
+      "submitted": false,
+      "public_messages": 0,
+      "final_reply": false,
+      "usage_reported": true
+    },
+    "SF-010": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-011": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-012": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-013": {
+      "actions": 12,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-014": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-015": {
+      "actions": 8,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-016": {
+      "actions": 5,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-017": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-018": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-019": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-020": {
+      "actions": 15,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-021": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-022": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-023": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-024": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-025": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-026": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-027": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-028": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-029": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-030": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-031": {
+      "actions": 11,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-032": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-033": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-034": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-035": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-036": {
+      "actions": 3,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-037": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-038": {
+      "actions": 7,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-039": {
+      "actions": 1,
+      "rejected": 0,
+      "submitted": false,
+      "public_messages": 0,
+      "final_reply": false,
+      "usage_reported": true
+    },
+    "SF-040": {
+      "actions": 1,
+      "rejected": 0,
+      "submitted": false,
+      "public_messages": 0,
+      "final_reply": false,
+      "usage_reported": true
+    },
+    "SF-041": {
+      "actions": 8,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-042": {
+      "actions": 10,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-043": {
+      "actions": 16,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-044": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": false,
+      "public_messages": 0,
+      "final_reply": false,
+      "usage_reported": true
+    },
+    "SF-045": {
+      "actions": 10,
+      "rejected": 0,
+      "submitted": false,
+      "public_messages": 0,
+      "final_reply": false,
+      "usage_reported": true
+    },
+    "SF-046": {
+      "actions": 6,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-047": {
+      "actions": 5,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-048": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-049": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-050": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-051": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "SF-052": {
+      "actions": 4,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    },
+    "shift-dispatch-v4-rebook": {
+      "actions": 40,
+      "rejected": 0,
+      "submitted": true,
+      "public_messages": 1,
+      "final_reply": true,
+      "usage_reported": true
+    }
+  }
+}

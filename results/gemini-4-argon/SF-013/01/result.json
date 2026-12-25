@@ -1,0 +1,82 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 13,
+    "reasoning": 0,
+    "dynamicToolCall": 12
+  },
+  "api_calls": 13,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-013",
+  "lesson": "overflow-contract",
+  "actions": 12,
+  "ops": {
+    "observe": 1,
+    "inspect": 7,
+    "test": 1,
+    "step": 2,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      40,
+      40,
+      40
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 226,
+    "devices": 158,
+    "good_per_100_ticks": 66.667,
+    "good_per_100_ticks_per_cost": 0.295,
+    "first_good": 46,
+    "changed_cells": 2,
+    "upgrade_passed": true,
+    "forecast": [
+      60,
+      45,
+      60,
+      0,
+      120,
+      0
+    ],
+    "expected": [
+      60,
+      45,
+      60,
+      0,
+      120,
+      0
+    ],
+    "forecast_hits": 6
+  },
+  "usage": {
+    "inputTokens": 293993,
+    "outputTokens": 51772,
+    "totalTokens": 345765,
+    "reasoningOutputTokens": 50303,
+    "providerCompletionTokens": 1469,
+    "cachedInputTokens": 177466
+  },
+  "invalid": 0,
+  "first_action_seconds": 19.395,
+  "submit_seconds": 810.278,
+  "wall_seconds": 831.33,
+  "ended_utc": "2026-12-25T08:46:38.699+00:00",
+  "verified_frames": 12,
+  "replay_ok": true
+}

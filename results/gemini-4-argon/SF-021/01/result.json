@@ -1,0 +1,62 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-021",
+  "lesson": "dogleg-delivery",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 14,
+    "devices": 14,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 7.1429,
+    "first_good": 15
+  },
+  "usage": {
+    "inputTokens": 22375,
+    "outputTokens": 1722,
+    "totalTokens": 24097,
+    "reasoningOutputTokens": 1275,
+    "providerCompletionTokens": 447,
+    "cachedInputTokens": 6467
+  },
+  "invalid": 0,
+  "first_action_seconds": 3.822,
+  "submit_seconds": 46.185,
+  "wall_seconds": 56.13,
+  "ended_utc": "2026-12-25T08:48:48.329+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

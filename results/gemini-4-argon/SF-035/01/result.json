@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-035",
+  "lesson": "twin-mold-audit",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      60,
+      60,
+      60
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 78,
+    "devices": 22,
+    "good_per_100_ticks": 100.0,
+    "good_per_100_ticks_per_cost": 1.2821,
+    "first_good": 9,
+    "changed_cells": 3
+  },
+  "usage": {
+    "inputTokens": 28349,
+    "outputTokens": 5026,
+    "totalTokens": 33375,
+    "reasoningOutputTokens": 3523,
+    "providerCompletionTokens": 1503,
+    "cachedInputTokens": 8085
+  },
+  "invalid": 0,
+  "first_action_seconds": 5.754,
+  "submit_seconds": 70.061,
+  "wall_seconds": 87.773,
+  "ended_utc": "2026-12-25T08:58:24.050+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

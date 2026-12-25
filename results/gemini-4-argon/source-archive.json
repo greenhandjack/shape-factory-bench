@@ -1,0 +1,14 @@
+{
+  "filename": "gemini-4-argon-20261225T082626Z-source.zip",
+  "sha256": "ae5d2aa82a04bf7e0be4ead56b89851f2da20ffa3ac5fcdea212a689374c60e8",
+  "files": 367,
+  "bytes": 3401142,
+  "input_archive": {
+    "archive": "C:\\Users\\zhousicheng\\Downloads\\shape-factory-bench-main (1).zip",
+    "sha256": "aa7c41d0dd7fc82f6b52d0309469c12fd3e5a5badbbb636db3de4723fc15f143",
+    "project": "C:\\Users\\zhousicheng\\Downloads\\FactoryReason-Gemini-20261225T082105Z\\shape-factory-bench-main"
+  },
+  "user_original_release_files_verified": 2673,
+  "source_only": true,
+  "old_model_records_not_duplicated": true
+}

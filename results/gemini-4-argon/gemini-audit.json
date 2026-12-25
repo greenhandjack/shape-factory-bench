@@ -1,0 +1,8 @@
+{
+  "model": "gemini-4-argon",
+  "returned_model": "google/gemini-4-argon",
+  "tasks": 50,
+  "responses_verified": 372,
+  "raw_provider_usage_retained": true,
+  "output_includes_reasoning_without_double_counting": true
+}

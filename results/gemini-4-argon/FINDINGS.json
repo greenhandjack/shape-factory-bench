@@ -1,0 +1,185 @@
+{
+  "verdicts": {
+    "pass": 43,
+    "unsubmitted": 5,
+    "failed": 2
+  },
+  "last_finish_reasons": {
+    "stop": 45,
+    "length": 5
+  },
+  "length_tasks": [
+    "SF-009",
+    "SF-039",
+    "SF-040",
+    "SF-044",
+    "SF-045"
+  ],
+  "nonpassing": [
+    {
+      "task": "SF-009",
+      "name": "四层双色装配",
+      "decision": "unsubmitted",
+      "submitted": false,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "length",
+      "last_provider_usage": {
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 4244,
+        "prompt_tokens_details": {
+          "cached_tokens": 1327
+        },
+        "total_tokens": 37012
+      },
+      "reason": "Model ended without a valid submission"
+    },
+    {
+      "task": "SF-039",
+      "name": "错峰接驳",
+      "decision": "unsubmitted",
+      "submitted": false,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "length",
+      "last_provider_usage": {
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 2962,
+        "total_tokens": 35730
+      },
+      "reason": "Model ended without a valid submission"
+    },
+    {
+      "task": "SF-040",
+      "name": "脉冲调机",
+      "decision": "unsubmitted",
+      "submitted": false,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "length",
+      "last_provider_usage": {
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 2913,
+        "total_tokens": 35681
+      },
+      "reason": "Model ended without a valid submission"
+    },
+    {
+      "task": "SF-042",
+      "name": "六站双升",
+      "decision": "failed",
+      "submitted": true,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "stop",
+      "last_provider_usage": {
+        "completion_tokens": 346,
+        "completion_tokens_details": {
+          "reasoning_tokens": 83
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 53245,
+        "total_tokens": 53674
+      },
+      "reason": ""
+    },
+    {
+      "task": "SF-044",
+      "name": "抢道双升",
+      "decision": "unsubmitted",
+      "submitted": false,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "length",
+      "last_provider_usage": {
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 11217,
+        "prompt_tokens_details": {
+          "cached_tokens": 8911
+        },
+        "total_tokens": 43985
+      },
+      "reason": "Model ended without a valid submission"
+    },
+    {
+      "task": "SF-045",
+      "name": "叠层双升",
+      "decision": "unsubmitted",
+      "submitted": false,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "length",
+      "last_provider_usage": {
+        "completion_tokens_details": {
+          "reasoning_tokens": 32768
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 72933,
+        "prompt_tokens_details": {
+          "cached_tokens": 62009
+        },
+        "total_tokens": 105701
+      },
+      "reason": "Model ended without a valid submission"
+    },
+    {
+      "task": "shift-dispatch-v4-rebook",
+      "name": "双票连续供货班 · 联检改期",
+      "decision": "failed",
+      "submitted": true,
+      "evidence": null,
+      "failure_types": null,
+      "finish_reason": "stop",
+      "last_provider_usage": {
+        "completion_tokens": 807,
+        "completion_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "extra_properties": {
+          "google": {
+            "traffic_type": "ON_DEMAND"
+          }
+        },
+        "prompt_tokens": 97157,
+        "total_tokens": 97998
+      },
+      "reason": ""
+    }
+  ]
+}

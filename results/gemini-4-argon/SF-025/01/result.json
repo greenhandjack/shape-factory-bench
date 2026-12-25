@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 5,
+    "reasoning": 0,
+    "dynamicToolCall": 4
+  },
+  "api_calls": 5,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-025",
+  "lesson": "overlap-handover",
+  "actions": 4,
+  "ops": {
+    "observe": 1,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 28,
+    "devices": 14,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 1.7857,
+    "first_good": 13,
+    "changed_cells": 2
+  },
+  "usage": {
+    "inputTokens": 23441,
+    "outputTokens": 2190,
+    "totalTokens": 25631,
+    "reasoningOutputTokens": 1743,
+    "providerCompletionTokens": 447,
+    "cachedInputTokens": 6865
+  },
+  "invalid": 0,
+  "first_action_seconds": 6.2,
+  "submit_seconds": 56.786,
+  "wall_seconds": 66.375,
+  "ended_utc": "2026-12-25T08:50:55.849+00:00",
+  "verified_frames": 4,
+  "replay_ok": true
+}

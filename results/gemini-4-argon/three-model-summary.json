@@ -1,0 +1,32 @@
+{
+  "gemini": {
+    "total": 50,
+    "passed": 43,
+    "decisions": {
+      "pass": 43,
+      "unsubmitted": 5,
+      "failed": 2
+    }
+  },
+  "deepseek": {
+    "total": 50,
+    "passed": 37,
+    "decisions": {
+      "pass": 37,
+      "failed": 5,
+      "unsubmitted": 8
+    }
+  },
+  "astra": {
+    "total": 50,
+    "passed": 49,
+    "decisions": {
+      "pass": 49,
+      "failed": 1
+    }
+  },
+  "same_public_conditions": {
+    "gemini_ds": 38,
+    "gemini_astra": 37
+  }
+}

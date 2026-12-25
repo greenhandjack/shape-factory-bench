@@ -1,0 +1,284 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 37,
+    "reasoning": 0,
+    "dynamicToolCall": 40
+  },
+  "api_calls": 37,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "shift-dispatch-v4-rebook",
+  "lesson": "shift-dispatch-v4-rebook",
+  "actions": 40,
+  "ops": {
+    "observe": 1,
+    "map": 1,
+    "bulletins": 1,
+    "draft": 1,
+    "install": 1,
+    "send": 25,
+    "route": 1,
+    "sample": 1,
+    "inspect": 1,
+    "revise": 6,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": false,
+    "installed": "BE",
+    "drafts": 1,
+    "restarts": 0,
+    "commissioned": true,
+    "shared_windows": 9,
+    "shared_credited": {
+      "LEFT": 60,
+      "RIGHT": 120
+    },
+    "branches": {
+      "A": {
+        "through": 17,
+        "credited": {
+          "LEFT": 100,
+          "RIGHT": 270
+        },
+        "total": 370,
+        "shipped": 370,
+        "wrong": 0,
+        "misrouted": 0,
+        "deadlines": {
+          "6": true,
+          "9": true,
+          "17": true
+        },
+        "joint": {
+          "10": true,
+          "15": true
+        },
+        "valid": true
+      },
+      "B": {
+        "through": 17,
+        "credited": {
+          "LEFT": 100,
+          "RIGHT": 270
+        },
+        "total": 370,
+        "shipped": 370,
+        "wrong": 0,
+        "misrouted": 0,
+        "deadlines": {
+          "6": true,
+          "9": true,
+          "17": true
+        },
+        "joint": {
+          "13": true,
+          "14": true
+        },
+        "valid": true
+      }
+    },
+    "shipped": 560,
+    "wrong": 0,
+    "misrouted": 0,
+    "optimal": 370,
+    "single_optimal": {
+      "A": 380,
+      "B": 380
+    },
+    "compliant": true,
+    "guaranteed": 370,
+    "ratio": 1.0,
+    "shortfall": 0,
+    "prefix_ceiling": [
+      {
+        "slot": "W1",
+        "ceiling": 370
+      },
+      {
+        "slot": "W2",
+        "ceiling": 370
+      },
+      {
+        "slot": "W3",
+        "ceiling": 370
+      },
+      {
+        "slot": "W4",
+        "ceiling": 370
+      },
+      {
+        "slot": "W5",
+        "ceiling": 370
+      },
+      {
+        "slot": "W6",
+        "ceiling": 370
+      },
+      {
+        "slot": "W7",
+        "ceiling": 370
+      },
+      {
+        "slot": "W8",
+        "ceiling": 370
+      },
+      {
+        "slot": "W9",
+        "ceiling": 370
+      },
+      {
+        "slot": "A10",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A11",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A12",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A13",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A14",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A15",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A16",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "A17",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B10",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B11",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B12",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B13",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B14",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B15",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B16",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      },
+      {
+        "slot": "B17",
+        "ceiling": 370,
+        "branch_ceiling": 370
+      }
+    ],
+    "first_loss": null,
+    "first_infeasible": null,
+    "initial_pass": true,
+    "quotes": {
+      "LOCAL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 370,
+        "optimal": 370,
+        "changes": 3,
+        "least_changes": 3,
+        "shortfall": 0,
+        "excess_changes": 0,
+        "confirmed": {
+          "A": {
+            "LEFT": 100,
+            "RIGHT": 270
+          },
+          "B": {
+            "LEFT": 80,
+            "RIGHT": 300
+          }
+        },
+        "passed": true
+      },
+      "FULL": {
+        "feasible": true,
+        "valid": true,
+        "guaranteed": 370,
+        "optimal": 380,
+        "changes": 3,
+        "least_changes": 9,
+        "shortfall": 10,
+        "excess_changes": null,
+        "confirmed": {
+          "A": {
+            "LEFT": 100,
+            "RIGHT": 270
+          },
+          "B": {
+            "LEFT": 80,
+            "RIGHT": 300
+          }
+        },
+        "passed": false
+      }
+    }
+  },
+  "usage": {
+    "inputTokens": 1838150,
+    "outputTokens": 49354,
+    "totalTokens": 1887504,
+    "reasoningOutputTokens": 47284,
+    "providerCompletionTokens": 2070,
+    "cachedInputTokens": 1614324
+  },
+  "invalid": 0,
+  "first_action_seconds": 11.44,
+  "submit_seconds": 970.703,
+  "wall_seconds": 1008.036,
+  "ended_utc": "2026-12-25T09:45:44.452+00:00",
+  "verified_frames": 40,
+  "replay_ok": true
+}

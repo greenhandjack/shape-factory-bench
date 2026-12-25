@@ -1,0 +1,63 @@
+{
+  "agent": "FactoryReason Gemini API/1.0",
+  "model": "gemini-4-argon",
+  "thinking": "high",
+  "status": "completed",
+  "reason": "",
+  "isolation_verified": true,
+  "event_counts": {
+    "agentMessage": 7,
+    "reasoning": 0,
+    "dynamicToolCall": 6
+  },
+  "api_calls": 7,
+  "returned_models": [
+    "google/gemini-4-argon"
+  ],
+  "request_model": "gemini-4-argon",
+  "http_status": null,
+  "task_id": "SF-014",
+  "lesson": "crossed-four-storey",
+  "actions": 6,
+  "ops": {
+    "observe": 1,
+    "inspect": 2,
+    "edit": 1,
+    "test": 1,
+    "submit": 1
+  },
+  "submitted": true,
+  "score": {
+    "passed": true,
+    "correct": [
+      30,
+      30,
+      30
+    ],
+    "wrong": [
+      0,
+      0,
+      0
+    ],
+    "cost": 149,
+    "devices": 42,
+    "good_per_100_ticks": 50.0,
+    "good_per_100_ticks_per_cost": 0.3356,
+    "first_good": 27
+  },
+  "usage": {
+    "inputTokens": 106558,
+    "outputTokens": 25838,
+    "totalTokens": 132396,
+    "reasoningOutputTokens": 24702,
+    "providerCompletionTokens": 1136,
+    "cachedInputTokens": 40098
+  },
+  "invalid": 0,
+  "first_action_seconds": 6.496,
+  "submit_seconds": 661.065,
+  "wall_seconds": 674.772,
+  "ended_utc": "2026-12-25T08:46:07.944+00:00",
+  "verified_frames": 6,
+  "replay_ok": true
+}
