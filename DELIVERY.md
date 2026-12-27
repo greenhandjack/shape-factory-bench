@@ -7,6 +7,7 @@
 | 阅读目的 | 入口 |
 | --- | --- |
 | 项目、架构与全部正式题 | [README](README.md) |
+| 课程提交压缩包 | [2_作业三.zip](2_作业三.zip) |
 | 正式报告 | [PDF](report/FactoryReason.pdf) · [LaTeX 源码与编译说明](report/latex/) |
 | 报告配套说明 | [背景与系统设计](report/BACKGROUND_AND_SYSTEM_DESIGN.md) · [案例与结果分析](report/CASES_AND_ANALYSIS.md) |
 | 题目分工 | [成员贡献记录](report/TEAM_CONTRIBUTIONS.txt) |
