@@ -6,7 +6,7 @@
     {
       "name": "周思澄",
       "student_id": "231880118",
-      "contribution": "设计多层装配、受限布线和停线排障任务，引入分窗供料与临时换单机制。负责 DeepSeek 全量评测与记录整理。",
+      "contribution": "设计多层装配、受限布线和停线排障任务，引入分窗供料与临时换单机制。负责 DeepSeek V4.1 与 Gemini 4 Argon 全量跑测及记录整理。",
       "task_ids": [
         "SF-014",
         "SF-015",
@@ -96,5 +96,5 @@
       ]
     }
   ],
-  "contribution_basis": "按第 2 组成员贡献记录列出正式题号，详见 TEAM_CONTRIBUTIONS.txt。"
+  "contribution_basis": "按第 2 组成员贡献记录列出正式题号；六人合计 50 题，详见 TEAM_CONTRIBUTIONS.txt。"
 }
