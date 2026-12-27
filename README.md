@@ -4,11 +4,13 @@
 
 第2组 · 《智能推理》作业三 · FactoryReason
 
-[成员与分工报告](GROUP_MEMBERS.md) · [交付索引](DELIVERY.md) · [统一自动评分](evaluation/automatic-scoring.md) · [提交检查](SUBMISSION_CHECKLIST.md)
+[项目报告 PDF](report/FactoryReason.pdf) · [LaTeX 源码](report/latex/) · [成员贡献记录 TXT](report/TEAM_CONTRIBUTIONS.txt)
+
+[成员信息](GROUP_MEMBERS.md) · [交付索引](DELIVERY.md) · [统一自动评分](evaluation/automatic-scoring.md) · [提交检查](SUBMISSION_CHECKLIST.md)
 
 **默认正式测评 50 / 50 道：47 道主测 + 3 道基础校准。** 原独立调度候选「双票连续供货班 · 联检改期」已正式纳入主测，保留标识 `shift-dispatch-v4-rebook` 和快捷键 `V4`。52 道 SF 编号题中另有 3 道专项诊断，不计入默认题单；调度历史版本不重复计数。
 
-**正式 50 题自动通过率**　GPT-6 Astra **49/50（98%）**，DeepSeek V4.1 Flash 1214 **37/50（74%）**。两套配置均通过 3 道校准题，主测分别通过 46/47 和 34/47。
+**正式 50 题通过率**　GPT-6 Astra **49/50（98%）**，Gemini 4 Argon **43/50（86%）**，DeepSeek V4.1 Flash 1214 **37/50（74%）**。三套配置均通过 3 道校准题，主测分别通过 46/47、40/47 和 34/47。
 
 [统一自动评分与历史跑测结果](results/README.md) · [50 题逐题对照](results/automatic-comparison.csv) · [全部会话](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
@@ -19,6 +21,11 @@
 [Gemini完整报告](results/gemini-4-argon/REPORT.md) · [三模型逐题对照](results/gemini-4-argon/THREE-MODEL-COMPARISON.md) · [失败分析](results/gemini-4-argon/FINDINGS.md) · [全部尝试与用量](results/gemini-4-argon/ATTEMPTS.md)
 
 ## 更新日志
+
+### 2026-12-27 · 发布项目报告与成员贡献记录
+
+- [项目报告](report/FactoryReason.pdf) 汇总三套配置在全部 50 题上的表现。第 5.11 节比较规划、纠错、预测和调度能力，附录 A 列出逐题结果。
+- [LaTeX 源码](report/latex/) 包含编译所需的图表与首帧。[成员贡献记录](report/TEAM_CONTRIBUTIONS.txt) 逐人列出题号、题名及承担的工作。
 
 ### 2026-12-24 · 完成两套 Agent 的 50 题对照
 
@@ -70,7 +77,7 @@
 - 接入 Shira293 的 [PR #1](https://github.com/greenhandjack/shape-factory-bench/pull/1) 中的 7 道构建题和 3 道维修题，统一编号为 [SF-014 至 SF-023](evaluation/pr1-review.md)。完成 10 个参考解、71 个反例和 10 条基线轨迹的核验。当日共准备 21 题，含 10 道常规题与 11 道候选。
 - [双票连续供货班](dispatch/README.md)使用独立调度接口。第四版早期试验引入 4 辆共享周转车、14 个发运窗口和临时联检。Qoder + Qwen4-Max 在独立接班测试中交付 310 件，距该版最优值 320 件差 10 件。各版共占一道题。
 
-[更早记录](HISTORY.md) · [分工报告](report/TEAM_CONTRIBUTIONS.md) · [交付索引](DELIVERY.md)
+[更早记录](HISTORY.md) · [分工记录](report/TEAM_CONTRIBUTIONS.txt) · [交付索引](DELIVERY.md)
 
 ## 评测目标
 

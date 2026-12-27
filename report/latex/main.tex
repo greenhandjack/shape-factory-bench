@@ -1,0 +1,439 @@
+\documentclass[UTF8,a4paper,11pt,fontset=none]{ctexart}
+\usepackage[margin=22mm,top=21mm,bottom=21mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,tabularx,array,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric}
+\usepackage{hyperref}
+\IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[AutoFakeBold=2.6]\setCJKsansfont{SimSun}[AutoFakeBold=2.6]\setCJKmonofont{SimSun}[AutoFakeBold=2.6]}{\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]\setCJKsansfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]\setCJKmonofont{FandolFang-Regular}}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\setmonofont{Latin Modern Mono}[Scale=0.94]
+\definecolor{Navy}{HTML}{173F68}
+\definecolor{Teal}{HTML}{13736F}
+\definecolor{ProductYellow}{HTML}{F3C93C}
+\definecolor{ProductEdge}{HTML}{9A7002}
+\definecolor{Char}{HTML}{262F3C}
+\definecolor{Grid}{HTML}{C3CFD9}
+\definecolor{Light}{HTML}{E2EFF8}
+\definecolor{Ash}{HTML}{E7E8E9}
+\hypersetup{pdftitle={FactoryReason：多模态智能体的产线规划、诊断与优化评测},pdfauthor={智能推理 第2组},colorlinks=true,urlcolor=Navy,linkcolor=Navy,citecolor=Navy,bookmarksnumbered=true}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\pagestyle{fancy}\fancyhf{}
+\newcommand{\sfont}{\fontsize{9.6bp}{13.8bp}\selectfont}
+\newcommand{\tinyfont}{\fontsize{8.5bp}{11.2bp}\selectfont}
+\newcommand{\bodyfont}{\fontsize{11.1bp}{17.6bp}\selectfont}
+\fancyhead[L]{\sfont\textbf{FactoryReason}\quad 多模态智能体的产线规划、诊断与优化评测}
+\fancyhead[R]{\sfont 智能推理 \quad 第 2 组}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.5bp}
+\setlength{\tabcolsep}{5pt}
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\linespread{1.0}
+\ctexset{section={format=\raggedright\bfseries\fontsize{15bp}{21bp}\selectfont,beforeskip=9bp,afterskip=3bp,aftername=\hspace{.55em}},
+subsection={format=\raggedright\bfseries\fontsize{12bp}{17bp}\selectfont,beforeskip=6bp,afterskip=1bp,aftername=\hspace{.55em}}}
+\newcommand{\capline}[2]{\par\begingroup\setlength{\parskip}{0pt}\vspace{3bp}\sfont\textbf{#1}\enspace #2\par\vspace{2bp}\endgroup}
+\newcommand{\note}[1]{{\par\sfont #1\par}}
+\newcommand{\bad}[1]{\textbf{\color{Navy}#1}}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{\textsuperscript{[#1]}}}
+\newcommand{\refentry}[3]{\par\noindent\hangindent=1.9em\hangafter=1\hypertarget{ref#1}{}\makebox[1.9em][l]{[#1]}#2\enspace #3\par}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\centered}[1]{\par\begingroup\centering #1\par\endgroup}
+\newcommand{\sectionbreak}{\newpage}
+\newcommand{\tbl}{\fontsize{10.25bp}{14bp}\selectfont\renewcommand{\arraystretch}{1.11}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\makeatletter\let\tableinput\@@input\makeatother
+\begin{document}
+\bodyfont
+\thispagestyle{plain}
+{\fontsize{21bp}{28bp}\selectfont\bfseries FactoryReason\par
+\fontsize{18.5bp}{25bp}\selectfont 多模态智能体的产线规划、诊断与优化评测\par}
+\vspace{2bp}
+{\fontsize{11bp}{15bp}\selectfont 刘旭\quad 周思澄\quad 刘东俊\quad 卞兆洲\quad 肖思奇\quad 周丁杰\par}
+{\sfont《智能推理》课程项目 \quad 第 2 组 \qquad 基准版本 \code{factoryreason-50-v1.2}\par}
+\vspace{3bp}
+\section*{摘要}
+一条产线能够稳定交货，能否据此判断设计它的智能体理解了各台设备的作用？本文提出图形工厂评测基准 FactoryReason。智能体从工单和现场图像读取目标，通过工具建造、试车、维修或调度。模拟器逐拍重放操作，以成品结构、分窗交付、成本和干预预测等条件验收。基准包含 47 道主测题和 3 道基础校准题。三套智能体配置各完成 50 题评测，GPT-6 Astra、Gemini 4 Argon 和 DeepSeek V4.1 Flash 1214 的通过率分别为 98\%、86\% 和 74\%。Astra 在构建与调度两类任务上全部通过。Gemini 每题操作次数的中位数最低，7 次未通过中有 5 次未交卷。DeepSeek 在维修题上全部通过，但在双机技改上未能同时完成选点和准确预测。27 份技改提交均选对设备，仍有 4 份预测不符，表明单看产量会遗漏对干预效果的误判。
+
+\textbf{关键词}\quad 多模态智能体\quad 交互式评测\quad 反事实预测\quad 生产调度\quad 轨迹重放
+
+\section{引言}
+两座工厂有相同的订单、三台待选涂装机和一笔只够升级一台设备的预算。只改变两处传送带的出口方向，最值得升级的位置就会从 C 变成 A。即使两个工厂都能按时交货，单看最终产量，也难以判断智能体能否准确推算另外两种选择的后果。
+
+\capline{表 1}{一组配对技改任务的验收依据。数字为独立升级一台设备后每个计分窗的合格件数。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc@{}}\toprule
+任务 & 上、下接点的出口 & 只升 A & 只升 B & 只升 C & 最优位置\\\midrule
+SF-011 鸢尾厂 & 西、东 & 20 & 20 & \textbf{40} & C\\
+SF-012 墨玉厂 & 东、西 & \textbf{40} & 20 & 20 & A\\\bottomrule
+\end{tabular*}\par}
+
+这组题保留了三台候选设备的坐标和加工速度。升级将单机加工时间从每件 6 拍缩短至 2 拍。如果下游仍需等待另一种原料，单机提速就无法按比例提高成品产量。
+
+这一问题也出现在维修和排班中。故障可能只在下一个供料窗口暴露。一套满足当前订单的排班也可能过早用完共享车辆，使后续两种需求无法同时得到保障。定位这些问题，需要知道智能体看到了什么、采取了哪些操作，以及哪些结果可以由模拟器独立复算。
+
+\textbf{研究问题。}第一，智能体能否将订单图像转换为可运行的加工流程，并在试车失败后修正方案？第二，选对升级位置时，能否预测单独升级和联合升级的效果？第三，需求变化后，能否在保留既有承诺的同时优化新计划？
+
+\textbf{主要贡献。}我们构建了共享图形规则和动作接口的 50 道任务，为每题提供公开输入与可执行验收条件。通过配对接线、分窗验收、限格维修和分支调度，把上述问题转化为可测量的决策。三套配置的完整记录支持从汇总表追溯到一次操作、一个成品或一笔发运。
+
+\newpage
+\section{相关工作}
+真实界面、游戏和生产模拟器分别提供了检验视觉理解、长期决策与资源优化的环境。我们重点比较它们向智能体提供的信息、要求智能体完成的任务，以及评测者如何判断操作是否奏效。
+
+\capline{表 2}{相关评测环境与 FactoryReason 的观测对象和验收依据。}
+{\tbl\renewcommand{\arraystretch}{1.24}\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}p{32mm}YY@{}}\toprule
+工作 & 任务与能力 & 评价方式与可观察结果\\\midrule
+VisualWebArena\lit{1} & 按图文需求在网页中检索、辨认对象并操作界面。 & 核对回答、网页状态等，要求视觉对象与用户目标对应。\\[2pt]
+OSWorld\lit{2} & 操作真实桌面应用，跨界面完成开放任务。 & 按任务设置初始环境，执行检查程序验证操作后的系统状态。\\[2pt]
+BALROG\lit{3} & 在多种游戏中探索、交互和规划，涵盖不同的决策时长。 & 用各环境对应的进度指标记录智能体完成了多少游戏目标。\\[2pt]
+Factorio Learning\newline Environment\lit{4} & 以程序控制工厂，在固定资源任务或开放地图中推进自动化。 & 评价生产目标、工厂产出与发展进度，突出资源配置和规模扩张。\\[2pt]
+\textbf{FactoryReason} & 通过视觉工单操作受限产线，预测设备干预效果，应对订单变化。 & 重放交付，枚举未执行的技改方案，独立核算多个需求分支的最优保供量。\\\bottomrule
+\end{tabularx}\par}
+
+与本工作最接近的是 Factorio Learning Environment。开放式生产强调一座工厂能够发展到何种规模，而本文关心的是固定资源下，一次具体干预为何会生效。我们把候选设备限制在可枚举的集合，让模拟器从同一现场分别执行不同选择。这样，即使两个智能体交出了相同的生产线，也可以检验它们对其他方案的判断是否一致。
+
+\section{基准构建}
+\subsection{题目来源与能力覆盖}
+小组以二维图形工厂为统一环境，编写工单、地图、供料时间表、初始存档和验证用例。SF-008 与 SF-009 的目标图形取自开源项目 shapez 的第 23、24 关\lit{5}，按本模拟器的象限顺序转换。两题的地图、原料口、设备预算和分窗验收均由本组配置。其余题目围绕设备依赖、供料切换、故障组合或调度约束设计。题目和代码见项目仓库\lit{6}。
+
+\capline{表 3}{任务类型与设计难度的交叉分布。每题只归入一个主要任务类型。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccl@{}}\toprule
+任务类型 & L1 & L2 & L3 & L4 & 合计 & 主要决策\\\midrule
+\tableinput figures/coverage.tex \midrule
+合计 & 3 & 9 & 31 & 7 & 50 & 47 道主测与 3 道校准\\\bottomrule
+\end{tabular*}\par}
+
+难度在设计时按决策依赖划分。L1 用一次设备摆放检查位置、机型和朝向。L2 要组合固定工序或比较单点干预。L3 同时约束结构、节拍、空间或多台设备的联动。L4 要在生产中重新决策，完成换单或分支发运。难度标签用于描述题型，实际区分度由实验检验。
+
+\newpage
+\subsection{从工单到交付的交互过程}
+每题给出决策目标、操作规则和验收条件。智能体通过工厂工具获取现场图、局部放大图或试车报告。地图以左上角为原点，横坐标向右、纵坐标向下。原料口按指定节拍放料，设备有朝向、加工时延和占用状态，货物必须沿设备出口抵达交付口。下游阻塞会改变上游设备可接料的时刻。
+
+\noindent\begin{minipage}[t]{.516\linewidth}
+\vspace{0pt}\includegraphics[width=\linewidth,trim=0 230 0 0,clip]{figures/SF-049.png}
+\end{minipage}\hfill
+\begin{minipage}[t]{.45\linewidth}
+\vspace{0pt}\fontsize{10.5bp}{16bp}\selectfont
+\textbf{读图。}左上是黄色左半片订单，右上记录时刻、成本和交付量。两条支路共用右侧的交付口 HUB。下图放大上下两路的入口。\par\vspace{4pt}
+\noindent\includegraphics[width=.477\linewidth,trim=95 591 520 229,clip]{figures/SF-049.png}\hfill
+\includegraphics[width=.477\linewidth,trim=95 375 520 445,clip]{figures/SF-049.png}\par
+{\sfont\makebox[.477\linewidth]{上路（第 2 行）}\hfill\makebox[.477\linewidth]{下路（第 6 行）}\par}\vspace{4pt}
+\textbf{操作。}智能体可放大设备、推进现场、成批修改布局或让副本从冷启动试车。每项操作都占用一次调用额度。\par\vspace{5pt}
+\textbf{约束。}第 80 拍交接时下路尚未供料。只能改动两格，后续各窗都要达标。
+\end{minipage}
+\capline{图 1}{SF-049 时窗交接的首帧局部。图像由正式会话的首次观察重放得到，保留订单和完整地图。}
+
+\textbf{加工规则。}每层图形分为四个象限。裁切机保留画面左半，旋转机将图形顺时针转动四分之一圈。拼合机合并同层互不重叠的图块，堆叠机按进料方向区分上下层。设备出口控制物流方向。只转动设备出口不会让原料本身旋转。这一区分使空间布线与形状变换可以分别核对。
+
+\subsection{验收条件与参考方案}
+记第 \(w\) 个计分窗的正确件数、错品数和最低交付要求分别为 \(g_w,b_w,m_w\)，布局成本为 \(C\)，预算为 \(B\)。对于要求零错品的固定订单，产线至少要满足
+\[
+   C\le B,\qquad g_w\ge m_w,\quad b_w=0\quad(\forall w).
+\]
+模拟器按抵达交付口的时刻归窗，并逐层比较形状、颜色、朝向和占用象限。预热期的产出不计分，前窗多交的产品不能抵扣后窗缺口。维修题另核对最终布局与交接存档的差异格数。换单题保留首单验收结果，并以首单布局为基准核算二次改线。
+
+技改题从同一原厂状态分别施加指定干预，逐项检查预测。独立调度题按订单去向、质量、车队占用与交期核对发运，并枚举合法日历求保供上界。只要提交满足题目条件，布局或排班可以与参考解不同。
+
+\subsection{质量控制与交叉复核}
+出题时同时准备可行方案和针对边界条件的反例。集成时按统一编号在独立进程加载关卡，复算预期结果，并检查失败用例会被拒绝。47 题共核对 67 个参考用例与 240 个反例，另外 3 题按全部候选方案检查，共覆盖 21 种选择。50 道题均通过离线验收。调度最优性和分窗边界再以独立枚举或逐拍到货记录复核，详见附录 B。
+
+\newpage
+\section{实验设置}
+\subsection{模型与 Agent 配置}
+下文用 Astra、Gemini 和 DeepSeek 分别指代表 4 的三套模型与智能体组合。三者的推理强度均设为高，温度和单次生成长度上限沿用各自的默认值。
+
+\capline{表 4}{受测模型及其智能体配置。}
+{\tbl\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{4pt}\begin{tabularx}{\linewidth}{@{}lYl@{}}\toprule
+模型 & 智能体及版本 & 推理设置\\\midrule
+GPT-6 Astra & Codex 0.179.0-alpha.5.1、0.179.0 & 高\\
+Gemini 4 Argon & FactoryReason（Gemini 版 1.0） & 高\\
+DeepSeek V4.1 Flash 1214 & FactoryReason（DeepSeek 版 1.1） & 高，开启思考模式\\\bottomrule
+\end{tabularx}\par}
+
+\subsection{运行环境、工具权限与操作预算}
+实验环境为 Windows 11 和 Pillow 12.2.0。Astra 使用 Python 3.14.5，Gemini 和 DeepSeek 使用 Python 3.14.6。每套配置最多并行运行 4 题。每题从空会话开始，题目之间不共享交互历史。
+
+智能体只能使用 \code{factory} 工具。任务工单、现场图像、操作回执和临时通知构成全部可见信息。智能体不能使用终端、网页、外部文件或其他智能体，也不能直接读取模拟器内部状态。
+
+每题限时 1,800 秒。36 题最多操作 100 次，8 题为 40 次，3 题为 20 次，2 题为 16 次，另 1 题为 80 次。观察、无效请求、重置和提交均计次，批量编辑按一次操作计算。首次有效提交锁定结果。时间或生成额度耗尽时，未形成正式提交的会话计为未交卷。
+
+\subsection{对照条件与数据核验}
+三套配置在每道题上的关卡摘要、调用额度和模拟器动作上限均一致。再比较公开输入、规则与工具定义，37 题六项均一致。差异涉及 10 道维修题及 SF-036、037 的诊断说明要求，以及 SF-047 的轮换目标标注和交付口检查说明。诊断文字不计分。
+
+题库定稿后，按 \code{automatic-contract-v1} 对三套配置统一评分。每套覆盖全部 50 题，每题保留首次有效会话。逐步重放 150 个会话的 2,208 次操作，核对操作回执、图像摘要与最终状态。
+
+\subsection{评测指标}
+\textbf{主指标。}每题等权。通过率为已正式提交且满足全部约束的题数除以 50。另列主测通过率、已交未达标数和未交卷数。按任务类型和设计难度分组时，分母改为该组题数。
+
+\textbf{过程指标。}构建题记录首次试车是否达标，以及首试未达标后能否通过最终验收。技改题分开检查设备选择与产量预测。选点按题计，预测按要求填报的数值逐项计。
+
+\textbf{效率指标。}统计每个会话的操作次数、耗时和 token 用量，计入未交卷会话。缓存计入输入，输出按总量减输入计算。另以 50 题为分母，统计在 10 次操作内或 300 秒内通过的题数，比较操作效率和完成速度。这两个观察点不改变正式判定。
+
+\newpage
+\section{实验结果与分析}
+\subsection{总体表现与差异来源}
+三套配置分别通过 49、43 和 37 题。150 个会话共 129 次通过，8 次交卷后未达标，13 次在提交前以生成长度上限结束。Astra 的 1 次未通过为已交错答。Gemini 的 7 次未通过中有 5 次未交卷，DeepSeek 的 13 次未通过中有 8 次未交卷。未交卷计入主指标的分母，原因另列。
+
+\capline{表 5}{正式题单的分组结果。单元格列示通过数、该组题数与通过率。任务类型和难度是对同一题单的两种划分，主测合计不含校准。}
+{\tbl\renewcommand{\arraystretch}{1.05}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrccc@{}}\toprule
+分组 & 题数 & Astra & Gemini & DeepSeek\\\midrule
+\tableinput figures/family.tex \bottomrule
+\end{tabular*}\par}
+
+\subsection{哪些任务能区分三套配置}
+三者共同通过 36 题。其余 14 题中，13 题出现不同的通过判定，只有 SF-042 三者均未通过。Astra 单独通过 5 题。SF-040 是唯一一道 DeepSeek 通过而 Gemini 未通过的题，后者在提交前停止生成。
+
+\centered{\input{figures/matrix.tex}}
+\capline{图 2}{至少一套配置未通过的 14 题。横轴为题号后缀，V4 为独立调度题。过表示通过，错表示已交未达标，未表示未交卷。完整 50 题见附录 A。}
+
+\textbf{难度与任务类型。}L1、L2 共 12 题全部通过。L4 中的 3 道构建换单题也全部通过，差异集中在 4 道调度题。DeepSeek 在 L4 通过 5/7，高于其 L3 的 20/31。高等级任务的区分度取决于具体约束，其中跨窗口安排资源与应对分支的要求尤其值得关注。
+
+\textbf{未通过的构成。}8 次已交未达标中，4 次属于预测偏差，2 次属于产线交付错品，另 2 次属于调度未达最优。13 次未交卷的终止记录均显示生成长度达到上限。它们没有可供比对的最终方案，不能据此判断产线设计或设备选择是否正确。
+
+\textbf{输入一致性。}单独比较关卡、额度、题面、规则和工具定义均一致的 37 题，Astra、Gemini 和 DeepSeek 分别通过 36、30 和 25 题。通过数的排序与全量结果一致。该子集排除了全部维修题，不能替代正式题单。
+
+\newpage
+\subsection{从操作记录区分首次成功与纠错}
+基础校准的 9 次首摆全部正确，30 次维修均通过。三套配置在这两类题上的最终得分相同，解决过程却有差别。维修题中，Astra、Gemini 与 DeepSeek 的操作中位数为 10、4 和 21.5 次。为了区分一次建成与纠错后成功，我们检查构建题中每次冷启动试车的回执。
+
+\capline{表 6}{构建与技改的过程指标。首试指第一次冷启动试车，后续通过的分母为首次试车未达标的题。选点按已交卷题数统计，预测按已交卷的数值项统计。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccccc@{}}\toprule
+ & \multicolumn{3}{c}{构建（22 题）} & \multicolumn{3}{c}{技改（11 题）}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+配置 & 首试达标 & 未试车 & 后续通过 & 选点达标 & 预测命中 & 最终通过\\\midrule
+\tableinput figures/process.tex \bottomrule
+\end{tabular*}\par}
+
+\textbf{构建。}Astra 的 22 题均在第一次试车时达标。Gemini 有 21 题使用试车且全部首次达标，另 1 题未交卷。DeepSeek 在 20 题中试车，首次达标 9 题，随后又解决 8 题。其中 SF-029 的前两次试车均为空布局。若从首次非空布局试车算起，DeepSeek 首试达标 10 题，另有 7 题经调整后通过。
+
+\textbf{技改。}三者共提交 27 份技改方案，选点全部达标，其中 23 份也满足全部预测条件。未通过的 4 份分别来自 SF-013、SF-042（两份）与 SF-043。以 SF-013 为例，DeepSeek 选对 B 和 E，联合升级交付 120 件合格品。但只升 B 时，它将实际的 60 件合格品、45 件错品预测为 75 件、30 件。总量相同，质量构成相差 15 件。
+
+\subsection{操作、耗时与模型用量}
+\capline{表 7}{每套配置共 50 个会话。操作和用量为总数，中位数按题计算。输入含缓存，输出含推理。}
+{\sfont\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+配置 & 操作 & 无效 & 操作中位数 & 耗时中位数（秒） & 输入 token & 输出 token & 合计 token\\\midrule
+\tableinput figures/usage.tex \bottomrule
+\end{tabular*}\par}
+\centered{\input{figures/cdf.tex}}
+\capline{图 3}{操作次数和耗时的经验累积分布。纵轴为各配置中操作数或耗时不超过横轴数值的会话占比，含未交卷会话。}
+
+在 10 次操作内结束的会话，Astra、Gemini 和 DeepSeek 分别有 32、45 和 11 个。在 300 秒内结束的会话则分别为 48、33 和 23 个。调用少未必耗时短，且提前停止生成也会减少操作数。各配置对上下文和缓存的处理存在差异，token 总量只描述本次运行的资源消耗。
+
+\newpage
+\subsection{案例一\quad 时窗交接中被掩盖的第二个故障}
+\textbf{SF-049 的任务。}图 1 的存档停在第 80 拍，此时上路一直供料，累计交付 35 件且没有错品。第 91 至 150 拍改由下路供料。工单要求每个计分窗交付至少 25 件正确的黄色左半片，错品为零，最多改动两格。上路运行正常无法保证下路接班后仍然达标。
+
+\capline{表 8}{Astra 在 SF-049 的三次冷启动试车。各窗均以“合格件 / 错品”表示，粗体为未达标的窗口。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcccc@{}}\toprule
+动作序号 & 试车时的下路状态 & 41--100 拍 & 101--160 拍 & 161--220 拍 & 成本\\\midrule
+5 & 传送带、普通黄漆机 & 30 / 0 & \bad{2 / 10} & \bad{30 / 4} & 34\\
+8 & 裁切机、普通黄漆机 & 30 / 0 & \bad{12 / 0} & 34 / 0 & 36\\
+10 & 裁切机、高速黄漆机 & 30 / 0 & 32 / 0 & 32 / 0 & 42\\\bottomrule
+\end{tabular*}\par}
+
+\textbf{从错品定位到产能。}第 7 步，Astra 把 \((2,6)\) 的传送带改为朝东的裁切机。三窗错品均归零，第二窗合格量仍差 13 件。这一步把形状问题和节拍问题分开了。第 9 步，它将 \((3,6)\) 的涂装机由每件 6 拍升级为每件 2 拍，成本恰好达到预算 42。第 12 步提交后各窗均通过。Gemini 和 DeepSeek 在一次编辑中同时替换两格，分别用 4 次与 13 次操作完成。最终布局相同，逐项试车留下了更清楚的故障定位证据。
+
+\textbf{独立核验。}从合格布局出发，每次只还原一个格子。恢复传送带后，第二窗出现 30 件错品。仅还原普通涂装机时，三窗仍无错品，但第二窗只有 12 件合格品。这个对照说明两处改动各有作用，前者决定形状是否正确，后者决定加工速度能否覆盖接班窗口。
+
+\subsection{案例二\quad 双裁定位中持续出现的错品}
+\textbf{SF-030 的任务。}两条支路从相同原料中裁出不同象限，在同一层拼合出左上蓝方块和右上黄星。每窗至少交付 9 件合格品。裁切保留画面左半，旋转则顺时针改变象限，二者交换顺序会改变最终保留下来的形状。
+
+\centered{%
+\begin{tikzpicture}[x=1mm,y=1mm,font=\sfont]
+\newcommand{\piece}[4]{\begin{scope}[shift={(#1,#2)}]
+\fill[Light] (-7,-7) rectangle (7,7);
+\draw[Grid] (-7,-7) rectangle (7,7) (-7,0)--(7,0) (0,-7)--(0,7);
+\fill[Navy] (-5.7,1.3) rectangle (-1.3,5.7);
+\ifnum#3=1 \node[star,star points=5,star point ratio=2.25,fill=ProductYellow,draw=ProductEdge,minimum size=6mm,inner sep=0pt] at (3.5,3.5) {};\else\filldraw[fill=ProductYellow,draw=ProductEdge] (1.3,-5.7) rectangle (5.7,-1.3);\fi
+\node[anchor=west] at (10,0) {#4};\end{scope}}
+\node[anchor=west] at (0,22) {\bfseries 下路工序（略去传送带，涂色不改变象限）};
+\node[anchor=west] at (0,10) {Astra\quad 旋转 $\to$ 裁切 $\to$ 旋转 $\to$ 裁切 $\to$ 旋转};
+\node[anchor=west] at (0,-8) {DeepSeek\quad 裁切 $\to$ 旋转 $\to$ 裁切 $\to$ 旋转 $\to$ 旋转};
+\draw[-{Stealth},Navy] (91,10)--(102,10);
+\draw[-{Stealth},Navy] (91,-8)--(102,-8);
+\piece{113}{10}{1}{右上为星形}
+\piece{113}{-8}{0}{右下为方块}
+\end{tikzpicture}}
+\capline{图 4}{由两份最终布局复算的成品示意。两条支路分别供给蓝色方块与黄色图块。右侧标出下路图块的形状和位置。}
+
+\textbf{为什么继续试车没有解决问题。}DeepSeek 的第 13 步试车没有交付，第 19 步已能每窗交付 10 件，但全为错品。此后多次修改，第 99 步试车的样品仍是左上蓝方块、右下黄方块，第 100 步提交。重放下路工序可见，第一刀先移除了原料右下的星形，后续旋转只能移动剩下的方块。Astra 在第一刀前先旋转，保留了所需星形。两者最终成本同为 40，单看件数与成本无法识别这项差异。
+
+\textbf{反馈利用。}第 41 步与第 69 步试车都已经得到右下黄星，离目标只差位置。最终布局又同时错在形状和位置。轨迹显示局部改善没有保留。此类任务可以按工序检查中间件，先确认星形是否存留，再调节末端旋转，避免每次同时改变取样和朝向。
+
+\newpage
+\subsection{案例三\quad 修正外层时破坏了正确的中层}
+\textbf{SF-008 的任务。}底层和顶层要求左上、右下为黄星，其余两格为青圆。中层两条对角线上的形状和颜色对调。三层正确堆叠才计为合格品。DeepSeek 在本题和 SF-030 中共试车 42 次，37 次有成品送达，却始终没有合格品。SF-008 的最后三次试车显示，单层正确与整件正确之间还隔着一次跨支路的协调。
+
+\capline{表 9}{DeepSeek 在 SF-008 的试车样品与目标逐层比较。每格对应样品中的一层。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccl@{}}\toprule
+动作序号 & 底层 & 中层 & 顶层 & 相邻操作记录\\\midrule
+95 & 偏离 & \textbf{正确} & 偏离 & 仅中层符合目标\\
+97 & 偏离 & 偏离 & \textbf{正确} & 第 96 步同时调整三条支路\\
+99 & \textbf{正确} & 偏离 & \textbf{正确} & 第 98 步调整底层两台涂装机\\\bottomrule
+\end{tabular*}\par}
+
+\textbf{定位到两格编辑。}第 96 步将三条支路的旋转机一起移位。第 100 步提交时，三层图案完全相同。两条外层支路已经正确，中层却失去了所需的相对旋转。Astra 与 Gemini 在相同预算下均做到了每窗 30 件合格品。
+
+\textbf{离线对照。}重放 DeepSeek 的动作，只跳过第 96 步对中层 \((6,2)\)、\((7,3)\) 的两项编辑，其余请求保持不变。两种布局成本均为 111，均交付 90 件。保留原中层后，合格件从 0 增至 90。这项对照将失败定位到对已正确支路的改动。与 SF-049 上下支路可复用相同工序的情形不同，SF-008 必须保留三条支路间的结构差异。离线对照只用于归因，原提交仍判为未达标。
+
+\subsection{案例四\quad 六站双升中漏计的一件产品}
+\textbf{SF-042 的任务。}工厂有四条供料支路，只能从六台候选涂装机中升级两台。智能体不能提前试装，需要提交设备组合，并分别预测单升第一台、单升第二台及双升时的合格数和错品数。A、B 串联在同一条主线上。该线在第 81 至 109 拍停止放料，已进入机器和传送带的零件继续流动。
+
+\textbf{相同的预测偏差。}Astra 和 Gemini 在第 8、10 步分别提交 AB。双升后三窗交付 58、49、60 件，均达到每窗 46 件的要求。两者对单升 A、单升 B 和双升的预测均为 118、117、167 件，错品均预测为零。模拟器复算为 119、117、167 件，错品为零。两者各命中 5/6 项，均未通过。DeepSeek 在 15 次操作后触发生成长度上限，未提交预测。
+
+\centered{\begin{tikzpicture}[x=1mm,y=1mm,font=\sfont]
+\fill[Ash] (37,2) rectangle (89.2,25);
+\node at (63,21) {入口停供（81--109 拍）};
+\node[anchor=east] at (21,12) {预测};
+\node[anchor=east] at (21,4) {实测};
+\foreach \y in {4,12}{\draw[Grid,line width=.6pt] (24,\y)--(147,\y);
+ \foreach \t in {79,85,91,97,103,109,128,134,140}{\fill[Navy] ({37+1.8*(\t-81)},\y) circle (1.1mm);}}
+\foreach \t in {79,91,103,109,128,140}{\node[anchor=north] at ({37+1.8*(\t-81)},1) {\t};}
+\fill[Teal] (98.2,4) circle (1.4mm);
+\draw[Teal,thick] (98.2,4) circle (2.25mm);
+\node[anchor=north,font=\sfont\bfseries] at (98.2,1) {115};
+\draw[-{Stealth},Navy] (110,20)--(99.2,6.5);
+\node[anchor=west] at (108,22) {仍有一件在途品到达};
+\node[anchor=west] at (147,4) {拍};
+\end{tikzpicture}}
+\capline{图 5}{单升 A 时主线在交付口的到货时刻节选。预测行由 Astra 提交说明中的等差时间序列还原，实测行来自独立逐拍检查。}
+
+Astra 写明主线在第 19 至 109 拍、128 至 218 拍每 6 拍交一件。扣除预热后，这两段共 28 件。逐拍检查紧邻交付口的 \((12,4)\) 格，发现第 115 拍还有一件到达。主线实际交付 29 件，加上其余三路的 90 件得到 119。入口停供时刻与末端断流时刻之间有传输延迟。Gemini 的说明列出三窗为 40、38、40 件，实际为 40、39、40 件。偏差同样位于第二窗，无法从说明确定其具体漏计时刻。仅把两份预测中的 118 改为 119，离线核验均通过。
+
+\newpage
+\subsection{案例五\quad 联检改期后只改一个分支的代价}
+\textbf{V4 的任务。}17 个生产窗共用 4 辆周转车。每发一票占用一辆车，按目的地不同，车辆需等 3 至 5 窗才能复用。两份联检日历在第 9 窗结束后分支，保供量取两案交付量中的较小值。收到改期通知后，要以第 6 窗末为起点提交两份报价。LOCAL 仅可修改 B 案的后八窗，FULL 可以同时修改第 7 至 9 窗和两案后续安排。每份报价先最大化保供量，再最小化改签行数。
+
+\capline{表 10}{联检改期的独立验收。报价列依次为保供件数和改签行数，最后一列给出对应原排班下的最优值。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+配置 & 原排班 A / B & LOCAL & FULL & FULL 最优\\\midrule
+Astra & 370 / 370 & 370 / 3 & 380 / 9 & 380 / 9\\
+Gemini & 370 / 370 & 370 / 3 & \bad{370 / 3} & 380 / 9\\
+DeepSeek & 380 / 360 & 360 / 4 & \bad{360 / 4} & 380 / 8\\\bottomrule
+\end{tabular*}\par}
+
+\textbf{保供量为什么低于上界。}DeepSeek 的原排班在 A、B 两案分别交付 380 和 360 件，平均值是 370 件，但事前只能承诺其中较小的 360 件。逐窗固定已经签出的发运记录，再对余下日历求最优值，发现第 40 步在 W7 发运右票后，保供上界从 370 件降至 360 件。此后即使把原日历剩余窗口全部排好，也无法挽回这 10 件。Astra 与 Gemini 两案各交付 370 件，达到原排班的保供上界。\par
+
+\textbf{改期后可以调整哪些行。}Astra 在第 43 至 51 步调整共同段 W7、W8 及两案共 9 行。Gemini 第 37 至 39 步只改 B 案 3 行，DeepSeek 第 63 至 66 步也只改 B 案。两者未利用 FULL 放开的共同段。独立程序枚举了 632,441 对合法安排，确认上界为 380 件。对于 Gemini 和 DeepSeek 的原排班，达到上界分别至少要改 9 行和 8 行。
+
+\textbf{保持前段不变的核验。}Gemini 的 FULL 报价沿用了 LOCAL 的三处改动，A 案交付 370 件，B 案交付 380 件。若将 A 案保持在 370 件，继续增加 B 案的交付量也无法提高保供量。保留 Gemini 前 36 步，将全面改签部分换成 Astra 的 9 行改动后，独立重放得到两案各 380 件，且改签行数最少。这说明原排班仍有改进空间，关键在于重新安排共同段与两个分支。
+
+\subsection{区分执行中断和决策错误}
+技改与调度合计 15 题，占题单的 30\%，却涉及 21 次未通过中的 15 次。将每次运行按结束状态拆分，可以看出哪些题目有可分析的错误方案，哪些题目只能从已有进度解释。
+
+\capline{表 11}{按主要原因归类的未通过会话。每次只计一类，末列分母为各配置实际交卷的题数。}
+{\tbl\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}\toprule
+配置 & 生成截断 & 成品不符 & 预测有误 & 保供次优 & 交卷后通过\\\midrule
+Astra & 0 & 0 & 1 & 0 & 49/50\\
+Gemini & 5 & 0 & 1 & 1 & 43/45\\
+DeepSeek & 8 & 2 & 2 & 1 & 37/42\\\midrule
+合计 & 13 & 2 & 4 & 2 & 129/137\\\bottomrule
+\end{tabular*}\par}
+
+13 次未交卷在停止时均留有操作与时间额度。以 SF-039 为例，Gemini 在第一次观察后停止，DeepSeek 在第 13 步完成首单验收，随后又执行 3 步才中断。两者都没有提交第二单，但其完成进度不同。只取三者都交卷的 41 题，分别通过 41、40 和 36 题。这一子集描述已有方案的质量，会排除较易触发截断的任务。
+
+已提交的 17 份单机技改方案全部预测正确。10 份双机技改方案中，只有 6 份准确给出了全部六项预测。单看设备选择会漏掉表 11 的全部 4 次预测错误。
+
+\newpage
+\subsection{三套配置在全部 50 题上的能力差异}
+三套配置均通过 3 道校准题和 10 道维修题。Astra 比 Gemini 多通过 6 题，其中构建题多 1 题、技改题多 2 题、调度题多 3 题。Gemini 比 DeepSeek 也多通过 6 题，但差距来自构建题多 4 题、技改题多 3 题，调度题反而少 1 题。相同的总分差距对应不同的能力差异。
+
+\capline{表 12}{全题集按任务要求划分的结果。每格依次为通过、已交未达标、未交卷的题数，括号内为该列总题数。}
+{\sfont\renewcommand{\arraystretch}{1.25}\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccccc@{}}\toprule
+配置 & 校准 (3) & 构建 (22) & 维修 (10) & 单机技改 (6) & 双机技改 (5) & 调度 (4) & 全部 (50)\\\midrule
+\tableinput figures/profiles.tex \bottomrule
+\end{tabular*}\par}
+
+\textbf{Astra 的优势集中在初始规划与动态调度。}50 题全部交卷，49 题通过。22 道构建题首次试车均达标，4 道调度题也全部通过。构建中有 4 题出现过无效操作，最终均通过。其余两套配置也都完成了 3 道换单构建题，但在需要兼顾产能、交期或不同需求分支的调度题上，只有 Astra 全部达标。它的优势在多项约束同时变化时更为明显。技改题中，11 次选点全部正确，48 个预测值命中 47 个。唯一的偏差来自停供时对在途品的漏计。它能找对需要提速的设备，精确到单件的交付时间仍可能算错。
+
+\textbf{Gemini 用较少操作完成构建和维修，双机技改与调度的交卷率较低。}它在 326 次操作中没有无效请求。21 道交卷的构建题首次试车均达标，10 道维修题中有 7 道只需观察、编辑、试车、提交各一次。这表明它常能从首帧中提取足够的故障信息，直接完成维修。它还通过了全部 6 道单机技改题。在双机技改与调度合计 9 题中，3 题通过，2 题分别出现预测偏差和改签方案次优，4 题因生成截断未交卷。全卷 45 份提交中有 43 份合格。与方案出错相比，未能交卷对其总成绩影响更大。
+
+\textbf{DeepSeek 能利用试车反馈修正产线，多设备联动预测仍有困难。}它在 50 题中通过 37 题。维修题全部通过，期间共放大检查 239 次，同组任务中 Astra 和 Gemini 分别只需 16 次和 7 次。22 道构建题中有 17 道通过，其中 7 道在首次非空布局试车失败后，经过修改达到要求。它在 5 道已提交的单机技改中全部预测正确，双机技改则有 3 题未交卷，另 2 题都选对了设备，却只命中 12 个预测值中的 9 个。4 道调度题通过 2 道，另有 1 道保供量次优、1 道未交卷。它能在允许反复试车时逐步改好方案，面对禁止试装的双机技改时，单凭现有信息准确推算不同方案的结果仍有困难。
+
+\capline{表 13}{全题集上的操作效率与完成速度。每列独立统计满足条件且最终通过的题数，分母均为 50。}
+{\tbl\renewcommand{\arraystretch}{1.1}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+配置 & 10 次操作内 & 300 秒内 & 两项同时满足 & 仅使用有效操作\\\midrule
+\tableinput figures/efficiency.tex \bottomrule
+\end{tabular*}\par}
+
+\textbf{操作次数和完成速度给出的排序不同。}Gemini 在 10 次操作内通过 39 题，比 Astra 多 8 题。以 300 秒为限，Astra 则多通过 14 题。DeepSeek 的 1,361 次操作中有 706 次用于局部放大，占 51.9\%。对交互次数受限的任务，频繁检查会挤占后续修改和验证的机会。
+
+\newpage
+\section{局限性}
+\textbf{题量和任务代表性。}50 题中构建题有 22 道，调度题只有 4 道。后者单题就能改变该组 25 个百分点。SF-011 与 SF-012 刻意配对，另有少数题目共享地图或产品结构。把三套配置的主测记录合并，逐题等权时为 120/141（85.1\%），改为四类主测任务等权时为 79.7\%。总体成绩受题型配比影响，不能直接推及真实工厂的维修与排班表现。
+
+\textbf{能力覆盖与区分度。}二维图形可以准确刻画接口、工序依赖和固定时延，但没有覆盖随机故障、传感器噪声或人与人之间的信息传递。三套配置在 10 道维修题上全部通过，说明当前样本对这些配置的最终得分区分有限。限格修复能验证操作效果，单凭一份正确布局无法判断智能体是否能完整解释每个故障。
+
+\textbf{基线和可比性。}模型、智能体、图像渲染环境与生成额度随配置变化。因此这里的能力差异只能归于整套配置。13 次未交卷均与输出长度限制有关。每套配置每题只有一个有效会话，尚不能估计重复运行的波动。一次重放可以验证给定动作会产生同一结果，无法保证模型再次选择相同动作。
+
+\textbf{判定可靠性。}预测任务要求逐项精确命中，因此单件偏差也会改变整题判定。这个设计有助于检测时序边界，也会弱化近似解之间的差异。报告同时给出命中项数、各窗交付和保供量。参考解与评分器共享部分仿真逻辑，边界事件的独立检查和调度枚举能降低共同出错的风险，但仍需为新的设备组合补充外部验证。
+
+\section{结论}
+FactoryReason 在同一生产环境中检验读图、规划、纠错和干预预测。综合全部 50 题，Astra 通过了全部产线构建和动态调度题，Gemini 用较少操作完成了多数任务，DeepSeek 能依靠反馈修复产线，但双机技改预测的准确性较低。三者都通过了全部维修题，却在双机技改上分别只通过 4、2、0 题。能根据试车结果排除故障，并不保证能在动手前准确预测不同改造方案的效果。\par
+
+在工具型智能体的实际选型中，这些差异对应不同风险。用于辅助维修时，可以检查修改后是否恢复产量。用于拟订技改计划时，还要核查它对未选方案的预测。用于动态排班时，优先检查最差需求情景下的兑现能力，再衡量改动代价。
+
+后续可基于同一地图生成接线、供料相位和交期变化的配对题，保留一组未公开的变体检验迁移能力。对维修题增加能产生相同表面现象的不同故障，在相同智能体框架和生成预算下重复测试，再比较恢复产能所需的试车次数与改动成本。
+
+\section*{参考文献}
+\pdfbookmark[1]{参考文献}{refs}
+{\fontsize{10bp}{13.5bp}\selectfont\setlength{\parskip}{4bp}
+\refentry{1}{Koh J. Y., Lo R., Jang L., et al. VisualWebArena: Evaluating Multimodal Agents on Realistic Visual Web Tasks. 2024.}{\href{https://arxiv.org/abs/2401.13649}{arXiv:2401.13649}.}
+\refentry{2}{Xie T., Zhang D., Chen J., et al. OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. 2024.}{\href{https://arxiv.org/abs/2404.07972}{arXiv:2404.07972}.}
+\refentry{3}{Paglieri D., Cupiał B., Coward S., et al. BALROG: Benchmarking Agentic LLM and VLM Reasoning On Games. 2024.}{\href{https://arxiv.org/abs/2411.13543}{arXiv:2411.13543}.}
+\refentry{4}{Hopkins J., Bakler M., Khan A. Factorio Learning Environment. 2025.}{\href{https://arxiv.org/abs/2503.09617}{arXiv:2503.09617}.}
+\refentry{5}{tobspr-games. shapez.io.}{\href{https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/levels.js\#L336-L349}{源代码 levels.js，第 23、24 关目标定义，提交 8a79de5}。}
+\refentry{6}{《智能推理》第 2 组。FactoryReason 题库、评测代码与运行记录，2026。}{\href{https://github.com/greenhandjack/shape-factory-bench/tree/29fbbdf160c2610436f0c4be6c41de678f1825d1}{项目归档 29fbbdf}。}
+}
+
+\newpage
+\section*{附录 A\quad 正式 50 题逐题结果}
+\pdfbookmark[1]{附录 A　正式 50 题逐题结果}{apxA}
+\note{题号省略 SF- 前缀，V4 为双票连续供货班的联检改期任务。每套配置依次列出最终判定、操作次数和会话秒数（取整）。过为通过，错为已交未达标，未为未交卷。各题的精确用时和用量见 \code{results/sessions.csv}。}
+{\fontsize{9.25bp}{11.25bp}\selectfont\setlength{\tabcolsep}{2.5pt}\setlength{\aboverulesep}{1.0pt}\setlength{\belowrulesep}{1.0pt}
+\renewcommand{\arraystretch}{1.01}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llcc crr crr crr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{\textbf{Astra}} & \multicolumn{3}{c}{\textbf{Gemini}} & \multicolumn{3}{c}{\textbf{DeepSeek}}\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+编号 & 题目 & 类型 & 难度 & 判定 & 次数 & 秒 & 判定 & 次数 & 秒 & 判定 & 次数 & 秒\\\midrule
+\tableinput figures/appendix.tex \bottomrule
+\end{tabular*}\par}
+
+\newpage
+\section*{附录 B\quad 题目核验、修订与复现}
+\pdfbookmark[1]{附录 B　题目核验、修订与复现}{apxB}
+\subsection*{B.1\quad 验收材料与交叉审核}
+任务作者提供地图、工单和参考条件。小组集成时将题目映射到统一编号，用参考方案检查可解性，再用反例核对判定边界。当前题库以 \code{benchmark/tasks.csv} 逐题关联公开输入、初始画面、工具定义与验收材料。SF-011、012 分别枚举三台候选设备，SF-013 穷举六选二的 15 种方案。独立调度题采用完整合格轨迹作为参考，另行计算最优值。
+
+\capline{表 14}{典型质量检查和修订记录。每项检查都可以在提交材料中复核。}
+{\tbl\renewcommand{\arraystretch}{1.16}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{31mm}YY@{}}\toprule
+对象 & 风险及处理 & 核验依据\\\midrule
+SF-047 窗口轮单 & 轮换订单容易被误读为分层订单。用 W1、W2、W3 标示各窗目标，并说明放大检查时显示哪一窗的样品。 & 按到达时刻比对目标，检查颜色对调、单支路供料和涂装过慢三类反例。见该题的 \code{validation.json}。\\[2pt]
+SF-049 时窗交接 & 诊断文字可能与实际修复效果不一致。将诊断保留为可选说明，验收按最终产量、错品和改动格数执行。 & 分别撤销裁切与提速，检查错品增加和第二窗缺量能否被独立识别。\\[2pt]
+SF-042 六站双升 & 停供边界存在在途品，按入口节拍估算会少计产品。 & 检查进站前一格的就绪时刻，与交货记录逐拍对齐，定位第 115 拍。\\[2pt]
+V4 联检改期 & 仅凭一份可行排班不能证明保供量最优。 & 分别构造左右票日历，叠加车辆占用区间，检查最优保供与最少改签。\\\bottomrule
+\end{tabularx}\par}
+
+\subsection*{B.2\quad 运行记录与复现}
+以 Astra 的 SF-042 为例，\code{results/astra/SF-042/} 中的 \code{config.json} 给出运行配置，\code{rules.md} 和 \code{tool.json} 保存实际公开输入。\code{actions.jsonl} 第 8 行记录 AB 方案与六项预测，\code{result.json} 记录模拟器复算值，\code{metrics.json} 指出第一项预测不符。按同一路径可查阅其余题目的 \code{trace.txt} 和 \code{events.jsonl}。
+
+在提交目录执行 \code{python -B verify.py --suite --replay}，可验证参考方案并重放全部会话。执行 \code{python -B benchmark/evaluation/cases.py}，可复算五个案例及全题集指标。输送带对照中，SF-048 单独拆除上路或下路两格输送带，每窗仍交付 30 件。两组全拆后降至 20 件，低于 25 件门槛。
+
+\subsection*{B.3\quad 全题集统计的复核}
+表 12 将 SF-013、042、043、044、045 归为双机技改，其余 6 道技改题归为单机。表 13 用原始秒数与操作数逐题核对，未交卷的会话保留在分母中。
+
+\capline{表 15}{各配置全部 50 题的操作构成。其他操作包括重置、换单确认、发运及改签等。}
+{\tbl\renewcommand{\arraystretch}{1.12}\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}\toprule
+配置 & 整图观察 & 局部放大 & 编辑 & 试车 & 推进 & 提交 & 其他 & 合计\\\midrule
+\tableinput figures/operations.tex \bottomrule
+\end{tabular*}\par}
+
+表 15 按 \code{request.op} 统计。DeepSeek 的 7 次构建纠错均满足四项条件，即首次非空布局试车失败、有效编辑、再次试车达标、最终通过。
+
+\end{document}

@@ -6,3 +6,5 @@
 # Frozen source bytes are part of the recorded host SHA-256 for the V4 run.
 candidate_v4/display.py -text whitespace=cr-at-eol
 evaluation/protocol-v1.md whitespace=-blank-at-eof
+# Preserve the published UTF-8 TXT with Windows line endings.
+report/TEAM_CONTRIBUTIONS.txt -text whitespace=cr-at-eol
