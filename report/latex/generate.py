@@ -1,9 +1,9 @@
-"""Recreate the tables and vector figures with the accompanying final submission folder."""
-import csv,json,sys,statistics,math
+"""Recreate the tables and vector figures from the current repository or a frozen submission folder."""
+import csv,json,sys,statistics
 from pathlib import Path
 from collections import Counter
-ROOT=Path(sys.argv[1])
-HERE=Path(__file__).parent
+HERE=Path(__file__).resolve().parent
+ROOT=Path(sys.argv[1]).resolve() if len(sys.argv)>1 else HERE.parents[1]
 out=HERE/'figures'
 out.mkdir(exist_ok=True)
 def load(k):return list(csv.DictReader((ROOT/'results'/k).open(encoding='utf-8-sig')))
@@ -12,8 +12,57 @@ def line(*fields):return ' & '.join(map(str,fields))+r' \\'
 def task(t):return 'V4' if t.startswith('shift') else t[-3:]
 CONFIG={'astra':'Astra','gemini':'Gemini','deepseek':'DeepSeek'}
 fam={'basic':'校准','construction':'构建','repair':'维修','retrofit':'技改','dispatch':'调度'}
-allrows=load('sessions.csv')
-pairs=load('comparison.csv')
+
+def current_data(root):
+    catalog={r['id']:r for r in json.loads((root/'evaluation/catalog.json').read_text('utf-8'))
+             if r['role'] in {'calibration','main'}}
+    assert len(catalog)==50
+    allrows=[]
+    with (root/'results/combined.csv').open(encoding='utf-8-sig',newline='') as file:
+        for row in csv.DictReader(file):
+            if row['in_formal_suite']!='True' or row['task'] not in catalog:
+                continue
+            agent=('astra' if row['batch'].startswith('astra-') else
+                   'deepseek' if row['batch']=='deepseek-1214-auto' else None)
+            if agent is None:
+                continue
+            allrows.append(dict(task=row['task'],agent=agent,name=row['name'],role=row['role'],
+                family=row['family'],level=row['level'],decision=row['decision'],actions=int(row['actions']),
+                invalid=int(row['invalid']),seconds=float(row['elapsed']),input_tokens=int(row['input'] or 0),
+                output_tokens=int(row['output'] or 0),total_tokens=int(row['total'] or 0),
+                first_test=row['first_test'],selected=row['upgrade'],hits=row['forecast_hits'],
+                items=row['forecast_n'],trace='results/'+row['trace']))
+    gemini=json.loads((root/'results/gemini-4-argon/summary.json').read_text('utf-8'))
+    for row in gemini:
+        assert row['task'] in catalog
+        allrows.append(dict(task=row['task'],agent='gemini',name=row['name'],role=row['role'],
+            family=row['family'],level=row['level'],decision=row['decision'],actions=int(row['actions']),
+            invalid=int(row['invalid']),seconds=float(row['elapsed']),input_tokens=int(row['input'] or 0),
+            output_tokens=int(row['output'] or 0),total_tokens=int(row['total'] or 0),
+            first_test='' if row['first_test'] is None else str(bool(row['first_test'])),
+            selected='' if row['upgrade'] is None else str(bool(row['upgrade'])),
+            hits='' if row['forecast_hits'] is None else str(row['forecast_hits']),
+            items='' if row['forecast_n'] is None else str(row['forecast_n']),
+            trace=f"results/gemini-4-argon/{row['path']}/trace.txt"))
+    for agent in CONFIG:
+        assert sum(row['agent']==agent for row in allrows)==50
+    index_by_task={(row['task'],row['agent']):row for row in allrows}
+    pairs=[]
+    for ident,meta in catalog.items():
+        pair=dict(task=ident,name=meta['name'],family=meta['family'],level=meta['difficulty'])
+        for agent in CONFIG:
+            pair[agent]=index_by_task[ident,agent]['decision']
+        pairs.append(pair)
+    return allrows,pairs
+
+CURRENT=(ROOT/'evaluation/catalog.json').is_file() and (ROOT/'results/gemini-4-argon/summary.json').is_file()
+if CURRENT:
+    allrows,pairs=current_data(ROOT)
+    sf049=None
+else:
+    allrows=load('sessions.csv')
+    pairs=load('comparison.csv')
+    sf049=ROOT/'benchmark/inputs/SF-049/initial.png'
 R={(r['task'],r['agent']):r for r in allrows}
 assert len(pairs)==50 and len(R)==150
 by={k:[r for r in allrows if r['agent']==k] for k in CONFIG}
@@ -102,7 +151,10 @@ for j,p in enumerate(pairs):
     if j and j%5==0:tab.append(r'\arrayrulecolor{Grid}\midrule[.3pt]\arrayrulecolor{black}')
     tab.append(line(*fields))
 put('appendix',tab)
-(out/'SF-049.png').write_bytes((ROOT/'benchmark/inputs/SF-049/initial.png').read_bytes())
+if sf049 is None:
+    assert (out/'SF-049.png').is_file()
+else:
+    (out/'SF-049.png').write_bytes(sf049.read_bytes())
 
 # Overall ability and efficiency. Keep all tasks, including sessions without a submission.
 # The order's intervention count is fixed even when no prediction vector was submitted.

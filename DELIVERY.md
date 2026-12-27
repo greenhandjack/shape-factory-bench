@@ -8,6 +8,7 @@
 | --- | --- |
 | 项目、架构与全部正式题 | [README](README.md) |
 | 正式报告 | [PDF](report/FactoryReason.pdf) · [LaTeX 源码与编译说明](report/latex/) |
+| 报告配套说明 | [背景与系统设计](report/BACKGROUND_AND_SYSTEM_DESIGN.md) · [案例与结果分析](report/CASES_AND_ANALYSIS.md) |
 | 题目分工 | [成员贡献记录](report/TEAM_CONTRIBUTIONS.txt) |
 | 三套配置逐题结果 | [对照表](results/gemini-4-argon/THREE-MODEL-COMPARISON.md) |
 | 两模型统一评分结果 | [results/README.md](results/README.md) |

@@ -4,7 +4,7 @@
 
 第2组 · 《智能推理》作业三 · FactoryReason
 
-[项目报告 PDF](report/FactoryReason.pdf) · [LaTeX 源码](report/latex/) · [成员贡献记录 TXT](report/TEAM_CONTRIBUTIONS.txt)
+[项目报告 PDF](report/FactoryReason.pdf) · [LaTeX 源码](report/latex/) · [背景与系统设计](report/BACKGROUND_AND_SYSTEM_DESIGN.md) · [案例与结果分析](report/CASES_AND_ANALYSIS.md) · [成员贡献记录 TXT](report/TEAM_CONTRIBUTIONS.txt)
 
 [成员信息](GROUP_MEMBERS.md) · [交付索引](DELIVERY.md) · [统一自动评分](evaluation/automatic-scoring.md) · [提交检查](SUBMISSION_CHECKLIST.md)
 

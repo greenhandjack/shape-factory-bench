@@ -401,7 +401,7 @@ FactoryReason 在同一生产环境中检验读图、规划、纠错和干预预
 \refentry{3}{Paglieri D., Cupiał B., Coward S., et al. BALROG: Benchmarking Agentic LLM and VLM Reasoning On Games. 2024.}{\href{https://arxiv.org/abs/2411.13543}{arXiv:2411.13543}.}
 \refentry{4}{Hopkins J., Bakler M., Khan A. Factorio Learning Environment. 2025.}{\href{https://arxiv.org/abs/2503.09617}{arXiv:2503.09617}.}
 \refentry{5}{tobspr-games. shapez.io.}{\href{https://github.com/tobspr-games/shapez.io/blob/8a79de5255fb6756f3a1d26579b1e9bc36e0c811/src/js/game/modes/levels.js\#L336-L349}{源代码 levels.js，第 23、24 关目标定义，提交 8a79de5}。}
-\refentry{6}{《智能推理》第 2 组。FactoryReason 题库、评测代码与运行记录，2026。}{\href{https://github.com/greenhandjack/shape-factory-bench/tree/29fbbdf160c2610436f0c4be6c41de678f1825d1}{项目归档 29fbbdf}。}
+\refentry{6}{《智能推理》第 2 组。FactoryReason 题库、评测代码与运行记录，2026。}{\href{https://github.com/greenhandjack/shape-factory-bench}{项目仓库 main}。}
 }
 
 \newpage
@@ -422,7 +422,7 @@ FactoryReason 在同一生产环境中检验读图、规划、纠错和干预预
 \section*{附录 B\quad 题目核验、修订与复现}
 \pdfbookmark[1]{附录 B　题目核验、修订与复现}{apxB}
 \subsection*{B.1\quad 验收材料与交叉审核}
-任务作者提供地图、工单和参考条件。小组集成时将题目映射到统一编号，用参考方案检查可解性，再用反例核对判定边界。当前题库以 \code{benchmark/tasks.csv} 逐题关联公开输入、初始画面、工具定义与验收材料。SF-011、012 分别枚举三台候选设备，SF-013 穷举六选二的 15 种方案。独立调度题采用完整合格轨迹作为参考，另行计算最优值。
+任务作者提供地图、工单和参考条件。小组集成时将题目映射到统一编号，用参考方案检查可解性，再用反例核对判定边界。当前题库以 \code{evaluation/catalog.json} 登记正式题的编号、类别、题面与首帧；输入、参考条件、反例和评分规则由 \code{evaluation/verify\_suite.py} 调用对应关卡及评分器核验。SF-011、012 分别枚举三台候选设备，SF-013 穷举六选二的 15 种方案。独立调度题采用完整合格轨迹作为参考，另行计算最优值。
 
 \capline{表 14}{典型质量检查和修订记录。每项检查都可以在提交材料中复核。}
 {\tbl\renewcommand{\arraystretch}{1.16}\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{31mm}YY@{}}\toprule
@@ -434,9 +434,28 @@ V4 联检改期 & 仅凭一份可行排班不能证明保供量最优。 & 分�
 \end{tabularx}\par}
 
 \subsection*{B.2\quad 运行记录与复现}
-以 Astra 的 SF-042 为例，\code{results/astra/SF-042/} 中的 \code{config.json} 给出运行配置，\code{rules.md} 和 \code{tool.json} 保存实际公开输入。\code{actions.jsonl} 第 8 行记录 AB 方案与六项预测，\code{result.json} 记录模拟器复算值，\code{metrics.json} 指出第一项预测不符。按同一路径可查阅其余题目的 \code{trace.txt} 和 \code{events.jsonl}。
+以 Astra 的 SF-042 为例，\code{results/}\allowbreak\code{astra-xsq-auto/}\allowbreak\code{SF-042/}\allowbreak\code{01/} 中的 \code{config.json} 给出运行配置，\code{rules.md} 和 \code{tool.json} 保存实际公开输入。\code{actions.jsonl} 第 8 行记录 AB 方案与六项预测，\code{result.json} 记录模拟器复算值，\code{metrics.json} 指出第一项预测不符。按同一结构可查阅其余题目的 \code{trace.txt} 和 \code{events.jsonl}。
 
-在提交目录执行 \code{python -B verify.py --suite --replay}，可验证参考方案并重放全部会话。执行 \code{python -B benchmark/evaluation/cases.py}，可复算五个案例及全题集指标。输送带对照中，SF-048 单独拆除上路或下路两格输送带，每窗仍交付 30 件。两组全拆后降至 20 件，低于 25 件门槛。
+在仓库根目录逐条执行：
+
+{\sfont\ttfamily\raggedright
+python -X utf8 -B evaluation/verify\_suite.py\\
+python -X utf8 -B evaluation/check\_results.py --replay\\
+python -X utf8 -B evaluation/compare\_gemini.py results/gemini-4-argon\\
+python -X utf8 -B -m unittest discover -v\\
+python -X utf8 -B report/latex/generate.py\par}
+
+前四条依次检查正式 50 题的参考方案、维修存档、技改组合与反例，核对并逐步重放 Astra 与 DeepSeek 的 104 个原批次会话，按现有正式记录重建三模型对照，以及运行自动评分、轨迹和结果完整性测试。
+
+最后一条命令可从当前仓库记录重建统计表、附录 A 与部分统计图。五个案例的逐动作证据可由各配置对应目录中的 \code{actions.jsonl}、\code{result.json} 和 \code{metrics.json} 复核。
+
+全题集统计分别见以下两份 CSV：
+
+{\sfont\ttfamily
+results/automatic-comparison.csv\\
+results/gemini-4-argon/three-model-comparison.csv\par}
+
+输送带对照中，SF-048 单独拆除上路或下路两格输送带，每窗仍交付 30 件。两组全拆后降至 20 件，低于 25 件门槛。
 
 \subsection*{B.3\quad 全题集统计的复核}
 表 12 将 SF-013、042、043、044、045 归为双机技改，其余 6 道技改题归为单机。表 13 用原始秒数与操作数逐题核对，未交卷的会话保留在分母中。
