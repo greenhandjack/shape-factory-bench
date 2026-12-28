@@ -11,7 +11,7 @@ from engine import Factory, LEVEL, DIR
 
 
 def check():
-    log = ROOT / "results/astra-xsq/SF-042/01/actions.jsonl"
+    log = ROOT / "results/astra-xsq-auto/SF-042/01/actions.jsonl"
     submit = json.loads(log.read_text("utf8").splitlines()[-1])["request"]
     assert submit["op"] == "submit" and submit["plan"] == "AB"
     layout = Factory()

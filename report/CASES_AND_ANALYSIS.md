@@ -1,6 +1,6 @@
 # FactoryReason · 案例与结果分析
 
-第 2 组 · 《智能推理》作业三 · 面向多智能体的产线规划、诊断与优化评测
+第 2 组 · 《智能推理》作业三 · 多模态智能体的产线规划、诊断与优化评测
 
 本文件依据最终版总报告整理，集中呈现三套配置的正式 50 题结果、五个代表案例、执行中断与决策错误的区分，以及局限性和结论。正式报告仍为[FactoryReason.pdf](FactoryReason.pdf)；本文件不替代最终报告。
 
@@ -135,13 +135,11 @@ Gemini 将 LOCAL 的三处改动原样用于 FULL，未利用共同窗口，因�
 
 ## 6. 复核方式
 
-在仓库根目录运行：
+在仓库或提交包根目录安装 `requirements.txt` 中的依赖后执行以下命令。
 
-```powershell
-python -X utf8 -B evaluation/verify_suite.py
-python -X utf8 -B evaluation/check_results.py --replay
-python -X utf8 -B evaluation/compare_gemini.py results/gemini-4-argon
-python -X utf8 -B -m unittest discover -v
+```sh
+python -X utf8 -B evaluation/verify_formal.py --suite --replay
+python -X utf8 -B evaluation/cases.py
 ```
 
-对应逐题结果见[三模型对照](../results/gemini-4-argon/THREE-MODEL-COMPARISON.md)、[正式 50 题附录数据](latex/figures/appendix.tex)和[统一结果页](../results/README.md)。
+第一条命令检查 50 道题的验收条件与反例，重算 [150 份会话记录](../results/sessions.csv) 和 [50 题对照](../results/comparison.csv)，重放 2,208 次操作。第二条命令复核正文五个案例、输送带对照和表 8、9、15。图表重建与编译步骤见 [LaTeX 说明](latex/README.md)。

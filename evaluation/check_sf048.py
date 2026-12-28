@@ -11,7 +11,7 @@ from engine import Factory
 
 
 def check():
-    path = ROOT / "results/astra-bzz/SF-048/01/blueprint.json"
+    path = ROOT / "results/astra-bzz-auto/SF-048/01/blueprint.json"
     blueprint = json.loads(path.read_text("utf8"))
     upper, lower = [(2, 2), (2, 3)], [(2, 5), (2, 6)]
     for cut, cost, count in [([], 20, 30), (upper, 18, 30),

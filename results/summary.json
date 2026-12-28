@@ -1,0 +1,455 @@
+{
+  "astra": {
+    "all": {
+      "total": 50,
+      "passed": 49,
+      "failed": 1,
+      "unsubmitted": 0,
+      "actions": 521,
+      "invalid": 9,
+      "median_actions": 9.5,
+      "median_seconds": 95.266,
+      "tokens": 22451918
+    },
+    "same_public": {
+      "total": 37,
+      "passed": 36,
+      "failed": 1,
+      "unsubmitted": 0,
+      "actions": 393,
+      "invalid": 9,
+      "median_actions": 9,
+      "median_seconds": 99.244,
+      "tokens": 17676528
+    },
+    "role": {
+      "calibration": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 20,
+        "invalid": 0,
+        "median_actions": 7,
+        "median_seconds": 53.008,
+        "tokens": 511221
+      },
+      "main": {
+        "total": 47,
+        "passed": 46,
+        "failed": 1,
+        "unsubmitted": 0,
+        "actions": 501,
+        "invalid": 9,
+        "median_actions": 10,
+        "median_seconds": 99.244,
+        "tokens": 21940697
+      }
+    },
+    "family": {
+      "basic": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 20,
+        "invalid": 0,
+        "median_actions": 7,
+        "median_seconds": 53.008,
+        "tokens": 511221
+      },
+      "construction": {
+        "total": 22,
+        "passed": 22,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 212,
+        "invalid": 9,
+        "median_actions": 9.5,
+        "median_seconds": 94.666,
+        "tokens": 8462588
+      },
+      "dispatch": {
+        "total": 4,
+        "passed": 4,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 87,
+        "invalid": 0,
+        "median_actions": 13.0,
+        "median_seconds": 145.565,
+        "tokens": 5222178
+      },
+      "repair": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 107,
+        "invalid": 0,
+        "median_actions": 10.0,
+        "median_seconds": 89.213,
+        "tokens": 4023999
+      },
+      "retrofit": {
+        "total": 11,
+        "passed": 10,
+        "failed": 1,
+        "unsubmitted": 0,
+        "actions": 95,
+        "invalid": 0,
+        "median_actions": 8,
+        "median_seconds": 104.446,
+        "tokens": 4231932
+      }
+    },
+    "level": {
+      "L1": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 20,
+        "invalid": 0,
+        "median_actions": 7,
+        "median_seconds": 53.008,
+        "tokens": 511221
+      },
+      "L2": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 81,
+        "invalid": 0,
+        "median_actions": 9,
+        "median_seconds": 87.574,
+        "tokens": 2763681
+      },
+      "L3": {
+        "total": 31,
+        "passed": 30,
+        "failed": 1,
+        "unsubmitted": 0,
+        "actions": 303,
+        "invalid": 9,
+        "median_actions": 10,
+        "median_seconds": 104.084,
+        "tokens": 12838952
+      },
+      "L4": {
+        "total": 7,
+        "passed": 7,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 117,
+        "invalid": 0,
+        "median_actions": 11,
+        "median_seconds": 99.244,
+        "tokens": 6338064
+      }
+    }
+  },
+  "gemini": {
+    "all": {
+      "total": 50,
+      "passed": 43,
+      "failed": 2,
+      "unsubmitted": 5,
+      "actions": 326,
+      "invalid": 0,
+      "median_actions": 5.0,
+      "median_seconds": 166.468,
+      "tokens": 7415749
+    },
+    "same_public": {
+      "total": 37,
+      "passed": 30,
+      "failed": 2,
+      "unsubmitted": 5,
+      "actions": 257,
+      "invalid": 0,
+      "median_actions": 6,
+      "median_seconds": 204.504,
+      "tokens": 5973091
+    },
+    "role": {
+      "calibration": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 12,
+        "invalid": 0,
+        "median_actions": 4,
+        "median_seconds": 29.326,
+        "tokens": 53406
+      },
+      "main": {
+        "total": 47,
+        "passed": 40,
+        "failed": 2,
+        "unsubmitted": 5,
+        "actions": 314,
+        "invalid": 0,
+        "median_actions": 6,
+        "median_seconds": 178.933,
+        "tokens": 7362343
+      }
+    },
+    "family": {
+      "basic": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 12,
+        "invalid": 0,
+        "median_actions": 4,
+        "median_seconds": 29.326,
+        "tokens": 53406
+      },
+      "construction": {
+        "total": 22,
+        "passed": 21,
+        "failed": 0,
+        "unsubmitted": 1,
+        "actions": 116,
+        "invalid": 0,
+        "median_actions": 5.0,
+        "median_seconds": 173.955,
+        "tokens": 1604379
+      },
+      "dispatch": {
+        "total": 4,
+        "passed": 1,
+        "failed": 1,
+        "unsubmitted": 2,
+        "actions": 48,
+        "invalid": 0,
+        "median_actions": 3.5,
+        "median_seconds": 519.388,
+        "tokens": 2148793
+      },
+      "repair": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 57,
+        "invalid": 0,
+        "median_actions": 4.0,
+        "median_seconds": 94.09,
+        "tokens": 1293559
+      },
+      "retrofit": {
+        "total": 11,
+        "passed": 8,
+        "failed": 1,
+        "unsubmitted": 2,
+        "actions": 93,
+        "invalid": 0,
+        "median_actions": 7,
+        "median_seconds": 298.755,
+        "tokens": 2315612
+      }
+    },
+    "level": {
+      "L1": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 12,
+        "invalid": 0,
+        "median_actions": 4,
+        "median_seconds": 29.326,
+        "tokens": 53406
+      },
+      "L2": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 52,
+        "invalid": 0,
+        "median_actions": 5,
+        "median_seconds": 163.16,
+        "tokens": 581965
+      },
+      "L3": {
+        "total": 31,
+        "passed": 27,
+        "failed": 1,
+        "unsubmitted": 3,
+        "actions": 195,
+        "invalid": 0,
+        "median_actions": 5,
+        "median_seconds": 169.775,
+        "tokens": 4387896
+      },
+      "L4": {
+        "total": 7,
+        "passed": 4,
+        "failed": 1,
+        "unsubmitted": 2,
+        "actions": 67,
+        "invalid": 0,
+        "median_actions": 6,
+        "median_seconds": 464.509,
+        "tokens": 2392482
+      }
+    }
+  },
+  "deepseek": {
+    "all": {
+      "total": 50,
+      "passed": 37,
+      "failed": 5,
+      "unsubmitted": 8,
+      "actions": 1361,
+      "invalid": 23,
+      "median_actions": 15.5,
+      "median_seconds": 323.404,
+      "tokens": 53401988
+    },
+    "same_public": {
+      "total": 37,
+      "passed": 25,
+      "failed": 5,
+      "unsubmitted": 7,
+      "actions": 1013,
+      "invalid": 22,
+      "median_actions": 15,
+      "median_seconds": 401.495,
+      "tokens": 48927777
+    },
+    "role": {
+      "calibration": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 18,
+        "invalid": 1,
+        "median_actions": 6,
+        "median_seconds": 36.239,
+        "tokens": 88217
+      },
+      "main": {
+        "total": 47,
+        "passed": 34,
+        "failed": 5,
+        "unsubmitted": 8,
+        "actions": 1343,
+        "invalid": 22,
+        "median_actions": 18,
+        "median_seconds": 370.899,
+        "tokens": 53313771
+      }
+    },
+    "family": {
+      "basic": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 18,
+        "invalid": 1,
+        "median_actions": 6,
+        "median_seconds": 36.239,
+        "tokens": 88217
+      },
+      "construction": {
+        "total": 22,
+        "passed": 17,
+        "failed": 2,
+        "unsubmitted": 3,
+        "actions": 730,
+        "invalid": 19,
+        "median_actions": 22.0,
+        "median_seconds": 317.824,
+        "tokens": 37169625
+      },
+      "dispatch": {
+        "total": 4,
+        "passed": 2,
+        "failed": 1,
+        "unsubmitted": 1,
+        "actions": 117,
+        "invalid": 1,
+        "median_actions": 20.5,
+        "median_seconds": 825.861,
+        "tokens": 8369466
+      },
+      "repair": {
+        "total": 10,
+        "passed": 10,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 309,
+        "invalid": 1,
+        "median_actions": 21.5,
+        "median_seconds": 184.587,
+        "tokens": 3811260
+      },
+      "retrofit": {
+        "total": 11,
+        "passed": 5,
+        "failed": 2,
+        "unsubmitted": 4,
+        "actions": 187,
+        "invalid": 1,
+        "median_actions": 12,
+        "median_seconds": 403.161,
+        "tokens": 3963420
+      }
+    },
+    "level": {
+      "L1": {
+        "total": 3,
+        "passed": 3,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 18,
+        "invalid": 1,
+        "median_actions": 6,
+        "median_seconds": 36.239,
+        "tokens": 88217
+      },
+      "L2": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0,
+        "unsubmitted": 0,
+        "actions": 186,
+        "invalid": 6,
+        "median_actions": 15,
+        "median_seconds": 132.609,
+        "tokens": 5433118
+      },
+      "L3": {
+        "total": 31,
+        "passed": 20,
+        "failed": 4,
+        "unsubmitted": 7,
+        "actions": 977,
+        "invalid": 14,
+        "median_actions": 20,
+        "median_seconds": 401.495,
+        "tokens": 37160798
+      },
+      "L4": {
+        "total": 7,
+        "passed": 5,
+        "failed": 1,
+        "unsubmitted": 1,
+        "actions": 180,
+        "invalid": 2,
+        "median_actions": 16,
+        "median_seconds": 685.485,
+        "tokens": 10719855
+      }
+    }
+  }
+}

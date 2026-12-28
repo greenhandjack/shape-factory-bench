@@ -1,4 +1,4 @@
-# 面向多智能体的产线规划、诊断与优化评测
+# 多模态智能体的产线规划、诊断与优化评测
 
 *FactoryReason: Benchmarking Multimodal Agents on Production Line Planning, Diagnosis, and Optimization*
 
@@ -12,7 +12,7 @@
 
 **正式 50 题通过率**　GPT-6 Astra **49/50（98%）**，Gemini 4 Argon **43/50（86%）**，DeepSeek V4.1 Flash 1214 **37/50（74%）**。三套配置均通过 3 道校准题，主测分别通过 46/47、40/47 和 34/47。
 
-[统一自动评分与历史跑测结果](results/README.md) · [50 题逐题对照](results/automatic-comparison.csv) · [全部会话](results/combined.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
+[统一自动评分与历史跑测结果](results/README.md) · [三套配置逐题对照](results/comparison.csv) · [150 个正式会话](results/sessions.csv) · [测试协议与复核](evaluation/protocol-use.md) · [更新日志](#更新日志) · [本地试玩](#本地试玩) · [完整题单](#题目目录) · [新增主测题图览](tasks/README.md) · [系统架构](#系统架构) · [评分方法](evaluation/guide.md) · [推理失败分析](evaluation/failure-analysis.md) · [历史基线与执行证据](#历史基线与执行证据)
 
 ## Gemini 4 Argon · 2026-12-25
 
@@ -24,7 +24,9 @@
 
 ### 2026-12-28 · 报告整合与提交检查
 
-- 项目报告与 LaTeX 源码同步修订：补充正式题单组成、模型实际响应与运行快照、技术异常披露和报告阶段分工；将“案例与失败分析”调整为独立章节，并把“局限性与未来工作”分列。
+- 合入刘东俊的报告整合版本。第 5.5 节比较三套配置的能力，第 6 章集中讨论五个案例与失败类型，第 7 章讨论局限性与未来工作，第 9 章列出六人的出题、评测与写作分工。
+- [提交包](2_作业三.zip) 提供 50 题的工单、工具、首帧和验收材料。三套配置各保留 50 份正式轨迹，调度参考解复用同一份通过记录。
+- 在仓库或解压目录安装依赖后执行 `python -X utf8 -B evaluation/verify_formal.py --suite --replay` 可核验 50 题并重放 150 个会话的 2,208 次操作。执行 `python -X utf8 -B evaluation/cases.py` 可复核案例与全题集统计。
 - 重新编译 `report/FactoryReason.pdf`，同步刷新课程提交 ZIP 与 SHA-256 清单。
 
 ### 2026-12-27 · 发布项目报告与成员贡献记录

@@ -1,6 +1,6 @@
 # FactoryReason · 背景与系统设计
 
-第 2 组 · 《智能推理》作业三 · 面向多智能体的产线规划、诊断与优化评测
+第 2 组 · 《智能推理》作业三 · 多模态智能体的产线规划、诊断与优化评测
 
 本文件依据最终版总报告整理，用于单独说明研究动机、题库设计、交互规则、验收体系和系统实现。正式结论与数字以[最终报告 PDF](FactoryReason.pdf)为准；本文件不构成第二份最终报告。
 
@@ -130,23 +130,20 @@ C <= B,    g_w >= m_w,    b_w = 0    (所有计分窗)
 
 | 成员 | 题数 | 题号范围 | 主要分工 |
 | --- | ---: | --- | --- |
-| 周思澄 | 15 | SF-014–SF-028 | 多层装配、布线与换单题；负责 DeepSeek V4.1、Gemini 4 Argon 全量跑测及记录整理 |
-| 刘旭 | 11 | SF-001、003、006–013、V4 | 模拟器、观察与评分框架；负责 Astra 全量跑测、结果核验及报告统稿 |
-| 刘东俊 | 6 | SF-029–SF-034 | 裁切、换型与涂装提速题 |
-| 周丁杰 | 6 | SF-035–SF-040 | 混合交付、共口争料与分时调度题 |
-| 肖思奇 | 6 | SF-041–SF-046 | 交接单、双机升级与限格换单题 |
-| 卞兆洲 | 6 | SF-047–SF-052 | 窗口轮单、汇流共线与图形拼合题 |
+| 周思澄 | 15 | SF-014–SF-028 | 多层装配、布线与换单。负责 DeepSeek V4.1 和 Gemini 4 Argon 全量评测、记录整理、统筹协调与总结。 |
+| 刘旭 | 11 | SF-001、003、006–013、V4 | 模拟器、观察与评分框架。负责 Astra 全量评测、三套评测结果核验及报告统稿。 |
+| 刘东俊 | 6 | SF-029–SF-034 | 裁切、换型与涂装提速。负责报告整合与提交检查。 |
+| 周丁杰 | 6 | SF-035–SF-040 | 混合交付、共口争料与分时调度。撰写案例与失败分析。 |
+| 肖思奇 | 6 | SF-041–SF-046 | 交接单、双机升级与限格换单。撰写实验设置与结果分析。 |
+| 卞兆洲 | 6 | SF-047–SF-052 | 窗口轮单、汇流共线与图形拼合。撰写研究背景与系统设计。 |
 
 ## 9. 复现入口
 
-在仓库根目录执行：
+在仓库或提交包根目录安装 `requirements.txt` 中的依赖后执行以下命令。
 
-```powershell
-python -X utf8 -B evaluation/verify_suite.py
-python -X utf8 -B evaluation/check_results.py --replay
-python -X utf8 -B evaluation/compare_gemini.py results/gemini-4-argon
-python -X utf8 -B -m unittest discover -v
-python -X utf8 -B report/latex/generate.py
+```sh
+python -X utf8 -B evaluation/verify_formal.py --suite --replay
+python -X utf8 -B evaluation/cases.py
 ```
 
-前四条分别检查正式 50 题、重放 Astra 与 DeepSeek 的 104 个原批次会话、重建三模型对照、运行回归与完整性测试；最后一条按当前仓库结果重建报告统计表和附录 A。
+第一条命令检查 50 道题的验收条件与反例，重算 [150 份会话记录](../results/sessions.csv) 和 [50 题对照](../results/comparison.csv)，重放 2,208 次操作。第二条命令复核正文五个案例、输送带对照和表 8、9、15。图表重建与编译步骤见 [LaTeX 说明](latex/README.md)。

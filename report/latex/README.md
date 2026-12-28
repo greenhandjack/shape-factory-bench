@@ -1,33 +1,20 @@
-# FactoryReason 报告源文件
+# FactoryReason 报告
 
-在本目录用 XeLaTeX 连续编译两次。主文件为 `main.tex`，图表和首帧已包含在 `figures/`，直接编译无需访问实验目录。
+在本目录执行两次 XeLaTeX 即可生成 `main.pdf`。图表和首帧已随源码提供。定稿环境为 Windows 11、TeX Live 2026、宋体及 Times New Roman。缺少对应字体时使用 Fandol 宋体及 TeX Gyre Termes，分页可能变化。
 
 ```sh
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 xelatex -halt-on-error -interaction=nonstopmode main.tex
 ```
 
-定稿使用 Windows 11、TeX Live 2026、宋体和 Times New Roman。缺少这些字体时使用 Fandol 宋体及 TeX Gyre Termes，分页可能略有变化。
+## 离线复核与图表重建
 
-## 从当前仓库重建统计图表
-
-在仓库根目录运行：
+在仓库或提交包根目录安装 `requirements.txt` 中的依赖后执行。
 
 ```sh
+python -X utf8 -B evaluation/verify_formal.py --suite --replay
+python -X utf8 -B evaluation/cases.py
 python -X utf8 -B report/latex/generate.py
 ```
 
-该脚本使用 Python 标准库，读取 `evaluation/catalog.json`、`results/combined.csv` 和 `results/gemini-4-argon/summary.json`，按正式 50 题重建 `figures/` 中的统计表与附录 A。随后在本目录重新编译即可。正文图 4、5 和案例表格在 `main.tex` 中直接排版；SF-049 首帧随源码保存在 `figures/SF-049.png`。
-
-## 离线复核
-
-在仓库根目录执行：
-
-```sh
-python -X utf8 -B evaluation/verify_suite.py
-python -X utf8 -B evaluation/check_results.py --replay
-python -X utf8 -B evaluation/compare_gemini.py results/gemini-4-argon
-python -X utf8 -B -m unittest discover -v
-```
-
-第一条检查正式 50 题的参考方案、维修存档、技改组合和反例；第二条校验并逐步重放 Astra 与 DeepSeek 原批次的 104 个会话；第三条按现有正式记录重建三模型对照；第四条运行自动评分、轨迹与结果完整性测试。所有命令均为只读，只有 `compare_gemini.py` 会重建三份派生对照文件。
+前两条命令重放三套配置的正式 150 个会话，复核题目、五个案例和全题集统计。最后一条从 `results/sessions.csv`、`results/comparison.csv` 和逐题动作重建 `figures/` 下的统计表、图 2、图 3 和附录 A。案例表与图 4、图 5 在 `main.tex` 中排版。重建后重新编译即可。
