@@ -8,4 +8,4 @@
 
 [完整报告](results/gemini-4-argon/REPORT.md) · [三模型比较](results/gemini-4-argon/THREE-MODEL-COMPARISON.md) · [实验设置](results/gemini-4-argon/EXPERIMENT.md) · [原始记录审计](results/gemini-4-argon/gemini-audit.json)
 
-三套配置的全题集分析见[项目报告第 5.11 节](report/FactoryReason.pdf)。
+三套配置的全题集分析见[项目报告第 5.5 节](report/FactoryReason.pdf)。

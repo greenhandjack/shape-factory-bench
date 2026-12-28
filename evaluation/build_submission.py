@@ -15,7 +15,7 @@ OUTPUT = ROOT / "2_作业三.zip"
 PREFIX = "2_作业三"
 LIMIT = 20 * 1024 * 1024
 IGNORED_PARTS = {"__pycache__"}
-IGNORED_SUFFIXES = {".pyc", ".pyo"}
+IGNORED_SUFFIXES = {".pyc", ".pyo", ".aux", ".log", ".out", ".toc", ".fls", ".fdb_latexmk", ".xdv"}
 
 FORMAL_BATCHES = (
     "astra-v1-auto",
@@ -53,7 +53,8 @@ ROOT_SUFFIXES = {".py", ".json", ".md", ".txt", ".cmd", ".mjs", ".html", ".png"}
 
 
 def allowed(path: Path) -> bool:
-    return not (IGNORED_PARTS & set(path.parts)) and path.suffix not in IGNORED_SUFFIXES
+    return (not (IGNORED_PARTS & set(path.parts)) and path.suffix not in IGNORED_SUFFIXES
+            and not path.name.endswith(".synctex.gz"))
 
 
 def add_tree(entries: dict[str, Path], relative: str, *, exclude: tuple[str, ...] = ()) -> None:
@@ -121,7 +122,7 @@ def collect_entries() -> tuple[dict[str, Path | bytes], dict[str, dict[str, Path
             entries[path.name] = path
 
     for relative in ASSET_DIRS:
-        exclude = ("runs",) if relative == "basics" else ()
+        exclude = {"basics": ("runs",), "report": ("final",)}.get(relative, ())
         add_tree(entries, relative, exclude=exclude)
 
     add_tree(entries, "evaluation", exclude=("submission", "replay-snapshots"))
