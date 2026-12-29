@@ -7,7 +7,7 @@
 \usepackage{hyperref}
 \IfFontExistsTF{SimSun}{\setCJKmainfont{SimSun}[AutoFakeBold=2.6]\setCJKsansfont{SimSun}[AutoFakeBold=2.6]\setCJKmonofont{SimSun}[AutoFakeBold=2.6]}{\setCJKmainfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]\setCJKsansfont{FandolSong-Regular}[BoldFont=FandolSong-Bold]\setCJKmonofont{FandolFang-Regular}}
 \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
-\setmonofont{Latin Modern Mono}[Scale=0.94]
+\IfFontExistsTF{Latin Modern Mono}{\setmonofont{Latin Modern Mono}[Scale=0.94]}{\setmonofont{lmmono9-regular.otf}[Scale=0.94]}
 \definecolor{Navy}{HTML}{173F68}
 \definecolor{Teal}{HTML}{13736F}
 \definecolor{ProductYellow}{HTML}{F3C93C}
@@ -16,13 +16,13 @@
 \definecolor{Grid}{HTML}{C3CFD9}
 \definecolor{Light}{HTML}{E2EFF8}
 \definecolor{Ash}{HTML}{E7E8E9}
-\hypersetup{pdftitle={FactoryReason：多模态智能体的产线规划、诊断与优化评测},pdfauthor={智能推理 第2组},colorlinks=true,urlcolor=Navy,linkcolor=Navy,citecolor=Navy,bookmarksnumbered=true}
+\hypersetup{pdftitle={FactoryReason：面向多模态智能体的产线规划、诊断与优化评测},pdfauthor={智能推理 第2组},colorlinks=true,urlcolor=Navy,linkcolor=Navy,citecolor=Navy,bookmarksnumbered=true}
 \pdfstringdefDisableCommands{\def\quad{ }}
 \pagestyle{fancy}\fancyhf{}
 \newcommand{\sfont}{\fontsize{9.6bp}{13.8bp}\selectfont}
 \newcommand{\tinyfont}{\fontsize{8.5bp}{11.2bp}\selectfont}
 \newcommand{\bodyfont}{\fontsize{11.1bp}{17.6bp}\selectfont}
-\fancyhead[L]{\sfont\textbf{FactoryReason}\quad 多模态智能体的产线规划、诊断与优化评测}
+\fancyhead[L]{\sfont\textbf{FactoryReason}\quad 面向多模态智能体的产线规划、诊断与优化评测}
 \fancyhead[R]{\sfont 智能推理 \quad 第 2 组}
 \fancyfoot[C]{\small\thepage}
 \renewcommand{\headrulewidth}{0.35pt}
@@ -50,7 +50,7 @@ subsection={format=\raggedright\bfseries\fontsize{12bp}{17bp}\selectfont,befores
 \bodyfont
 \thispagestyle{plain}
 {\fontsize{21bp}{28bp}\selectfont\bfseries FactoryReason\par
-\fontsize{18.5bp}{25bp}\selectfont 多模态智能体的产线规划、诊断与优化评测\par}
+\fontsize{18.5bp}{25bp}\selectfont 面向多模态智能体的产线规划、诊断与优化评测\par}
 \vspace{2bp}
 {\fontsize{11bp}{15bp}\selectfont 刘旭\quad 周思澄\quad 刘东俊\quad 卞兆洲\quad 肖思奇\quad 周丁杰\par}
 {\sfont《智能推理》课程项目 \quad 第 2 组 \qquad 基准版本 \code{factoryreason-50-v1.2}\par}

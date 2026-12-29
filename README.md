@@ -1,4 +1,4 @@
-# 多模态智能体的产线规划、诊断与优化评测
+# 面向多模态智能体的产线规划、诊断与优化评测
 
 *FactoryReason: Benchmarking Multimodal Agents on Production Line Planning, Diagnosis, and Optimization*
 
